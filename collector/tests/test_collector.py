@@ -89,6 +89,33 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(items[0]["gueltig_bis"], "2027-02-27T23:00:00Z")
 
 
+class SourceFilterTests(unittest.TestCase):
+    def _ctx(self, pages, seen=None, keywords=None):
+        cfg = json.loads(json.dumps(CONFIG))
+        if keywords is not None:
+            cfg["frohnau"]["keywords"] = keywords
+        return sources.Context(cfg, seen if seen is not None else {}, http_text=lambda url: pages[url], now=NOW)
+
+    def test_wordpress_require_keyword_filters_entries(self):
+        src = {"feed_url": "f", "listing_url": "l", "require_keyword": True}
+        feed = fixture("dorfzeitung_feed.xml")
+        items, stats = sources.fetch_wordpress(src, self._ctx({"f": feed}, keywords=["Ludolfingerplatz"]))
+        self.assertEqual([i["uid"] for i in items], ["https://example.org/frohnau/neubau"])
+        items, _ = sources.fetch_wordpress(src, self._ctx({"f": feed}, keywords=["Nirgendwo"]))
+        self.assertEqual(items, [])
+
+    def test_changed_keywords_recheck_old_rejected_articles(self):
+        url = "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1.php"
+        listing = '<a href="%s">x</a>' % url
+        src = {"listing_url": "https://www.berlin.de/polizei/polizeimeldungen/", "link_pattern": 'href="([^"]*pressemitteilung\\.\\d+\\.php)"'}
+        pages = {src["listing_url"]: listing, url: fixture("polizei_article_frohnau.html")}
+        seen = {url: {"relevant": False, "t": "2026-12-01T00:00:00Z", "kw": "alt"}}
+        items, _ = sources.fetch_berlin_de(src, self._ctx(pages, seen))
+        self.assertEqual(len(items), 1)  # wegen neuem Schlüsselwort-Stand erneut geprüft
+        again, _ = sources.fetch_berlin_de(src, self._ctx(pages, seen))
+        self.assertEqual(again, [])  # jetzt als geprüft gemerkt
+
+
 class EndToEndTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()

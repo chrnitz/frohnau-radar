@@ -4,9 +4,30 @@
   "max_new_articles_per_run": 25,
   "max_geocode_calls_per_run": 20,
   "frohnau": {
-    "center": [52.633, 13.290],
-    "bbox": { "south": 52.615, "north": 52.655, "west": 13.265, "east": 13.325 },
-    "keywords": ["Frohnau", "13465"]
+    "center": [
+      52.633,
+      13.29
+    ],
+    "bbox": {
+      "south": 52.615,
+      "north": 52.655,
+      "west": 13.265,
+      "east": 13.325
+    },
+    "keywords": [
+      "Frohnau",
+      "13465",
+      "Zeltinger Straße",
+      "Zeltinger Platz",
+      "Ludolfingerplatz",
+      "Senheimer Straße",
+      "Edelhofdamm",
+      "Fuchssteinerweg",
+      "Markgrafenstraße",
+      "Zerndorfer Weg",
+      "Kasinoturm",
+      "Centre Bagatelle"
+    ]
   },
   "sources": [
     {
@@ -44,7 +65,45 @@
       "max_links": 15,
       "require_keyword": false,
       "fallback_category": "oeffentlich",
-      "note": "Zuerst RSS-Feed, sonst HTML-Listenseite. Beides noch nicht im Live-Betrieb geprüft."
+      "note": "Zuerst RSS-Feed, sonst HTML-Listenseite. Adresse noch nicht im Live-Betrieb geprüft."
+    },
+    {
+      "id": "strassenbau",
+      "name": "Bezirksamt Reinickendorf – Straßen- und Grünflächenamt (Straßenbau)",
+      "kind": "berlin_de_listing",
+      "enabled": true,
+      "url": "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/strassenbau/",
+      "listing_url": "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/strassenbau/",
+      "link_pattern": "href=\"([^\"]*strassen-und-gruenflaechenamt/strassenbau/artikel\\.\\d+\\.php)\"",
+      "max_links": 40,
+      "fallback_category": "verkehr",
+      "note": "Baumaßnahmen des Straßenbaus (z. B. Senheimer Straße, Fürstendamm). Nur Seiten mit Frohnau-Bezug. Adresse der Listenseite noch nicht im Live-Betrieb geprüft."
+    },
+    {
+      "id": "entwicklungsstadt",
+      "name": "Entwicklungsstadt Berlin – Stadtentwicklung und Bauprojekte",
+      "kind": "wordpress",
+      "enabled": true,
+      "url": "https://www.entwicklungsstadt.de/",
+      "feed_url": "https://www.entwicklungsstadt.de/feed/",
+      "listing_url": "https://www.entwicklungsstadt.de/",
+      "max_links": 30,
+      "require_keyword": true,
+      "fallback_category": "wohnen",
+      "note": "Berlinweite Bau- und Planungsnachrichten, übernommen werden nur Beiträge mit Frohnau-Bezug. Feed-Adresse noch nicht geprüft."
+    },
+    {
+      "id": "raz",
+      "name": "Reinickendorfer Allgemeine Zeitung",
+      "kind": "wordpress",
+      "enabled": true,
+      "url": "https://www.raz-zeitung.de/",
+      "feed_url": "https://www.raz-zeitung.de/feed/",
+      "listing_url": "https://www.raz-zeitung.de/",
+      "max_links": 30,
+      "require_keyword": true,
+      "fallback_category": "oeffentlich",
+      "note": "Lokalzeitung für Reinickendorf, nur Beiträge mit Frohnau-Bezug. Ob die Webseite einen Feed anbietet, ist ungeprüft; die Zeitung erscheint 14-täglich als PDF."
     },
     {
       "id": "viz",
@@ -52,7 +111,9 @@
       "kind": "viz_baustellen",
       "enabled": true,
       "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-      "data_urls": ["https://api.viz.berlin.de/daten/baustellen_sperrungen.json"],
+      "data_urls": [
+        "https://api.viz.berlin.de/daten/baustellen_sperrungen.json"
+      ],
       "force_category": "verkehr",
       "note": "Offene VIZ-Daten (Digitale Plattform Stadtverkehr). Die Daten-Adresse muss beim ersten Lauf bestätigt werden."
     },
@@ -62,7 +123,7 @@
       "kind": "none",
       "enabled": false,
       "url": "https://www.berliner-feuerwehr.de/",
-      "note": "Keine verifizierte offene Schnittstelle gefunden. Deaktiviert, bis eine Quelle bestätigt ist."
+      "note": "Keine offene Einsatz-Schnittstelle der Berliner Feuerwehr gefunden. Feuerwehreinsätze erscheinen nur, wenn Polizei, Bezirksamt oder Zeitungen darüber berichten."
     },
     {
       "id": "sbahn",

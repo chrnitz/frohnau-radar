@@ -2,6 +2,7 @@
 {uid, titel, text, url, datum, lat?, lng?, ort?, gueltig_bis?}
 """
 import json
+import hashlib
 import re
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -30,6 +31,8 @@ class Context:
         self.max_new = config.get("max_new_articles_per_run", 25)
         self.fetched_articles = 0
         self.keywords = config["frohnau"]["keywords"]
+        # Ändern sich die Schlüsselwörter, werden früher aussortierte Artikel erneut geprüft.
+        self.kw_hash = hashlib.sha1("|".join(sorted(self.keywords)).encode("utf-8")).hexdigest()[:8]
         self.bbox = config["frohnau"]["bbox"]
         self.now = now or datetime.now(timezone.utc)
         self.http_text = http_text or (lambda url: netutil.get_text(url, self.ua))
@@ -103,7 +106,8 @@ def fetch_berlin_de(source, ctx):
     stats = {"gefunden": len(urls), "geladen": 0, "relevant": 0, "nicht_lesbar": 0}
     items = []
     for url in urls[: source.get("max_links", 40)]:
-        if url in ctx.seen:
+        known = ctx.seen.get(url)
+        if known and (known.get("relevant") or known.get("kw") == ctx.kw_hash):
             continue
         if ctx.fetched_articles >= ctx.max_new:
             break
@@ -116,10 +120,10 @@ def fetch_berlin_de(source, ctx):
         art = parse_berlin_article(page)
         if not art:
             stats["nicht_lesbar"] += 1
-            ctx.seen[url] = {"relevant": False, "t": ctx.now_iso()}
+            ctx.seen[url] = {"relevant": False, "t": ctx.now_iso(), "kw": ctx.kw_hash}
             continue
         relevant = mentions_frohnau(art["title"] + "\n" + art["body"], ctx.keywords)
-        ctx.seen[url] = {"relevant": relevant, "t": ctx.now_iso()}
+        ctx.seen[url] = {"relevant": relevant, "t": ctx.now_iso(), "kw": ctx.kw_hash}
         if not relevant:
             continue
         stats["relevant"] += 1
@@ -206,9 +210,13 @@ def fetch_wordpress(source, ctx):
     if entries is not None:
         stats["gefunden"] = len(entries)
         for e in entries[: source.get("max_links", 15)]:
-            if e["url"] in ctx.seen:
+            known = ctx.seen.get(e["url"])
+            if known and (known.get("relevant") or known.get("kw") == ctx.kw_hash):
                 continue
-            ctx.seen[e["url"]] = {"relevant": True, "t": ctx.now_iso()}
+            if source.get("require_keyword") and not mentions_frohnau(e["titel"] + "\n" + e["text"], ctx.keywords):
+                ctx.seen[e["url"]] = {"relevant": False, "t": ctx.now_iso(), "kw": ctx.kw_hash}
+                continue
+            ctx.seen[e["url"]] = {"relevant": True, "t": ctx.now_iso(), "kw": ctx.kw_hash}
             stats["relevant"] += 1
             items.append({"uid": e["url"], "titel": e["titel"], "text": e["text"], "url": e["url"],
                           "datum": e["datum"] or ctx.now_iso()})
@@ -218,7 +226,8 @@ def fetch_wordpress(source, ctx):
     listing = parse_wp_listing(ctx.http_text(source["listing_url"]), source["listing_url"])
     stats["gefunden"] = len(listing)
     for e in listing[: source.get("max_links", 15)]:
-        if e["url"] in ctx.seen:
+        known = ctx.seen.get(e["url"])
+        if known and (known.get("relevant") or known.get("kw") == ctx.kw_hash):
             continue
         if ctx.fetched_articles >= ctx.max_new:
             break
@@ -230,7 +239,10 @@ def fetch_wordpress(source, ctx):
             continue
         m = re.search(r"<article\b.*?</article>", page, re.IGNORECASE | re.DOTALL)
         body = html_to_text(m.group(0) if m else page)
-        ctx.seen[e["url"]] = {"relevant": True, "t": ctx.now_iso()}
+        if source.get("require_keyword") and not mentions_frohnau(e["titel"] + "\n" + body, ctx.keywords):
+            ctx.seen[e["url"]] = {"relevant": False, "t": ctx.now_iso(), "kw": ctx.kw_hash}
+            continue
+        ctx.seen[e["url"]] = {"relevant": True, "t": ctx.now_iso(), "kw": ctx.kw_hash}
         stats["relevant"] += 1
         items.append({"uid": e["url"], "titel": e["titel"], "text": body, "url": e["url"],
                       "datum": _meta_date(page) or ctx.now_iso()})
