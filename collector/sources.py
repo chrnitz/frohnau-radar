@@ -123,6 +123,8 @@ def fetch_berlin_de(source, ctx):
     for url in urls[: source.get("max_links", 40)]:
         known = ctx.seen.get(url)
         if known and (known.get("relevant") or known.get("kw") == ctx.kw_hash):
+            if known.get("relevant"):
+                stats["relevant"] += 1  # schon früher übernommen: zählt für die Anzeige mit
             continue
         if ctx.fetched_articles >= ctx.max_new:
             break
@@ -227,10 +229,22 @@ def fetch_wordpress(source, ctx):
     except (netutil.FetchError, ET.ParseError):
         entries = None
     if entries is not None:
+        # Der Feed liefert meist nur 10 Einträge: weitere Seiten (?paged=2 ...) für den Zeitraum der letzten Monate
+        for page_no in range(2, int(source.get("feed_pages", 1)) + 1):
+            sep = "&" if "?" in source["feed_url"] else "?"
+            try:
+                more = parse_feed(ctx.http_text("%s%spaged=%d" % (source["feed_url"], sep, page_no)))
+            except (netutil.FetchError, ET.ParseError):
+                break
+            if not more:
+                break
+            entries += [e for e in more if e["url"] not in [x["url"] for x in entries]]
         stats["gefunden"] = len(entries)
         for e in entries[: source.get("max_links", 15)]:
             known = ctx.seen.get(e["url"])
             if known and (known.get("relevant") or known.get("kw") == ctx.kw_hash):
+                if known.get("relevant"):
+                    stats["relevant"] += 1  # schon früher übernommen: zählt für die Anzeige mit
                 continue
             if source.get("require_keyword") and not mentions_frohnau(e["titel"] + "\n" + e["text"], ctx.keywords):
                 ctx.seen[e["url"]] = {"relevant": False, "t": ctx.now_iso(), "kw": ctx.kw_hash}
@@ -247,6 +261,8 @@ def fetch_wordpress(source, ctx):
     for e in listing[: source.get("max_links", 15)]:
         known = ctx.seen.get(e["url"])
         if known and (known.get("relevant") or known.get("kw") == ctx.kw_hash):
+            if known.get("relevant"):
+                stats["relevant"] += 1
             continue
         if ctx.fetched_articles >= ctx.max_new:
             break

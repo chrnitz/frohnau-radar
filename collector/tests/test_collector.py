@@ -142,6 +142,19 @@ class SourceFilterTests(unittest.TestCase):
         items, _ = sources.fetch_wordpress(src, self._ctx({"f": feed}, keywords=["Nirgendwo"]))
         self.assertEqual(items, [])
 
+    def test_bekannte_artikel_zaehlen_in_der_anzeige(self):
+        src = {"feed_url": "f", "listing_url": "l", "require_keyword": False, "feed_pages": 2}
+        feed = fixture("dorfzeitung_feed.xml")
+        pages = {"f": feed, "f?paged=2": "<rss><channel></channel></rss>"}
+        items, stats = sources.fetch_wordpress(src, self._ctx(pages))
+        self.assertEqual(stats["relevant"], len(items))
+        seen = {}
+        ctx = self._ctx(pages, seen=seen)
+        sources.fetch_wordpress(src, ctx)
+        items2, stats2 = sources.fetch_wordpress(src, self._ctx(pages, seen=ctx.seen))
+        self.assertEqual(items2, [])  # nichts Neues ...
+        self.assertEqual(stats2["relevant"], stats["relevant"])  # ... aber die Anzeige zählt die bekannten mit
+
     def test_changed_keywords_recheck_old_rejected_articles(self):
         url = "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1.php"
         listing = '<a href="%s">x</a>' % url
