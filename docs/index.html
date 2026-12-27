@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<title>Frohnauer Radar</title>
+<meta name="description" content="Lokale Meldungen aus Berlin-Frohnau: Polizei, Verkehr, Baustellen, Verwaltung und mehr – automatisch aus öffentlichen Quellen, auf der Karte verortet.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="karte">
+<header class="top">
+  <div class="brand">
+    <div class="radar" aria-hidden="true"></div>
+    <div>
+      <h1>Frohnauer Radar</h1>
+      <p class="sub">Berlin-Frohnau · Meldungen aus öffentlichen Quellen</p>
+    </div>
+  </div>
+  <div class="stand" id="stand" aria-live="polite">Lade Daten …</div>
+</header>
+
+<section class="filters" aria-label="Filter">
+  <div class="chips" id="chips" role="group" aria-label="Kategorien"></div>
+  <div class="controls">
+    <input id="search" type="search" placeholder="Suchen …" aria-label="Meldungen durchsuchen" autocomplete="off">
+    <select id="days" aria-label="Zeitraum">
+      <option value="7">7 Tage</option>
+      <option value="30" selected>30 Tage</option>
+      <option value="90">90 Tage</option>
+      <option value="0">Alle</option>
+    </select>
+  </div>
+</section>
+
+<main class="layout">
+  <section class="mapwrap" id="mapwrap" aria-label="Karte">
+    <div id="map"></div>
+    <div class="maperror" id="maperror" hidden>Die Karte konnte nicht geladen werden (Leaflet nicht erreichbar). Die Meldungen findest du unter „Meldungen".</div>
+    <article class="detail" id="detail" hidden></article>
+  </section>
+
+  <section class="panel" id="panel">
+    <nav class="ptabs" aria-label="Bereiche">
+      <button data-tab="liste" class="on">Meldungen <span id="count"></span></button>
+      <button data-tab="quellen">Quellen</button>
+    </nav>
+    <div class="pbody" id="list"></div>
+    <div class="pbody" id="sources" hidden></div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="Ansicht">
+  <button data-view="karte" class="on"><span aria-hidden="true">🗺</span>Karte</button>
+  <button data-view="liste"><span aria-hidden="true">📋</span>Meldungen</button>
+  <button data-view="quellen"><span aria-hidden="true">🔗</span>Quellen</button>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

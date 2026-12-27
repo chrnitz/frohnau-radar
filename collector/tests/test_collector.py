@@ -1,0 +1,186 @@
+"""Tests mit synthetischen Beispieldaten (keine echten Meldungen, kein Netzwerk)."""
+import json
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+
+import collect  # noqa: E402
+import sources  # noqa: E402
+import textutil  # noqa: E402
+from geo import Geocoder  # noqa: E402
+
+FIX = os.path.join(HERE, "fixtures")
+CONFIG = collect.load_json(os.path.join(os.path.dirname(HERE), "config.json"), {})
+NOW = datetime(2026, 12, 27, 12, 0, tzinfo=timezone.utc)
+
+
+def fixture(name):
+    with open(os.path.join(FIX, name), encoding="utf-8") as fh:
+        return fh.read()
+
+
+class TextUtilTests(unittest.TestCase):
+    def test_html_to_text_skips_scripts_and_keeps_lines(self):
+        text = textutil.html_to_text(fixture("polizei_article_frohnau.html"))
+        self.assertNotIn("ignorieren", text)
+        self.assertIn("Polizeimeldung vom 15.12.2026\nReinickendorf\nNr. 0289", text)
+
+    def test_mentions_frohnau(self):
+        self.assertTrue(textutil.mentions_frohnau("Es geschah in Frohnau."))
+        self.assertTrue(textutil.mentions_frohnau("PLZ 13465 Berlin"))
+        self.assertFalse(textutil.mentions_frohnau("Tegel und Hermsdorf"))
+
+    def test_find_streets(self):
+        found = textutil.find_streets("Am Ludolfingerplatz und in der Zeltinger Straße 12 sowie Hubertusstr. 5.")
+        names = [n for n, _ in found]
+        self.assertIn("Ludolfingerplatz", names)
+        self.assertIn("Zeltinger Straße", names)
+        self.assertIn(("Zeltinger Straße", "12"), found)
+        self.assertIn("Hubertusstraße", names)
+
+    def test_find_streets_ignores_sentence_start(self):
+        self.assertEqual(textutil.find_streets("Der Weg war weit. Die Straße war leer."), [])
+
+    def test_classify(self):
+        self.assertEqual(textutil.classify("Neubau und Bebauungsplan für Wohnungen"), "wohnen")
+        self.assertEqual(textutil.classify("S-Bahn Sperrung", force="polizei"), "polizei")
+        self.assertEqual(textutil.classify("Nichts Besonderes"), "oeffentlich")
+
+
+class ParserTests(unittest.TestCase):
+    def test_berlin_article(self):
+        art = sources.parse_berlin_article(fixture("polizei_article_frohnau.html"))
+        self.assertEqual(art["title"], "Testmeldung: Fahrraddiebstahl am Bahnhof")
+        self.assertEqual(art["date"], "2026-12-15")
+        self.assertEqual(art["district"], "Reinickendorf")
+        self.assertIn("S-Bahnhof Frohnau", art["body"])
+        self.assertNotIn("Impressum", art["body"])
+
+    def test_berlin_article_with_joint_notice(self):
+        art = sources.parse_berlin_article(fixture("polizei_article_other.html"))
+        self.assertEqual(art["district"], "Reinickendorf")
+        self.assertTrue(art["body"].startswith("In Tegel"))
+
+    def test_feed(self):
+        entries = sources.parse_feed(fixture("dorfzeitung_feed.xml"))
+        self.assertEqual(len(entries), 2)
+        self.assertEqual(entries[0]["datum"], "2026-12-26T09:30:00Z")
+        self.assertIn("Bebauungsplan", entries[0]["text"])
+
+    def test_viz_filters_to_frohnau(self):
+        data = json.loads(fixture("viz.json"))
+        items, total = sources.parse_viz(data, CONFIG["frohnau"]["bbox"], "2026-12-27T00:00:00Z")
+        self.assertEqual(total, 2)
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["uid"], "T1")
+        self.assertAlmostEqual(items[0]["lat"], 52.633)
+        self.assertEqual(items[0]["gueltig_bis"], "2027-02-27T23:00:00Z")
+
+
+class EndToEndTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.out = os.path.join(self.tmp, "out")
+        self.state = os.path.join(self.tmp, "state")
+        pages = {
+            "https://www.berlin.de/polizei/polizeimeldungen/": fixture("polizei_listing.html"),
+            "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.9000001.php": fixture("polizei_article_frohnau.html"),
+            "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.9000002.php": fixture("polizei_article_other.html"),
+            "https://die-dorfzeitung.de/category/frohnau/feed/": fixture("dorfzeitung_feed.xml"),
+        }
+        self.fetched = []
+
+        def http_text(url):
+            self.fetched.append(url)
+            if url in pages:
+                return pages[url]
+            raise sources.netutil.FetchError("HTTP 404 (%s)" % url)
+
+        def http_json(url):
+            if "baustellen" in url:
+                return json.loads(fixture("viz.json"))
+            raise sources.netutil.FetchError("HTTP 404 (%s)" % url)
+
+        self.ctx_factory = lambda cfg, seen: sources.Context(cfg, seen, http_text=http_text, http_json=http_json, now=NOW)
+
+        def geo_json(url):
+            if "Ludolfingerplatz" in url:
+                return [{"lat": "52.6316", "lon": "13.2873"}]
+            if "Zeltinger" in url:
+                return [{"lat": "52.6300", "lon": "13.2862"}]
+            if "S-Bahnhof" in url:
+                return [{"lat": "52.6334", "lon": "13.2897"}]
+            return []
+
+        self.geocoder = Geocoder(os.path.join(self.state, "geocache.json"), "test", CONFIG["frohnau"]["bbox"],
+                                 delay=0, fetch_json=geo_json)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def run_collect(self):
+        return collect.run(CONFIG, self.out, self.state, ctx_factory=self.ctx_factory, geocoder=self.geocoder, now=NOW)
+
+    def test_full_run(self):
+        result = self.run_collect()
+        data = collect.load_json(os.path.join(self.out, "meldungen.json"), {})
+        by_source = {}
+        for m in data["meldungen"]:
+            by_source.setdefault(m["quelle"], []).append(m)
+        # Polizei: nur die Meldung mit Frohnau-Bezug
+        self.assertEqual(len(by_source["polizei"]), 1)
+        pol = by_source["polizei"][0]
+        self.assertEqual(pol["kategorie"], "polizei")
+        self.assertEqual(pol["genauigkeit"], "adresse")
+        self.assertAlmostEqual(pol["lat"], 52.6334)  # Landmarke S-Bahnhof Frohnau hat Vorrang
+        # Dorfzeitung: beide Artikel, Kategorien aus Stichwörtern
+        cats = {m["titel"]: m["kategorie"] for m in by_source["dorfzeitung"]}
+        self.assertEqual(cats["Testartikel: Neubau am Ludolfingerplatz geplant"], "wohnen")
+        self.assertEqual(cats["Testartikel: S-Bahn S1 fährt wieder"], "verkehr")
+        neubau = [m for m in by_source["dorfzeitung"] if "Neubau" in m["titel"]][0]
+        self.assertAlmostEqual(neubau["lat"], 52.6316)
+        sbahn = [m for m in by_source["dorfzeitung"] if "S1" in m["titel"]][0]
+        self.assertIsNone(sbahn["lat"])
+        self.assertEqual(sbahn["genauigkeit"], "ortsteil")
+        # VIZ
+        self.assertEqual(len(by_source["viz"]), 1)
+        self.assertEqual(by_source["viz"][0]["kategorie"], "verkehr")
+        # Status: bezirksamt scheitert (404), deaktivierte Quellen bleiben deaktiviert
+        status = {s["id"]: s for s in result["status"]}
+        self.assertEqual(status["polizei"]["status"], "ok")
+        self.assertEqual(status["bezirksamt"]["status"], "fehler")
+        self.assertEqual(status["feuerwehr"]["status"], "deaktiviert")
+
+    def test_second_run_is_idempotent_and_skips_known_articles(self):
+        self.run_collect()
+        first = collect.load_json(os.path.join(self.out, "meldungen.json"), {})
+        self.fetched.clear()
+        self.run_collect()
+        second = collect.load_json(os.path.join(self.out, "meldungen.json"), {})
+        self.assertEqual(first["anzahl"], second["anzahl"])
+        # Einzelmeldungen der Polizei werden nicht erneut geladen
+        self.assertFalse([u for u in self.fetched if "pressemitteilung.900000" in u])
+
+    def test_failed_viz_keeps_old_items(self):
+        self.run_collect()
+        old_factory = self.ctx_factory
+
+        def failing(cfg, seen):
+            ctx = old_factory(cfg, seen)
+            ctx.http_json = lambda url: (_ for _ in ()).throw(sources.netutil.FetchError("HTTP 500"))
+            return ctx
+
+        self.ctx_factory = failing
+        self.run_collect()
+        data = collect.load_json(os.path.join(self.out, "meldungen.json"), {})
+        self.assertEqual(len([m for m in data["meldungen"] if m["quelle"] == "viz"]), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

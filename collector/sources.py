@@ -1,0 +1,312 @@
+"""Abruf der einzelnen Quellen. Jede Funktion liefert rohe Meldungen als Liste von Dicts:
+{uid, titel, text, url, datum, lat?, lng?, ort?, gueltig_bis?}
+"""
+import json
+import re
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from urllib.parse import urljoin
+
+import netutil
+from textutil import html_to_text, mentions_frohnau, snippet
+
+CONTENT_NS = "{http://purl.org/rss/1.0/modules/content/}"
+ATOM_NS = "{http://www.w3.org/2005/Atom}"
+
+DATE_DMY = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b")
+FOOTER_RE = re.compile(
+    r"^(Zurück|Zur Übersicht|Weitere Meldungen|Seite drucken|Teilen|Kontakt|Impressum|"
+    r"Datenschutz|Barrierefreiheit|Hinweisportal|Sitemap)\b", re.IGNORECASE)
+
+
+class Context:
+    """Gemeinsamer Zustand eines Laufs."""
+
+    def __init__(self, config, seen, http_text=None, http_json=None, now=None):
+        self.config = config
+        self.ua = config["user_agent"]
+        self.seen = seen                      # url -> {"relevant": bool, "t": iso}
+        self.max_new = config.get("max_new_articles_per_run", 25)
+        self.fetched_articles = 0
+        self.keywords = config["frohnau"]["keywords"]
+        self.bbox = config["frohnau"]["bbox"]
+        self.now = now or datetime.now(timezone.utc)
+        self.http_text = http_text or (lambda url: netutil.get_text(url, self.ua))
+        self.http_json = http_json or (lambda url: netutil.get_json(url, self.ua))
+
+    def now_iso(self):
+        return self.now.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def dmy_to_iso(text):
+    m = DATE_DMY.search(text or "")
+    if not m:
+        return None
+    day, month, year = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    try:
+        return datetime(year, month, day).strftime("%Y-%m-%d")
+    except ValueError:
+        return None
+
+
+# --------------------------------------------------------------------------- berlin.de
+def parse_berlin_article(html_src):
+    """Best-Effort-Parser für berlin.de-Meldungen (Polizei, Bezirksamt).
+
+    Erwartet im Text eine Zeile 'Polizeimeldung vom TT.MM.JJJJ' (bzw. 'Pressemitteilung ... vom ...');
+    die Zeile davor ist der Titel, danach folgen Bezirk, 'Nr.' und der Text.
+    """
+    text = html_to_text(html_src)
+    lines = text.split("\n")
+    title = date_iso = district = None
+    body_start = 0
+    date_line = re.compile(r"^(?:Polizeimeldung|Pressemitteilung|Meldung)\b[^\n]{0,40}?\bvom\s+(\d{1,2}\.\d{1,2}\.\d{4})\s*$", re.IGNORECASE)
+    for i, line in enumerate(lines):
+        m = date_line.match(line)
+        if m and i > 0:
+            title = lines[i - 1]
+            date_iso = dmy_to_iso(m.group(1))
+            j = i + 1
+            if j < len(lines) and len(lines[j]) < 50 and not re.match(r"^(Nr\.|Gemeinsame)", lines[j]):
+                district = lines[j]
+                j += 1
+            while j < len(lines) and re.match(r"^(Nr\.\s*\d+|Gemeinsame Meldung\b.*|Erstmeldung\b.*)$", lines[j]):
+                j += 1
+            body_start = j
+            break
+    if not title:  # Rückfall: erste Überschrift + erstes Datum
+        m = re.search(r"<h1[^>]*>(.*?)</h1>", html_src or "", re.IGNORECASE | re.DOTALL)
+        if m:
+            title = html_to_text(m.group(1)).replace("\n", " ").strip()
+        date_iso = dmy_to_iso(text)
+    if not title:
+        return None
+    body_lines = []
+    for line in lines[body_start:body_start + 60]:
+        if FOOTER_RE.match(line):
+            break
+        body_lines.append(line)
+    body = "\n".join(body_lines)[:3500]
+    return {"title": title, "date": date_iso, "district": district, "body": body}
+
+
+def fetch_berlin_de(source, ctx):
+    listing_url = source["listing_url"]
+    html_src = ctx.http_text(listing_url)
+    pattern = re.compile(source["link_pattern"])
+    urls = []
+    for m in pattern.finditer(html_src):
+        u = urljoin(listing_url, m.group(1))
+        if u not in urls:
+            urls.append(u)
+    stats = {"gefunden": len(urls), "geladen": 0, "relevant": 0, "nicht_lesbar": 0}
+    items = []
+    for url in urls[: source.get("max_links", 40)]:
+        if url in ctx.seen:
+            continue
+        if ctx.fetched_articles >= ctx.max_new:
+            break
+        ctx.fetched_articles += 1
+        stats["geladen"] += 1
+        try:
+            page = ctx.http_text(url)
+        except netutil.FetchError:
+            continue  # nicht als gesehen markieren, nächster Lauf versucht es erneut
+        art = parse_berlin_article(page)
+        if not art:
+            stats["nicht_lesbar"] += 1
+            ctx.seen[url] = {"relevant": False, "t": ctx.now_iso()}
+            continue
+        relevant = mentions_frohnau(art["title"] + "\n" + art["body"], ctx.keywords)
+        ctx.seen[url] = {"relevant": relevant, "t": ctx.now_iso()}
+        if not relevant:
+            continue
+        stats["relevant"] += 1
+        items.append({
+            "uid": url,
+            "titel": art["title"],
+            "text": art["body"],
+            "url": url,
+            "datum": art["date"] or ctx.now.strftime("%Y-%m-%d"),
+            "bezirk": art["district"],
+        })
+    return items, stats
+
+
+# --------------------------------------------------------------------------- WordPress (Dorfzeitung)
+def _to_utc_iso(value):
+    if not value:
+        return None
+    value = value.strip()
+    try:
+        dt = parsedate_to_datetime(value)
+    except (TypeError, ValueError):
+        dt = None
+    if dt is None:
+        try:
+            dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse_feed(xml_text):
+    """RSS 2.0 und Atom -> [{'titel','url','datum','text'}]"""
+    root = ET.fromstring(xml_text.strip())
+    out = []
+    for item in root.iter("item"):
+        html_body = item.findtext(CONTENT_NS + "encoded") or item.findtext("description") or ""
+        out.append({
+            "titel": html_to_text(item.findtext("title") or "").replace("\n", " "),
+            "url": (item.findtext("link") or "").strip(),
+            "datum": _to_utc_iso(item.findtext("pubDate")),
+            "text": html_to_text(html_body),
+        })
+    for entry in root.iter(ATOM_NS + "entry"):
+        link = entry.find(ATOM_NS + "link")
+        body = entry.findtext(ATOM_NS + "content") or entry.findtext(ATOM_NS + "summary") or ""
+        out.append({
+            "titel": html_to_text(entry.findtext(ATOM_NS + "title") or "").replace("\n", " "),
+            "url": (link.get("href") if link is not None else "") or "",
+            "datum": _to_utc_iso(entry.findtext(ATOM_NS + "updated") or entry.findtext(ATOM_NS + "published")),
+            "text": html_to_text(body),
+        })
+    return [e for e in out if e["titel"] and e["url"]]
+
+
+def parse_wp_listing(html_src, base_url):
+    """Fallback: Artikel-Links aus einer WordPress-Kategorie-Seite."""
+    results = []
+    for m in re.finditer(r"<h[23][^>]*>\s*<a[^>]+href=\"([^\"]+)\"[^>]*>(.*?)</a>", html_src or "", re.IGNORECASE | re.DOTALL):
+        url = urljoin(base_url, m.group(1))
+        title = html_to_text(m.group(2)).replace("\n", " ").strip()
+        if title and url not in [r["url"] for r in results]:
+            results.append({"url": url, "titel": title})
+    return results
+
+
+def _meta_date(page):
+    m = re.search(r"property=\"article:published_time\"\s+content=\"([^\"]+)\"", page) or \
+        re.search(r"content=\"([^\"]+)\"\s+property=\"article:published_time\"", page) or \
+        re.search(r"<time[^>]+datetime=\"([^\"]+)\"", page)
+    return _to_utc_iso(m.group(1)) if m else None
+
+
+def fetch_wordpress(source, ctx):
+    stats = {"gefunden": 0, "geladen": 0, "relevant": 0, "quelle": "feed"}
+    items = []
+    entries = None
+    try:
+        entries = parse_feed(ctx.http_text(source["feed_url"]))
+    except (netutil.FetchError, ET.ParseError):
+        entries = None
+    if entries is not None:
+        stats["gefunden"] = len(entries)
+        for e in entries[: source.get("max_links", 15)]:
+            if e["url"] in ctx.seen:
+                continue
+            ctx.seen[e["url"]] = {"relevant": True, "t": ctx.now_iso()}
+            stats["relevant"] += 1
+            items.append({"uid": e["url"], "titel": e["titel"], "text": e["text"], "url": e["url"],
+                          "datum": e["datum"] or ctx.now_iso()})
+        return items, stats
+    # Fallback HTML
+    stats["quelle"] = "html"
+    listing = parse_wp_listing(ctx.http_text(source["listing_url"]), source["listing_url"])
+    stats["gefunden"] = len(listing)
+    for e in listing[: source.get("max_links", 15)]:
+        if e["url"] in ctx.seen:
+            continue
+        if ctx.fetched_articles >= ctx.max_new:
+            break
+        ctx.fetched_articles += 1
+        stats["geladen"] += 1
+        try:
+            page = ctx.http_text(e["url"])
+        except netutil.FetchError:
+            continue
+        m = re.search(r"<article\b.*?</article>", page, re.IGNORECASE | re.DOTALL)
+        body = html_to_text(m.group(0) if m else page)
+        ctx.seen[e["url"]] = {"relevant": True, "t": ctx.now_iso()}
+        stats["relevant"] += 1
+        items.append({"uid": e["url"], "titel": e["titel"], "text": body, "url": e["url"],
+                      "datum": _meta_date(page) or ctx.now_iso()})
+    return items, stats
+
+
+# --------------------------------------------------------------------------- VIZ Baustellen
+def _first_point(geometry):
+    """Erster Koordinatenpunkt (lon, lat) einer beliebigen GeoJSON-Geometrie."""
+    if not isinstance(geometry, dict):
+        return None
+    if geometry.get("type") == "GeometryCollection":
+        for g in geometry.get("geometries", []):
+            p = _first_point(g)
+            if p:
+                return p
+        return None
+    coords = geometry.get("coordinates")
+    while isinstance(coords, list) and coords and isinstance(coords[0], list):
+        coords = coords[0]
+    if isinstance(coords, list) and len(coords) >= 2 and all(isinstance(c, (int, float)) for c in coords[:2]):
+        return coords[0], coords[1]
+    return None
+
+
+def _in_bbox(lat, lng, bbox, margin=0.0):
+    return (bbox["south"] - margin <= lat <= bbox["north"] + margin and
+            bbox["west"] - margin <= lng <= bbox["east"] + margin)
+
+
+def parse_viz(data, bbox, now_iso):
+    features = data.get("features", []) if isinstance(data, dict) else data
+    items = []
+    total = 0
+    for f in features or []:
+        total += 1
+        props = f.get("properties", f) if isinstance(f, dict) else {}
+        point = _first_point(f.get("geometry")) if isinstance(f, dict) else None
+        if not point:
+            continue
+        a, b = float(point[0]), float(point[1])
+        lat, lng = (b, a) if _in_bbox(b, a, bbox) or not _in_bbox(a, b, bbox) else (a, b)
+        if not _in_bbox(lat, lng, bbox):
+            continue
+        validity = props.get("validity") or {}
+        street = props.get("street") or props.get("strasse") or ""
+        section = props.get("section") or props.get("abschnitt") or ""
+        content = props.get("content") or props.get("description") or props.get("beschreibung") or ""
+        subtype = props.get("subtype") or props.get("type") or "Baustelle"
+        title = " – ".join(x for x in (str(subtype).strip().capitalize(), street.strip()) if x) or "Baustelle"
+        text = " ".join(x for x in (section.strip(), str(content).strip()) if x)
+        start = _to_utc_iso(validity.get("from")) if isinstance(validity, dict) else None
+        end = _to_utc_iso(validity.get("to")) if isinstance(validity, dict) else None
+        uid = str(props.get("id") or "%s|%s|%s" % (street, section, start))
+        items.append({
+            "uid": uid, "titel": title, "text": text, "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
+            "datum": start or now_iso, "gueltig_bis": end, "lat": lat, "lng": lng, "ort": street or None,
+        })
+    return items, total
+
+
+def fetch_viz(source, ctx):
+    last_error = None
+    for url in source["data_urls"]:
+        try:
+            data = ctx.http_json(url)
+        except netutil.FetchError as exc:
+            last_error = exc
+            continue
+        items, total = parse_viz(data, ctx.bbox, ctx.now_iso())
+        return items, {"gefunden": total, "relevant": len(items), "quelle": url}
+    raise last_error or netutil.FetchError("keine Daten-Adresse konfiguriert")
+
+
+FETCHERS = {
+    "berlin_de_listing": fetch_berlin_de,
+    "wordpress": fetch_wordpress,
+    "viz_baustellen": fetch_viz,
+}

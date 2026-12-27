@@ -1,0 +1,6 @@
+{"type":"FeatureCollection","features":[
+ {"type":"Feature","properties":{"id":"T1","subtype":"Baustelle","street":"Zeltinger Straße","section":"zwischen A und B","content":"Fahrbahnerneuerung, eine Spur gesperrt","validity":{"from":"2026-12-01T00:00:00+01:00","to":"2027-02-28T00:00:00+01:00"}},
+  "geometry":{"type":"Point","coordinates":[13.2905,52.6330]}},
+ {"type":"Feature","properties":{"id":"T2","subtype":"Sperrung","street":"Kurfürstendamm"},
+  "geometry":{"type":"LineString","coordinates":[[13.33,52.50],[13.34,52.51]]}}
+]}

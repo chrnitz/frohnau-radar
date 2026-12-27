@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+"""Frohnauer Radar – Collector.
+
+Ruft die konfigurierten Quellen ab, filtert auf Frohnau, ordnet Kategorie und Ort zu
+und schreibt docs/data/meldungen.json und docs/data/status.json.
+
+Aufruf:  python collector/collect.py [--no-geocode] [--only polizei]
+"""
+import argparse
+import hashlib
+import json
+import os
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+import sources  # noqa: E402
+import textutil  # noqa: E402
+from geo import Geocoder  # noqa: E402
+
+ROOT = os.path.dirname(HERE)
+SEEN_LIMIT = 3000
+STATUS_REFRESH_HOURS = 6
+
+
+# ------------------------------------------------------------------ Dateien
+def load_json(path, default):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return default
+
+
+def _stable(obj):
+    """Objekt ohne reine Zeitstempel – um unnötige Commits zu vermeiden."""
+    if isinstance(obj, dict):
+        return {k: _stable(v) for k, v in obj.items() if k not in ("generiert", "letzter_lauf", "dauer_s")}
+    if isinstance(obj, list):
+        return [_stable(v) for v in obj]
+    return obj
+
+
+def write_if_changed(path, obj, max_age_hours=None):
+    """Schreibt JSON nur, wenn sich Inhalt (ohne Zeitstempel) geändert hat oder die Datei alt ist."""
+    old = load_json(path, None)
+    if old is not None and _stable(old) == _stable(obj):
+        if max_age_hours is None:
+            return False
+        age = time.time() - os.path.getmtime(path)
+        if age < max_age_hours * 3600:
+            return False
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(obj, fh, ensure_ascii=False, indent=1)
+        fh.write("\n")
+    return True
+
+
+# ------------------------------------------------------------------ Meldungen aufbereiten
+def make_id(source_id, uid):
+    return "%s:%s" % (source_id, hashlib.sha1(uid.encode("utf-8")).hexdigest()[:12])
+
+
+def build_item(source, raw, geocoder, cfg, now_iso):
+    text_all = raw["titel"] + "\n" + raw["text"]
+    category = textutil.classify(
+        text_all,
+        fallback=source.get("fallback_category", "oeffentlich"),
+        force=source.get("force_category"),
+    )
+    item = {
+        "id": make_id(source["id"], raw["uid"]),
+        "quelle": source["id"],
+        "quelle_name": source["name"],
+        "titel": raw["titel"],
+        "text": textutil.snippet(raw["text"], 320),
+        "url": raw["url"],
+        "datum": raw["datum"],
+        "kategorie": category,
+        "ort": raw.get("ort"),
+        "lat": raw.get("lat"),
+        "lng": raw.get("lng"),
+        "genauigkeit": "adresse" if raw.get("lat") is not None else "ortsteil",
+        "abgerufen": now_iso,
+    }
+    if raw.get("gueltig_bis"):
+        item["gueltig_bis"] = raw["gueltig_bis"]
+    if item["lat"] is None:
+        place = locate(raw["titel"] + "\n" + raw["text"], geocoder)
+        if place:
+            item["lat"], item["lng"] = place["lat"], place["lng"]
+            item["ort"] = place["ort"]
+            item["genauigkeit"] = "adresse"
+        elif not item["ort"]:
+            item["ort"] = "Frohnau"
+    return item
+
+
+def locate(text, geocoder):
+    """Sucht Straßen/Orte im Text und geocodiert den ersten Treffer in Frohnau."""
+    for name in textutil.find_landmarks(text)[:1]:
+        res = geocoder.lookup("%s, Berlin" % name)
+        if res:
+            return {"lat": res["lat"], "lng": res["lng"], "ort": name}
+    for street, number in textutil.find_streets(text):
+        queries = []
+        if number:
+            queries.append(("%s %s" % (street, number), "%s, Frohnau, Berlin" % ("%s %s" % (street, number))))
+        queries.append((street, "%s, Frohnau, Berlin" % street))
+        for label, query in queries:
+            res = geocoder.lookup(query)
+            if res:
+                return {"lat": res["lat"], "lng": res["lng"], "ort": label}
+    return None
+
+
+# ------------------------------------------------------------------ Hauptlauf
+def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, geocoder=None, now=None):
+    now = now or datetime.now(timezone.utc)
+    now_iso = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    seen_path = os.path.join(state_dir, "seen.json")
+    seen = load_json(seen_path, {})
+    ctx = ctx_factory(config, seen) if ctx_factory else sources.Context(config, seen, now=now)
+    geocoder = geocoder or Geocoder(
+        os.path.join(state_dir, "geocache.json"),
+        config["user_agent"],
+        config["frohnau"]["bbox"],
+        max_calls=config.get("max_geocode_calls_per_run", 20),
+        enabled=geocode,
+    )
+
+    old_data = load_json(os.path.join(out_dir, "meldungen.json"), {})
+    old_status = {s["id"]: s for s in load_json(os.path.join(out_dir, "status.json"), {}).get("quellen", [])}
+    existing = {m["id"]: m for m in old_data.get("meldungen", [])}
+
+    status_list = []
+    new_items = {}
+    replace_sources = set()  # Quellen, deren Meldungen bei Erfolg komplett ersetzt werden (z. B. Baustellen)
+
+    for source in config["sources"]:
+        sid = source["id"]
+        prev = old_status.get(sid, {})
+        entry = {"id": sid, "name": source["name"], "url": source.get("url"), "hinweis": source.get("note")}
+        if only and sid != only:
+            entry.update(prev)
+            entry.update({"id": sid, "name": source["name"], "url": source.get("url"), "hinweis": source.get("note")})
+            status_list.append(entry)
+            continue
+        if not source.get("enabled", True) or source["kind"] not in sources.FETCHERS:
+            entry.update({"status": "deaktiviert", "gefunden": 0, "relevant": 0, "zuletzt_ok": prev.get("zuletzt_ok")})
+            status_list.append(entry)
+            continue
+        started = time.time()
+        try:
+            raw_items, stats = sources.FETCHERS[source["kind"]](source, ctx)
+            entry.update(stats)
+            entry.update({"status": "ok", "fehler": None, "zuletzt_ok": now_iso})
+            if source["kind"] == "viz_baustellen":
+                replace_sources.add(sid)
+            for raw in raw_items:
+                if not raw.get("titel"):
+                    continue
+                item = build_item(source, raw, geocoder, config, now_iso)
+                new_items[item["id"]] = item
+        except Exception as exc:  # eine kaputte Quelle darf den Lauf nicht stoppen
+            entry.update({
+                "status": "fehler", "fehler": ("%s: %s" % (type(exc).__name__, exc))[:300],
+                "gefunden": prev.get("gefunden", 0), "relevant": prev.get("relevant", 0),
+                "zuletzt_ok": prev.get("zuletzt_ok"),
+            })
+        entry["dauer_s"] = round(time.time() - started, 1)
+        entry["letzter_lauf"] = now_iso
+        status_list.append(entry)
+
+    # Zusammenführen
+    merged = {}
+    cutoff = (now - timedelta(days=config.get("retention_days", 120))).strftime("%Y-%m-%d")
+    for mid, item in existing.items():
+        if item["quelle"] in replace_sources:
+            continue
+        if item["datum"][:10] < cutoff:
+            continue
+        merged[mid] = item
+    merged.update({k: v for k, v in new_items.items()
+                   if v["quelle"] in replace_sources or v["datum"][:10] >= cutoff})
+    meldungen = sorted(merged.values(), key=lambda m: m["datum"], reverse=True)
+
+    # Zustand bereinigen und speichern
+    if len(seen) > SEEN_LIMIT:
+        for url, _ in sorted(seen.items(), key=lambda kv: kv[1].get("t", ""))[: len(seen) - SEEN_LIMIT]:
+            del seen[url]
+    os.makedirs(state_dir, exist_ok=True)
+    with open(seen_path, "w", encoding="utf-8") as fh:
+        json.dump(seen, fh, ensure_ascii=False, indent=0, sort_keys=True)
+    geocoder.save()
+
+    changed_data = write_if_changed(
+        os.path.join(out_dir, "meldungen.json"),
+        {"generiert": now_iso, "anzahl": len(meldungen), "meldungen": meldungen},
+    )
+    changed_status = write_if_changed(
+        os.path.join(out_dir, "status.json"),
+        {"letzter_lauf": now_iso, "quellen": status_list},
+        max_age_hours=STATUS_REFRESH_HOURS,
+    )
+    return {"meldungen": len(meldungen), "neu": len(new_items), "status": status_list,
+            "geschrieben": changed_data or changed_status}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", default=os.path.join(HERE, "config.json"))
+    parser.add_argument("--out", default=os.path.join(ROOT, "docs", "data"))
+    parser.add_argument("--state", default=os.path.join(HERE, "state"))
+    parser.add_argument("--no-geocode", action="store_true", help="Geocoding überspringen")
+    parser.add_argument("--only", help="nur diese Quelle (id) abrufen")
+    args = parser.parse_args(argv)
+    config = load_json(args.config, None)
+    if not config:
+        print("Konfiguration nicht lesbar:", args.config, file=sys.stderr)
+        return 2
+    result = run(config, args.out, args.state, only=args.only, geocode=not args.no_geocode)
+    print("Meldungen gesamt: %d, neu/aktualisiert: %d" % (result["meldungen"], result["neu"]))
+    for s in result["status"]:
+        line = "  %-12s %-12s gefunden=%s relevant=%s" % (s["id"], s["status"], s.get("gefunden", "-"), s.get("relevant", "-"))
+        if s.get("fehler"):
+            line += "  FEHLER: %s" % s["fehler"]
+        print(line)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

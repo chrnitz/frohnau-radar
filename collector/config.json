@@ -1,0 +1,76 @@
+{
+  "user_agent": "frohnau-radar/1.0 (+https://github.com/chrnitz/frohnau-radar)",
+  "retention_days": 120,
+  "max_new_articles_per_run": 25,
+  "max_geocode_calls_per_run": 20,
+  "frohnau": {
+    "center": [52.633, 13.290],
+    "bbox": { "south": 52.615, "north": 52.655, "west": 13.265, "east": 13.325 },
+    "keywords": ["Frohnau", "13465"]
+  },
+  "sources": [
+    {
+      "id": "polizei",
+      "name": "Polizei Berlin – Pressemeldungen",
+      "kind": "berlin_de_listing",
+      "enabled": true,
+      "url": "https://www.berlin.de/polizei/polizeimeldungen/",
+      "listing_url": "https://www.berlin.de/polizei/polizeimeldungen/",
+      "link_pattern": "href=\"([^\"]*polizeimeldungen/\\d{4}/pressemitteilung\\.\\d+\\.php)\"",
+      "max_links": 40,
+      "force_category": "polizei",
+      "note": "Listenseite wird abgerufen, jede neue Meldung geladen und nur behalten, wenn 'Frohnau' oder 13465 im Text vorkommt."
+    },
+    {
+      "id": "bezirksamt",
+      "name": "Bezirksamt Reinickendorf – Pressemitteilungen",
+      "kind": "berlin_de_listing",
+      "enabled": true,
+      "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/",
+      "listing_url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/",
+      "link_pattern": "href=\"([^\"]*ba-reinickendorf/aktuelles/pressemitteilungen/\\d{4}/pressemitteilung\\.\\d+\\.php)\"",
+      "max_links": 30,
+      "fallback_category": "verwaltung",
+      "note": "Adresse der Listenseite ist noch nicht im Live-Betrieb geprüft."
+    },
+    {
+      "id": "dorfzeitung",
+      "name": "Die Dorfzeitung – Frohnau",
+      "kind": "wordpress",
+      "enabled": true,
+      "url": "https://die-dorfzeitung.de/category/frohnau/",
+      "feed_url": "https://die-dorfzeitung.de/category/frohnau/feed/",
+      "listing_url": "https://die-dorfzeitung.de/category/frohnau/",
+      "max_links": 15,
+      "require_keyword": false,
+      "fallback_category": "oeffentlich",
+      "note": "Zuerst RSS-Feed, sonst HTML-Listenseite. Beides noch nicht im Live-Betrieb geprüft."
+    },
+    {
+      "id": "viz",
+      "name": "VIZ Berlin – Baustellen und Sperrungen",
+      "kind": "viz_baustellen",
+      "enabled": true,
+      "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
+      "data_urls": ["https://api.viz.berlin.de/daten/baustellen_sperrungen.json"],
+      "force_category": "verkehr",
+      "note": "Offene VIZ-Daten (Digitale Plattform Stadtverkehr). Die Daten-Adresse muss beim ersten Lauf bestätigt werden."
+    },
+    {
+      "id": "feuerwehr",
+      "name": "Berliner Feuerwehr",
+      "kind": "none",
+      "enabled": false,
+      "url": "https://www.berliner-feuerwehr.de/",
+      "note": "Keine verifizierte offene Schnittstelle gefunden. Deaktiviert, bis eine Quelle bestätigt ist."
+    },
+    {
+      "id": "sbahn",
+      "name": "S-Bahn Berlin – Meldungen Frohnau",
+      "kind": "none",
+      "enabled": false,
+      "url": "https://sbahn-meldungen.de/berlin/bahnhoefe/frohnau",
+      "note": "Noch nicht angebunden."
+    }
+  ]
+}

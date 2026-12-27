@@ -1,0 +1,68 @@
+name: Radar aktualisieren und veröffentlichen
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/data/**"
+      - "collector/state/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tests
+        run: python -I -m unittest discover -s collector/tests
+
+      - name: Collector ausführen
+        run: python collector/collect.py
+
+      - name: Änderungen committen
+        run: |
+          git config user.name "frohnau-radar-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/data collector/state
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen."
+          else
+            git commit -m "Daten aktualisiert"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Laufzeitstempel schreiben (wird nicht committet)
+        run: |
+          echo "{\"letzter_lauf\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}" > docs/data/lauf.json
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    needs: collect
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
