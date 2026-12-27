@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-27T22:08:02Z",
+ "letzter_lauf": "2026-12-27T22:19:02Z",
  "quellen": [
   {
    "id": "polizei",
@@ -12,9 +12,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:08:02Z",
+   "zuletzt_ok": "2026-12-27T22:19:02Z",
    "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-27T22:08:02Z"
+   "letzter_lauf": "2026-12-27T22:19:02Z"
   },
   {
    "id": "bezirksamt",
@@ -23,13 +23,13 @@
    "hinweis": "Adresse der Listenseite ist noch nicht im Live-Betrieb geprüft.",
    "gefunden": 26,
    "geladen": 0,
-   "relevant": 0,
+   "relevant": 2,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:08:02Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-27T22:08:02Z"
+   "zuletzt_ok": "2026-12-27T22:19:02Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-27T22:19:02Z"
   },
   {
    "id": "bezirksamt_jahr",
@@ -37,29 +37,29 @@
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/",
    "hinweis": "Liest die Jahresliste des laufenden Jahres, bei Bedarf auch des Vorjahres, damit der ganze Zeitraum der letzten 90 Tage erfasst wird. Nur Meldungen mit Frohnau-Bezug (unscharf: Straßen, Orte, Schreibvarianten). Noch nicht im Live-Betrieb geprüft.",
    "gefunden": 100,
-   "geladen": 16,
-   "relevant": 2,
+   "geladen": 0,
+   "relevant": 10,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:08:02Z",
-   "dauer_s": 16.7,
-   "letzter_lauf": "2026-12-27T22:08:02Z"
+   "zuletzt_ok": "2026-12-27T22:19:02Z",
+   "dauer_s": 1.8,
+   "letzter_lauf": "2026-12-27T22:19:02Z"
   },
   {
    "id": "dorfzeitung",
    "name": "Die Dorfzeitung – Frohnau",
    "url": "https://die-dorfzeitung.de/category/frohnau/",
-   "hinweis": "Zuerst RSS-Feed, sonst HTML-Listenseite. Adresse noch nicht im Live-Betrieb geprüft.",
-   "gefunden": 10,
+   "hinweis": "Alle Artikel der Kategorie Frohnau, bis zu vier Feed-Seiten (ca. 40 Artikel). Die Anzahl unter „mit Frohnau-Bezug“ umfasst auch früher übernommene Artikel.",
+   "gefunden": 40,
    "geladen": 0,
-   "relevant": 0,
+   "relevant": 40,
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:08:02Z",
-   "dauer_s": 1.9,
-   "letzter_lauf": "2026-12-27T22:08:02Z"
+   "zuletzt_ok": "2026-12-27T22:19:02Z",
+   "dauer_s": 7.4,
+   "letzter_lauf": "2026-12-27T22:19:02Z"
   },
   {
    "id": "strassenbau",
@@ -67,14 +67,14 @@
    "url": "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/strassenbau/",
    "hinweis": "Baumaßnahmen des Straßenbaus (z. B. Senheimer Straße, Fürstendamm). Nur Seiten mit Frohnau-Bezug. Adresse der Listenseite noch nicht im Live-Betrieb geprüft.",
    "gefunden": 4,
-   "geladen": 4,
+   "geladen": 0,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:08:02Z",
-   "dauer_s": 4.2,
-   "letzter_lauf": "2026-12-27T22:08:02Z"
+   "zuletzt_ok": "2026-12-27T22:19:02Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2026-12-27T22:19:02Z"
   },
   {
    "id": "ordnungsamt",
@@ -82,14 +82,14 @@
    "url": "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/ordnungsamt/aktuelles/",
    "hinweis": "Meldungen des Ordnungsamts (Sperrmüll-Kieztage, Verkehrs- und Ordnungsthemen). Nur Meldungen mit Frohnau-Bezug. Listenadresse noch nicht im Live-Betrieb geprüft.",
    "gefunden": 3,
-   "geladen": 3,
+   "geladen": 0,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:08:02Z",
-   "dauer_s": 4.4,
-   "letzter_lauf": "2026-12-27T22:08:02Z"
+   "zuletzt_ok": "2026-12-27T22:19:02Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2026-12-27T22:19:02Z"
   },
   {
    "id": "forsten",
@@ -97,14 +97,14 @@
    "url": "https://www.berlin.de/sen/uvk/presse/pressemitteilungen/",
    "hinweis": "Das Forstamt Tegel hat keine eigene Meldungsseite und keinen Feed; seine Meldungen (Sturmschäden, Waldsperrungen) erscheinen hier. Nur Meldungen mit Frohnau-Bezug. Listenadresse ungeprüft.",
    "gefunden": 9,
-   "geladen": 9,
+   "geladen": 0,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:08:02Z",
-   "dauer_s": 14.4,
-   "letzter_lauf": "2026-12-27T22:08:02Z"
+   "zuletzt_ok": "2026-12-27T22:19:02Z",
+   "dauer_s": 1.1,
+   "letzter_lauf": "2026-12-27T22:19:02Z"
   },
   {
    "id": "entwicklungsstadt",
@@ -117,9 +117,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:08:02Z",
-   "dauer_s": 1.4,
-   "letzter_lauf": "2026-12-27T22:08:02Z"
+   "zuletzt_ok": "2026-12-27T22:19:02Z",
+   "dauer_s": 1.3,
+   "letzter_lauf": "2026-12-27T22:19:02Z"
   },
   {
    "id": "raz",
@@ -132,9 +132,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:08:02Z",
-   "dauer_s": 2.7,
-   "letzter_lauf": "2026-12-27T22:08:02Z"
+   "zuletzt_ok": "2026-12-27T22:19:02Z",
+   "dauer_s": 2.5,
+   "letzter_lauf": "2026-12-27T22:19:02Z"
   },
   {
    "id": "viz",
@@ -147,24 +147,24 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:08:02Z",
-   "dauer_s": 1.5,
-   "letzter_lauf": "2026-12-27T22:08:02Z"
+   "zuletzt_ok": "2026-12-27T22:19:02Z",
+   "dauer_s": 1.3,
+   "letzter_lauf": "2026-12-27T22:19:02Z"
   },
   {
    "id": "viz_tic",
    "name": "VIZ Berlin – Baustellen (Landesmeldestelle)",
    "url": "https://viz.berlin.de/verkehr-in-berlin/baustellen-sperrungen-und-sonstige-storungen/",
    "hinweis": "Rohdaten der Landesmeldestelle, mehr Meldungen als die Verkehrsredaktion. Datumsformat dd.mm.yyyy wird ggf. nicht gelesen.",
-   "gefunden": 305,
+   "gefunden": 307,
    "relevant": 1,
    "quelle": "https://api.viz.berlin.de/tic3/baustellen_sperrungen_tic.json",
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:08:02Z",
-   "dauer_s": 1.8,
-   "letzter_lauf": "2026-12-27T22:08:02Z"
+   "zuletzt_ok": "2026-12-27T22:19:02Z",
+   "dauer_s": 1.5,
+   "letzter_lauf": "2026-12-27T22:19:02Z"
   },
   {
    "id": "nina",
@@ -176,9 +176,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/110000000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:08:02Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-27T22:08:02Z"
+   "zuletzt_ok": "2026-12-27T22:19:02Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-27T22:19:02Z"
   },
   {
    "id": "feuerwehr",

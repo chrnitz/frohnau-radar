@@ -3,6 +3,10 @@
 "miss": true,
 "t": 1798409299
 },
+"beweg, frohnau, berlin": {
+"miss": true,
+"t": 1798409830
+},
 "burgfrauenstraße, frohnau, berlin": {
 "lat": 52.628624,
 "lng": 13.295531,
@@ -13,6 +17,15 @@
 "lng": 13.2929,
 "t": 1798389900
 },
+"edelhofdamm, frohnau, berlin": {
+"lat": 52.635454,
+"lng": 13.299051,
+"t": 1798409839
+},
+"fahrradstraße, frohnau, berlin": {
+"miss": true,
+"t": 1798409845
+},
 "fellbacher straße 25, frohnau, berlin": {
 "miss": true,
 "t": 1798389898
@@ -21,18 +34,81 @@
 "miss": true,
 "t": 1798389899
 },
+"fuchssteinerweg, frohnau, berlin": {
+"lat": 52.635076,
+"lng": 13.293863,
+"t": 1798409829
+},
+"hainbuchenstraße 64, frohnau, berlin": {
+"lat": 52.63471,
+"lng": 13.271695,
+"t": 1798409846
+},
+"hainbuchenstraße, frohnau, berlin": {
+"lat": 52.63446,
+"lng": 13.27328,
+"t": 1798409844
+},
+"invalidensiedlung, berlin": {
+"lat": 52.65492,
+"lng": 13.283922,
+"t": 1798409838
+},
 "kasinoturm, berlin": {
 "miss": true,
 "t": 1798409299
+},
+"konzer platz, frohnau, berlin": {
+"lat": 52.638677,
+"lng": 13.298653,
+"t": 1798409834
+},
+"laurinsteig, frohnau, berlin": {
+"lat": 52.637407,
+"lng": 13.274074,
+"t": 1798409836
+},
+"ludolfingerplatz, frohnau, berlin": {
+"lat": 52.63245,
+"lng": 13.287998,
+"t": 1798409837
+},
+"ludolfingerweg, frohnau, berlin": {
+"lat": 52.63279,
+"lng": 13.281034,
+"t": 1798409835
+},
+"mehring, frohnau, berlin": {
+"miss": true,
+"t": 1798409842
+},
+"mehringer straße, frohnau, berlin": {
+"lat": 52.638811,
+"lng": 13.295307,
+"t": 1798409843
+},
+"oranienburger chaussee, frohnau, berlin": {
+"lat": 52.644209,
+"lng": 13.300469,
+"t": 1798409841
 },
 "s-bahnhof frohnau, berlin": {
 "miss": true,
 "t": 1798389893
 },
+"senheimer straße, frohnau, berlin": {
+"lat": 52.639423,
+"lng": 13.29221,
+"t": 1798409833
+},
 "spielplatz, frohnau, berlin": {
 "lat": 52.639593,
 "lng": 13.289282,
 "t": 1798409199
+},
+"sportplatz, frohnau, berlin": {
+"miss": true,
+"t": 1798409831
 },
 "stargardstraße, frohnau, berlin": {
 "miss": true,
@@ -41,6 +117,11 @@
 "thüring, frohnau, berlin": {
 "miss": true,
 "t": 1798389894
+},
+"wildkanzelweg 28, frohnau, berlin": {
+"lat": 52.647422,
+"lng": 13.303217,
+"t": 1798409832
 },
 "zeltinger platz 18, frohnau, berlin": {
 "lat": 52.633984,
