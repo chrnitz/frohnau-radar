@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-27T17:09:09Z",
+ "letzter_lauf": "2026-12-27T17:19:50Z",
  "quellen": [
   {
    "id": "polizei",
@@ -7,14 +7,14 @@
    "url": "https://www.berlin.de/polizei/polizeimeldungen/",
    "hinweis": "Listenseite wird abgerufen, jede neue Meldung geladen und nur behalten, wenn 'Frohnau' oder 13465 im Text vorkommt.",
    "gefunden": 45,
-   "geladen": 0,
+   "geladen": 25,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:09:09Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-27T17:09:09Z"
+   "zuletzt_ok": "2026-12-27T17:19:50Z",
+   "dauer_s": 18.3,
+   "letzter_lauf": "2026-12-27T17:19:50Z"
   },
   {
    "id": "bezirksamt",
@@ -27,24 +27,69 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:09:09Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-27T17:09:09Z"
+   "zuletzt_ok": "2026-12-27T17:19:50Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2026-12-27T17:19:50Z"
   },
   {
    "id": "dorfzeitung",
    "name": "Die Dorfzeitung – Frohnau",
    "url": "https://die-dorfzeitung.de/category/frohnau/",
-   "hinweis": "Zuerst RSS-Feed, sonst HTML-Listenseite. Beides noch nicht im Live-Betrieb geprüft.",
+   "hinweis": "Zuerst RSS-Feed, sonst HTML-Listenseite. Adresse noch nicht im Live-Betrieb geprüft.",
    "gefunden": 10,
    "geladen": 0,
    "relevant": 0,
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:09:09Z",
-   "dauer_s": 1.9,
-   "letzter_lauf": "2026-12-27T17:09:09Z"
+   "zuletzt_ok": "2026-12-27T17:19:50Z",
+   "dauer_s": 2.0,
+   "letzter_lauf": "2026-12-27T17:19:50Z"
+  },
+  {
+   "id": "strassenbau",
+   "name": "Bezirksamt Reinickendorf – Straßen- und Grünflächenamt (Straßenbau)",
+   "url": "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/strassenbau/",
+   "hinweis": "Baumaßnahmen des Straßenbaus (z. B. Senheimer Straße, Fürstendamm). Nur Seiten mit Frohnau-Bezug. Adresse der Listenseite noch nicht im Live-Betrieb geprüft.",
+   "gefunden": 4,
+   "geladen": 0,
+   "relevant": 0,
+   "nicht_lesbar": 0,
+   "status": "ok",
+   "fehler": null,
+   "zuletzt_ok": "2026-12-27T17:19:50Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-27T17:19:50Z"
+  },
+  {
+   "id": "entwicklungsstadt",
+   "name": "Entwicklungsstadt Berlin – Stadtentwicklung und Bauprojekte",
+   "url": "https://www.entwicklungsstadt.de/",
+   "hinweis": "Berlinweite Bau- und Planungsnachrichten, übernommen werden nur Beiträge mit Frohnau-Bezug. Feed-Adresse noch nicht geprüft.",
+   "gefunden": 10,
+   "geladen": 0,
+   "relevant": 0,
+   "quelle": "feed",
+   "status": "ok",
+   "fehler": null,
+   "zuletzt_ok": "2026-12-27T17:19:50Z",
+   "dauer_s": 1.3,
+   "letzter_lauf": "2026-12-27T17:19:50Z"
+  },
+  {
+   "id": "raz",
+   "name": "Reinickendorfer Allgemeine Zeitung",
+   "url": "https://www.raz-zeitung.de/",
+   "hinweis": "Lokalzeitung für Reinickendorf, nur Beiträge mit Frohnau-Bezug. Ob die Webseite einen Feed anbietet, ist ungeprüft; die Zeitung erscheint 14-täglich als PDF.",
+   "gefunden": 10,
+   "geladen": 0,
+   "relevant": 0,
+   "quelle": "feed",
+   "status": "ok",
+   "fehler": null,
+   "zuletzt_ok": "2026-12-27T17:19:50Z",
+   "dauer_s": 5.4,
+   "letzter_lauf": "2026-12-27T17:19:50Z"
   },
   {
    "id": "viz",
@@ -56,15 +101,15 @@
    "quelle": "https://api.viz.berlin.de/daten/baustellen_sperrungen.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:09:09Z",
-   "dauer_s": 2.4,
-   "letzter_lauf": "2026-12-27T17:09:09Z"
+   "zuletzt_ok": "2026-12-27T17:19:50Z",
+   "dauer_s": 1.4,
+   "letzter_lauf": "2026-12-27T17:19:50Z"
   },
   {
    "id": "feuerwehr",
    "name": "Berliner Feuerwehr",
    "url": "https://www.berliner-feuerwehr.de/",
-   "hinweis": "Keine verifizierte offene Schnittstelle gefunden. Deaktiviert, bis eine Quelle bestätigt ist.",
+   "hinweis": "Keine offene Einsatz-Schnittstelle der Berliner Feuerwehr gefunden. Feuerwehreinsätze erscheinen nur, wenn Polizei, Bezirksamt oder Zeitungen darüber berichten.",
    "status": "deaktiviert",
    "gefunden": 0,
    "relevant": 0,
