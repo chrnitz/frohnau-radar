@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-27T22:33:09Z",
+ "letzter_lauf": "2026-12-27T22:39:31Z",
  "quellen": [
   {
    "id": "polizei",
@@ -12,9 +12,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:33:09Z",
+   "zuletzt_ok": "2026-12-27T22:39:31Z",
    "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-27T22:33:09Z"
+   "letzter_lauf": "2026-12-27T22:39:31Z"
   },
   {
    "id": "bezirksamt",
@@ -27,9 +27,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:33:09Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-27T22:33:09Z"
+   "zuletzt_ok": "2026-12-27T22:39:31Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-27T22:39:31Z"
   },
   {
    "id": "bezirksamt_jahr",
@@ -42,9 +42,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:33:09Z",
-   "dauer_s": 1.5,
-   "letzter_lauf": "2026-12-27T22:33:09Z"
+   "zuletzt_ok": "2026-12-27T22:39:31Z",
+   "dauer_s": 1.8,
+   "letzter_lauf": "2026-12-27T22:39:31Z"
   },
   {
    "id": "dorfzeitung",
@@ -57,9 +57,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:33:09Z",
-   "dauer_s": 7.3,
-   "letzter_lauf": "2026-12-27T22:33:09Z"
+   "zuletzt_ok": "2026-12-27T22:39:31Z",
+   "dauer_s": 11.3,
+   "letzter_lauf": "2026-12-27T22:39:31Z"
   },
   {
    "id": "strassenbau",
@@ -72,9 +72,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:33:09Z",
-   "dauer_s": 0.7,
-   "letzter_lauf": "2026-12-27T22:33:09Z"
+   "zuletzt_ok": "2026-12-27T22:39:31Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-27T22:39:31Z"
   },
   {
    "id": "ordnungsamt",
@@ -87,9 +87,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:33:09Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-27T22:33:09Z"
+   "zuletzt_ok": "2026-12-27T22:39:31Z",
+   "dauer_s": 1.2,
+   "letzter_lauf": "2026-12-27T22:39:31Z"
   },
   {
    "id": "forsten",
@@ -102,9 +102,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:33:09Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-27T22:33:09Z"
+   "zuletzt_ok": "2026-12-27T22:39:31Z",
+   "dauer_s": 1.5,
+   "letzter_lauf": "2026-12-27T22:39:31Z"
   },
   {
    "id": "entwicklungsstadt",
@@ -117,9 +117,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:33:09Z",
-   "dauer_s": 1.5,
-   "letzter_lauf": "2026-12-27T22:33:09Z"
+   "zuletzt_ok": "2026-12-27T22:39:31Z",
+   "dauer_s": 1.4,
+   "letzter_lauf": "2026-12-27T22:39:31Z"
   },
   {
    "id": "raz",
@@ -132,9 +132,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:33:09Z",
-   "dauer_s": 2.8,
-   "letzter_lauf": "2026-12-27T22:33:09Z"
+   "zuletzt_ok": "2026-12-27T22:39:31Z",
+   "dauer_s": 4.9,
+   "letzter_lauf": "2026-12-27T22:39:31Z"
   },
   {
    "id": "viz",
@@ -147,9 +147,9 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:33:09Z",
-   "dauer_s": 1.5,
-   "letzter_lauf": "2026-12-27T22:33:09Z"
+   "zuletzt_ok": "2026-12-27T22:39:31Z",
+   "dauer_s": 1.7,
+   "letzter_lauf": "2026-12-27T22:39:31Z"
   },
   {
    "id": "viz_tic",
@@ -162,9 +162,9 @@
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:33:09Z",
-   "dauer_s": 1.7,
-   "letzter_lauf": "2026-12-27T22:33:09Z"
+   "zuletzt_ok": "2026-12-27T22:39:31Z",
+   "dauer_s": 1.5,
+   "letzter_lauf": "2026-12-27T22:39:31Z"
   },
   {
    "id": "nina",
@@ -176,9 +176,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/110000000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:33:09Z",
+   "zuletzt_ok": "2026-12-27T22:39:31Z",
    "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-27T22:33:09Z"
+   "letzter_lauf": "2026-12-27T22:39:31Z"
   },
   {
    "id": "feuerwehr",
