@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-27T17:51:56Z",
+ "letzter_lauf": "2026-12-27T18:02:01Z",
  "quellen": [
   {
    "id": "polizei",
@@ -7,14 +7,14 @@
    "url": "https://www.berlin.de/polizei/polizeimeldungen/",
    "hinweis": "Listenseite wird abgerufen, jede neue Meldung geladen und nur behalten, wenn 'Frohnau' oder 13465 im Text vorkommt.",
    "gefunden": 45,
-   "geladen": 0,
+   "geladen": 25,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:51:56Z",
-   "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-27T17:51:56Z"
+   "zuletzt_ok": "2026-12-27T18:02:01Z",
+   "dauer_s": 20.4,
+   "letzter_lauf": "2026-12-27T18:02:01Z"
   },
   {
    "id": "bezirksamt",
@@ -27,9 +27,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:51:56Z",
-   "dauer_s": 0.6,
-   "letzter_lauf": "2026-12-27T17:51:56Z"
+   "zuletzt_ok": "2026-12-27T18:02:01Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-27T18:02:01Z"
   },
   {
    "id": "dorfzeitung",
@@ -42,9 +42,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:51:56Z",
-   "dauer_s": 1.9,
-   "letzter_lauf": "2026-12-27T17:51:56Z"
+   "zuletzt_ok": "2026-12-27T18:02:01Z",
+   "dauer_s": 2.3,
+   "letzter_lauf": "2026-12-27T18:02:01Z"
   },
   {
    "id": "strassenbau",
@@ -57,9 +57,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:51:56Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-27T17:51:56Z"
+   "zuletzt_ok": "2026-12-27T18:02:01Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-27T18:02:01Z"
   },
   {
    "id": "forsten",
@@ -67,14 +67,14 @@
    "url": "https://www.berlin.de/sen/uvk/presse/pressemitteilungen/",
    "hinweis": "Das Forstamt Tegel hat keine eigene Meldungsseite und keinen Feed; seine Meldungen (Sturmschäden, Waldsperrungen) erscheinen hier. Nur Meldungen mit Frohnau-Bezug. Listenadresse ungeprüft.",
    "gefunden": 9,
-   "geladen": 3,
+   "geladen": 0,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:51:56Z",
-   "dauer_s": 5.4,
-   "letzter_lauf": "2026-12-27T17:51:56Z"
+   "zuletzt_ok": "2026-12-27T18:02:01Z",
+   "dauer_s": 1.4,
+   "letzter_lauf": "2026-12-27T18:02:01Z"
   },
   {
    "id": "entwicklungsstadt",
@@ -87,9 +87,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:51:56Z",
-   "dauer_s": 1.6,
-   "letzter_lauf": "2026-12-27T17:51:56Z"
+   "zuletzt_ok": "2026-12-27T18:02:01Z",
+   "dauer_s": 1.5,
+   "letzter_lauf": "2026-12-27T18:02:01Z"
   },
   {
    "id": "raz",
@@ -102,9 +102,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:51:56Z",
-   "dauer_s": 3.6,
-   "letzter_lauf": "2026-12-27T17:51:56Z"
+   "zuletzt_ok": "2026-12-27T18:02:01Z",
+   "dauer_s": 3.9,
+   "letzter_lauf": "2026-12-27T18:02:01Z"
   },
   {
    "id": "viz",
@@ -117,24 +117,24 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:51:56Z",
-   "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-27T17:51:56Z"
+   "zuletzt_ok": "2026-12-27T18:02:01Z",
+   "dauer_s": 1.5,
+   "letzter_lauf": "2026-12-27T18:02:01Z"
   },
   {
    "id": "viz_tic",
    "name": "VIZ Berlin – Baustellen (Landesmeldestelle)",
    "url": "https://viz.berlin.de/verkehr-in-berlin/baustellen-sperrungen-und-sonstige-storungen/",
    "hinweis": "Rohdaten der Landesmeldestelle, mehr Meldungen als die Verkehrsredaktion. Datumsformat dd.mm.yyyy wird ggf. nicht gelesen.",
-   "gefunden": 309,
+   "gefunden": 308,
    "relevant": 1,
    "quelle": "https://api.viz.berlin.de/tic3/baustellen_sperrungen_tic.json",
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:51:56Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-27T17:51:56Z"
+   "zuletzt_ok": "2026-12-27T18:02:01Z",
+   "dauer_s": 1.7,
+   "letzter_lauf": "2026-12-27T18:02:01Z"
   },
   {
    "id": "feuerwehr",
