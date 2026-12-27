@@ -1,6 +1,6 @@
 {
   "user_agent": "frohnau-radar/1.0 (+https://github.com/chrnitz/frohnau-radar)",
-  "retention_days": 120,
+  "retention_days": 200,
   "max_new_articles_per_run": 40,
   "max_geocode_calls_per_run": 20,
   "frohnau": {

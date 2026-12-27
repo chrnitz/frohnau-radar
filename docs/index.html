@@ -7,7 +7,7 @@
 <title>Frohnauer Radar</title>
 <meta name="description" content="Lokale Meldungen aus Berlin-Frohnau: Polizei, Verkehr, Baustellen, Verwaltung und mehr – automatisch aus öffentlichen Quellen, auf der Karte verortet.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body data-view="karte">
 <header class="top">
@@ -28,7 +28,10 @@
     <select id="days" aria-label="Zeitraum">
       <option value="7">7 Tage</option>
       <option value="30" selected>30 Tage</option>
+      <option value="60">60 Tage</option>
       <option value="90">90 Tage</option>
+      <option value="120">120 Tage</option>
+      <option value="180">180 Tage</option>
       <option value="0">Alle</option>
     </select>
   </div>
@@ -61,6 +64,6 @@
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="app.js?v=11"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>

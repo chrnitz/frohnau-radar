@@ -414,7 +414,16 @@ function init() {
   document.querySelectorAll(".tabbar button").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
   document.querySelectorAll(".ptabs button").forEach((b) => b.addEventListener("click", () => setView(b.dataset.tab)));
   $("search").addEventListener("input", (e) => { state.q = e.target.value; renderChips(); renderList(); renderMap(); });
-  $("days").addEventListener("change", (e) => { state.days = parseInt(e.target.value, 10); renderAll(); });
+  // Gewählten Zeitraum merken (nur dieses Gerät, nur der Wert), damit er beim Neuladen erhalten bleibt
+  try {
+    const saved = localStorage.getItem("frohnau-radar-tage");
+    if (saved !== null && [...$("days").options].some((o) => o.value === saved)) { $("days").value = saved; state.days = parseInt(saved, 10); }
+  } catch (e) { /* Speicher gesperrt: Standardwert bleibt */ }
+  $("days").addEventListener("change", (e) => {
+    state.days = parseInt(e.target.value, 10);
+    try { localStorage.setItem("frohnau-radar-tage", e.target.value); } catch (err) { /* ignorieren */ }
+    renderAll();
+  });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") selectItem(null); });
   state.data = { meldungen: [] };
   initMap();
