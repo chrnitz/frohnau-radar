@@ -1,6 +1,6 @@
 {
- "generiert": "2026-12-27T20:30:35Z",
- "anzahl": 14,
+ "generiert": "2026-12-27T20:40:55Z",
+ "anzahl": 16,
  "meldungen": [
   {
    "id": "viz_tic:3a7811e4724b",
@@ -9,13 +9,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-27T20:30:35Z",
+   "datum": "2026-12-27T20:40:55Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T20:30:35Z",
+   "abgerufen": "2026-12-27T20:40:55Z",
    "gueltig_bis": "2027-02-28T23:59:00Z"
   },
   {
@@ -124,6 +124,36 @@
    "abgerufen": "2026-12-27T16:44:34Z"
   },
   {
+   "id": "bezirksamt_jahr:21932469af05",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen 2026 (Jahresliste)",
+   "titel": "Direkt zur Kontaktinformation",
+   "text": "Am Zeltinger Platz ist damit begonnen worden, einen Zaun zum Schutz der dortigen Rosenpflanzungen zu errichten. Die Maßnahme erfolgt in Abstimmung mit den zuständigen Denkmalschutzbehörden und soll dazu beitragen, die Rosenbeete vor weiteren Beschädigungen zu bewahren.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1744917.php",
+   "datum": "2026-11-27",
+   "kategorie": "politik",
+   "ort": "Zeltinger Platz",
+   "lat": 52.633616,
+   "lng": 13.291115,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-27T20:40:55Z"
+  },
+  {
+   "id": "bezirksamt_jahr:406dd2c1f6b1",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen 2026 (Jahresliste)",
+   "titel": "Direkt zur Kontaktinformation",
+   "text": "v.l.: Michael Grothe, Dagmar Wehle, Bezirksbürgermeister Sebastian Pieper, Sabine und Jörg Nußbäumer, Barbara Ellen Speckner, Fatma Batmanoglu, BVV-Vorsteherin Emine Demirbüken-Wegner, Regina Vollbrecht.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1743122.php",
+   "datum": "2026-11-24",
+   "kategorie": "politik",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-27T20:40:55Z"
+  },
+  {
    "id": "dorfzeitung:0b26988f2936",
    "quelle": "dorfzeitung",
    "quelle_name": "Die Dorfzeitung – Frohnau",
@@ -211,7 +241,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T20:30:35Z",
+   "abgerufen": "2026-12-27T20:40:55Z",
    "gueltig_bis": "2027-02-28T17:00:00Z"
   }
  ]
