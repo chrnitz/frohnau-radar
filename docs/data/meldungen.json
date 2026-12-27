@@ -1,5 +1,5 @@
 {
- "generiert": "2026-12-27T20:40:55Z",
+ "generiert": "2026-12-27T20:43:38Z",
  "anzahl": 16,
  "meldungen": [
   {
@@ -9,13 +9,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-27T20:40:55Z",
+   "datum": "2026-12-27T20:43:38Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T20:40:55Z",
+   "abgerufen": "2026-12-27T20:43:38Z",
    "gueltig_bis": "2027-02-28T23:59:00Z"
   },
   {
@@ -131,7 +131,7 @@
    "text": "Am Zeltinger Platz ist damit begonnen worden, einen Zaun zum Schutz der dortigen Rosenpflanzungen zu errichten. Die Maßnahme erfolgt in Abstimmung mit den zuständigen Denkmalschutzbehörden und soll dazu beitragen, die Rosenbeete vor weiteren Beschädigungen zu bewahren.",
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1744917.php",
    "datum": "2026-11-27",
-   "kategorie": "politik",
+   "kategorie": "verwaltung",
    "ort": "Zeltinger Platz",
    "lat": 52.633616,
    "lng": 13.291115,
@@ -241,7 +241,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T20:40:55Z",
+   "abgerufen": "2026-12-27T20:43:38Z",
    "gueltig_bis": "2027-02-28T17:00:00Z"
   }
  ]
