@@ -1,5 +1,5 @@
 {
- "generiert": "2026-12-27T22:17:00Z",
+ "generiert": "2026-12-27T22:19:02Z",
  "anzahl": 29,
  "meldungen": [
   {
@@ -9,13 +9,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-27T22:17:00Z",
+   "datum": "2026-12-27T22:19:02Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T22:17:00Z",
+   "abgerufen": "2026-12-27T22:19:02Z",
    "gueltig_bis": "2027-02-28T23:59:00Z"
   },
   {
@@ -236,7 +236,7 @@
    "text": "Nach der Kreuzung Markgrafenstraße / Fuchsteinerweg wird er Abschnitt bis zum Katzensteg erneuert. Bild: © DZ Das Straßen- und Grünflächenamt des Bezirksamtes Reinickendorf beginnt voraussichtlich am 2. November 2026 mit dem Neubau des Fuchssteinerwegs zwischen der Zeltinger Straße und der Markgrafenstraße.",
    "url": "https://die-dorfzeitung.de/fuchssteinerweg-in-frohnau-wird-ab-2-november-erneuert/",
    "datum": "2026-10-25T17:33:31Z",
-   "kategorie": "verkehr",
+   "kategorie": "wohnen",
    "ort": "Fuchssteinerweg",
    "lat": 52.635076,
    "lng": 13.293863,
@@ -266,7 +266,7 @@
    "text": "Rund 13 Monate haben die Sanierungsarbeiten in der Senheimer Straße gedauert. Durch den Einsatz einer Bürgerinitiative und des Bürgervereins Frohnau konnten die meisten Straßenbäume erhalten bleiben. Bild: © DZ Die Bauarbeiten in der Senheimer Straße in Frohnau sind abgeschlossen.",
    "url": "https://die-dorfzeitung.de/senheimer-strasse-in-frohnau-nach-bauarbeiten-wieder-frei/",
    "datum": "2026-10-18T17:56:37Z",
-   "kategorie": "verkehr",
+   "kategorie": "oeffentlich",
    "ort": "Senheimer Straße",
    "lat": 52.639423,
    "lng": 13.29221,
@@ -296,7 +296,7 @@
    "text": "Ehrenamtliche Helfer des Frohnauer Bürgervereins unterstützen die Pflege ausgewählter Grünflächen in Frohnau. Symbolfoto. © Envato, Halfpoint Mit der Unterzeichnung einer Vereinbarung zur ehrenamtlichen Pflege öffentlicher Grünflächen startet im Bezirk Reinickendorf ein neues Pilotprojekt für mehr Eigeninitiative und …",
    "url": "https://die-dorfzeitung.de/pilotprojekt-buergerverein-unterstuetzt-gruenpflege-in-frohnau/",
    "datum": "2026-10-09T06:00:00Z",
-   "kategorie": "politik",
+   "kategorie": "oeffentlich",
    "ort": "Ludolfingerweg",
    "lat": 52.63279,
    "lng": 13.281034,
@@ -356,7 +356,7 @@
    "text": "Bereits seit 2019 war der Brunnen auf dem Ludolfingerplatz defekt. Bild: © DZ Der historische Rechteckbrunnen auf dem Ludolfingerplatz in Frohnau wurde nach umfassender Sanierung am 11. September 2026 offiziell wieder in Betrieb genommen.",
    "url": "https://die-dorfzeitung.de/rechteckbrunnen-am-ludolfingerplatz-sprudelt-wieder/",
    "datum": "2026-09-21T12:00:00Z",
-   "kategorie": "verwaltung",
+   "kategorie": "oeffentlich",
    "ort": "Ludolfingerplatz",
    "lat": 52.63245,
    "lng": 13.287998,
@@ -436,7 +436,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T22:17:00Z",
+   "abgerufen": "2026-12-27T22:19:02Z",
    "gueltig_bis": "2027-02-28T17:00:00Z"
   }
  ]
