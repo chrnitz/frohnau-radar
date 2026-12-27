@@ -30,7 +30,7 @@ class Context:
         self.seen = seen                      # url -> {"relevant": bool, "t": iso}
         self.max_new = config.get("max_new_articles_per_run", 25)
         self.fetched_articles = 0
-        self.keywords = config["frohnau"]["keywords"]
+        self.keywords = list(config["frohnau"]["keywords"]) + list(config["frohnau"].get("street_keywords", []))
         # Ändern sich die Schlüsselwörter, werden früher aussortierte Artikel erneut geprüft.
         self.kw_hash = hashlib.sha1("|".join(sorted(self.keywords)).encode("utf-8")).hexdigest()[:8]
         self.bbox = config["frohnau"]["bbox"]

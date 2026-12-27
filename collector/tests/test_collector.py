@@ -94,6 +94,7 @@ class SourceFilterTests(unittest.TestCase):
         cfg = json.loads(json.dumps(CONFIG))
         if keywords is not None:
             cfg["frohnau"]["keywords"] = keywords
+            cfg["frohnau"]["street_keywords"] = []
         return sources.Context(cfg, seen if seen is not None else {}, http_text=lambda url: pages[url], now=NOW)
 
     def test_wordpress_require_keyword_filters_entries(self):
@@ -114,6 +115,14 @@ class SourceFilterTests(unittest.TestCase):
         self.assertEqual(len(items), 1)  # wegen neuem Schlüsselwort-Stand erneut geprüft
         again, _ = sources.fetch_berlin_de(src, self._ctx(pages, seen))
         self.assertEqual(again, [])  # jetzt als geprüft gemerkt
+
+
+class StreetKeywordTests(unittest.TestCase):
+    def test_context_uses_street_keywords(self):
+        ctx = sources.Context(CONFIG, {}, http_text=lambda u: "", now=NOW)
+        self.assertTrue(textutil.mentions_frohnau("Sperrung Wilsbergzeile ab Montag", ctx.keywords))
+        self.assertTrue(textutil.mentions_frohnau("Bauarbeiten in der Remstaler Str.", ctx.keywords))
+        self.assertFalse(textutil.mentions_frohnau("Sperrung Kurfürstendamm und Hauptstraße", ctx.keywords))
 
 
 class EndToEndTests(unittest.TestCase):
