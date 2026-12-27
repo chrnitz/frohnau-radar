@@ -1,5 +1,5 @@
 {
- "generiert": "2026-12-27T17:07:34Z",
+ "generiert": "2026-12-27T17:09:09Z",
  "anzahl": 13,
  "meldungen": [
   {
@@ -9,13 +9,13 @@
    "titel": "Baustelle – Fürstendamm (Frohnaus)",
    "text": "in beiden Richtungen zwischen Hattenheimer Straße und Dinkelsbühler Steig Hochbau, für beide Richtungen eine gemeinsame Spur wechselseiti frei",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-27T17:07:34Z",
+   "datum": "2026-12-27T17:09:09Z",
    "kategorie": "verkehr",
    "ort": "Fürstendamm (Frohnaus)",
    "lat": 52.631938484728664,
    "lng": 13.295336928046035,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T17:07:34Z"
+   "abgerufen": "2026-12-27T17:09:09Z"
   },
   {
    "id": "viz:38ce0660ee48",
@@ -24,13 +24,13 @@
    "titel": "Sperrung – Schildower Straße (Hermsdorf)",
    "text": "in beiden Richtungen zwischen Elsestraße und hinter Veltheimstraße (Stadtgrenze) Leitungs- und Straßenbau, Vollsperrung für Kfz-Verkehr",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-27T17:07:34Z",
+   "datum": "2026-12-27T17:09:09Z",
    "kategorie": "verkehr",
    "ort": "Schildower Straße (Hermsdorf)",
    "lat": 52.625185302259155,
    "lng": 13.324735820447023,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T17:07:34Z"
+   "abgerufen": "2026-12-27T17:09:09Z"
   },
   {
    "id": "dorfzeitung:748878df979c",

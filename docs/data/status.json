@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-27T17:07:34Z",
+ "letzter_lauf": "2026-12-27T17:09:09Z",
  "quellen": [
   {
    "id": "polizei",
@@ -12,9 +12,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:07:34Z",
-   "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-27T17:07:34Z"
+   "zuletzt_ok": "2026-12-27T17:09:09Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-27T17:09:09Z"
   },
   {
    "id": "bezirksamt",
@@ -27,9 +27,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:07:34Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-27T17:07:34Z"
+   "zuletzt_ok": "2026-12-27T17:09:09Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-27T17:09:09Z"
   },
   {
    "id": "dorfzeitung",
@@ -42,9 +42,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:07:34Z",
-   "dauer_s": 1.8,
-   "letzter_lauf": "2026-12-27T17:07:34Z"
+   "zuletzt_ok": "2026-12-27T17:09:09Z",
+   "dauer_s": 1.9,
+   "letzter_lauf": "2026-12-27T17:09:09Z"
   },
   {
    "id": "viz",
@@ -56,9 +56,9 @@
    "quelle": "https://api.viz.berlin.de/daten/baustellen_sperrungen.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:07:34Z",
-   "dauer_s": 1.6,
-   "letzter_lauf": "2026-12-27T17:07:34Z"
+   "zuletzt_ok": "2026-12-27T17:09:09Z",
+   "dauer_s": 2.4,
+   "letzter_lauf": "2026-12-27T17:09:09Z"
   },
   {
    "id": "feuerwehr",
