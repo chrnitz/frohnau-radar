@@ -1,4 +1,8 @@
 {
+"aussteig, frohnau, berlin": {
+"miss": true,
+"t": 1798409299
+},
 "burgfrauenstraße, frohnau, berlin": {
 "lat": 52.628624,
 "lng": 13.295531,
@@ -17,9 +21,18 @@
 "miss": true,
 "t": 1798389899
 },
+"kasinoturm, berlin": {
+"miss": true,
+"t": 1798409299
+},
 "s-bahnhof frohnau, berlin": {
 "miss": true,
 "t": 1798389893
+},
+"spielplatz, frohnau, berlin": {
+"lat": 52.639593,
+"lng": 13.289282,
+"t": 1798409199
 },
 "stargardstraße, frohnau, berlin": {
 "miss": true,
