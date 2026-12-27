@@ -56,13 +56,28 @@ def snippet(text, limit=300):
 
 
 # ---------------------------------------------------------------- Frohnau-Bezug
+_FOLD = str.maketrans({"ß": "ss", "ä": "ae", "ö": "oe", "ü": "ue", "\u00ad": None, "\u200b": None, "\u2011": "-", "–": "-", "—": "-"})
+
+
+def fold(value):
+    """Unscharfe Normalisierung: Groß/Klein, ß/ss, Umlaute/ae-oe-ue, Silbentrennzeichen, Bindestriche, Mehrfach-Leerzeichen."""
+    return re.sub(r"\s+", " ", str(value).lower().translate(_FOLD))
+
+
 def mentions_frohnau(text, keywords=("Frohnau", "13465")):
+    folded = fold(text)
     for kw in keywords:
         if kw.isdigit():
             if re.search(r"\b%s\b" % re.escape(kw), text):
                 return True
-        elif re.search(re.escape(kw), text, re.IGNORECASE):
-            return True
+        else:
+            needle = fold(kw)
+            if needle in folded:
+                return True
+            # Schreibvarianten wie "Zeltinger Str." / "Zeltinger-Straße" / "Zeltingerstraße"
+            loose = needle.replace("-", " ").replace("  ", " ")
+            if loose != needle and loose in folded.replace("-", " "):
+                return True
     return False
 
 

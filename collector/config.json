@@ -150,15 +150,15 @@
     },
     {
       "id": "bezirksamt_jahr",
-      "name": "Bezirksamt Reinickendorf – Pressemitteilungen 2026 (Jahresliste)",
+      "name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
       "kind": "berlin_de_listing",
       "enabled": true,
-      "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/",
-      "listing_url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/",
+      "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/",
+      "listing_url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/{year}/",
       "link_pattern": "href=\"([^\"]*ba-reinickendorf/aktuelles/pressemitteilungen/\\d{4}/pressemitteilung\\.\\d+\\.php)\"",
-      "max_links": 120,
+      "max_links": 150,
       "fallback_category": "verwaltung",
-      "note": "Gesamte Jahresliste, damit auch ältere Frohnau-Meldungen (Fuchssteinerweg, Senheimer Straße, Ludolfingerplatz, Waldhotel) erfasst werden. Im Jahr 2027 die Adresse auf /2027/ ändern. Noch nicht im Live-Betrieb geprüft."
+      "note": "Liest die Jahresliste des laufenden Jahres, bei Bedarf auch des Vorjahres, damit der ganze Zeitraum der letzten 90 Tage erfasst wird. Nur Meldungen mit Frohnau-Bezug (unscharf: Straßen, Orte, Schreibvarianten). Noch nicht im Live-Betrieb geprüft."
     },
     {
       "id": "dorfzeitung",

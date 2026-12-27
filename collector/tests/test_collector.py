@@ -89,6 +89,15 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(items[0]["gueltig_bis"], "2027-02-27T23:00:00Z")
 
 
+class UnscharfTests(unittest.TestCase):
+    def test_schreibvarianten(self):
+        kws = ["Frohnau", "Zeltinger", "Schönfließer"]
+        self.assertTrue(textutil.mentions_frohnau("Berlin-FROHNAU wird schöner", kws))
+        self.assertTrue(textutil.mentions_frohnau("Froh\u00adnauer Kantorei", kws))
+        self.assertTrue(textutil.mentions_frohnau("Schoenfliesser Strasse gesperrt", kws))
+        self.assertFalse(textutil.mentions_frohnau("Tegel und Hermsdorf", kws))
+
+
 class SprunglinkTitelTests(unittest.TestCase):
     def test_sprunglink_ist_kein_titel(self):
         page = ("<html><body><h1>Fuchssteinerweg wird erneuert</h1><p>Direkt zur Kontaktinformation</p>"

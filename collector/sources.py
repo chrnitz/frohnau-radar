@@ -32,7 +32,7 @@ class Context:
         self.fetched_articles = 0
         self.keywords = list(config["frohnau"]["keywords"]) + list(config["frohnau"].get("street_keywords", []))
         # Ändern sich die Schlüsselwörter, werden früher aussortierte Artikel erneut geprüft.
-        self.kw_hash = hashlib.sha1("|".join(sorted(self.keywords)).encode("utf-8")).hexdigest()[:8]
+        self.kw_hash = hashlib.sha1(("v2|" + "|".join(sorted(self.keywords))).encode("utf-8")).hexdigest()[:8]
         self.bbox = config["frohnau"]["bbox"]
         self.now = now or datetime.now(timezone.utc)
         self.http_text = http_text or (lambda url: netutil.get_text(url, self.ua))
@@ -99,13 +99,25 @@ def parse_berlin_article(html_src):
 
 def fetch_berlin_de(source, ctx):
     listing_url = source["listing_url"]
-    html_src = ctx.http_text(listing_url)
     pattern = re.compile(source["link_pattern"])
     urls = []
-    for m in pattern.finditer(html_src):
-        u = urljoin(listing_url, m.group(1))
-        if u not in urls:
-            urls.append(u)
+    if "{year}" in listing_url:  # Jahresliste: aktuelles und Vorjahr (für die ersten Monate eines Jahres)
+        candidates = [listing_url.format(year=ctx.now.year - back) for back in (0, 1)]
+    else:
+        candidates = [listing_url]
+    errors = []
+    for cand in candidates:
+        try:
+            html_src = ctx.http_text(cand)
+        except netutil.FetchError as exc:
+            errors.append(exc)
+            continue
+        for m in pattern.finditer(html_src):
+            u = urljoin(cand, m.group(1))
+            if u not in urls:
+                urls.append(u)
+    if errors and len(errors) == len(candidates):
+        raise errors[0]
     stats = {"gefunden": len(urls), "geladen": 0, "relevant": 0, "nicht_lesbar": 0}
     items = []
     for url in urls[: source.get("max_links", 40)]:
