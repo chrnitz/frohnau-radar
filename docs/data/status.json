@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-27T21:03:11Z",
+ "letzter_lauf": "2026-12-27T21:05:08Z",
  "quellen": [
   {
    "id": "polizei",
@@ -7,14 +7,14 @@
    "url": "https://www.berlin.de/polizei/polizeimeldungen/",
    "hinweis": "Listenseite wird abgerufen, jede neue Meldung geladen und nur behalten, wenn 'Frohnau' oder 13465 im Text vorkommt.",
    "gefunden": 45,
-   "geladen": 40,
+   "geladen": 0,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T21:03:11Z",
-   "dauer_s": 29.3,
-   "letzter_lauf": "2026-12-27T21:03:11Z"
+   "zuletzt_ok": "2026-12-27T21:05:08Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2026-12-27T21:05:08Z"
   },
   {
    "id": "bezirksamt",
@@ -22,14 +22,14 @@
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/",
    "hinweis": "Adresse der Listenseite ist noch nicht im Live-Betrieb geprüft.",
    "gefunden": 26,
-   "geladen": 0,
+   "geladen": 24,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T21:03:11Z",
-   "dauer_s": 0.6,
-   "letzter_lauf": "2026-12-27T21:03:11Z"
+   "zuletzt_ok": "2026-12-27T21:05:08Z",
+   "dauer_s": 18.2,
+   "letzter_lauf": "2026-12-27T21:05:08Z"
   },
   {
    "id": "bezirksamt_jahr",
@@ -37,14 +37,14 @@
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/",
    "hinweis": "Liest die Jahresliste des laufenden Jahres, bei Bedarf auch des Vorjahres, damit der ganze Zeitraum der letzten 90 Tage erfasst wird. Nur Meldungen mit Frohnau-Bezug (unscharf: Straßen, Orte, Schreibvarianten). Noch nicht im Live-Betrieb geprüft.",
    "gefunden": 100,
-   "geladen": 0,
+   "geladen": 16,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T21:03:11Z",
-   "dauer_s": 1.5,
-   "letzter_lauf": "2026-12-27T21:03:11Z"
+   "zuletzt_ok": "2026-12-27T21:05:08Z",
+   "dauer_s": 12.7,
+   "letzter_lauf": "2026-12-27T21:05:08Z"
   },
   {
    "id": "dorfzeitung",
@@ -57,9 +57,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T21:03:11Z",
+   "zuletzt_ok": "2026-12-27T21:05:08Z",
    "dauer_s": 1.6,
-   "letzter_lauf": "2026-12-27T21:03:11Z"
+   "letzter_lauf": "2026-12-27T21:05:08Z"
   },
   {
    "id": "strassenbau",
@@ -72,9 +72,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T21:03:11Z",
+   "zuletzt_ok": "2026-12-27T21:05:08Z",
    "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-27T21:03:11Z"
+   "letzter_lauf": "2026-12-27T21:05:08Z"
   },
   {
    "id": "ordnungsamt",
@@ -87,9 +87,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T21:03:11Z",
-   "dauer_s": 0.6,
-   "letzter_lauf": "2026-12-27T21:03:11Z"
+   "zuletzt_ok": "2026-12-27T21:05:08Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-27T21:05:08Z"
   },
   {
    "id": "forsten",
@@ -102,9 +102,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T21:03:11Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-27T21:03:11Z"
+   "zuletzt_ok": "2026-12-27T21:05:08Z",
+   "dauer_s": 1.4,
+   "letzter_lauf": "2026-12-27T21:05:08Z"
   },
   {
    "id": "entwicklungsstadt",
@@ -117,9 +117,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T21:03:11Z",
+   "zuletzt_ok": "2026-12-27T21:05:08Z",
    "dauer_s": 1.2,
-   "letzter_lauf": "2026-12-27T21:03:11Z"
+   "letzter_lauf": "2026-12-27T21:05:08Z"
   },
   {
    "id": "raz",
@@ -132,9 +132,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T21:03:11Z",
-   "dauer_s": 2.5,
-   "letzter_lauf": "2026-12-27T21:03:11Z"
+   "zuletzt_ok": "2026-12-27T21:05:08Z",
+   "dauer_s": 2.4,
+   "letzter_lauf": "2026-12-27T21:05:08Z"
   },
   {
    "id": "viz",
@@ -147,9 +147,9 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T21:03:11Z",
+   "zuletzt_ok": "2026-12-27T21:05:08Z",
    "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-27T21:03:11Z"
+   "letzter_lauf": "2026-12-27T21:05:08Z"
   },
   {
    "id": "viz_tic",
@@ -162,9 +162,9 @@
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T21:03:11Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-27T21:03:11Z"
+   "zuletzt_ok": "2026-12-27T21:05:08Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2026-12-27T21:05:08Z"
   },
   {
    "id": "feuerwehr",
