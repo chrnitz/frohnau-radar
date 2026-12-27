@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-27T17:50:27Z",
+ "letzter_lauf": "2026-12-27T17:51:56Z",
  "quellen": [
   {
    "id": "polizei",
@@ -12,9 +12,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:50:27Z",
-   "dauer_s": 0.7,
-   "letzter_lauf": "2026-12-27T17:50:27Z"
+   "zuletzt_ok": "2026-12-27T17:51:56Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2026-12-27T17:51:56Z"
   },
   {
    "id": "bezirksamt",
@@ -22,14 +22,14 @@
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/",
    "hinweis": "Adresse der Listenseite ist noch nicht im Live-Betrieb geprüft.",
    "gefunden": 26,
-   "geladen": 15,
-   "relevant": 1,
+   "geladen": 0,
+   "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:50:27Z",
-   "dauer_s": 12.5,
-   "letzter_lauf": "2026-12-27T17:50:27Z"
+   "zuletzt_ok": "2026-12-27T17:51:56Z",
+   "dauer_s": 0.6,
+   "letzter_lauf": "2026-12-27T17:51:56Z"
   },
   {
    "id": "dorfzeitung",
@@ -42,9 +42,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:50:27Z",
-   "dauer_s": 1.7,
-   "letzter_lauf": "2026-12-27T17:50:27Z"
+   "zuletzt_ok": "2026-12-27T17:51:56Z",
+   "dauer_s": 1.9,
+   "letzter_lauf": "2026-12-27T17:51:56Z"
   },
   {
    "id": "strassenbau",
@@ -52,14 +52,14 @@
    "url": "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/strassenbau/",
    "hinweis": "Baumaßnahmen des Straßenbaus (z. B. Senheimer Straße, Fürstendamm). Nur Seiten mit Frohnau-Bezug. Adresse der Listenseite noch nicht im Live-Betrieb geprüft.",
    "gefunden": 4,
-   "geladen": 4,
+   "geladen": 0,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:50:27Z",
-   "dauer_s": 4.4,
-   "letzter_lauf": "2026-12-27T17:50:27Z"
+   "zuletzt_ok": "2026-12-27T17:51:56Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-27T17:51:56Z"
   },
   {
    "id": "forsten",
@@ -67,14 +67,14 @@
    "url": "https://www.berlin.de/sen/uvk/presse/pressemitteilungen/",
    "hinweis": "Das Forstamt Tegel hat keine eigene Meldungsseite und keinen Feed; seine Meldungen (Sturmschäden, Waldsperrungen) erscheinen hier. Nur Meldungen mit Frohnau-Bezug. Listenadresse ungeprüft.",
    "gefunden": 9,
-   "geladen": 6,
+   "geladen": 3,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:50:27Z",
-   "dauer_s": 8.8,
-   "letzter_lauf": "2026-12-27T17:50:27Z"
+   "zuletzt_ok": "2026-12-27T17:51:56Z",
+   "dauer_s": 5.4,
+   "letzter_lauf": "2026-12-27T17:51:56Z"
   },
   {
    "id": "entwicklungsstadt",
@@ -87,9 +87,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:50:27Z",
-   "dauer_s": 1.2,
-   "letzter_lauf": "2026-12-27T17:50:27Z"
+   "zuletzt_ok": "2026-12-27T17:51:56Z",
+   "dauer_s": 1.6,
+   "letzter_lauf": "2026-12-27T17:51:56Z"
   },
   {
    "id": "raz",
@@ -102,9 +102,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:50:27Z",
-   "dauer_s": 3.7,
-   "letzter_lauf": "2026-12-27T17:50:27Z"
+   "zuletzt_ok": "2026-12-27T17:51:56Z",
+   "dauer_s": 3.6,
+   "letzter_lauf": "2026-12-27T17:51:56Z"
   },
   {
    "id": "viz",
@@ -117,9 +117,9 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:50:27Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-27T17:50:27Z"
+   "zuletzt_ok": "2026-12-27T17:51:56Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2026-12-27T17:51:56Z"
   },
   {
    "id": "viz_tic",
@@ -132,9 +132,9 @@
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:50:27Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-27T17:50:27Z"
+   "zuletzt_ok": "2026-12-27T17:51:56Z",
+   "dauer_s": 1.1,
+   "letzter_lauf": "2026-12-27T17:51:56Z"
   },
   {
    "id": "feuerwehr",

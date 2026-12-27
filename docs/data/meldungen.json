@@ -1,5 +1,5 @@
 {
- "generiert": "2026-12-27T17:50:27Z",
+ "generiert": "2026-12-27T17:51:56Z",
  "anzahl": 14,
  "meldungen": [
   {
@@ -9,13 +9,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-27T17:50:27Z",
+   "datum": "2026-12-27T17:51:56Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T17:50:27Z",
+   "abgerufen": "2026-12-27T17:51:56Z",
    "gueltig_bis": "2027-02-28T23:59:00Z"
   },
   {
@@ -86,7 +86,7 @@
    "text": "Mit der Berliner Ehrennadel geehrt: Christa Nagel und Manfred Scholz © BA Rdf Am 30. November 2026 wurden im Festsaal des Roten Rathauses zwölf Berliner Ehrennadeln für besonderes soziales Engagement verliehen. Zwei Auszeichnungen gingen an die Reinickendorfer Ehrenamtlichen Christa Nagel und Manfred Scholz.",
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1746160.php",
    "datum": "2026-12-01",
-   "kategorie": "oeffentlich",
+   "kategorie": "verwaltung",
    "ort": "Centre Bagatelle",
    "lat": 52.634748,
    "lng": 13.2929,
@@ -211,7 +211,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T17:50:27Z",
+   "abgerufen": "2026-12-27T17:51:56Z",
    "gueltig_bis": "2027-02-28T17:00:00Z"
   }
  ]
