@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-27T16:58:46Z",
+ "letzter_lauf": "2026-12-27T17:09:09Z",
  "quellen": [
   {
    "id": "polizei",
@@ -12,9 +12,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T16:58:46Z",
-   "dauer_s": 0.6,
-   "letzter_lauf": "2026-12-27T16:58:46Z"
+   "zuletzt_ok": "2026-12-27T17:09:09Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-27T17:09:09Z"
   },
   {
    "id": "bezirksamt",
@@ -22,14 +22,14 @@
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/",
    "hinweis": "Adresse der Listenseite ist noch nicht im Live-Betrieb geprüft.",
    "gefunden": 26,
-   "geladen": 16,
-   "relevant": 1,
+   "geladen": 0,
+   "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T16:58:46Z",
-   "dauer_s": 10.3,
-   "letzter_lauf": "2026-12-27T16:58:46Z"
+   "zuletzt_ok": "2026-12-27T17:09:09Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-27T17:09:09Z"
   },
   {
    "id": "dorfzeitung",
@@ -42,9 +42,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T16:58:46Z",
-   "dauer_s": 1.7,
-   "letzter_lauf": "2026-12-27T16:58:46Z"
+   "zuletzt_ok": "2026-12-27T17:09:09Z",
+   "dauer_s": 1.9,
+   "letzter_lauf": "2026-12-27T17:09:09Z"
   },
   {
    "id": "viz",
@@ -56,9 +56,9 @@
    "quelle": "https://api.viz.berlin.de/daten/baustellen_sperrungen.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T16:58:46Z",
-   "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-27T16:58:46Z"
+   "zuletzt_ok": "2026-12-27T17:09:09Z",
+   "dauer_s": 2.4,
+   "letzter_lauf": "2026-12-27T17:09:09Z"
   },
   {
    "id": "feuerwehr",
