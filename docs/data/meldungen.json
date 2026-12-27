@@ -1,6 +1,6 @@
 {
- "generiert": "2026-12-27T16:44:34Z",
- "anzahl": 12,
+ "generiert": "2026-12-27T16:58:46Z",
+ "anzahl": 13,
  "meldungen": [
   {
    "id": "viz:01e1b137c60e",
@@ -9,13 +9,13 @@
    "titel": "Baustelle – Fürstendamm (Frohnaus)",
    "text": "in beiden Richtungen zwischen Hattenheimer Straße und Dinkelsbühler Steig Hochbau, für beide Richtungen eine gemeinsame Spur wechselseiti frei",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-27T16:44:34Z",
+   "datum": "2026-12-27T16:58:46Z",
    "kategorie": "verkehr",
    "ort": "Fürstendamm (Frohnaus)",
    "lat": 52.631938484728664,
    "lng": 13.295336928046035,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T16:44:34Z"
+   "abgerufen": "2026-12-27T16:58:46Z"
   },
   {
    "id": "viz:38ce0660ee48",
@@ -24,13 +24,13 @@
    "titel": "Sperrung – Schildower Straße (Hermsdorf)",
    "text": "in beiden Richtungen zwischen Elsestraße und hinter Veltheimstraße (Stadtgrenze) Leitungs- und Straßenbau, Vollsperrung für Kfz-Verkehr",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-27T16:44:34Z",
+   "datum": "2026-12-27T16:58:46Z",
    "kategorie": "verkehr",
    "ort": "Schildower Straße (Hermsdorf)",
    "lat": 52.625185302259155,
    "lng": 13.324735820447023,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T16:44:34Z"
+   "abgerufen": "2026-12-27T16:58:46Z"
   },
   {
    "id": "dorfzeitung:748878df979c",
@@ -40,7 +40,7 @@
    "text": "Einsatzkräfte der Berliner Feuerwehr stehen vor dem Blumenfachgeschäft in der Zeltinger Straße. Die beschädigte Schaufensterscheibe wurde provisorisch mit gelbem Klebeband gesichert. Bild: © DZ Eine 83-jährige Frau ist heute in Frohnau mit einem Mercedes in die Schaufensterscheibe eines Blumenfachgeschäfts gefahren.",
    "url": "https://die-dorfzeitung.de/auto-zerstoert-schaufensterscheibe-in-frohnau/",
    "datum": "2026-12-22T17:00:00Z",
-   "kategorie": "polizei",
+   "kategorie": "feuerwehr",
    "ort": "Zeltinger Straße",
    "lat": 52.636987,
    "lng": 13.294783,
@@ -55,12 +55,27 @@
    "text": "Gastgeber Ulli Zelle (l.) und die Entertainerin Gayle Tufts sprechen bei der Talkshow „Rendez-vous au Centre Bagatelle“ am 9. Dezember auf der Bühne. Bild: © Gernot Binkle Ein Abend, der noch lange in Erinnerung bleiben wird: Bei der Talkshow „Rendez-vous au Centre Bagatelle“ begrüßte Gastgeber Ulli Zelle am 9.",
    "url": "https://die-dorfzeitung.de/gayle-tufts-begeisterte-im-centre-bagatelle/",
    "datum": "2026-12-16T07:00:00Z",
-   "kategorie": "verkehr",
+   "kategorie": "oeffentlich",
    "ort": "Zeltinger Straße 6",
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
    "abgerufen": "2026-12-27T16:44:34Z"
+  },
+  {
+   "id": "bezirksamt:9a7e7bc8b562",
+   "quelle": "bezirksamt",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen",
+   "titel": "Direkt zur Kontaktinformation",
+   "text": "Seit Montag, 14. Dezember 2026 ist die Bibliothek am Schäfersee bis zur Wiedereröffnung an ihrem eigentlichen Standort am Schäfersee geschlossen. Nach dem Abschluss der Bau- und Sanierungsarbeiten am denkmalgeschützten Gebäude in der Stargardstraße folgt zunächst die Einrichtung der Bibliothek und die Rückführung des …",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1752185.php",
+   "datum": "2026-12-15",
+   "kategorie": "oeffentlich",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-27T16:58:46Z"
   },
   {
    "id": "dorfzeitung:7c54c2b9a658",
@@ -85,7 +100,7 @@
    "text": "Auf dem Zeltinger Platz in Frohnau stehen bereits die ersten Pfosten des Zauns, der die Rosenbeete künftig schützen soll. Bild: © DZ Am Zeltinger Platz wurde damit begonnen, einen Zaun zum Schutz der dortigen Rosenpflanzungen zu errichten.",
    "url": "https://die-dorfzeitung.de/zaun-soll-rosenpflanzungen-auf-dem-zeltinger-platz-in-frohnau-schuetzen/",
    "datum": "2026-11-30T18:41:10Z",
-   "kategorie": "politik",
+   "kategorie": "oeffentlich",
    "ort": "Zeltinger Platz",
    "lat": 52.633616,
    "lng": 13.291115,
@@ -100,7 +115,7 @@
    "text": "Der kostenfreie Vortrag der Pflegestützpunkte Berlin am 2. Dezember im Haus Friedenshöhe in Frohnau beginnt um 15 Uhr. Bild: © DZ Wie lässt sich die Selbstständigkeit im Alter erhalten und der Alltag einfacher gestalten? Darum geht es am 2.",
    "url": "https://die-dorfzeitung.de/selbststaendig-zu-hause-leben-vortrag-fuer-senioren-in-frohnau/",
    "datum": "2026-11-29T13:00:00Z",
-   "kategorie": "verkehr",
+   "kategorie": "oeffentlich",
    "ort": "Frohnau",
    "lat": null,
    "lng": null,
@@ -145,7 +160,7 @@
    "text": "Die kunstvoll geschnitzten Türen der katholischen Kirche St. Hildegard in Frohnau stammen von dem Bildhauer Johannes Lotter. Das Portal und weitere Kunstwerke der Kirche wurden restauriert. Bild: © DZ Die kunstvoll geschnitzten Türen der katholischen Kirche St.",
    "url": "https://die-dorfzeitung.de/vortrag-ueber-den-herrgottschnitzer-von-frohnau-in-st-hildegard/",
    "datum": "2026-11-15T15:00:00Z",
-   "kategorie": "verkehr",
+   "kategorie": "oeffentlich",
    "ort": "Zeltinger Platz",
    "lat": 52.633616,
    "lng": 13.291115,

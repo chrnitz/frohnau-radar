@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-27T16:44:34Z",
+ "letzter_lauf": "2026-12-27T16:58:46Z",
  "quellen": [
   {
    "id": "polizei",
@@ -7,14 +7,14 @@
    "url": "https://www.berlin.de/polizei/polizeimeldungen/",
    "hinweis": "Listenseite wird abgerufen, jede neue Meldung geladen und nur behalten, wenn 'Frohnau' oder 13465 im Text vorkommt.",
    "gefunden": 45,
-   "geladen": 15,
+   "geladen": 0,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T16:44:34Z",
-   "dauer_s": 9.4,
-   "letzter_lauf": "2026-12-27T16:44:34Z"
+   "zuletzt_ok": "2026-12-27T16:58:46Z",
+   "dauer_s": 0.6,
+   "letzter_lauf": "2026-12-27T16:58:46Z"
   },
   {
    "id": "bezirksamt",
@@ -22,14 +22,14 @@
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/",
    "hinweis": "Adresse der Listenseite ist noch nicht im Live-Betrieb geprüft.",
    "gefunden": 26,
-   "geladen": 10,
-   "relevant": 0,
+   "geladen": 16,
+   "relevant": 1,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T16:44:34Z",
-   "dauer_s": 7.0,
-   "letzter_lauf": "2026-12-27T16:44:34Z"
+   "zuletzt_ok": "2026-12-27T16:58:46Z",
+   "dauer_s": 10.3,
+   "letzter_lauf": "2026-12-27T16:58:46Z"
   },
   {
    "id": "dorfzeitung",
@@ -38,13 +38,13 @@
    "hinweis": "Zuerst RSS-Feed, sonst HTML-Listenseite. Beides noch nicht im Live-Betrieb geprüft.",
    "gefunden": 10,
    "geladen": 0,
-   "relevant": 10,
+   "relevant": 0,
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T16:44:34Z",
-   "dauer_s": 12.0,
-   "letzter_lauf": "2026-12-27T16:44:34Z"
+   "zuletzt_ok": "2026-12-27T16:58:46Z",
+   "dauer_s": 1.7,
+   "letzter_lauf": "2026-12-27T16:58:46Z"
   },
   {
    "id": "viz",
@@ -56,9 +56,9 @@
    "quelle": "https://api.viz.berlin.de/daten/baustellen_sperrungen.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T16:44:34Z",
-   "dauer_s": 1.3,
-   "letzter_lauf": "2026-12-27T16:44:34Z"
+   "zuletzt_ok": "2026-12-27T16:58:46Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2026-12-27T16:58:46Z"
   },
   {
    "id": "feuerwehr",
