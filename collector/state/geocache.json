@@ -1,0 +1,48 @@
+{
+"burgfrauenstraße, frohnau, berlin": {
+"lat": 52.628624,
+"lng": 13.295531,
+"t": 1798389902
+},
+"centre bagatelle, berlin": {
+"lat": 52.634748,
+"lng": 13.2929,
+"t": 1798389900
+},
+"fellbacher straße 25, frohnau, berlin": {
+"miss": true,
+"t": 1798389898
+},
+"fellbacher straße, frohnau, berlin": {
+"miss": true,
+"t": 1798389899
+},
+"s-bahnhof frohnau, berlin": {
+"miss": true,
+"t": 1798389893
+},
+"thüring, frohnau, berlin": {
+"miss": true,
+"t": 1798389894
+},
+"zeltinger platz 18, frohnau, berlin": {
+"lat": 52.633984,
+"lng": 13.291996,
+"t": 1798389895
+},
+"zeltinger platz, frohnau, berlin": {
+"lat": 52.633616,
+"lng": 13.291115,
+"t": 1798389897
+},
+"zeltinger straße 6, frohnau, berlin": {
+"lat": 52.634748,
+"lng": 13.2929,
+"t": 1798389894
+},
+"zeltinger straße, frohnau, berlin": {
+"lat": 52.636987,
+"lng": 13.294783,
+"t": 1798389892
+}
+}
