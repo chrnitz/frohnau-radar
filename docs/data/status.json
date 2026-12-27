@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-27T20:52:44Z",
+ "letzter_lauf": "2026-12-27T20:53:52Z",
  "quellen": [
   {
    "id": "polizei",
@@ -12,9 +12,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T20:52:44Z",
-   "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-27T20:52:44Z"
+   "zuletzt_ok": "2026-12-27T20:53:52Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2026-12-27T20:53:52Z"
   },
   {
    "id": "bezirksamt",
@@ -22,14 +22,14 @@
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/",
    "hinweis": "Adresse der Listenseite ist noch nicht im Live-Betrieb geprüft.",
    "gefunden": 26,
-   "geladen": 2,
-   "relevant": 2,
+   "geladen": 0,
+   "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T20:52:44Z",
-   "dauer_s": 2.4,
-   "letzter_lauf": "2026-12-27T20:52:44Z"
+   "zuletzt_ok": "2026-12-27T20:53:52Z",
+   "dauer_s": 0.6,
+   "letzter_lauf": "2026-12-27T20:53:52Z"
   },
   {
    "id": "bezirksamt_jahr",
@@ -37,14 +37,14 @@
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/",
    "hinweis": "Gesamte Jahresliste, damit auch ältere Frohnau-Meldungen (Fuchssteinerweg, Senheimer Straße, Ludolfingerplatz, Waldhotel) erfasst werden. Im Jahr 2027 die Adresse auf /2027/ ändern. Noch nicht im Live-Betrieb geprüft.",
    "gefunden": 50,
-   "geladen": 2,
-   "relevant": 2,
+   "geladen": 0,
+   "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T20:52:44Z",
-   "dauer_s": 2.7,
-   "letzter_lauf": "2026-12-27T20:52:44Z"
+   "zuletzt_ok": "2026-12-27T20:53:52Z",
+   "dauer_s": 0.5,
+   "letzter_lauf": "2026-12-27T20:53:52Z"
   },
   {
    "id": "dorfzeitung",
@@ -57,9 +57,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T20:52:44Z",
-   "dauer_s": 2.0,
-   "letzter_lauf": "2026-12-27T20:52:44Z"
+   "zuletzt_ok": "2026-12-27T20:53:52Z",
+   "dauer_s": 1.3,
+   "letzter_lauf": "2026-12-27T20:53:52Z"
   },
   {
    "id": "strassenbau",
@@ -72,9 +72,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T20:52:44Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-27T20:52:44Z"
+   "zuletzt_ok": "2026-12-27T20:53:52Z",
+   "dauer_s": 0.5,
+   "letzter_lauf": "2026-12-27T20:53:52Z"
   },
   {
    "id": "ordnungsamt",
@@ -87,9 +87,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T20:52:44Z",
-   "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-27T20:52:44Z"
+   "zuletzt_ok": "2026-12-27T20:53:52Z",
+   "dauer_s": 0.5,
+   "letzter_lauf": "2026-12-27T20:53:52Z"
   },
   {
    "id": "forsten",
@@ -102,9 +102,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T20:52:44Z",
-   "dauer_s": 1.3,
-   "letzter_lauf": "2026-12-27T20:52:44Z"
+   "zuletzt_ok": "2026-12-27T20:53:52Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2026-12-27T20:53:52Z"
   },
   {
    "id": "entwicklungsstadt",
@@ -117,9 +117,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T20:52:44Z",
-   "dauer_s": 1.3,
-   "letzter_lauf": "2026-12-27T20:52:44Z"
+   "zuletzt_ok": "2026-12-27T20:53:52Z",
+   "dauer_s": 1.2,
+   "letzter_lauf": "2026-12-27T20:53:52Z"
   },
   {
    "id": "raz",
@@ -132,9 +132,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T20:52:44Z",
-   "dauer_s": 3.0,
-   "letzter_lauf": "2026-12-27T20:52:44Z"
+   "zuletzt_ok": "2026-12-27T20:53:52Z",
+   "dauer_s": 2.5,
+   "letzter_lauf": "2026-12-27T20:53:52Z"
   },
   {
    "id": "viz",
@@ -147,9 +147,9 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T20:52:44Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-27T20:52:44Z"
+   "zuletzt_ok": "2026-12-27T20:53:52Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-27T20:53:52Z"
   },
   {
    "id": "viz_tic",
@@ -162,9 +162,9 @@
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T20:52:44Z",
-   "dauer_s": 1.2,
-   "letzter_lauf": "2026-12-27T20:52:44Z"
+   "zuletzt_ok": "2026-12-27T20:53:52Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2026-12-27T20:53:52Z"
   },
   {
    "id": "feuerwehr",
