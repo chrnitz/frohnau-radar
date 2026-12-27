@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-27T17:37:46Z",
+ "letzter_lauf": "2026-12-27T17:42:01Z",
  "quellen": [
   {
    "id": "polizei",
@@ -7,14 +7,14 @@
    "url": "https://www.berlin.de/polizei/polizeimeldungen/",
    "hinweis": "Listenseite wird abgerufen, jede neue Meldung geladen und nur behalten, wenn 'Frohnau' oder 13465 im Text vorkommt.",
    "gefunden": 45,
-   "geladen": 25,
+   "geladen": 15,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:37:46Z",
-   "dauer_s": 28.5,
-   "letzter_lauf": "2026-12-27T17:37:46Z"
+   "zuletzt_ok": "2026-12-27T17:42:01Z",
+   "dauer_s": 13.8,
+   "letzter_lauf": "2026-12-27T17:42:01Z"
   },
   {
    "id": "bezirksamt",
@@ -22,14 +22,14 @@
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/",
    "hinweis": "Adresse der Listenseite ist noch nicht im Live-Betrieb geprüft.",
    "gefunden": 26,
-   "geladen": 0,
+   "geladen": 10,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:37:46Z",
-   "dauer_s": 0.6,
-   "letzter_lauf": "2026-12-27T17:37:46Z"
+   "zuletzt_ok": "2026-12-27T17:42:01Z",
+   "dauer_s": 8.9,
+   "letzter_lauf": "2026-12-27T17:42:01Z"
   },
   {
    "id": "dorfzeitung",
@@ -42,9 +42,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:37:46Z",
-   "dauer_s": 2.0,
-   "letzter_lauf": "2026-12-27T17:37:46Z"
+   "zuletzt_ok": "2026-12-27T17:42:01Z",
+   "dauer_s": 2.9,
+   "letzter_lauf": "2026-12-27T17:42:01Z"
   },
   {
    "id": "strassenbau",
@@ -57,9 +57,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:37:46Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-27T17:37:46Z"
+   "zuletzt_ok": "2026-12-27T17:42:01Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2026-12-27T17:42:01Z"
   },
   {
    "id": "forsten",
@@ -72,9 +72,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:37:46Z",
-   "dauer_s": 1.2,
-   "letzter_lauf": "2026-12-27T17:37:46Z"
+   "zuletzt_ok": "2026-12-27T17:42:01Z",
+   "dauer_s": 2.3,
+   "letzter_lauf": "2026-12-27T17:42:01Z"
   },
   {
    "id": "entwicklungsstadt",
@@ -87,9 +87,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:37:46Z",
-   "dauer_s": 1.2,
-   "letzter_lauf": "2026-12-27T17:37:46Z"
+   "zuletzt_ok": "2026-12-27T17:42:01Z",
+   "dauer_s": 1.5,
+   "letzter_lauf": "2026-12-27T17:42:01Z"
   },
   {
    "id": "raz",
@@ -102,9 +102,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:37:46Z",
-   "dauer_s": 2.8,
-   "letzter_lauf": "2026-12-27T17:37:46Z"
+   "zuletzt_ok": "2026-12-27T17:42:01Z",
+   "dauer_s": 2.6,
+   "letzter_lauf": "2026-12-27T17:42:01Z"
   },
   {
    "id": "viz",
@@ -116,9 +116,9 @@
    "quelle": "https://api.viz.berlin.de/daten/baustellen_sperrungen.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T17:37:46Z",
-   "dauer_s": 1.4,
-   "letzter_lauf": "2026-12-27T17:37:46Z"
+   "zuletzt_ok": "2026-12-27T17:42:01Z",
+   "dauer_s": 1.3,
+   "letzter_lauf": "2026-12-27T17:42:01Z"
   },
   {
    "id": "feuerwehr",
