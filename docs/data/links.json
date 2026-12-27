@@ -163,5 +163,20 @@
   "name": "Bezirksamt – Pressemitteilungen",
   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/",
   "cat": "verwaltung"
+ },
+ {
+  "name": "Forstamt Tegel (Berliner Forsten)",
+  "url": "https://www.berlin.de/forsten/ueber-uns/forstaemter-und-reviere/forstamt-tegel/",
+  "cat": "oeffentlich"
+ },
+ {
+  "name": "Berliner Forsten – Aktuelles",
+  "url": "https://www.berlin.de/forsten/ueber-uns/aktuelles/",
+  "cat": "oeffentlich"
+ },
+ {
+  "name": "Berliner Forsten – Hundeauslaufgebiet Frohnau",
+  "url": "https://berlin.de/forsten/walderlebnis/hundeauslauf-im-wald",
+  "cat": "oeffentlich"
  }
 ]

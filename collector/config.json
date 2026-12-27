@@ -80,6 +80,18 @@
       "note": "Baumaßnahmen des Straßenbaus (z. B. Senheimer Straße, Fürstendamm). Nur Seiten mit Frohnau-Bezug. Adresse der Listenseite noch nicht im Live-Betrieb geprüft."
     },
     {
+      "id": "forsten",
+      "name": "Senatsverwaltung – Pressemitteilungen (u. a. Berliner Forsten, Forstamt Tegel)",
+      "kind": "berlin_de_listing",
+      "enabled": true,
+      "url": "https://www.berlin.de/sen/uvk/presse/pressemitteilungen/",
+      "listing_url": "https://www.berlin.de/sen/uvk/presse/pressemitteilungen/",
+      "link_pattern": "href=\"([^\"]*sen/uvk/presse/pressemitteilungen/\\d{4}/pressemitteilung\\.\\d+\\.php)\"",
+      "max_links": 30,
+      "fallback_category": "oeffentlich",
+      "note": "Das Forstamt Tegel hat keine eigene Meldungsseite und keinen Feed; seine Meldungen (Sturmschäden, Waldsperrungen) erscheinen hier. Nur Meldungen mit Frohnau-Bezug. Listenadresse ungeprüft."
+    },
+    {
       "id": "entwicklungsstadt",
       "name": "Entwicklungsstadt Berlin – Stadtentwicklung und Bauprojekte",
       "kind": "wordpress",
