@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-27T22:06:04Z",
+ "letzter_lauf": "2026-12-27T22:08:02Z",
  "quellen": [
   {
    "id": "polizei",
@@ -12,9 +12,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:06:04Z",
+   "zuletzt_ok": "2026-12-27T22:08:02Z",
    "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-27T22:06:04Z"
+   "letzter_lauf": "2026-12-27T22:08:02Z"
   },
   {
    "id": "bezirksamt",
@@ -27,9 +27,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:06:04Z",
+   "zuletzt_ok": "2026-12-27T22:08:02Z",
    "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-27T22:06:04Z"
+   "letzter_lauf": "2026-12-27T22:08:02Z"
   },
   {
    "id": "bezirksamt_jahr",
@@ -37,14 +37,14 @@
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/",
    "hinweis": "Liest die Jahresliste des laufenden Jahres, bei Bedarf auch des Vorjahres, damit der ganze Zeitraum der letzten 90 Tage erfasst wird. Nur Meldungen mit Frohnau-Bezug (unscharf: Straßen, Orte, Schreibvarianten). Noch nicht im Live-Betrieb geprüft.",
    "gefunden": 100,
-   "geladen": 40,
-   "relevant": 4,
+   "geladen": 16,
+   "relevant": 2,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:06:04Z",
-   "dauer_s": 34.3,
-   "letzter_lauf": "2026-12-27T22:06:04Z"
+   "zuletzt_ok": "2026-12-27T22:08:02Z",
+   "dauer_s": 16.7,
+   "letzter_lauf": "2026-12-27T22:08:02Z"
   },
   {
    "id": "dorfzeitung",
@@ -57,9 +57,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:06:04Z",
+   "zuletzt_ok": "2026-12-27T22:08:02Z",
    "dauer_s": 1.9,
-   "letzter_lauf": "2026-12-27T22:06:04Z"
+   "letzter_lauf": "2026-12-27T22:08:02Z"
   },
   {
    "id": "strassenbau",
@@ -67,14 +67,14 @@
    "url": "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/strassenbau/",
    "hinweis": "Baumaßnahmen des Straßenbaus (z. B. Senheimer Straße, Fürstendamm). Nur Seiten mit Frohnau-Bezug. Adresse der Listenseite noch nicht im Live-Betrieb geprüft.",
    "gefunden": 4,
-   "geladen": 0,
+   "geladen": 4,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:06:04Z",
-   "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-27T22:06:04Z"
+   "zuletzt_ok": "2026-12-27T22:08:02Z",
+   "dauer_s": 4.2,
+   "letzter_lauf": "2026-12-27T22:08:02Z"
   },
   {
    "id": "ordnungsamt",
@@ -82,14 +82,14 @@
    "url": "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/ordnungsamt/aktuelles/",
    "hinweis": "Meldungen des Ordnungsamts (Sperrmüll-Kieztage, Verkehrs- und Ordnungsthemen). Nur Meldungen mit Frohnau-Bezug. Listenadresse noch nicht im Live-Betrieb geprüft.",
    "gefunden": 3,
-   "geladen": 0,
+   "geladen": 3,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:06:04Z",
-   "dauer_s": 1.7,
-   "letzter_lauf": "2026-12-27T22:06:04Z"
+   "zuletzt_ok": "2026-12-27T22:08:02Z",
+   "dauer_s": 4.4,
+   "letzter_lauf": "2026-12-27T22:08:02Z"
   },
   {
    "id": "forsten",
@@ -97,14 +97,14 @@
    "url": "https://www.berlin.de/sen/uvk/presse/pressemitteilungen/",
    "hinweis": "Das Forstamt Tegel hat keine eigene Meldungsseite und keinen Feed; seine Meldungen (Sturmschäden, Waldsperrungen) erscheinen hier. Nur Meldungen mit Frohnau-Bezug. Listenadresse ungeprüft.",
    "gefunden": 9,
-   "geladen": 0,
+   "geladen": 9,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:06:04Z",
-   "dauer_s": 1.3,
-   "letzter_lauf": "2026-12-27T22:06:04Z"
+   "zuletzt_ok": "2026-12-27T22:08:02Z",
+   "dauer_s": 14.4,
+   "letzter_lauf": "2026-12-27T22:08:02Z"
   },
   {
    "id": "entwicklungsstadt",
@@ -117,9 +117,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:06:04Z",
-   "dauer_s": 1.3,
-   "letzter_lauf": "2026-12-27T22:06:04Z"
+   "zuletzt_ok": "2026-12-27T22:08:02Z",
+   "dauer_s": 1.4,
+   "letzter_lauf": "2026-12-27T22:08:02Z"
   },
   {
    "id": "raz",
@@ -132,9 +132,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:06:04Z",
-   "dauer_s": 2.6,
-   "letzter_lauf": "2026-12-27T22:06:04Z"
+   "zuletzt_ok": "2026-12-27T22:08:02Z",
+   "dauer_s": 2.7,
+   "letzter_lauf": "2026-12-27T22:08:02Z"
   },
   {
    "id": "viz",
@@ -147,9 +147,9 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:06:04Z",
-   "dauer_s": 1.2,
-   "letzter_lauf": "2026-12-27T22:06:04Z"
+   "zuletzt_ok": "2026-12-27T22:08:02Z",
+   "dauer_s": 1.5,
+   "letzter_lauf": "2026-12-27T22:08:02Z"
   },
   {
    "id": "viz_tic",
@@ -162,9 +162,9 @@
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:06:04Z",
-   "dauer_s": 1.4,
-   "letzter_lauf": "2026-12-27T22:06:04Z"
+   "zuletzt_ok": "2026-12-27T22:08:02Z",
+   "dauer_s": 1.8,
+   "letzter_lauf": "2026-12-27T22:08:02Z"
   },
   {
    "id": "nina",
@@ -176,9 +176,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/110000000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T22:06:04Z",
-   "dauer_s": 1.2,
-   "letzter_lauf": "2026-12-27T22:06:04Z"
+   "zuletzt_ok": "2026-12-27T22:08:02Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-27T22:08:02Z"
   },
   {
    "id": "feuerwehr",
