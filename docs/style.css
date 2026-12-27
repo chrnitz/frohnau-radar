@@ -54,7 +54,7 @@ a{color:var(--accent)}
 
 /* Mobile: eine Ansicht gleichzeitig */
 body[data-view="karte"] .panel{display:none}
-body[data-view="liste"] .mapwrap,body[data-view="quellen"] .mapwrap{display:none}
+body[data-view="liste"] .mapwrap,body[data-view="quellen"] .mapwrap,body[data-view="sbahn"] .mapwrap{display:none}
 .tabbar{flex:none;display:flex;border-top:1px solid var(--line);background:rgba(8,12,17,.98);padding-bottom:env(safe-area-inset-bottom)}
 .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;background:none;border:0;
   color:var(--faint);font-size:12px;cursor:pointer}
@@ -140,3 +140,14 @@ body[data-view="liste"] .mapwrap,body[data-view="quellen"] .mapwrap{display:none
 
 .pin.cluster{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--c);color:#0b1016;
   font:700 14px var(--mono);border:3px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.5)}
+
+/* S-Bahn-Abfahrten */
+.dep{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.dep .ln{flex:none;min-width:40px;text-align:center;padding:3px 6px;border-radius:6px;font-weight:700;font-size:13px;color:#fff;background:#3b8f4a}
+.dep .ln.s85{background:#c7a317;color:#1a1500}
+.dep .to{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dep .tm{flex:none;text-align:right;font-family:var(--mono)}
+.dep .tm b{font-size:16px}
+.dep .tm small{display:block;font-size:11px;color:var(--dim)}
+.dep .late{color:#e0a030}.dep .ontime{color:var(--accent)}.dep.cx .to,.dep.cx .tm b{text-decoration:line-through;color:var(--faint)}
+.dep .cxl{color:#e06060;font-size:11px;font-family:var(--mono)}

@@ -279,12 +279,84 @@ function selectItem(id, opts) {
 function setView(v) {
   state.view = v;
   document.body.dataset.view = v;
-  const tab = v === "quellen" ? "quellen" : "liste";
+  const tab = v === "quellen" ? "quellen" : v === "sbahn" ? "sbahn" : "liste";
   $("list").hidden = tab !== "liste";
   $("sources").hidden = tab !== "quellen";
+  $("sbahn").hidden = tab !== "sbahn";
+  if (tab === "sbahn") loadSbahn();
   document.querySelectorAll(".tabbar button").forEach((b) => b.classList.toggle("on", b.dataset.view === v));
   document.querySelectorAll(".ptabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
   if (v === "karte" && map) setTimeout(() => map.invalidateSize(), 50);
+}
+
+/* ---------------------------------------------------------------- S-Bahn Frohnau
+   Live-Abfahrten direkt aus dem Browser über die öffentliche VBB-Schnittstelle (transport.rest, ohne Schlüssel).
+   S Frohnau hat die VBB-Haltestellen-ID 900092201. Fällt die Schnittstelle aus, steht hier ein Hinweis mit Links. */
+const SBAHN_API = "https://v6.vbb.transport.rest/stops/900092201/departures?duration=120&results=24&bus=false&subway=false&tram=false&ferry=false&express=false&regional=false&language=de";
+const sbahnState = { at: 0, timer: null, busy: false };
+
+function fmtClock(iso) {
+  const d = new Date(iso);
+  return isNaN(d) ? "" : d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" });
+}
+
+function depRow(d) {
+  const when = d.when || d.plannedWhen;
+  const mins = Math.round((new Date(when) - Date.now()) / 60000);
+  const delay = typeof d.delay === "number" ? Math.round(d.delay / 60) : 0;
+  const name = (d.line && d.line.name) || "S";
+  const rest = d.cancelled ? h("small", { class: "cxl" }, "fällt aus")
+    : h("small", { class: delay >= 2 ? "late" : "ontime" }, (mins <= 0 ? "jetzt" : "in " + mins + " Min.") + (delay >= 2 ? " · +" + delay : ""));
+  return h("div", { class: "dep" + (d.cancelled ? " cx" : "") },
+    h("span", { class: "ln" + (/85/.test(name) ? " s85" : "") }, name),
+    h("span", { class: "to" }, d.direction || "", d.platform ? " · Gl. " + d.platform : ""),
+    h("span", { class: "tm" }, h("b", null, fmtClock(when)), rest));
+}
+
+function renderSbahn(list, err) {
+  const box = $("sbahn");
+  box.replaceChildren(h("div", { class: "sec" }, "🚆 Nächste S-Bahn ab S Frohnau"));
+  if (err) {
+    box.append(h("div", { class: "empty" }, "Die Abfahrten konnten gerade nicht geladen werden. Bitte später erneut versuchen."));
+  } else {
+    const now = Date.now() - 60000;
+    const deps = list.filter((d) => new Date(d.when || d.plannedWhen).getTime() >= now);
+    const north = deps.filter((d) => /oranienburg|hennigsdorf|borgsdorf|birkenwerder|hohen neuendorf|schildow|mühlenbeck/i.test(d.direction || ""));
+    const south = deps.filter((d) => !north.includes(d));
+    const group = (title, items) => items.length ? [h("div", { class: "info", style: "margin:14px 0 2px" }, title), ...items.slice(0, 5).map(depRow)] : [];
+    box.append(...group("Richtung Oranienburg", north), ...group("Richtung Wannsee / Berlin-Mitte", south));
+    if (!deps.length) box.append(h("div", { class: "empty" }, "Keine Abfahrten in den nächsten zwei Stunden gefunden."));
+    box.append(h("div", { class: "info", style: "margin-top:12px" }, "Stand " + fmtClock(new Date().toISOString()) + " Uhr · aktualisiert sich alle 30 Sekunden"));
+  }
+  box.append(
+    h("p", { class: "hint" }, "Fahrplan- und Echtzeitdaten des VBB über die Community-Schnittstelle v6.vbb.transport.rest. Beim Öffnen dieser Ansicht fragt dein Browser diesen Dienst direkt ab. Ohne Gewähr; verbindlich sind Anzeigen am Bahnhof und die offiziellen Auskünfte."),
+    h("ul", { class: "links" },
+      h("li", null, h("a", { href: "https://www.bahnhof.de/berlin-frohnau/abfahrt", target: "_blank", rel: "noopener noreferrer" }, "Abfahrtstafel Berlin-Frohnau (DB)")),
+      h("li", null, h("a", { href: "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau", target: "_blank", rel: "noopener noreferrer" }, "S Frohnau bei der BVG")),
+      h("li", null, h("a", { href: "https://sbahn.berlin/en/plan-a-journey/rail-stations/frohnau/", target: "_blank", rel: "noopener noreferrer" }, "Bahnhof Frohnau und aktuelle Störungen (S-Bahn Berlin)"))));
+}
+
+async function loadSbahn() {
+  clearTimeout(sbahnState.timer);
+  if (state.view !== "sbahn") return;
+  if (!sbahnState.busy) {
+    sbahnState.busy = true;
+    try {
+      const ctrl = new AbortController();
+      const to = setTimeout(() => ctrl.abort(), 10000);
+      const res = await fetch(SBAHN_API, { signal: ctrl.signal, cache: "no-store" });
+      clearTimeout(to);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const j = await res.json();
+      const list = Array.isArray(j) ? j : j.departures;
+      if (!Array.isArray(list)) throw new Error("Unerwartetes Format");
+      renderSbahn(list, false);
+    } catch (e) {
+      console.error("S-Bahn:", e);
+      renderSbahn([], true);
+    } finally { sbahnState.busy = false; }
+  }
+  sbahnState.timer = setTimeout(loadSbahn, 30000);
 }
 
 function init() {
