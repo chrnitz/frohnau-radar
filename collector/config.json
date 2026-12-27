@@ -126,15 +126,27 @@
     },
     {
       "id": "viz",
-      "name": "VIZ Berlin – Baustellen und Sperrungen",
+      "name": "VIZ Berlin – Baustellen (Verkehrsredaktion)",
       "kind": "viz_baustellen",
       "enabled": true,
       "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
       "data_urls": [
-        "https://api.viz.berlin.de/daten/baustellen_sperrungen.json"
+        "https://api.viz.berlin.de/daten/baustellen_sperrungen_viz.json"
       ],
       "force_category": "verkehr",
-      "note": "Offene VIZ-Daten (Digitale Plattform Stadtverkehr). Die Daten-Adresse muss beim ersten Lauf bestätigt werden."
+      "note": "Offene VIZ-Daten, nur Meldungen von besonderem verkehrlichem Interesse (vor allem Hauptstraßen). Die alte Adresse ist seit Juli 2025 eingefroren und wird nicht mehr benutzt."
+    },
+    {
+      "id": "viz_tic",
+      "name": "VIZ Berlin – Baustellen (Landesmeldestelle)",
+      "kind": "viz_baustellen",
+      "enabled": true,
+      "url": "https://viz.berlin.de/verkehr-in-berlin/baustellen-sperrungen-und-sonstige-storungen/",
+      "data_urls": [
+        "https://api.viz.berlin.de/tic3/baustellen_sperrungen_tic.json"
+      ],
+      "force_category": "verkehr",
+      "note": "Rohdaten der Landesmeldestelle, mehr Meldungen als die Verkehrsredaktion. Datumsformat dd.mm.yyyy wird ggf. nicht gelesen."
     },
     {
       "id": "feuerwehr",

@@ -142,7 +142,11 @@ def fetch_berlin_de(source, ctx):
 def _to_utc_iso(value):
     if not value:
         return None
-    value = value.strip()
+    value = str(value).strip()
+    m = re.match(r"^(\d{2})\.(\d{2})\.(\d{4})(?:\s+(\d{2}):(\d{2}))?$", value)
+    if m:
+        d, mo, y, h, mi = m.groups()
+        value = "%s-%s-%sT%s:%s:00" % (y, mo, d, h or "00", mi or "00")
     try:
         dt = parsedate_to_datetime(value)
     except (TypeError, ValueError):
@@ -288,6 +292,9 @@ def parse_viz(data, bbox, now_iso):
         if not _in_bbox(lat, lng, bbox):
             continue
         validity = props.get("validity") or {}
+        if not isinstance(validity, dict) or not validity:
+            validity = {"from": props.get("from") or props.get("start") or props.get("valid_from") or props.get("beginn"),
+                        "to": props.get("to") or props.get("end") or props.get("valid_to") or props.get("ende")}
         street = props.get("street") or props.get("strasse") or ""
         section = props.get("section") or props.get("abschnitt") or ""
         content = props.get("content") or props.get("description") or props.get("beschreibung") or ""
@@ -296,7 +303,7 @@ def parse_viz(data, bbox, now_iso):
         text = " ".join(x for x in (section.strip(), str(content).strip()) if x)
         start = _to_utc_iso(validity.get("from")) if isinstance(validity, dict) else None
         end = _to_utc_iso(validity.get("to")) if isinstance(validity, dict) else None
-        uid = str(props.get("id") or "%s|%s|%s" % (street, section, start))
+        uid = str(props.get("id") or props.get("lms_id") or "%s|%s|%s" % (street, section, start))
         items.append({
             "uid": uid, "titel": title, "text": text, "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
             "datum": start or now_iso, "gueltig_bis": end, "lat": lat, "lng": lng, "ort": street or None,
@@ -313,7 +320,9 @@ def fetch_viz(source, ctx):
             last_error = exc
             continue
         items, total = parse_viz(data, ctx.bbox, ctx.now_iso())
-        return items, {"gefunden": total, "relevant": len(items), "quelle": url}
+        feats = data.get("features", []) if isinstance(data, dict) else []
+        keys = sorted((feats[0].get("properties") or {}).keys()) if feats and isinstance(feats[0], dict) else []
+        return items, {"gefunden": total, "relevant": len(items), "quelle": url, "felder": ", ".join(keys)[:200]}
     raise last_error or netutil.FetchError("keine Daten-Adresse konfiguriert")
 
 
