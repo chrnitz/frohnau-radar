@@ -1,5 +1,5 @@
 {
- "generiert": "2026-12-27T20:43:38Z",
+ "generiert": "2026-12-27T21:01:47Z",
  "anzahl": 16,
  "meldungen": [
   {
@@ -9,13 +9,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-27T20:43:38Z",
+   "datum": "2026-12-27T21:01:47Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T20:43:38Z",
+   "abgerufen": "2026-12-27T21:01:47Z",
    "gueltig_bis": "2027-02-28T23:59:00Z"
   },
   {
@@ -52,7 +52,7 @@
    "id": "bezirksamt:9a7e7bc8b562",
    "quelle": "bezirksamt",
    "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen",
-   "titel": "Direkt zur Kontaktinformation",
+   "titel": "Die Bibliothek am Schäfersee vorerst geschlossen - Ersatzangebot nach den Winterferien",
    "text": "Seit Montag, 14. Dezember 2026 ist die Bibliothek am Schäfersee bis zur Wiedereröffnung an ihrem eigentlichen Standort am Schäfersee geschlossen. Nach dem Abschluss der Bau- und Sanierungsarbeiten am denkmalgeschützten Gebäude in der Stargardstraße folgt zunächst die Einrichtung der Bibliothek und die Rückführung des …",
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1752185.php",
    "datum": "2026-12-15",
@@ -61,7 +61,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-27T16:58:46Z"
+   "abgerufen": "2026-12-27T20:52:44Z"
   },
   {
    "id": "dorfzeitung:7c54c2b9a658",
@@ -82,7 +82,7 @@
    "id": "bezirksamt:6a69811cfafb",
    "quelle": "bezirksamt",
    "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen",
-   "titel": "Direkt zur Kontaktinformation",
+   "titel": "Zwei Reinickendorfer mit Berliner Ehrennadel ausgezeichnet",
    "text": "Mit der Berliner Ehrennadel geehrt: Christa Nagel und Manfred Scholz © BA Rdf Am 30. November 2026 wurden im Festsaal des Roten Rathauses zwölf Berliner Ehrennadeln für besonderes soziales Engagement verliehen. Zwei Auszeichnungen gingen an die Reinickendorfer Ehrenamtlichen Christa Nagel und Manfred Scholz.",
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1746160.php",
    "datum": "2026-12-01",
@@ -91,7 +91,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T17:50:27Z"
+   "abgerufen": "2026-12-27T20:52:44Z"
   },
   {
    "id": "dorfzeitung:7c4bb2469ace",
@@ -127,7 +127,7 @@
    "id": "bezirksamt_jahr:21932469af05",
    "quelle": "bezirksamt_jahr",
    "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen 2026 (Jahresliste)",
-   "titel": "Direkt zur Kontaktinformation",
+   "titel": "Zaun schützt Rosenpflanzungen auf dem Zeltinger Platz",
    "text": "Am Zeltinger Platz ist damit begonnen worden, einen Zaun zum Schutz der dortigen Rosenpflanzungen zu errichten. Die Maßnahme erfolgt in Abstimmung mit den zuständigen Denkmalschutzbehörden und soll dazu beitragen, die Rosenbeete vor weiteren Beschädigungen zu bewahren.",
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1744917.php",
    "datum": "2026-11-27",
@@ -136,13 +136,13 @@
    "lat": 52.633616,
    "lng": 13.291115,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T20:40:55Z"
+   "abgerufen": "2026-12-27T20:52:44Z"
   },
   {
    "id": "bezirksamt_jahr:406dd2c1f6b1",
    "quelle": "bezirksamt_jahr",
    "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen 2026 (Jahresliste)",
-   "titel": "Direkt zur Kontaktinformation",
+   "titel": "Reinickendorf ehrt stille Helden des Alltags",
    "text": "v.l.: Michael Grothe, Dagmar Wehle, Bezirksbürgermeister Sebastian Pieper, Sabine und Jörg Nußbäumer, Barbara Ellen Speckner, Fatma Batmanoglu, BVV-Vorsteherin Emine Demirbüken-Wegner, Regina Vollbrecht.",
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1743122.php",
    "datum": "2026-11-24",
@@ -151,7 +151,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-27T20:40:55Z"
+   "abgerufen": "2026-12-27T20:52:44Z"
   },
   {
    "id": "dorfzeitung:0b26988f2936",
@@ -241,7 +241,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T20:43:38Z",
+   "abgerufen": "2026-12-27T21:01:47Z",
    "gueltig_bis": "2027-02-28T17:00:00Z"
   }
  ]
