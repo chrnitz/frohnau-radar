@@ -1,7 +1,7 @@
 {
   "user_agent": "frohnau-radar/1.0 (+https://github.com/chrnitz/frohnau-radar)",
   "retention_days": 120,
-  "max_new_articles_per_run": 25,
+  "max_new_articles_per_run": 40,
   "max_geocode_calls_per_run": 20,
   "frohnau": {
     "center": [
@@ -147,6 +147,18 @@
       "max_links": 30,
       "fallback_category": "verwaltung",
       "note": "Adresse der Listenseite ist noch nicht im Live-Betrieb geprüft."
+    },
+    {
+      "id": "bezirksamt_jahr",
+      "name": "Bezirksamt Reinickendorf – Pressemitteilungen 2026 (Jahresliste)",
+      "kind": "berlin_de_listing",
+      "enabled": true,
+      "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/",
+      "listing_url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/",
+      "link_pattern": "href=\"([^\"]*ba-reinickendorf/aktuelles/pressemitteilungen/\\d{4}/pressemitteilung\\.\\d+\\.php)\"",
+      "max_links": 120,
+      "fallback_category": "verwaltung",
+      "note": "Gesamte Jahresliste, damit auch ältere Frohnau-Meldungen (Fuchssteinerweg, Senheimer Straße, Ludolfingerplatz, Waldhotel) erfasst werden. Im Jahr 2027 die Adresse auf /2027/ ändern. Noch nicht im Live-Betrieb geprüft."
     },
     {
       "id": "dorfzeitung",
