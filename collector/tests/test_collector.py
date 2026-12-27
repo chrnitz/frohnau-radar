@@ -52,6 +52,12 @@ class TextUtilTests(unittest.TestCase):
         self.assertEqual(textutil.classify("S-Bahn Sperrung", force="polizei"), "polizei")
         self.assertEqual(textutil.classify("Nichts Besonderes"), "oeffentlich")
 
+    def test_classify_title_beats_location_mentions(self):
+        text = "Gastgeber und das Publikum waren begeistert. Treffpunkt am S-Bahnhof Frohnau, mit dem Bus anreisen."
+        self.assertEqual(textutil.classify(text, title="Lesung im Centre Bagatelle"), "oeffentlich")
+        self.assertEqual(textutil.classify("S-Bahnhof Frohnau"), "oeffentlich")
+        self.assertEqual(textutil.classify("Sperrung der S-Bahn", title="S-Bahn fällt aus"), "verkehr")
+
 
 class ParserTests(unittest.TestCase):
     def test_berlin_article(self):

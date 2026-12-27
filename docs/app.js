@@ -11,10 +11,11 @@ const CATS = [
   { id: "oeffentlich", label: "Öffentl. Leben", icon: "🌳", color: "#4cb86a" },
 ];
 const CENTER = [52.633, 13.290];
-const BOUNDS = [[52.615, 13.265], [52.655, 13.325]];
+const BOUNDS = [[52.622, 13.272], [52.646, 13.310]]; // Startausschnitt: Kern von Frohnau
+const CLUSTER_PX = 38;
 const REFRESH_MS = 5 * 60 * 1000;
 
-const state = { data: null, status: null, links: null, lauf: null, cat: "all", days: 30, q: "", selected: null, view: "karte", onlyApprox: false };
+const state = { data: null, status: null, links: null, lauf: null, cat: "all", days: 30, q: "", selected: null, view: "karte", onlyApprox: false, idFilter: null };
 let map = null, layer = null;
 
 const $ = (id) => document.getElementById(id);
@@ -81,6 +82,7 @@ function base() {
   return (state.data.meldungen || []).filter((m) => {
     if (cutoff && m.quelle !== "viz") { const d = parseDatum(m.datum); if (d && d.getTime() < cutoff) return false; }
     if (q && !(m.titel + " " + (m.text || "") + " " + (m.ort || "")).toLowerCase().includes(q)) return false;
+    if (state.idFilter && !state.idFilter.has(m.id)) return false;
     return !state.onlyApprox || m.lat == null;
   });
 }
@@ -102,7 +104,7 @@ function renderChips() {
   const box = $("chips");
   box.replaceChildren(...CATS.map((c) => {
     const n = c.id === "all" ? items.length : items.filter((m) => m.kategorie === c.id).length;
-    return h("button", { class: "chip", style: "--c:" + c.color, "aria-pressed": String(state.cat === c.id), onclick: () => { state.cat = c.id; selectItem(null); renderAll(); } },
+    return h("button", { class: "chip", style: "--c:" + c.color, "aria-pressed": String(state.cat === c.id), onclick: () => { state.cat = c.id; state.idFilter = null; selectItem(null); renderAll(); } },
       c.icon + " " + c.label, h("span", { class: "n" }, n));
   }));
 }
@@ -112,9 +114,10 @@ function renderList() {
   $("count").textContent = "(" + items.length + ")";
   const box = $("list");
   box.replaceChildren();
-  if (state.onlyApprox) {
-    box.append(h("div", { class: "banner" }, h("span", null, "Nur Meldungen ohne genauen Ort"),
-      h("button", { onclick: () => { state.onlyApprox = false; renderAll(); } }, "Alle zeigen")));
+  if (state.onlyApprox || state.idFilter) {
+    box.append(h("div", { class: "banner" },
+      h("span", null, state.idFilter ? "Meldungen an diesem Ort" : "Nur Meldungen ohne genauen Ort"),
+      h("button", { onclick: () => { state.onlyApprox = false; state.idFilter = null; renderAll(); } }, "Alle zeigen")));
   }
   if (!items.length) {
     const total = (state.data.meldungen || []).length;
@@ -142,6 +145,7 @@ function initMap() {
   map.fitBounds(BOUNDS);
   layer = L.layerGroup().addTo(map);
   map.on("click", () => selectItem(null));
+  map.on("zoomend", () => renderMap());
 }
 
 function pinIcon(m, selected) {
@@ -150,14 +154,38 @@ function pinIcon(m, selected) {
     html: '<div class="pin' + (selected ? " sel" : "") + '" style="--c:' + c.color + ";width:" + s + "px;height:" + s + 'px">' + c.icon + "</div>" });
 }
 
+/* Pins, die auf dem Bildschirm zu nah beieinander liegen, werden zu einer Gruppe zusammengefasst. */
+function clusterItems(items) {
+  const z = map.getZoom();
+  const groups = [];
+  for (const m of items) {
+    const p = map.project([m.lat, m.lng], z);
+    let g = groups.find((c) => Math.hypot(c.x - p.x, c.y - p.y) < CLUSTER_PX);
+    if (!g) { g = { x: p.x, y: p.y, items: [] }; groups.push(g); }
+    g.items.push(m);
+    // ausgewählter Eintrag bleibt immer einzeln sichtbar
+  }
+  return groups;
+}
+
 function renderMap() {
   if (!map) return;
   layer.clearLayers();
   const items = visible();
-  for (const m of items.filter((x) => x.lat != null)) {
-    L.marker([m.lat, m.lng], { icon: pinIcon(m, state.selected === m.id), zIndexOffset: state.selected === m.id ? 1000 : 0, keyboard: false })
-      .on("click", (e) => { L.DomEvent.stopPropagation(e); selectItem(m.id, { fly: true }); })
-      .addTo(layer);
+  const located = items.filter((x) => x.lat != null);
+  for (const g of clusterItems(located)) {
+    const sel = g.items.find((m) => m.id === state.selected);
+    if (g.items.length === 1 || sel) {
+      const singles = sel ? [sel] : g.items;
+      for (const m of singles) {
+        L.marker([m.lat, m.lng], { icon: pinIcon(m, state.selected === m.id), zIndexOffset: state.selected === m.id ? 1000 : 0, keyboard: false })
+          .on("click", (e) => { L.DomEvent.stopPropagation(e); selectItem(m.id, { fly: true }); })
+          .addTo(layer);
+      }
+      if (sel && g.items.length > 1) addCluster(g.items.filter((m) => m !== sel), 0);
+      continue;
+    }
+    addCluster(g.items, 0);
   }
   const vague = items.filter((x) => x.lat == null);
   if (vague.length) {
@@ -166,6 +194,28 @@ function renderMap() {
       .on("click", (e) => { L.DomEvent.stopPropagation(e); state.onlyApprox = true; setView("liste"); renderAll(); })
       .addTo(layer);
   }
+}
+
+function addCluster(list, offset) {
+  const lat = list.reduce((a, m) => a + m.lat, 0) / list.length;
+  const lng = list.reduce((a, m) => a + m.lng, 0) / list.length;
+  const counts = {};
+  list.forEach((m) => { counts[m.kategorie] = (counts[m.kategorie] || 0) + 1; });
+  const top = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+  const color = catOf(top).color;
+  L.marker([lat, lng], { zIndexOffset: 200 + offset, keyboard: false, icon: L.divIcon({ className: "", iconSize: [38, 38], iconAnchor: [19, 19],
+    html: '<div class="pin cluster" style="--c:' + color + ';width:38px;height:38px">' + list.length + "</div>" }) })
+    .on("click", (e) => {
+      L.DomEvent.stopPropagation(e);
+      const same = list.every((m) => m.lat === list[0].lat && m.lng === list[0].lng);
+      if (same || map.getZoom() >= 18) {
+        state.idFilter = new Set(list.map((m) => m.id));
+        setView("liste"); renderAll();
+      } else {
+        map.fitBounds(L.latLngBounds(list.map((m) => [m.lat, m.lng])), { padding: [60, 60], maxZoom: 18 });
+      }
+    })
+    .addTo(layer);
 }
 
 function renderDetail() {

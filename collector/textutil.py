@@ -126,21 +126,29 @@ def find_landmarks(text):
 CAT_KEYWORDS = [
     ("feuerwehr", [r"feuerwehr", r"\bbrand\b", r"brannte", r"löscharbeiten", r"rettungsdienst", r"rettungswagen", r"\bbrände\b"]),
     ("polizei", [r"polizei", r"festnahme", r"einbruch", r"tatverdächtig", r"diebstahl"]),
-    ("verkehr", [r"s-bahn", r"\bs1\b", r"\bs8\b", r"\bs85\b", r"\bbus\b", r"sperrung", r"baustelle", r"verkehr", r"bahnhof", r"ersatzverkehr", r"fahrbahn", r"umleitung", r"\bbvg\b", r"\bbuslinie"]),
+    # "Bahnhof" allein zählt nicht: S-Bahnhof Frohnau kommt oft nur als Ortsangabe vor.
+    ("verkehr", [r"s-bahn(?!hof)", r"\bs1\b", r"\bs8\b", r"\bs85\b", r"sperrung", r"baustelle", r"verkehr", r"ersatzverkehr", r"fahrbahn", r"umleitung", r"\bbvg\b", r"\bbuslinie", r"\bbusse?\b", r"zugausfall", r"zugverkehr"]),
     ("wohnen", [r"neubau", r"bebauungsplan", r"wohnungsbau", r"wohnungen", r"bauprojekt", r"bauvorhaben", r"grundstück", r"baugenehmigung", r"quartier", r"nachverdichtung"]),
     ("politik", [r"\bbvv\b", r"bezirksverordnet", r"bürgermeister", r"\bcdu\b", r"\bspd\b", r"\bgrüne", r"\bafd\b", r"\blinke\b", r"\bfdp\b", r"\bwahl", r"\bantrag", r"stadtrat", r"stadträtin", r"abgeordnet"]),
     ("verwaltung", [r"bezirksamt", r"\bamt\b", r"behörde", r"genehmigung", r"bürgeramt", r"verwaltung"]),
+    ("oeffentlich", [r"konzert", r"theater", r"lesung", r"ausstellung", r"festival", r"\bfest\b", r"kabarett", r"\bchor\b", r"gottesdienst", r"kirche", r"gemeinde", r"flohmarkt", r"weihnachtsmarkt", r"\bmarkt\b", r"kultur", r"bühne", r"veranstaltung", r"\bverein", r"\bschule", r"\bkita\b", r"\bsport", r"gastgeber", r"publikum", r"begeistert", r"museum", r"bibliothek", r"\bpark\b", r"spielplatz", r"jubiläum"]),
 ]
 
+TITLE_WEIGHT = 3
 
-def classify(text, fallback="oeffentlich", force=None):
-    """Ordnet eine Kategorie zu. 'force' setzt sie fest (z. B. Polizei-Quelle)."""
+
+def classify(text, fallback="oeffentlich", force=None, title=""):
+    """Ordnet eine Kategorie zu. 'force' setzt sie fest (z. B. Polizei-Quelle).
+
+    Treffer im Titel zählen dreifach, weil der Titel das Thema nennt, der Text
+    dagegen oft nur Orte (z. B. "am S-Bahnhof")."""
     if force:
         return force
     low = (text or "").lower()
+    low_title = (title or "").lower()
     best, best_score = None, 0
     for cat, patterns in CAT_KEYWORDS:
-        score = sum(len(re.findall(p, low)) for p in patterns)
+        score = sum(len(re.findall(p, low)) + TITLE_WEIGHT * len(re.findall(p, low_title)) for p in patterns)
         if score > best_score:
             best, best_score = cat, score
     return best or fallback

@@ -137,3 +137,6 @@ body[data-view="liste"] .mapwrap,body[data-view="quellen"] .mapwrap{display:none
   .brand .sub{display:none}
   .stand{margin-left:auto;text-align:right}
 }
+
+.pin.cluster{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--c);color:#0b1016;
+  font:700 14px var(--mono);border:3px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.5)}

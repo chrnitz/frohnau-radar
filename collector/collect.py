@@ -71,6 +71,7 @@ def build_item(source, raw, geocoder, cfg, now_iso):
         text_all,
         fallback=source.get("fallback_category", "oeffentlich"),
         force=source.get("force_category"),
+        title=raw["titel"],
     )
     item = {
         "id": make_id(source["id"], raw["uid"]),
@@ -178,12 +179,21 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
 
     # Zusammenführen
     merged = {}
+    by_id = {src["id"]: src for src in config["sources"]}
     cutoff = (now - timedelta(days=config.get("retention_days", 120))).strftime("%Y-%m-%d")
     for mid, item in existing.items():
         if item["quelle"] in replace_sources:
             continue
         if item["datum"][:10] < cutoff:
             continue
+        src = by_id.get(item["quelle"])
+        if src is not None:  # Kategorie mit der aktuellen Logik neu bestimmen
+            item["kategorie"] = textutil.classify(
+                item["titel"] + "\n" + item.get("text", ""),
+                fallback=src.get("fallback_category", "oeffentlich"),
+                force=src.get("force_category"),
+                title=item["titel"],
+            )
         merged[mid] = item
     merged.update({k: v for k, v in new_items.items()
                    if v["quelle"] in replace_sources or v["datum"][:10] >= cutoff})
