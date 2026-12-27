@@ -1,36 +1,22 @@
 {
- "generiert": "2026-12-27T17:42:01Z",
- "anzahl": 13,
+ "generiert": "2026-12-27T17:50:27Z",
+ "anzahl": 14,
  "meldungen": [
   {
-   "id": "viz:01e1b137c60e",
-   "quelle": "viz",
-   "quelle_name": "VIZ Berlin – Baustellen und Sperrungen",
-   "titel": "Baustelle – Fürstendamm (Frohnaus)",
-   "text": "in beiden Richtungen zwischen Hattenheimer Straße und Dinkelsbühler Steig Hochbau, für beide Richtungen eine gemeinsame Spur wechselseiti frei",
+   "id": "viz_tic:3a7811e4724b",
+   "quelle": "viz_tic",
+   "quelle_name": "VIZ Berlin – Baustellen (Landesmeldestelle)",
+   "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
+   "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-27T17:42:01Z",
+   "datum": "2026-12-27T17:50:27Z",
    "kategorie": "verkehr",
-   "ort": "Fürstendamm (Frohnaus)",
-   "lat": 52.631938484728664,
-   "lng": 13.295336928046035,
+   "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
+   "lat": 52.62724,
+   "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T17:42:01Z"
-  },
-  {
-   "id": "viz:38ce0660ee48",
-   "quelle": "viz",
-   "quelle_name": "VIZ Berlin – Baustellen und Sperrungen",
-   "titel": "Sperrung – Schildower Straße (Hermsdorf)",
-   "text": "in beiden Richtungen zwischen Elsestraße und hinter Veltheimstraße (Stadtgrenze) Leitungs- und Straßenbau, Vollsperrung für Kfz-Verkehr",
-   "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-27T17:42:01Z",
-   "kategorie": "verkehr",
-   "ort": "Schildower Straße (Hermsdorf)",
-   "lat": 52.625185302259155,
-   "lng": 13.324735820447023,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T17:42:01Z"
+   "abgerufen": "2026-12-27T17:50:27Z",
+   "gueltig_bis": "2027-02-28T23:59:00Z"
   },
   {
    "id": "dorfzeitung:748878df979c",
@@ -91,6 +77,21 @@
    "lng": 13.291996,
    "genauigkeit": "adresse",
    "abgerufen": "2026-12-27T16:44:34Z"
+  },
+  {
+   "id": "bezirksamt:6a69811cfafb",
+   "quelle": "bezirksamt",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen",
+   "titel": "Direkt zur Kontaktinformation",
+   "text": "Mit der Berliner Ehrennadel geehrt: Christa Nagel und Manfred Scholz © BA Rdf Am 30. November 2026 wurden im Festsaal des Roten Rathauses zwölf Berliner Ehrennadeln für besonderes soziales Engagement verliehen. Zwei Auszeichnungen gingen an die Reinickendorfer Ehrenamtlichen Christa Nagel und Manfred Scholz.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1746160.php",
+   "datum": "2026-12-01",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-27T17:50:27Z"
   },
   {
    "id": "dorfzeitung:7c4bb2469ace",
@@ -196,6 +197,22 @@
    "lng": 13.2929,
    "genauigkeit": "adresse",
    "abgerufen": "2026-12-27T16:44:34Z"
+  },
+  {
+   "id": "viz:9cf73b5fce33",
+   "quelle": "viz",
+   "quelle_name": "VIZ Berlin – Baustellen (Verkehrsredaktion)",
+   "titel": "Sperrung – Frohnauer Straße (Frohnau/Hermsdorf)",
+   "text": "in beiden Richtungen zwischen Welfenallee und Falkentaler Steig Leitungsarbeiten, Vollsperrung für Kfz-Verkehr. Eine Umleitung ist ausgeschildert",
+   "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
+   "datum": "2025-09-15T09:00:00Z",
+   "kategorie": "verkehr",
+   "ort": "Frohnauer Straße (Frohnau/Hermsdorf)",
+   "lat": 52.62651323653229,
+   "lng": 13.290688991546633,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-27T17:50:27Z",
+   "gueltig_bis": "2027-02-28T17:00:00Z"
   }
  ]
 }
