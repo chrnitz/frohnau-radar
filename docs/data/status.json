@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-27T18:11:07Z",
+ "letzter_lauf": "2026-12-27T18:18:41Z",
  "quellen": [
   {
    "id": "polizei",
@@ -12,9 +12,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T18:11:07Z",
-   "dauer_s": 1.3,
-   "letzter_lauf": "2026-12-27T18:11:07Z"
+   "zuletzt_ok": "2026-12-27T18:18:41Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-27T18:18:41Z"
   },
   {
    "id": "bezirksamt",
@@ -27,9 +27,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T18:11:07Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-27T18:11:07Z"
+   "zuletzt_ok": "2026-12-27T18:18:41Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-27T18:18:41Z"
   },
   {
    "id": "dorfzeitung",
@@ -42,9 +42,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T18:11:07Z",
-   "dauer_s": 2.7,
-   "letzter_lauf": "2026-12-27T18:11:07Z"
+   "zuletzt_ok": "2026-12-27T18:18:41Z",
+   "dauer_s": 2.4,
+   "letzter_lauf": "2026-12-27T18:18:41Z"
   },
   {
    "id": "strassenbau",
@@ -57,9 +57,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T18:11:07Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-27T18:11:07Z"
+   "zuletzt_ok": "2026-12-27T18:18:41Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-27T18:18:41Z"
   },
   {
    "id": "forsten",
@@ -67,14 +67,14 @@
    "url": "https://www.berlin.de/sen/uvk/presse/pressemitteilungen/",
    "hinweis": "Das Forstamt Tegel hat keine eigene Meldungsseite und keinen Feed; seine Meldungen (Sturmschäden, Waldsperrungen) erscheinen hier. Nur Meldungen mit Frohnau-Bezug. Listenadresse ungeprüft.",
    "gefunden": 9,
-   "geladen": 2,
+   "geladen": 0,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T18:11:07Z",
-   "dauer_s": 4.3,
-   "letzter_lauf": "2026-12-27T18:11:07Z"
+   "zuletzt_ok": "2026-12-27T18:18:41Z",
+   "dauer_s": 1.1,
+   "letzter_lauf": "2026-12-27T18:18:41Z"
   },
   {
    "id": "entwicklungsstadt",
@@ -87,9 +87,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T18:11:07Z",
-   "dauer_s": 1.4,
-   "letzter_lauf": "2026-12-27T18:11:07Z"
+   "zuletzt_ok": "2026-12-27T18:18:41Z",
+   "dauer_s": 1.6,
+   "letzter_lauf": "2026-12-27T18:18:41Z"
   },
   {
    "id": "raz",
@@ -102,9 +102,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T18:11:07Z",
-   "dauer_s": 2.7,
-   "letzter_lauf": "2026-12-27T18:11:07Z"
+   "zuletzt_ok": "2026-12-27T18:18:41Z",
+   "dauer_s": 4.1,
+   "letzter_lauf": "2026-12-27T18:18:41Z"
   },
   {
    "id": "viz",
@@ -117,9 +117,9 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T18:11:07Z",
-   "dauer_s": 1.4,
-   "letzter_lauf": "2026-12-27T18:11:07Z"
+   "zuletzt_ok": "2026-12-27T18:18:41Z",
+   "dauer_s": 1.3,
+   "letzter_lauf": "2026-12-27T18:18:41Z"
   },
   {
    "id": "viz_tic",
@@ -132,9 +132,9 @@
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-27T18:11:07Z",
-   "dauer_s": 1.4,
-   "letzter_lauf": "2026-12-27T18:11:07Z"
+   "zuletzt_ok": "2026-12-27T18:18:41Z",
+   "dauer_s": 1.6,
+   "letzter_lauf": "2026-12-27T18:18:41Z"
   },
   {
    "id": "feuerwehr",
