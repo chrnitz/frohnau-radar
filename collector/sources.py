@@ -68,7 +68,10 @@ def parse_berlin_article(html_src):
     for i, line in enumerate(lines):
         m = date_line.match(line)
         if m and i > 0:
-            title = lines[i - 1]
+            k = i - 1
+            while k > 0 and (not lines[k].strip() or re.match(r"^Direkt zur\b", lines[k])):
+                k -= 1  # Sprunglinks wie 'Direkt zur Kontaktinformation' sind kein Titel
+            title = lines[k]
             date_iso = dmy_to_iso(m.group(1))
             j = i + 1
             if j < len(lines) and len(lines[j]) < 50 and not re.match(r"^(Nr\.|Gemeinsame)", lines[j]):

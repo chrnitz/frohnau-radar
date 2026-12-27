@@ -137,6 +137,10 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
     old_data = load_json(os.path.join(out_dir, "meldungen.json"), {})
     old_status = {s["id"]: s for s in load_json(os.path.join(out_dir, "status.json"), {}).get("quellen", [])}
     existing = {m["id"]: m for m in old_data.get("meldungen", [])}
+    # Frühere Parserfehler (Titel war ein Sprunglink) bereinigen: Meldung verwerfen, Artikel erneut laden
+    for mid in [k for k, m in existing.items() if str(m.get("titel", "")).startswith("Direkt zur ")]:
+        seen.pop(existing[mid].get("url"), None)
+        del existing[mid]
 
     status_list = []
     new_items = {}

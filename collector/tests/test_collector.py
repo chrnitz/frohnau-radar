@@ -89,6 +89,14 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(items[0]["gueltig_bis"], "2027-02-27T23:00:00Z")
 
 
+class SprunglinkTitelTests(unittest.TestCase):
+    def test_sprunglink_ist_kein_titel(self):
+        page = ("<html><body><h1>Fuchssteinerweg wird erneuert</h1><p>Direkt zur Kontaktinformation</p>"
+                "<p>Pressemitteilung vom 23.10.2026</p><p>Der Bau beginnt im November.</p></body></html>")
+        art = sources.parse_berlin_article(page)
+        self.assertEqual(art["title"], "Fuchssteinerweg wird erneuert")
+
+
 class SourceFilterTests(unittest.TestCase):
     def _ctx(self, pages, seen=None, keywords=None):
         cfg = json.loads(json.dumps(CONFIG))
