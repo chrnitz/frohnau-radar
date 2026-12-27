@@ -292,7 +292,7 @@ function setView(v) {
 /* ---------------------------------------------------------------- S-Bahn Frohnau
    Live-Abfahrten direkt aus dem Browser über die öffentliche VBB-Schnittstelle (transport.rest, ohne Schlüssel).
    S Frohnau hat die VBB-Haltestellen-ID 900092201. Fällt die Schnittstelle aus, steht hier ein Hinweis mit Links. */
-const SBAHN_API = "https://v6.vbb.transport.rest/stops/900092201/departures?duration=120&results=24&bus=false&subway=false&tram=false&ferry=false&express=false&regional=false&language=de";
+const SBAHN_API = "https://v6.vbb.transport.rest/stops/900092201/departures?duration=90&results=40&subway=false&tram=false&ferry=false&express=false&regional=false&language=de";
 const sbahnState = { at: 0, timer: null, busy: false };
 
 function fmtClock(iso) {
@@ -313,24 +313,45 @@ function depRow(d) {
     h("span", { class: "tm" }, h("b", null, fmtClock(when)), rest));
 }
 
-/* Müll & Sperrmüll: Die Termine hängen an der Hausadresse und liegen nur im adressgenauen BSR-Kalender vor
-   (keine offene Schnittstelle gefunden). Deshalb hier nur geprüfte Direktlinks. */
-const MUELL_LINKS = [
-  ["Abfuhrkalender – wann wird meine Tonne geleert?", "https://www.bsr.de/abfuhrkalender", "Adressgenau für Restmüll, Biogut und Wertstoffe"],
-  ["Sperrmüll-Abholung buchen", "https://www.bsr.de/sperrmuell-buchen", "Nur über bsr.de oder Telefon 030 7592-4900"],
-  ["BSR-Kieztage – Sperrmüll im Kiez abgeben", "https://www.bsr.de/meinkieztag", "Termine nach Bezirk, Reinickendorf auswählen"],
-  ["BSR-App", "https://www.bsr.de/bsr-app", "Abfuhrkalender mit Erinnerung, Recyclinghöfe, Abfall-ABC"],
-  ["Feiertagsregelung: Weihnachten und Neujahr", "https://www.bsr.de/presse/weihnachten-neujahr-2026-bsr-verschiebt-muellabfuhrtermine", "Geänderte Abfuhrtermine zum Jahreswechsel"],
-  ["Ordnungsamt Reinickendorf – Aktuelles", "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/ordnungsamt/aktuelles/", "u. a. Hinweise zu BSR-Kieztagen im Bezirk"],
+/* Service-Links: nur Direktlinks, die geprüft wurden. Termine und Störungen liegen bei den jeweiligen Stellen
+   (adressgenau oder ohne offene Schnittstelle), deshalb hier keine eigenen Daten. */
+const SERVICE_BLOCKS = [
+  { title: "🗑 Müll & Sperrmüll", hint: "Die Abfuhrtermine hängen an deiner Adresse und stehen nur im Kalender der Berliner Stadtreinigung. Sperrmüll nur über die offizielle BSR-Seite buchen: Die BSR warnt vor unseriösen Anbietern, die sich als BSR ausgeben.", links: [
+    ["Abfuhrkalender – wann wird meine Tonne geleert?", "https://www.bsr.de/abfuhrkalender", "Adressgenau für Restmüll, Biogut und Wertstoffe"],
+    ["Sperrmüll-Abholung buchen", "https://www.bsr.de/sperrmuell-buchen", "Nur über bsr.de oder Telefon 030 7592-4900"],
+    ["BSR-Kieztage – Sperrmüll im Kiez abgeben", "https://www.bsr.de/meinkieztag", "Termine nach Bezirk, Reinickendorf auswählen"],
+    ["BSR-App", "https://www.bsr.de/bsr-app", "Abfuhrkalender mit Erinnerung, Recyclinghöfe, Abfall-ABC"],
+    ["Feiertagsregelung: Weihnachten und Neujahr", "https://www.bsr.de/presse/weihnachten-neujahr-2026-bsr-verschiebt-muellabfuhrtermine", "Geänderte Abfuhrtermine zum Jahreswechsel"],
+    ["Ordnungsamt Reinickendorf – Aktuelles", "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/ordnungsamt/aktuelles/", "u. a. Hinweise zu BSR-Kieztagen im Bezirk"],
+  ]},
+  { title: "⚡ Störungen & Warnungen", hint: "Bei Gefahr für Leib und Leben: 112. Einen Stromausfall bitte nicht über 110 oder 112 melden, sondern beim Netzbetreiber.", links: [
+    ["Stromausfall – Störungsmanagement Stromnetz Berlin", "https://www.stromnetz.berlin/fur-berlin/leichte-sprache/stoerungsmanagement-ls/", "Telefon 0800 211 25 25, kostenlos, rund um die Uhr"],
+    ["Defekte Straßenlaterne melden", "https://www.stromnetz.berlin/en/lighting/operation-lighting-systems/", "Störungsnummer öffentliche Beleuchtung 0800 110 2010"],
+    ["Wasser: Störung oder Rohrbruch melden", "https://www.bwb.de/de/kundenservice.php", "Berliner Wasserbetriebe, Entstörungsdienst 0800 292 75 87"],
+    ["Warnung der Bevölkerung (NINA, KATWARN)", "https://www.berlin.de/katastrophenschutz/warnung-und-information/warnung-und-information-der-bevoelkerung/warnung-und-information-der-bevoelkerung-in-gefahrenlagen-1273411.php", "Amtliche Warn-Apps für Berlin"],
+  ]},
+  { title: "🏛 Bürger & Politik", links: [
+    ["Bürgeramt Rathaus Reinickendorf", "https://service.berlin.de/standort/122304/", "Termin nötig, Telefon 115"],
+    ["Bezirksverordnetenversammlung (BVV)", "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/bezirksverordnetenversammlung/", "Sitzungen, Livestream, Beschlüsse"],
+    ["Bürgerinformationssystem der BVV", "https://service.berlin.de/buegerinformationssystem-bvv/", "Tagesordnungen und Drucksachen"],
+    ["Beschlüsse des Bezirksamtes", "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/bezirksamt/beschluesse-des-bezirksamtes/", "Bezirksamt Reinickendorf"],
+  ]},
+  { title: "🎭 Kultur in Frohnau", links: [
+    ["Kulturhaus Centre Bagatelle – Veranstaltungen", "https://www.centre-bagatelle.de/veranstaltungen/", "Konzerte, Ausstellungen, Diskurse"],
+  ]},
 ];
 
-function muellBlock() {
-  return [
-    h("div", { class: "sec", style: "margin-top:26px" }, "🗑 Müll & Sperrmüll"),
-    h("ul", { class: "links" }, MUELL_LINKS.map(([t, u, s]) => h("li", null,
-      h("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, h("span", null, t, h("small", { style: "display:block;color:var(--faint);font-size:12px" }, s)))))),
-    h("p", { class: "hint" }, "Die Abfuhrtermine hängen an deiner Adresse und stehen nur im Kalender der Berliner Stadtreinigung. Sperrmüll nur über die offizielle BSR-Seite buchen: Die BSR warnt vor unseriösen Anbietern, die sich als BSR ausgeben.")
-  ];
+function linkList(links) {
+  return h("ul", { class: "links" }, links.map(([t, u, s]) => h("li", null,
+    h("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, h("span", null, t, h("small", { style: "display:block;color:var(--faint);font-size:12px" }, s))))));
+}
+
+function serviceBlocks() {
+  return SERVICE_BLOCKS.flatMap((b) => [
+    h("div", { class: "sec", style: "margin-top:26px" }, b.title),
+    linkList(b.links),
+    ...(b.hint ? [h("p", { class: "hint" }, b.hint)] : []),
+  ]);
 }
 
 function renderSbahn(list, err) {
@@ -341,11 +362,20 @@ function renderSbahn(list, err) {
   } else {
     const now = Date.now() - 60000;
     const deps = list.filter((d) => new Date(d.when || d.plannedWhen).getTime() >= now);
-    const north = deps.filter((d) => /oranienburg|hennigsdorf|borgsdorf|birkenwerder|hohen neuendorf|schildow|mühlenbeck/i.test(d.direction || ""));
-    const south = deps.filter((d) => !north.includes(d));
+    const buses = deps.filter((d) => d.line && d.line.product === "bus");
+    const trains = deps.filter((d) => !buses.includes(d));
+    const north = trains.filter((d) => /oranienburg|hennigsdorf|borgsdorf|birkenwerder|hohen neuendorf|schildow|mühlenbeck/i.test(d.direction || ""));
+    const south = trains.filter((d) => !north.includes(d));
     const group = (title, items) => items.length ? [h("div", { class: "info", style: "margin:14px 0 2px" }, title), ...items.slice(0, 5).map(depRow)] : [];
     box.append(...group("Richtung Oranienburg", north), ...group("Richtung Wannsee / Berlin-Mitte", south));
-    if (!deps.length) box.append(h("div", { class: "empty" }, "Keine Abfahrten in den nächsten zwei Stunden gefunden."));
+    if (buses.length) box.append(h("div", { class: "sec", style: "margin-top:22px" }, "🚌 Bus ab S Frohnau"), ...buses.slice(0, 6).map(depRow));
+    const notes = [];
+    deps.forEach((d) => (d.remarks || []).forEach((r) => {
+      const t = r && r.type === "warning" ? String(r.summary || r.text || "").trim() : "";
+      if (t && !notes.includes(t)) notes.push(t);
+    }));
+    if (notes.length) box.append(h("div", { class: "sec", style: "margin-top:22px" }, "⚠ Hinweise zu Störungen"), ...notes.slice(0, 3).map((t) => h("p", { class: "hint" }, t.length > 220 ? t.slice(0, 217) + "…" : t)));
+    if (!deps.length) box.append(h("div", { class: "empty" }, "Keine Abfahrten in der nächsten Zeit gefunden."));
     box.append(h("div", { class: "info", style: "margin-top:12px" }, "Stand " + fmtClock(new Date().toISOString()) + " Uhr · aktualisiert sich alle 30 Sekunden"));
   }
   box.append(
@@ -354,7 +384,7 @@ function renderSbahn(list, err) {
       h("li", null, h("a", { href: "https://www.bahnhof.de/berlin-frohnau/abfahrt", target: "_blank", rel: "noopener noreferrer" }, "Abfahrtstafel Berlin-Frohnau (DB)")),
       h("li", null, h("a", { href: "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau", target: "_blank", rel: "noopener noreferrer" }, "S Frohnau bei der BVG")),
       h("li", null, h("a", { href: "https://sbahn.berlin/en/plan-a-journey/rail-stations/frohnau/", target: "_blank", rel: "noopener noreferrer" }, "Bahnhof Frohnau und aktuelle Störungen (S-Bahn Berlin)"))),
-    ...muellBlock());
+    ...serviceBlocks());
 }
 
 async function loadSbahn() {

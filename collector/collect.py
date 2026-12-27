@@ -164,7 +164,7 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
             raw_items, stats = sources.FETCHERS[source["kind"]](source, ctx)
             entry.update(stats)
             entry.update({"status": "ok", "fehler": None, "zuletzt_ok": now_iso})
-            if source["kind"] == "viz_baustellen":
+            if source["kind"] in ("viz_baustellen", "nina"):
                 replace_sources.add(sid)
             for raw in raw_items:
                 if not raw.get("titel"):

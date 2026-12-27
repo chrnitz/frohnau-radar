@@ -89,6 +89,26 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(items[0]["gueltig_bis"], "2027-02-27T23:00:00Z")
 
 
+class NinaTests(unittest.TestCase):
+    def test_parse_nina(self):
+        data = [
+            {"id": "dwd.2.49.0.0.276.0.DWD.PVW.1", "sent": "2026-12-27T10:00:00+01:00",
+             "i18nTitle": {"de": "Amtliche WARNUNG vor FROST"},
+             "payload": {"id": "x", "data": {"provider": "DWD", "severity": "Minor", "msgType": "Alert",
+                                             "area": {"type": "ZGEM", "data": "Berlin"}}}},
+            {"id": "a2", "payload": {"data": {"headline": "Aufgehoben", "msgType": "Cancel"}}},
+            {"nonsense": True},
+        ]
+        items = sources.parse_nina(data, "2026-12-27T12:00:00Z")
+        self.assertEqual(len(items), 1)
+        self.assertTrue(items[0]["titel"].startswith("⚠ Amtliche WARNUNG"))
+        self.assertIn("DWD", items[0]["text"])
+        self.assertTrue(items[0]["datum"].startswith("2026-12-27"))
+
+    def test_parse_nina_ungueltig(self):
+        self.assertEqual(sources.parse_nina({"fehler": 1}, "2026-12-27T12:00:00Z"), [])
+
+
 class UnscharfTests(unittest.TestCase):
     def test_schreibvarianten(self):
         kws = ["Frohnau", "Zeltinger", "Schönfließer"]

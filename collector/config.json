@@ -260,6 +260,19 @@
       "note": "Rohdaten der Landesmeldestelle, mehr Meldungen als die Verkehrsredaktion. Datumsformat dd.mm.yyyy wird ggf. nicht gelesen."
     },
     {
+      "id": "nina",
+      "name": "Amtliche Warnmeldungen Berlin (NINA/DWD)",
+      "kind": "nina",
+      "enabled": true,
+      "url": "https://warnung.bund.de/",
+      "data_urls": [
+        "https://warnung.bund.de/api31/dashboard/110000000000.json",
+        "https://nina.api.proxy.bund.dev/api31/dashboard/110000000000.json"
+      ],
+      "force_category": "oeffentlich",
+      "note": "Aktive Warnungen des Bundes (NINA: Unwetter des DWD, Katastrophenschutz, Polizei) für das Land Berlin. Gelten für ganz Berlin, nicht nur Frohnau. Region 110000000000 und Datenformat noch nicht im Live-Betrieb geprüft."
+    },
+    {
       "id": "feuerwehr",
       "name": "Berliner Feuerwehr",
       "kind": "none",

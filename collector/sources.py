@@ -341,7 +341,56 @@ def fetch_viz(source, ctx):
     raise last_error or netutil.FetchError("keine Daten-Adresse konfiguriert")
 
 
+def parse_nina(data, now_iso):
+    """NINA-Dashboard (Bundesamt für Bevölkerungsschutz): Liste aktiver Warnungen für eine Region."""
+    items = []
+    if not isinstance(data, list):
+        return items
+    for w in data:
+        if not isinstance(w, dict):
+            continue
+        payload = w.get("payload") if isinstance(w.get("payload"), dict) else {}
+        inner = payload.get("data") if isinstance(payload.get("data"), dict) else {}
+        if str(inner.get("msgType") or "").lower() == "cancel":
+            continue
+        wid = str(w.get("id") or payload.get("id") or "")
+        title = ((w.get("i18nTitle") or {}).get("de") if isinstance(w.get("i18nTitle"), dict) else None) or inner.get("headline")
+        if not wid or not title:
+            continue
+        bits = []
+        if inner.get("provider"):
+            bits.append("Quelle: %s" % inner["provider"])
+        if inner.get("severity"):
+            bits.append("Warnstufe: %s" % inner["severity"])
+        area = inner.get("area")
+        if isinstance(area, dict) and area.get("data"):
+            bits.append("Gebiet: %s" % area["data"])
+        items.append({
+            "uid": wid,
+            "titel": "⚠ " + str(title).strip(),
+            "text": ". ".join(bits) or "Amtliche Warnmeldung. Einzelheiten in der Warn-App NINA.",
+            "url": "https://warnung.bund.de/",
+            "datum": _to_utc_iso(w.get("sent")) or now_iso,
+            "ort": "Berlin (Warnung)",
+        })
+    return items
+
+
+def fetch_nina(source, ctx):
+    last_error = None
+    for url in source["data_urls"]:
+        try:
+            data = ctx.http_json(url)
+        except netutil.FetchError as exc:
+            last_error = exc
+            continue
+        items = parse_nina(data, ctx.now_iso())
+        return items, {"gefunden": len(data) if isinstance(data, list) else 0, "relevant": len(items), "quelle": url}
+    raise last_error or netutil.FetchError("keine Daten-Adresse konfiguriert")
+
+
 FETCHERS = {
+    "nina": fetch_nina,
     "berlin_de_listing": fetch_berlin_de,
     "wordpress": fetch_wordpress,
     "viz_baustellen": fetch_viz,
