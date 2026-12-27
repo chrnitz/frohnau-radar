@@ -174,6 +174,18 @@
       "note": "Baumaßnahmen des Straßenbaus (z. B. Senheimer Straße, Fürstendamm). Nur Seiten mit Frohnau-Bezug. Adresse der Listenseite noch nicht im Live-Betrieb geprüft."
     },
     {
+      "id": "ordnungsamt",
+      "name": "Bezirksamt Reinickendorf – Ordnungsamt (Aktuelles, u. a. BSR-Kieztage)",
+      "kind": "berlin_de_listing",
+      "enabled": true,
+      "url": "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/ordnungsamt/aktuelles/",
+      "listing_url": "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/ordnungsamt/aktuelles/",
+      "link_pattern": "href=\"([^\"]*ordnungsamt/aktuelles/artikel\\.\\d+\\.php)\"",
+      "max_links": 30,
+      "fallback_category": "verwaltung",
+      "note": "Meldungen des Ordnungsamts (Sperrmüll-Kieztage, Verkehrs- und Ordnungsthemen). Nur Meldungen mit Frohnau-Bezug. Listenadresse noch nicht im Live-Betrieb geprüft."
+    },
+    {
       "id": "forsten",
       "name": "Senatsverwaltung – Pressemitteilungen (u. a. Berliner Forsten, Forstamt Tegel)",
       "kind": "berlin_de_listing",

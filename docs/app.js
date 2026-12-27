@@ -313,6 +313,26 @@ function depRow(d) {
     h("span", { class: "tm" }, h("b", null, fmtClock(when)), rest));
 }
 
+/* Müll & Sperrmüll: Die Termine hängen an der Hausadresse und liegen nur im adressgenauen BSR-Kalender vor
+   (keine offene Schnittstelle gefunden). Deshalb hier nur geprüfte Direktlinks. */
+const MUELL_LINKS = [
+  ["Abfuhrkalender – wann wird meine Tonne geleert?", "https://www.bsr.de/abfuhrkalender", "Adressgenau für Restmüll, Biogut und Wertstoffe"],
+  ["Sperrmüll-Abholung buchen", "https://www.bsr.de/sperrmuell-buchen", "Nur über bsr.de oder Telefon 030 7592-4900"],
+  ["BSR-Kieztage – Sperrmüll im Kiez abgeben", "https://www.bsr.de/meinkieztag", "Termine nach Bezirk, Reinickendorf auswählen"],
+  ["BSR-App", "https://www.bsr.de/bsr-app", "Abfuhrkalender mit Erinnerung, Recyclinghöfe, Abfall-ABC"],
+  ["Feiertagsregelung: Weihnachten und Neujahr", "https://www.bsr.de/presse/weihnachten-neujahr-2026-bsr-verschiebt-muellabfuhrtermine", "Geänderte Abfuhrtermine zum Jahreswechsel"],
+  ["Ordnungsamt Reinickendorf – Aktuelles", "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/ordnungsamt/aktuelles/", "u. a. Hinweise zu BSR-Kieztagen im Bezirk"],
+];
+
+function muellBlock() {
+  return [
+    h("div", { class: "sec", style: "margin-top:26px" }, "🗑 Müll & Sperrmüll"),
+    h("ul", { class: "links" }, MUELL_LINKS.map(([t, u, s]) => h("li", null,
+      h("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, h("span", null, t, h("small", { style: "display:block;color:var(--faint);font-size:12px" }, s)))))),
+    h("p", { class: "hint" }, "Die Abfuhrtermine hängen an deiner Adresse und stehen nur im Kalender der Berliner Stadtreinigung. Sperrmüll nur über die offizielle BSR-Seite buchen: Die BSR warnt vor unseriösen Anbietern, die sich als BSR ausgeben.")
+  ];
+}
+
 function renderSbahn(list, err) {
   const box = $("sbahn");
   box.replaceChildren(h("div", { class: "sec" }, "🚆 Nächste S-Bahn ab S Frohnau"));
@@ -333,7 +353,8 @@ function renderSbahn(list, err) {
     h("ul", { class: "links" },
       h("li", null, h("a", { href: "https://www.bahnhof.de/berlin-frohnau/abfahrt", target: "_blank", rel: "noopener noreferrer" }, "Abfahrtstafel Berlin-Frohnau (DB)")),
       h("li", null, h("a", { href: "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau", target: "_blank", rel: "noopener noreferrer" }, "S Frohnau bei der BVG")),
-      h("li", null, h("a", { href: "https://sbahn.berlin/en/plan-a-journey/rail-stations/frohnau/", target: "_blank", rel: "noopener noreferrer" }, "Bahnhof Frohnau und aktuelle Störungen (S-Bahn Berlin)"))));
+      h("li", null, h("a", { href: "https://sbahn.berlin/en/plan-a-journey/rail-stations/frohnau/", target: "_blank", rel: "noopener noreferrer" }, "Bahnhof Frohnau und aktuelle Störungen (S-Bahn Berlin)"))),
+    ...muellBlock());
 }
 
 async function loadSbahn() {
