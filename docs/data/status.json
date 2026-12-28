@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-28T17:03:54Z",
+ "letzter_lauf": "2026-12-28T17:07:22Z",
  "quellen": [
   {
    "id": "polizei",
@@ -7,14 +7,14 @@
    "url": "https://www.berlin.de/polizei/polizeimeldungen/",
    "hinweis": "Listenseite wird abgerufen, jede neue Meldung geladen und nur behalten, wenn 'Frohnau' oder 13465 im Text vorkommt.",
    "gefunden": 45,
-   "geladen": 6,
+   "geladen": 0,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:03:54Z",
-   "dauer_s": 3.6,
-   "letzter_lauf": "2026-12-28T17:03:54Z"
+   "zuletzt_ok": "2026-12-28T17:07:22Z",
+   "dauer_s": 0.6,
+   "letzter_lauf": "2026-12-28T17:07:22Z"
   },
   {
    "id": "bezirksamt",
@@ -22,14 +22,14 @@
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/",
    "hinweis": "Adresse der Listenseite ist noch nicht im Live-Betrieb geprüft.",
    "gefunden": 27,
-   "geladen": 1,
+   "geladen": 0,
    "relevant": 2,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:03:54Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-28T17:03:54Z"
+   "zuletzt_ok": "2026-12-28T17:07:22Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2026-12-28T17:07:22Z"
   },
   {
    "id": "bezirksamt_jahr",
@@ -42,24 +42,24 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:03:54Z",
+   "zuletzt_ok": "2026-12-28T17:07:22Z",
    "dauer_s": 1.4,
-   "letzter_lauf": "2026-12-28T17:03:54Z"
+   "letzter_lauf": "2026-12-28T17:07:22Z"
   },
   {
    "id": "dorfzeitung",
    "name": "Die Dorfzeitung – Frohnau",
    "url": "https://die-dorfzeitung.de/category/frohnau/",
    "hinweis": "Alle Artikel der Kategorie Frohnau, bis zu vier Feed-Seiten (ca. 40 Artikel). Die Anzahl unter „mit Frohnau-Bezug“ umfasst auch früher übernommene Artikel.",
-   "gefunden": 20,
+   "gefunden": 40,
    "geladen": 0,
-   "relevant": 20,
-   "quelle": "html",
+   "relevant": 40,
+   "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:03:54Z",
-   "dauer_s": 123.4,
-   "letzter_lauf": "2026-12-28T17:03:54Z"
+   "zuletzt_ok": "2026-12-28T17:07:22Z",
+   "dauer_s": 5.8,
+   "letzter_lauf": "2026-12-28T17:07:22Z"
   },
   {
    "id": "strassenbau",
@@ -72,9 +72,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:03:54Z",
-   "dauer_s": 0.7,
-   "letzter_lauf": "2026-12-28T17:03:54Z"
+   "zuletzt_ok": "2026-12-28T17:07:22Z",
+   "dauer_s": 0.5,
+   "letzter_lauf": "2026-12-28T17:07:22Z"
   },
   {
    "id": "ordnungsamt",
@@ -87,9 +87,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:03:54Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-28T17:03:54Z"
+   "zuletzt_ok": "2026-12-28T17:07:22Z",
+   "dauer_s": 0.5,
+   "letzter_lauf": "2026-12-28T17:07:22Z"
   },
   {
    "id": "kalender",
@@ -116,9 +116,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:03:54Z",
-   "dauer_s": 0.7,
-   "letzter_lauf": "2026-12-28T17:03:54Z"
+   "zuletzt_ok": "2026-12-28T17:07:22Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-28T17:07:22Z"
   },
   {
    "id": "entwicklungsstadt",
@@ -131,9 +131,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:03:54Z",
-   "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-28T17:03:54Z"
+   "zuletzt_ok": "2026-12-28T17:07:22Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-28T17:07:22Z"
   },
   {
    "id": "raz",
@@ -146,9 +146,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:03:54Z",
-   "dauer_s": 2.3,
-   "letzter_lauf": "2026-12-28T17:03:54Z"
+   "zuletzt_ok": "2026-12-28T17:07:22Z",
+   "dauer_s": 2.0,
+   "letzter_lauf": "2026-12-28T17:07:22Z"
   },
   {
    "id": "viz",
@@ -161,9 +161,9 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:03:54Z",
+   "zuletzt_ok": "2026-12-28T17:07:22Z",
    "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-28T17:03:54Z"
+   "letzter_lauf": "2026-12-28T17:07:22Z"
   },
   {
    "id": "viz_tic",
@@ -176,9 +176,9 @@
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:03:54Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-28T17:03:54Z"
+   "zuletzt_ok": "2026-12-28T17:07:22Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-28T17:07:22Z"
   },
   {
    "id": "nina",
@@ -190,9 +190,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/110000000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:03:54Z",
-   "dauer_s": 1.3,
-   "letzter_lauf": "2026-12-28T17:03:54Z"
+   "zuletzt_ok": "2026-12-28T17:07:22Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-28T17:07:22Z"
   },
   {
    "id": "feuerwehr",
