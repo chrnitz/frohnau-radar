@@ -1,6 +1,6 @@
 {
- "generiert": "2026-12-28T19:51:00Z",
- "anzahl": 99,
+ "generiert": "2026-12-28T20:01:48Z",
+ "anzahl": 102,
  "meldungen": [
   {
    "id": "viz_tic:3a7811e4724b",
@@ -9,14 +9,70 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-28T19:51:00Z",
+   "datum": "2026-12-28T20:01:48Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:51:00Z",
+   "abgerufen": "2026-12-28T20:01:48Z",
    "gueltig_bis": "2027-02-28T23:59:00Z"
+  },
+  {
+   "id": "buddhistisches_haus:f618123e87f5",
+   "quelle": "buddhistisches_haus",
+   "quelle_name": "Das Buddhistische Haus – Veranstaltungen",
+   "titel": "6-tägiger Vipassanakurs mit Dr. Julia Harfensteller (deutsch)",
+   "text": "Das Buddhistische Haus, Edelhofdamm 54 · mehrtägig bis 03.01.2027",
+   "url": "https://das-buddhistische-haus.de/de/veranstaltungen/jahresprogramm-2026-uebersicht",
+   "datum": "2026-12-28T20:01:48Z",
+   "kategorie": "oeffentlich",
+   "ort": "Edelhofdamm 54",
+   "lat": 52.635742,
+   "lng": 13.302808,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T20:01:48Z",
+   "termine": [
+    "2026-12-26",
+    "2027-01-03"
+   ]
+  },
+  {
+   "id": "buddhistisches_haus:fc12bf502bf2",
+   "quelle": "buddhistisches_haus",
+   "quelle_name": "Das Buddhistische Haus – Veranstaltungen",
+   "titel": "Neujahrs-Pirith Chanting und Meditationsprogramm mit Mönchen",
+   "text": "Das Buddhistische Haus, Edelhofdamm 54",
+   "url": "https://das-buddhistische-haus.de/de/veranstaltungen/jahresprogramm-2026-uebersicht",
+   "datum": "2026-12-28T20:01:48Z",
+   "kategorie": "oeffentlich",
+   "ort": "Edelhofdamm 54",
+   "lat": 52.635742,
+   "lng": 13.302808,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T20:01:48Z",
+   "termine": [
+    "2026-12-31"
+   ]
+  },
+  {
+   "id": "buddhistisches_haus:b7649f925abe",
+   "quelle": "buddhistisches_haus",
+   "quelle_name": "Das Buddhistische Haus – Veranstaltungen",
+   "titel": "6-tägiger Vipassanakurs mit Dr. Julia Harfensteller (deutsch)",
+   "text": "Das Buddhistische Haus, Edelhofdamm 54 · mehrtägig bis 03.01.2028",
+   "url": "https://das-buddhistische-haus.de/de/veranstaltungen/jahresprogramm-2027-uebersicht",
+   "datum": "2026-12-28T20:01:48Z",
+   "kategorie": "oeffentlich",
+   "ort": "Edelhofdamm 54",
+   "lat": 52.635742,
+   "lng": 13.302808,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T20:01:48Z",
+   "termine": [
+    "2027-12-28",
+    "2028-01-03"
+   ]
   },
   {
    "id": "ekg_frohnau:ffee5a7d0163",
@@ -1718,7 +1774,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:51:00Z",
+   "abgerufen": "2026-12-28T20:01:48Z",
    "gueltig_bis": "2027-02-28T17:00:00Z"
   }
  ]
