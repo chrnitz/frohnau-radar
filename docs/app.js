@@ -76,6 +76,14 @@ function fmtTermin(iso, zeit) {
   const lead = diff === 0 ? "heute · " : diff === 1 ? "morgen · " : "";
   return "📅 " + lead + wd + " " + dm + year + (zeit ? " · " + zeit : "");
 }
+/* Zeitraum für Termine: so viele Tage nach vorn (0 = Alle). Für Meldungen ohne kommenden Termin gilt er nach hinten. */
+function terminInZeitraum(m) {
+  const t = nextTermin(m);
+  if (!t) return false;
+  if (!state.days) return true;
+  const diff = Math.round((new Date(t + "T12:00:00") - new Date(todayIso() + "T12:00:00")) / 864e5);
+  return diff <= state.days;
+}
 const terminLine = (m) => { const t = nextTermin(m); return t ? fmtTermin(t, m.termin_zeit) : null; };
 
 /* ---------------------------------------------------------------- Daten */
@@ -99,8 +107,10 @@ function base() {
   const cutoff = state.days ? Date.now() - state.days * 864e5 : 0;
   const q = state.q.trim().toLowerCase();
   return (state.data.meldungen || []).filter((m) => {
-    if (state.termine && !nextTermin(m)) return false;
-    if (cutoff && !state.termine && m.quelle !== "viz") { const d = parseDatum(m.datum); if (d && d.getTime() < cutoff) return false; }
+    const hatTermin = !!nextTermin(m);
+    if (state.termine && !terminInZeitraum(m)) return false;
+    if (hatTermin) { if (!terminInZeitraum(m)) return false; }
+    else if (cutoff && m.quelle !== "viz") { const d = parseDatum(m.datum); if (d && d.getTime() < cutoff) return false; }
     if (q && !(m.titel + " " + (m.text || "") + " " + (m.ort || "")).toLowerCase().includes(q)) return false;
     if (state.idFilter && !state.idFilter.has(m.id)) return false;
     return !state.onlyApprox || m.lat == null;
@@ -120,7 +130,7 @@ function renderStand() {
 }
 
 function renderTermineButton() {
-  const n = (state.data.meldungen || []).filter((m) => nextTermin(m)).length;
+  const n = (state.data.meldungen || []).filter(terminInZeitraum).length;
   const b = $("termine");
   b.setAttribute("aria-pressed", String(state.termine));
   b.textContent = "📅 Termine" + (n ? " (" + n + ")" : "");

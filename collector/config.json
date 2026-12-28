@@ -237,7 +237,13 @@
       "max_items": 30,
       "min_interval_minutes": 120,
       "force_category": "oeffentlich",
-      "note": "Liest die Veranstaltungsseite (Links mit Datum in der Nähe) und verortet die Termine am Centre Bagatelle. Noch nicht im Live-Betrieb geprüft; der Aufbau der Seite ist nur aus dem Text bekannt."
+      "note": "Liest die Veranstaltungsseite (Links mit Datum in der Nähe) und verortet die Termine am Centre Bagatelle. Der Titel wird von der Einzelseite geholt (einmalig je Termin).",
+      "site_words": [
+        "Centre Bagatelle",
+        "Kulturhaus",
+        "Kunstverein"
+      ],
+      "max_detail_per_run": 30
     },
     {
       "id": "forsten",

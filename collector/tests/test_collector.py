@@ -236,17 +236,35 @@ class KalenderTests(unittest.TestCase):
 
 class VeranstaltungsseiteTests(unittest.TestCase):
     SRC = {"listing_urls": ["https://www.centre-bagatelle.de/veranstaltungen"], "ort_name": "Centre Bagatelle",
-           "link_pattern": r"centre-bagatelle\.de/[a-z0-9_-]+/[^/?#]+/?$", "exclude_prefixes": ["veranstaltungen"]}
+           "link_pattern": r"centre-bagatelle\.de/[a-z0-9_-]+/[^/?#]+/?$", "exclude_prefixes": ["veranstaltungen"], "site_words": ["Centre Bagatelle", "Kulturhaus"]}
 
-    def _ctx(self):
-        pages = {"https://www.centre-bagatelle.de/veranstaltungen": fixture("veranstaltungsseite.html")}
-        return sources.Context(json.loads(json.dumps(CONFIG)), {}, http_text=lambda url: pages[url], now=NOW)
+    PAGES = {
+        "https://www.centre-bagatelle.de/veranstaltungen": None,  # wird aus der Fixture gefüllt
+        "https://www.centre-bagatelle.de/events/neujahrskonzert/":
+            '<html><head><meta property="og:title" content="Neujahrskonzert mit der Band Shmaltz &#8211; Centre Bagatelle"></head></html>',
+        "https://www.centre-bagatelle.de/musik/its-dan-tastic-ii/":
+            "<html><head><title>Dan Popek: It's Dan-tastic | Kulturhaus Centre Bagatelle</title></head><body><h1>Dan Popek: It's Dan-tastic</h1></body></html>",
+    }
+
+    def _ctx(self, seen=None):
+        pages = dict(self.PAGES)
+        pages["https://www.centre-bagatelle.de/veranstaltungen"] = fixture("veranstaltungsseite.html")
+        self.fetched = []
+
+        def http_text(url):
+            self.fetched.append(url)
+            if url in pages:
+                return pages[url]
+            raise sources.netutil.FetchError("HTTP 404 (%s)" % url)
+        return sources.Context(json.loads(json.dumps(CONFIG)), seen if seen is not None else {}, http_text=http_text, now=NOW)
 
     def test_karten_werden_gelesen(self):
         items, stats = sources.fetch_veranstaltungsseite(self.SRC, self._ctx())
         self.assertEqual([i["termine"][0] for i in items], ["2027-01-01", "2027-01-08", "2027-01-16"])
-        self.assertEqual(items[0]["titel"], "Neujahrskonzert mit der Band Shmaltz")
+        self.assertEqual(items[0]["titel"], "Neujahrskonzert mit der Band Shmaltz")  # von der Einzelseite, ohne Anhängsel
         self.assertEqual(items[0]["termin_zeit"], "17:00 Uhr")
+        self.assertNotIn("Freitag", items[0]["text"])  # Datumsfragmente stehen nicht im Text
+        self.assertNotIn("01.", items[0]["text"].split(" · "))
         self.assertTrue(items[0]["text"].startswith("Centre Bagatelle · 17:00 Uhr"))
         self.assertEqual(items[1]["titel"], "Dan Popek: It's Dan-tastic")  # Datum steht vor dem Link
         self.assertEqual(items[1]["url"], "https://www.centre-bagatelle.de/musik/its-dan-tastic-ii/")
@@ -255,6 +273,15 @@ class VeranstaltungsseiteTests(unittest.TestCase):
         self.assertNotIn("vorbei", titles)       # vergangener Termin
         self.assertNotIn("Malkurs", titles)      # kein Datum
         self.assertEqual(stats["relevant"], 3)
+
+    def test_titel_wird_gemerkt_und_nicht_erneut_geladen(self):
+        seen = {}
+        sources.fetch_veranstaltungsseite(self.SRC, self._ctx(seen))
+        self.assertIn("https://www.centre-bagatelle.de/events/neujahrskonzert/", seen)
+        ctx = self._ctx(seen)
+        items, stats = sources.fetch_veranstaltungsseite(self.SRC, ctx)
+        self.assertNotIn("https://www.centre-bagatelle.de/events/neujahrskonzert/", self.fetched)
+        self.assertEqual(items[0]["titel"], "Neujahrskonzert mit der Band Shmaltz")
 
     def test_landmarke_verortet(self):
         self.assertIn("Centre Bagatelle", textutil.find_landmarks("Centre Bagatelle · 17:00 Uhr"))

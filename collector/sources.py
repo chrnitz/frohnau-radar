@@ -571,6 +571,57 @@ class _CardParser(HTMLParser):
             self._recent = self._recent[-8:]
 
 
+
+class _TitleParser(HTMLParser):
+    """Liest den Seitentitel einer Einzelseite: bevorzugt og:title, dann die erste Überschrift, dann <title>."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.og = ""
+        self.h1 = ""
+        self.title = ""
+        self._in = None
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "meta" and (a.get("property") or a.get("name")) in ("og:title", "twitter:title") and not self.og:
+            self.og = (a.get("content") or "").strip()
+        elif tag == "h1" and not self.h1:
+            self._in = "h1"
+        elif tag == "title" and not self.title:
+            self._in = "title"
+
+    def handle_endtag(self, tag):
+        if tag in ("h1", "title"):
+            self._in = None
+
+    def handle_data(self, data):
+        if self._in == "h1":
+            self.h1 += data
+        elif self._in == "title":
+            self.title += data
+
+
+def parse_page_title(html_src, site_words=()):
+    parser = _TitleParser()
+    parser.feed(html_src or "")
+    parser.close()
+    for raw in (parser.og, parser.h1, parser.title):
+        t = re.sub(r"\s+", " ", raw or "").strip()
+        # Anhängsel wie " – Centre Bagatelle" oder " | Kulturhaus" entfernen
+        parts = re.split(r"\s+[|–—-]\s+", t)
+        while len(parts) > 1 and any(w.lower() in parts[-1].lower() for w in site_words):
+            parts.pop()
+        t = " - ".join(parts) if len(parts) > 1 and parts[-1] != t else (parts[0] if parts else t)
+        if len(t) > 2:
+            return t
+    return ""
+
+
+_DATUMSTEIL_RE = re.compile(
+    r"^(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|mo|di|mi|do|fr|sa|so|"
+    r"\d{1,2}\.?|jan|feb|mär|mrz|apr|mai|jun|jul|aug|sep|okt|nov|dez)[.,]?$", re.IGNORECASE)
+
 _ZEIT_RE = re.compile(r"\b(\d{1,2})[:.](\d{2})\s*Uhr\b")
 
 
@@ -603,7 +654,8 @@ def parse_event_cards(html_src, base_url, link_re, exclude_prefixes, today):
         if not titel or (url, tage[0]) in seen:
             continue
         seen.add((url, tage[0]))
-        info = [c for c in card["chunks"] if c != titel and not textutil.find_event_dates(c, today)]
+        info = [c for c in card["chunks"] if c != titel and not _DATUMSTEIL_RE.match(c) and not textutil.find_event_dates(c, today)
+                and not _ZEIT_RE.fullmatch(c)]
         out.append({"titel": titel, "url": url, "tag": tage[0],
                     "zeit": ("%s:%s Uhr" % (zeit.group(1).zfill(2), zeit.group(2))) if zeit else None,
                     "info": " · ".join(info)[:200]})
@@ -625,18 +677,34 @@ def fetch_veranstaltungsseite(source, ctx):
     if errors and len(errors) == len(source["listing_urls"]):
         raise errors[0]
     items, seen = [], set()
+    budget = source.get("max_detail_per_run", 30)
+    holt = 0
     for e in sorted(events, key=lambda x: (x["tag"], x.get("zeit") or "")):
         key = (e["url"], e["tag"])
         if key in seen or len(items) >= source.get("max_items", 30):
             continue
         seen.add(key)
+        # Der echte Titel steht auf der Einzelseite; einmal geholt, wird er gemerkt.
+        known = ctx.seen.get(e["url"]) or {}
+        if known.get("titel"):
+            e["titel"] = known["titel"]
+        elif budget > 0:
+            budget -= 1
+            try:
+                t = parse_page_title(ctx.http_text(e["url"]), source.get("site_words", ()))
+            except netutil.FetchError:
+                t = ""
+            if t:
+                holt += 1
+                e["titel"] = t
+                ctx.seen[e["url"]] = {"relevant": True, "t": ctx.now_iso(), "kw": "titel", "titel": t}
         place = source.get("ort_name") or ""
         items.append({
             "uid": "veranstaltung:%s:%s" % (e["url"], e["tag"]), "titel": e["titel"],
             "text": " · ".join(x for x in (place, e["zeit"], e["info"]) if x),
             "url": e["url"], "datum": ctx.now_iso(), "termine": [e["tag"]], "termin_zeit": e["zeit"], "ort": None,
         })
-    stats = {"gefunden": len(events), "relevant": len(items)}
+    stats = {"gefunden": len(events), "relevant": len(items), "titel_neu": holt}
     if items:
         stats["zeitraum"] = items[0]["termine"][0] + " bis " + items[-1]["termine"][0]
     return items, stats
