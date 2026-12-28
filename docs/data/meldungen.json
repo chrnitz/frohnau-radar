@@ -1,6 +1,6 @@
 {
- "generiert": "2026-12-28T19:18:38Z",
- "anzahl": 52,
+ "generiert": "2026-12-28T19:29:28Z",
+ "anzahl": 92,
  "meldungen": [
   {
    "id": "viz_tic:3a7811e4724b",
@@ -9,21 +9,781 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-28T19:18:38Z",
+   "datum": "2026-12-28T19:29:28Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:18:38Z",
+   "abgerufen": "2026-12-28T19:29:28Z",
    "gueltig_bis": "2027-02-28T23:59:00Z"
+  },
+  {
+   "id": "ekg_frohnau:ffee5a7d0163",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Ökumenischer Gottesdienst zum Jahreswechsel",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 18:00 Uhr · Pfarrerin Dr. Elisabeth Roth, Gemeindereferentin Katrin Schmidt, Orgel: Olav Zimmermann",
+   "url": "https://www.ekg-frohnau.de/b/okumenischer-gottesdienst-zum-jahreswechsel-67231409",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2026-12-31"
+   ],
+   "termin_zeit": "18:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:837fefff0c87",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Feuerwerk für zwei Trompeten und Orgel - Glühweinausschank ab 21:40 - Becher mitbringen!",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 22:00 Uhr · Orgel: Jörg Walter, Trompete: Stephan Rudolph und Nicolai Wagener · Eintritt frei - Spende erbeten",
+   "url": "https://www.ekg-frohnau.de/b/feuerwerk-fur-orgel-mit-gluhweinausschank-ab-21-45-becher-mitbringen-kopie-68434537",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2026-12-31"
+   ],
+   "termin_zeit": "22:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:c09b5f3c54ca",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Regionaler Gottesdienst  in der Dorfkirche Alt-Hermsdorf",
+   "text": "Dorfkirche Alt-Hermsdorf · 10:30 Uhr",
+   "url": "https://www.ekg-frohnau.de/b/regionaler-gottesdienst-in-der-dorfkirche-alt-hermsdorf-59342113",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-01-03"
+   ],
+   "termin_zeit": "10:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:816701b84b46",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gesellschaftsspiele für ältere Erwachsene",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 15:00 Uhr · Roswitha Gebhard u.a.",
+   "url": "https://www.ekg-frohnau.de/b/gesellschaftsspiele-fur-altere-erwachsene-39624871",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-01-08"
+   ],
+   "termin_zeit": "15:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:601b54aa1002",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Taizé-Gebet",
+   "text": "Fuchssteinerweg 20-26, 13465 Berlin · 19:30 Uhr · Pfarrer Lorenz Opitz",
+   "url": "https://www.ekg-frohnau.de/b/taize-gebet-69567258",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Fuchssteinerweg 20",
+   "lat": 52.63578,
+   "lng": 13.296309,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-01-08"
+   ],
+   "termin_zeit": "19:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:71ad7661db63",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gottesdienst - auch im Livestream",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 09:30 Uhr · Prädikant Andreas Vetter, Orgel: Claudia Bartkowski",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300836",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-01-10"
+   ],
+   "termin_zeit": "09:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:4a5e46f81a9f",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Ökumenischer Kindergottesdienst in St. Hildegard",
+   "text": "Senheimer Str. 35-37, 13465 Berlin · 11:00 Uhr · KiGo-Team",
+   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-37015384",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-01-10"
+   ],
+   "termin_zeit": "11:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:46e644cdae20",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Konzert Blockflötenensembe EUTERPE",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 16:00 Uhr · EUTERPE unter der Leitung von Claudia Oberle · Eintritt ist frei. Spenden werden erbeten.",
+   "url": "https://www.ekg-frohnau.de/b/konzert-blockflotenensembe-euterpe-claudia-oberle-69119806",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-01-10"
+   ],
+   "termin_zeit": "16:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:83e8ade56c03",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Literaturkreis",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 14:30 Uhr",
+   "url": "https://www.ekg-frohnau.de/b/literaturkreis-69468667",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-01-14"
+   ],
+   "termin_zeit": "14:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:9331f056dd36",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Armenien Reiseerinnerungen der letzten Gemeindereise und Vorschau Gemeindereise 2027",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 19:30 Uhr · Mitreisende, Gerald und Petra Mertens, Gerold Vorländer, Duduk-Spieler Wolfgang",
+   "url": "https://www.ekg-frohnau.de/b/armenien-reiseerinnerungen-69093731",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-01-15"
+   ],
+   "termin_zeit": "19:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:d7435e60f251",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gottesdienst mit Taufen - auch im Livestream",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 09:30 Uhr · Pfarrerin Dr. Elisabeth Roth, Bläserchor, Leitung: Stephan Rudolph, Flügel: Jörg Walter",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300837",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-01-17"
+   ],
+   "termin_zeit": "09:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:74b34143bf97",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Kindergottesdienst",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 11:00 Uhr · KiGo-Team",
+   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-37150820",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-01-17"
+   ],
+   "termin_zeit": "11:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:afed8b7e9f72",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Taizé-Gebet",
+   "text": "Fuchssteinerweg 20-26, 13465 Berlin · 18:30 Uhr · Pfarrer Lorenz Opitz",
+   "url": "https://www.ekg-frohnau.de/b/taize-gebet-69567339",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Fuchssteinerweg 20",
+   "lat": 52.63578,
+   "lng": 13.296309,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-01-22"
+   ],
+   "termin_zeit": "18:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:dc1f9dd17b97",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "FrohLaWi-Filmabend \"Ackerflimmern\"",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 20:00 Uhr",
+   "url": "https://www.ekg-frohnau.de/b/frohlawi-filmabend-ackerflimmern-69378341",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-01-22"
+   ],
+   "termin_zeit": "20:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:833dc670c23f",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gottesdienst mit Abendmahl - auch im Livestream",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 09:30 Uhr · Pfarrer Lorenz Opitz, Elternchor, musikalische Leitung: J. Walter",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300838",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-01-24"
+   ],
+   "termin_zeit": "09:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:1943626aaebb",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Kindergottesdienst",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 11:00 Uhr · KiGo-Team",
+   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-37273696",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-01-24"
+   ],
+   "termin_zeit": "11:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:f10f7bb8a351",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Teestuben-Disco für Kinder ab 8 Jahren",
+   "text": "Fuchssteinerweg 20-26, 13465 Berlin · 17:00 Uhr · Team Teestuben-Disco · 1,50 Euro",
+   "url": "https://www.ekg-frohnau.de/b/teestuben-disco-fur-kinder-ab-8-jahren-59342459",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Fuchssteinerweg 20",
+   "lat": 52.63578,
+   "lng": 13.296309,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-01-29"
+   ],
+   "termin_zeit": "17:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:6fa1600266fc",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gottesdienst - auch im Livestream",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 09:30 Uhr · Pfarrerin Dr. Elisabeth Roth, Gesangsquartett, musikalische Leitung: Jörg Walter",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300839",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-01-31"
+   ],
+   "termin_zeit": "09:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:e95768895080",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gottesdienst - auch im Livestream",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 09:30 Uhr · Pfarrer Lorenz Opitz, Blockflötenensemble, Leitung: Bettina Gutsche, Flügel: NN",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300840",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-02-07"
+   ],
+   "termin_zeit": "09:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:790b128aad87",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Kindergottesdienst",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 11:00 Uhr · KiGo-Team",
+   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-37410133",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-02-07"
+   ],
+   "termin_zeit": "11:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:833179e678bd",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gesellschaftsspiele für ältere Erwachsene",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 15:00 Uhr · Roswitha Gebhard u.a.",
+   "url": "https://www.ekg-frohnau.de/b/gesellschaftsspiele-fur-altere-erwachsene-39624870",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-02-12"
+   ],
+   "termin_zeit": "15:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:56a2a777c762",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gottesdienst mit Abendmahl - auch im Livestream",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 09:30 Uhr · Pfarrer Lorenz Opitz, Kantatenchor, musikalische Leitung: Jörg Walter",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300841",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-02-14"
+   ],
+   "termin_zeit": "09:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:7d84b33d20ea",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Kindergottesdienst",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 11:00 Uhr · KiGo-Team",
+   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-37700628",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-02-14"
+   ],
+   "termin_zeit": "11:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:7a4cc0b4ab55",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Sitzung des Gemeindebeirates",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 19:30 Uhr",
+   "url": "https://www.ekg-frohnau.de/b/sitzung-des-gemeindebeirates-68150275",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-02-15"
+   ],
+   "termin_zeit": "19:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:d84324cae9a4",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Familiengottesdienst mit Taufen - auch im Livestream",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 09:30 Uhr · Pfarrerin Dr. Elisabeth Roth,",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300844",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-02-21"
+   ],
+   "termin_zeit": "09:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:13dc3aceee27",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Kindergottesdienst",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 11:00 Uhr · KiGo-Team",
+   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-37860901",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-02-21"
+   ],
+   "termin_zeit": "11:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:e772f50ea0bc",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Teestuben-Disco für Kinder ab 8 Jahren",
+   "text": "Fuchssteinerweg 20-26, 13465 Berlin · 17:00 Uhr · Team Teestuben-Disco · 1,50 Euro",
+   "url": "https://www.ekg-frohnau.de/b/teestuben-disco-fur-kinder-ab-8-jahren-59342499",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Fuchssteinerweg 20",
+   "lat": 52.63578,
+   "lng": 13.296309,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-02-26"
+   ],
+   "termin_zeit": "17:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:45e8962240c6",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gottesdienst - auch im Livestream",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 09:30 Uhr · Prädikantin Dr. Maren Topf-Schleuning",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300842",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-02-28"
+   ],
+   "termin_zeit": "09:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:6288a64bdd8b",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Kindergottesdienst",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 11:00 Uhr · KiGo-Team",
+   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-38009741",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-02-28"
+   ],
+   "termin_zeit": "11:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:1c4e279b5f42",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gottesdienst zum Weltgebetstag",
+   "text": "Senheimer Str. 35/37, 13465 Berlin · 18:00 Uhr",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-zum-weltgebetstag-59342519",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-03-05"
+   ],
+   "termin_zeit": "18:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:06236deb3f91",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gottesdienst - auch im Livestream",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 09:30 Uhr · Pfarrerin Dr. Elisabeth Roth",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300845",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-03-07"
+   ],
+   "termin_zeit": "09:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:203dd388db0b",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Kindergottesdienst",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 11:00 Uhr · KiGo-Team",
+   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-38164979",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-03-07"
+   ],
+   "termin_zeit": "11:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:8a741a5cce42",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gesellschaftsspiele für ältere Erwachsene",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 15:00 Uhr · Roswitha Gebhard u.a.",
+   "url": "https://www.ekg-frohnau.de/b/gesellschaftsspiele-fur-altere-erwachsene-39624872",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-03-12"
+   ],
+   "termin_zeit": "15:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:de03293281d1",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gottesdienst - auch im Livestream",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 09:30 Uhr · Pfarrer Lorenz Opitz",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300843",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-03-14"
+   ],
+   "termin_zeit": "09:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:9876022e300b",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Kindergottesdienst",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 11:00 Uhr · KiGo-Team",
+   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-38290111",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-03-14"
+   ],
+   "termin_zeit": "11:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:b61b6d0c1081",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gottesdienst - auch im Livestream",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 10:00 Uhr · Pfarrer Gerold Vorländer, Bläserchor, Leitung: Stephan Rudolph",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70301482",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-03-21"
+   ],
+   "termin_zeit": "10:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:58306c59a426",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Kindergottesdienst",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 11:00 Uhr · KiGo-Team",
+   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-38410200",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-03-21"
+   ],
+   "termin_zeit": "11:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:20a584a7b5b5",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Kindergottesdienst",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 11:00 Uhr · KiGo-Team",
+   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-38572162",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-03-26"
+   ],
+   "termin_zeit": "11:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:e219ef2db1dc",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gottesdienst - auch im Livestream",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 10:00 Uhr",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70301485",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-03-28"
+   ],
+   "termin_zeit": "10:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:87f355816337",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gottesdienst - auch im Livestream",
+   "text": "Zeltinger Platz 18, 13465 Berlin · 10:00 Uhr",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70301487",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:27:38Z",
+   "termine": [
+    "2027-04-04"
+   ],
+   "termin_zeit": "10:00 Uhr"
   },
   {
    "id": "bagatelle:668251a88cb4",
    "quelle": "bagatelle",
    "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Sonderveranstaltungen",
-   "text": "Centre Bagatelle · Freitag · 01. · Jan",
+   "titel": "Neujahrskonzert",
+   "text": "Centre Bagatelle",
    "url": "https://www.centre-bagatelle.de/events/neujahrskonzert/",
    "datum": "2026-12-28T17:26:26Z",
    "kategorie": "oeffentlich",
@@ -31,7 +791,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:26:26Z",
+   "abgerufen": "2026-12-28T19:27:38Z",
    "termine": [
     "2027-01-01"
    ]
@@ -40,8 +800,8 @@
    "id": "bagatelle:2bfc4d350b3e",
    "quelle": "bagatelle",
    "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Wir freuen uns, Dan Popek wieder bei uns begrüßen zu dürfen! Erleben Sie den preisgekrönten „Klavierakrobaten“ mit seiner mitreißenden Soloshow It’s Dan-tastic: virtuose Musik, akrobatische Einlagen, Humor und beste Unterhaltung auf höchstem Niveau.",
-   "text": "Centre Bagatelle · Freitag · 08. · Jan · Modern / Folk / Crossover",
+   "titel": "It´s Dan-Tastic II",
+   "text": "Centre Bagatelle · Modern / Folk / Crossover",
    "url": "https://www.centre-bagatelle.de/musik/its-dan-tastic-ii/",
    "datum": "2026-12-28T17:26:26Z",
    "kategorie": "oeffentlich",
@@ -49,7 +809,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:26:26Z",
+   "abgerufen": "2026-12-28T19:27:38Z",
    "termine": [
     "2027-01-08"
    ]
@@ -58,8 +818,8 @@
    "id": "bagatelle:ce9249c644cf",
    "quelle": "bagatelle",
    "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "In einer neuen Ausgabe von „Rendez-vous au Centre Bagatelle“ begrüßt Ulli Zelle seinen langjährigen rbb-Kollegen Raiko Thal zum persönlichen Gespräch! Freuen Sie sich auf spannende Einblicke hinter die Kulissen der Berliner Medienwelt, überraschende Wendungen von „elf 99“ bis zur „rbb24 Abendschau“, seine Leidenschaft für Hertha BSC – und jede Menge Geschichten mit einer gehörigen Portion Berliner Humor.",
-   "text": "Centre Bagatelle · Mittwoch · 13. · Jan · Talk",
+   "titel": "Rendez-vous au Centre Bagatelle - Ulli Zelle und Raiko Thal",
+   "text": "Centre Bagatelle · Talk",
    "url": "https://www.centre-bagatelle.de/entertainment/rendez-vous-au-centre-bagatelle-ulli-zelle-und-raiko-thal/",
    "datum": "2026-12-28T17:26:26Z",
    "kategorie": "oeffentlich",
@@ -67,7 +827,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:26:26Z",
+   "abgerufen": "2026-12-28T19:27:38Z",
    "termine": [
     "2027-01-13"
    ]
@@ -76,8 +836,8 @@
    "id": "bagatelle:4b969b052954",
    "quelle": "bagatelle",
    "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Stilvoll ins neue Jahr starten!",
-   "text": "Centre Bagatelle · Samstag · 16. · Jan · Sonderveranstaltungen · Feiern Sie den traditionellen Neujahrsempfang im Kulturhaus Centre Bagatelle mit klassischer Musik, einem reichhaltigen Buffet und bester Gesellschaft. Sp",
+   "titel": "Neujahrsempfang - Willkommen 2027",
+   "text": "Centre Bagatelle · Sonderveranstaltungen · Feiern Sie den traditionellen Neujahrsempfang im Kulturhaus Centre Bagatelle mit klassischer Musik, einem reichhaltigen Buffet und bester Gesellschaft. Später lädt DJ Lupo mit",
    "url": "https://www.centre-bagatelle.de/events/neujahrsempfang-willkommen-2027/",
    "datum": "2026-12-28T17:26:26Z",
    "kategorie": "oeffentlich",
@@ -85,7 +845,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:26:26Z",
+   "abgerufen": "2026-12-28T19:27:38Z",
    "termine": [
     "2027-01-16"
    ]
@@ -94,8 +854,8 @@
    "id": "bagatelle:30b106b81b40",
    "quelle": "bagatelle",
    "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Musik für erwachsene Rock-Gourmets: Das Ron Spielman Trio begeistert live mit groovendem Blues-Rock, treibenden Gitarrenriffs und purer Spielfreude.Freuen Sie sich auf einen unvergesslichen, mitreißenden Konzertabend mit guter alter Rockmusik.",
-   "text": "Centre Bagatelle · Freitag · 22. · Jan · Modern / Folk / Crossover",
+   "titel": "Musik für erwachsene Rock-Gourmets",
+   "text": "Centre Bagatelle · Modern / Folk / Crossover",
    "url": "https://www.centre-bagatelle.de/musik/musik-fuer-erwachsene-rock-gourmets/",
    "datum": "2026-12-28T17:26:26Z",
    "kategorie": "oeffentlich",
@@ -103,7 +863,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:26:26Z",
+   "abgerufen": "2026-12-28T19:27:38Z",
    "termine": [
     "2027-01-22"
    ]
@@ -112,8 +872,8 @@
    "id": "bagatelle:b05f6ed7d8d7",
    "quelle": "bagatelle",
    "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Eröffnungsvernissage von Julia Pietschmann",
-   "text": "Centre Bagatelle · Donnerstag · 28. · Jan · Ausstellungen",
+   "titel": "Julia Pietschmann - Anladen",
+   "text": "Centre Bagatelle · Ausstellungen",
    "url": "https://www.centre-bagatelle.de/dialog/julia-pietschmann-anladen/",
    "datum": "2026-12-28T17:26:26Z",
    "kategorie": "oeffentlich",
@@ -121,7 +881,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:26:26Z",
+   "abgerufen": "2026-12-28T19:27:38Z",
    "termine": [
     "2027-01-28"
    ]
@@ -130,8 +890,8 @@
    "id": "bagatelle:3c67376edacf",
    "quelle": "bagatelle",
    "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Zwei Gitarren, drei musikalische Welten: Lateinamerikanischen Rhythmen zwischen Jazz und Klassikverschmelzen zu einem leidenschaftlichen Konzerterlebnis voller Emotion und Virtuosität.",
-   "text": "Centre Bagatelle · Sonntag · 07. · Feb · Modern / Folk / Crossover",
+   "titel": "Lateinamerikanischen Rhythmen zwischen Jazz und Klassik",
+   "text": "Centre Bagatelle · Modern / Folk / Crossover",
    "url": "https://www.centre-bagatelle.de/musik/lateinamerikanischen-rhythmen-zwischen-jazz-und-klassik/",
    "datum": "2026-12-28T17:26:26Z",
    "kategorie": "oeffentlich",
@@ -139,7 +899,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:26:26Z",
+   "abgerufen": "2026-12-28T19:27:38Z",
    "termine": [
     "2027-02-07"
    ]
@@ -148,8 +908,8 @@
    "id": "bagatelle:6e192c592fe8",
    "quelle": "bagatelle",
    "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Liebe, Leidenschaft und große Gefühle: Claudio Maniscalco lässt die unvergesslichen Lieder Charles Aznavours neu aufleben. Aufgrund der großen Nachfrage kehrt dieser besondere Chansonabend am Valentinstag zurück ins Centre Bagatelle.",
-   "text": "Centre Bagatelle · Sonntag · 14. · Feb · Jazz / Chanson",
+   "titel": "AZNAVOUR - DER MANN, DER TAUSEND LIEDER",
+   "text": "Centre Bagatelle · Jazz / Chanson",
    "url": "https://www.centre-bagatelle.de/musik/aznavour-der-mann-der-tausend-lieder-2/",
    "datum": "2026-12-28T17:26:26Z",
    "kategorie": "oeffentlich",
@@ -157,7 +917,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:26:26Z",
+   "abgerufen": "2026-12-28T19:27:38Z",
    "termine": [
     "2027-02-14"
    ]
@@ -166,8 +926,8 @@
    "id": "bagatelle:148a9b3e982f",
    "quelle": "bagatelle",
    "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Ein Konzert über die vielen Gesichter der Liebe: Berührende Musik für Violine, Mezzosopran und Klavier von Debussy, Fauré, Piazzolla und weiteren Komponisten.",
-   "text": "Centre Bagatelle · Freitag · 19. · Feb · Klassik",
+   "titel": "Les chemins de l'amour",
+   "text": "Centre Bagatelle · Klassik",
    "url": "https://www.centre-bagatelle.de/musik/les-chemins-de-lamour/",
    "datum": "2026-12-28T17:26:26Z",
    "kategorie": "oeffentlich",
@@ -175,7 +935,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:26:26Z",
+   "abgerufen": "2026-12-28T19:27:38Z",
    "termine": [
     "2027-02-19"
    ]
@@ -184,8 +944,8 @@
    "id": "bagatelle:6d0e6be6033a",
    "quelle": "bagatelle",
    "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Eine Liebe bringt die Vergangenheit ans Licht: Renate Ahrens liest aus Das verschwundene Land. Mit stimmungsvoller musikalischer Begleitung von Bettina Hartl.",
-   "text": "Centre Bagatelle · Donnerstag · 25. · Feb · Literatur",
+   "titel": "Das verschwundene Land",
+   "text": "Centre Bagatelle · Literatur",
    "url": "https://www.centre-bagatelle.de/dialog/das-verschwundene-land/",
    "datum": "2026-12-28T17:26:26Z",
    "kategorie": "oeffentlich",
@@ -193,7 +953,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:26:26Z",
+   "abgerufen": "2026-12-28T19:27:38Z",
    "termine": [
     "2027-02-25"
    ]
@@ -202,8 +962,8 @@
    "id": "bagatelle:2d6861d3ff3d",
    "quelle": "bagatelle",
    "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Rollende Boogie-Woogie-Grooves, erdiger Blues, virtuose Mundharmonika und gefühlvoller Gesang sorgen für einen Abend voller Rhythmus, Leidenschaft und authentischem Blues-Feeling.",
-   "text": "Centre Bagatelle · Freitag · 26. · Feb · Modern / Folk / Crossover",
+   "titel": "Quelle und Rannenberg",
+   "text": "Centre Bagatelle · Modern / Folk / Crossover",
    "url": "https://www.centre-bagatelle.de/musik/quelle-und-rannenberg/",
    "datum": "2026-12-28T17:26:26Z",
    "kategorie": "oeffentlich",
@@ -211,7 +971,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:26:26Z",
+   "abgerufen": "2026-12-28T19:27:38Z",
    "termine": [
     "2027-02-26"
    ]
@@ -220,8 +980,8 @@
    "id": "bagatelle:2ebca62b6168",
    "quelle": "bagatelle",
    "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Mitreißend, vielseitig, voller Energie: BERLIN 21 präsentiert „Three!“. Das Trio swingt und groovt durch Jazz, Latin, Soul und Blues und sorgt für beste Laune.",
-   "text": "Centre Bagatelle · Sonntag · 28. · Feb · Jazz / Chanson",
+   "titel": "Three!",
+   "text": "Centre Bagatelle · Jazz / Chanson",
    "url": "https://www.centre-bagatelle.de/musik/three/",
    "datum": "2026-12-28T17:26:26Z",
    "kategorie": "oeffentlich",
@@ -229,7 +989,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:26:26Z",
+   "abgerufen": "2026-12-28T19:27:38Z",
    "termine": [
     "2027-02-28"
    ]
@@ -238,8 +998,8 @@
    "id": "bagatelle:55520c161d2d",
    "quelle": "bagatelle",
    "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Ein Comedian, ein Mikrofon und scharfe Blicke auf Alltag, Beziehungen und kleine Absurditäten. Locker, nah dran, ideal zum Abschalten und gemeinsamen Lachen!",
-   "text": "Centre Bagatelle · Freitag · 05. · Mär · Comedy",
+   "titel": "Comedy Bagatelle",
+   "text": "Centre Bagatelle · Comedy",
    "url": "https://www.centre-bagatelle.de/entertainment/comedy-bagatelle/",
    "datum": "2026-12-28T17:26:26Z",
    "kategorie": "oeffentlich",
@@ -247,7 +1007,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:26:26Z",
+   "abgerufen": "2026-12-28T19:27:38Z",
    "termine": [
     "2027-03-05"
    ]
@@ -256,8 +1016,8 @@
    "id": "bagatelle:7795dd4af349",
    "quelle": "bagatelle",
    "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Was macht die Beatles unsterblich? Carsten Gerlitz und Ocke Bandixen gehen dieser Frage mit Witz, Leidenschaft und Musik auf den Grund. Freuen Sie sich auf verblüffende Geschichten, spannende Einblicke und einen Abend, an dem alle mitsingen dürfen!",
-   "text": "Centre Bagatelle · Mittwoch · 10. · Mär · Talk",
+   "titel": "ALL YOU NEED IS LOVE",
+   "text": "Centre Bagatelle · Talk",
    "url": "https://www.centre-bagatelle.de/entertainment/all-you-need-is-love/",
    "datum": "2026-12-28T17:26:26Z",
    "kategorie": "oeffentlich",
@@ -265,7 +1025,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:26:26Z",
+   "abgerufen": "2026-12-28T19:27:38Z",
    "termine": [
     "2027-03-10"
    ]
@@ -274,8 +1034,8 @@
    "id": "bagatelle:7df8f340e666",
    "quelle": "bagatelle",
    "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Swing, Soul & Lebensfreude: Die Frohnauer Sängerin Jessica Kandeler und ihre Mega Nice Band begeistern mit fettem Bläsersound, eigenen Songs und Klassikern – ein Abend zum Tanzen!",
-   "text": "Centre Bagatelle · Freitag · 12. · Mär · Modern / Folk / Crossover",
+   "titel": "Swing, Soul & Lebensfreude",
+   "text": "Centre Bagatelle · Modern / Folk / Crossover",
    "url": "https://www.centre-bagatelle.de/musik/swing-soul-lebensfreude/",
    "datum": "2026-12-28T17:26:26Z",
    "kategorie": "oeffentlich",
@@ -283,7 +1043,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:26:26Z",
+   "abgerufen": "2026-12-28T19:27:38Z",
    "termine": [
     "2027-03-12"
    ]
@@ -292,8 +1052,8 @@
    "id": "bagatelle:a6765440f8b2",
    "quelle": "bagatelle",
    "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Große Stimmen & Berliner Charme: DIE HAUPTSTADTTENÖRE begeistern mit Arien aus Oper, Operette und unvergessenen Filmschlagern – ein unterhaltsamer Abend voller Witz, Melodie und guter Laune!",
-   "text": "Centre Bagatelle · Freitag · 19. · Mär · Klassik",
+   "titel": "Aufgehende Sterne der Harmonie",
+   "text": "Centre Bagatelle · Klassik",
    "url": "https://www.centre-bagatelle.de/musik/aufgehende-sterne-der-harmonie/",
    "datum": "2026-12-28T17:26:26Z",
    "kategorie": "oeffentlich",
@@ -301,7 +1061,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:26:26Z",
+   "abgerufen": "2026-12-28T19:27:38Z",
    "termine": [
     "2027-03-19"
    ]
@@ -310,8 +1070,8 @@
    "id": "bagatelle:1f14bd7fb605",
    "quelle": "bagatelle",
    "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Back to the „Roaring Twenties“: Das Berliner Jazzorchester Spirit of the Twenties rund um Bandleader Peter Zastrow lässt mit viel Spielfreude die heiße Ära des Oldtime und Hot Jazz wieder aufleben – eine mitreißende Zeitreise direkt in die wilden 1920er!",
-   "text": "Centre Bagatelle · Freitag · 02. · Apr · Jazz / Chanson",
+   "titel": "Spirit of the Twenties",
+   "text": "Centre Bagatelle · Jazz / Chanson",
    "url": "https://www.centre-bagatelle.de/musik/spirit-of-the-twenties/",
    "datum": "2026-12-28T17:26:26Z",
    "kategorie": "oeffentlich",
@@ -319,7 +1079,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:26:26Z",
+   "abgerufen": "2026-12-28T19:27:38Z",
    "termine": [
     "2027-04-02"
    ]
@@ -328,8 +1088,8 @@
    "id": "bagatelle:2523a363c558",
    "quelle": "bagatelle",
    "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "In Yesul Lees Malerei überlagern sich unterschiedliche Momente, Formen und Farbräume. Die Bilder bleiben in einem Zustand des Werdens und entfalten sich in wechselnden Beziehungen zueinander, zum Raum und zum Blick des Betrachtenden.",
-   "text": "Centre Bagatelle · Donnerstag · 08. · Apr · Ausstellungen",
+   "titel": "Yesul Lee",
+   "text": "Centre Bagatelle · Ausstellungen",
    "url": "https://www.centre-bagatelle.de/dialog/yesul-lee/",
    "datum": "2026-12-28T17:26:26Z",
    "kategorie": "oeffentlich",
@@ -337,7 +1097,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:26:26Z",
+   "abgerufen": "2026-12-28T19:27:38Z",
    "termine": [
     "2027-04-08"
    ]
@@ -346,8 +1106,8 @@
    "id": "bagatelle:8f31dc0d5893",
    "quelle": "bagatelle",
    "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Ob messerscharfes Kurzgedicht oder feinsinniges Klavierlied: Marco Tschirpke serviert mit „EMPIRISCH BELEGTE BRÖTCHEN“ einen klugen, witzigen und unverschämt vergnüglichen Abend voller Sprachwitz, Küchenlyrik und brillanter Klavierkunst!",
-   "text": "Centre Bagatelle · Freitag · 09. · Apr · Comedy",
+   "titel": "Marco Tschirpke",
+   "text": "Centre Bagatelle · Comedy",
    "url": "https://www.centre-bagatelle.de/entertainment/marco-tschirpke/",
    "datum": "2026-12-28T17:26:26Z",
    "kategorie": "oeffentlich",
@@ -355,7 +1115,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:26:26Z",
+   "abgerufen": "2026-12-28T19:27:38Z",
    "termine": [
     "2027-04-09"
    ]
@@ -364,8 +1124,8 @@
    "id": "bagatelle:c73744e64a94",
    "quelle": "bagatelle",
    "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Chopins Musik erzählt von Liebe und Sehnsucht. Doch wem gehörte sein Herz? Seine leidenschaftlichen Briefe an Tytus eröffnen einen überraschenden Blick auf den Komponisten. Ein bewegendes Konzerterlebnis mit Klaviermusik und Lesung.",
-   "text": "Centre Bagatelle · Sonntag · 11. · Apr · Klassik",
+   "titel": "Frédéric Chopin - Liebesbriefe an Tytus",
+   "text": "Centre Bagatelle · Klassik",
    "url": "https://www.centre-bagatelle.de/musik/frederic-chopin-liebesbriefe-an-tytus/",
    "datum": "2026-12-28T17:26:26Z",
    "kategorie": "oeffentlich",
@@ -373,7 +1133,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:26:26Z",
+   "abgerufen": "2026-12-28T19:27:38Z",
    "termine": [
     "2027-04-11"
    ]
@@ -853,7 +1613,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:18:38Z",
+   "abgerufen": "2026-12-28T19:29:28Z",
    "gueltig_bis": "2027-02-28T17:00:00Z"
   }
  ]
