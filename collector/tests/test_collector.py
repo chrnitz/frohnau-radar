@@ -555,6 +555,30 @@ class EndToEndTests(unittest.TestCase):
         self.assertEqual(len([m for m in again["meldungen"] if m["quelle"] == "kalender"]), 3)
         self.assertEqual({s["id"]: s for s in result["status"]}["kalender"]["status"], "ok")
 
+    def test_rev_aenderung_hebt_drosselung_auf(self):
+        import copy
+        self.run_collect()
+        cfg = copy.deepcopy(CONFIG)
+        for src in cfg["sources"]:
+            if src["id"] == "kalender":
+                src["rev"] = "2"
+        self.fetched.clear()
+        collect.run(cfg, self.out, self.state, ctx_factory=self.ctx_factory, geocoder=self.geocoder, now=NOW)
+        self.assertTrue([u for u in self.fetched if "kalender" in u])  # trotz frischem Stand neu gelesen
+        self.fetched.clear()
+        collect.run(cfg, self.out, self.state, ctx_factory=self.ctx_factory, geocoder=self.geocoder, now=NOW)
+        self.assertFalse([u for u in self.fetched if "kalender" in u])  # danach wieder gedrosselt
+
+    def test_deaktivierte_quelle_zeigt_aus_auch_wenn_frisch(self):
+        import copy
+        self.run_collect()
+        cfg = copy.deepcopy(CONFIG)
+        for src in cfg["sources"]:
+            if src["id"] == "kalender":
+                src["enabled"] = False
+        result = collect.run(cfg, self.out, self.state, ctx_factory=self.ctx_factory, geocoder=self.geocoder, now=NOW)
+        self.assertEqual({s["id"]: s for s in result["status"]}["kalender"]["status"], "deaktiviert")
+
     def test_bestand_ohne_termine_wird_nachgeruestet(self):
         self.run_collect()
         path = os.path.join(self.out, "meldungen.json")

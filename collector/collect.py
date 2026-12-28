@@ -176,7 +176,10 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
             continue
         interval = source.get("min_interval_minutes")
         last_ok = prev.get("zuletzt_ok")
-        if interval and last_ok and prev.get("status") == "ok":
+        entry["rev"] = source.get("rev")
+        # Gedrosselt wird nur, wenn die Quelle an ist und seit dem letzten Lauf nicht umgebaut wurde ("rev")
+        if (interval and last_ok and prev.get("status") == "ok" and source.get("enabled", True)
+                and prev.get("rev") == source.get("rev")):
             try:
                 age_min = (now - datetime.strptime(last_ok, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)).total_seconds() / 60
             except ValueError:
