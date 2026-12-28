@@ -213,6 +213,33 @@
       "note": "Liest die Trefferliste des Bezirkskalenders (bis 20 Seiten) und behält Einträge mit Frohnau-Bezug, z. B. Vorlesestunde Stadtteilbibliothek Frohnau; je Serie höchstens 3 Termine. Noch nicht im Live-Betrieb geprüft."
     },
     {
+      "id": "bagatelle",
+      "name": "Centre Bagatelle – Veranstaltungen",
+      "kind": "veranstaltungsseite",
+      "enabled": true,
+      "url": "https://www.centre-bagatelle.de/veranstaltungen",
+      "listing_urls": [
+        "https://www.centre-bagatelle.de/veranstaltungen"
+      ],
+      "link_pattern": "centre-bagatelle\\.de/[a-z0-9_-]+/[^/?#]+/?$",
+      "exclude_prefixes": [
+        "veranstaltungen",
+        "wp-content",
+        "wp-json",
+        "tag",
+        "category",
+        "kategorie",
+        "author",
+        "page",
+        "feed"
+      ],
+      "ort_name": "Centre Bagatelle",
+      "max_items": 30,
+      "min_interval_minutes": 120,
+      "force_category": "oeffentlich",
+      "note": "Liest die Veranstaltungsseite (Links mit Datum in der Nähe) und verortet die Termine am Centre Bagatelle. Noch nicht im Live-Betrieb geprüft; der Aufbau der Seite ist nur aus dem Text bekannt."
+    },
+    {
       "id": "forsten",
       "name": "Senatsverwaltung – Pressemitteilungen (u. a. Berliner Forsten, Forstamt Tegel)",
       "kind": "berlin_de_listing",

@@ -8,9 +8,10 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 import netutil
+import textutil
 from textutil import html_to_text, mentions_frohnau, snippet
 
 CONTENT_NS = "{http://purl.org/rss/1.0/modules/content/}"
@@ -524,10 +525,128 @@ def fetch_kalender(source, ctx):
     return items, stats
 
 
+# --------------------------------------------------------------------------- Veranstaltungsseite eines Hauses (z. B. Centre Bagatelle)
+class _CardParser(HTMLParser):
+    """Sammelt je Link die Textstücke darin, die Überschrift und die Textstücke direkt davor."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.cards = []          # {"href","chunks","heading","pre"}
+        self._recent = []        # letzte Textstücke außerhalb von Links
+        self._cur = None
+        self._head = None
+        self._skip = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style", "noscript"):
+            self._skip += 1
+        elif tag == "a" and self._cur is None:
+            self._cur = {"href": dict(attrs).get("href") or "", "chunks": [], "heading": "", "pre": self._recent[-4:]}
+            self._recent = []
+        elif tag in ("h1", "h2", "h3", "h4", "h5") and self._cur is not None and not self._cur["heading"]:
+            self._head = []
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "noscript"):
+            self._skip = max(0, self._skip - 1)
+        elif tag in ("h1", "h2", "h3", "h4", "h5") and self._head is not None and self._cur is not None:
+            self._cur["heading"] = re.sub(r"\s+", " ", "".join(self._head)).strip()
+            self._head = None
+        elif tag == "a" and self._cur is not None:
+            self.cards.append(self._cur)
+            self._cur = None
+
+    def handle_data(self, data):
+        if self._skip:
+            return
+        text = re.sub(r"\s+", " ", data).strip()
+        if not text:
+            return
+        if self._cur is not None:
+            self._cur["chunks"].append(text)
+            if self._head is not None:
+                self._head.append(data)
+        else:
+            self._recent.append(text)
+            self._recent = self._recent[-8:]
+
+
+_ZEIT_RE = re.compile(r"\b(\d{1,2})[:.](\d{2})\s*Uhr\b")
+
+
+def parse_event_cards(html_src, base_url, link_re, exclude_prefixes, today):
+    """Liest Veranstaltungskarten: Links auf Unterseiten, in deren Nähe ein Datum steht.
+    -> [{'titel','url','tag','zeit','info'}] (nur Termine ab heute)."""
+    parser = _CardParser()
+    parser.feed(html_src or "")
+    parser.close()
+    out, seen = [], set()
+    for card in parser.cards:
+        url = urljoin(base_url, card["href"]).split("#")[0]
+        if not link_re.search(url):
+            continue
+        parts = [x for x in urlparse(url).path.split("/") if x]
+        if not parts or parts[0] in exclude_prefixes:
+            continue
+        for chunks in (card["chunks"], card["pre"]):  # Datum zuerst im Link, sonst direkt davor
+            text = " ".join(chunks)
+            tage = textutil.find_event_dates(text, today)
+            if tage:
+                break
+        else:
+            continue
+        zeit = _ZEIT_RE.search(text)
+        titel = card["heading"]
+        if not titel:  # kein Überschriften-Tag: kürzestes sinnvolles Textstück ohne Datum
+            cands = [c for c in card["chunks"] if not textutil.find_event_dates(c, today) and len(c) > 3 and not _ZEIT_RE.search(c)]
+            titel = max(cands[:3], key=len) if cands else ""
+        if not titel or (url, tage[0]) in seen:
+            continue
+        seen.add((url, tage[0]))
+        info = [c for c in card["chunks"] if c != titel and not textutil.find_event_dates(c, today)]
+        out.append({"titel": titel, "url": url, "tag": tage[0],
+                    "zeit": ("%s:%s Uhr" % (zeit.group(1).zfill(2), zeit.group(2))) if zeit else None,
+                    "info": " · ".join(info)[:200]})
+    return out
+
+
+def fetch_veranstaltungsseite(source, ctx):
+    link_re = re.compile(source["link_pattern"])
+    exclude = set(source.get("exclude_prefixes", []))
+    today = ctx.now.date()
+    events, errors, ohne = [], [], 0
+    for url in source["listing_urls"]:
+        try:
+            html_src = ctx.http_text(url)
+        except netutil.FetchError as exc:
+            errors.append(exc)
+            continue
+        events.extend(parse_event_cards(html_src, url, link_re, exclude, today))
+    if errors and len(errors) == len(source["listing_urls"]):
+        raise errors[0]
+    items, seen = [], set()
+    for e in sorted(events, key=lambda x: (x["tag"], x.get("zeit") or "")):
+        key = (e["url"], e["tag"])
+        if key in seen or len(items) >= source.get("max_items", 30):
+            continue
+        seen.add(key)
+        place = source.get("ort_name") or ""
+        items.append({
+            "uid": "veranstaltung:%s:%s" % (e["url"], e["tag"]), "titel": e["titel"],
+            "text": " · ".join(x for x in (place, e["zeit"], e["info"]) if x),
+            "url": e["url"], "datum": ctx.now_iso(), "termine": [e["tag"]], "termin_zeit": e["zeit"], "ort": None,
+        })
+    stats = {"gefunden": len(events), "relevant": len(items)}
+    if items:
+        stats["zeitraum"] = items[0]["termine"][0] + " bis " + items[-1]["termine"][0]
+    return items, stats
+
+
 FETCHERS = {
     "nina": fetch_nina,
     "berlin_de_listing": fetch_berlin_de,
     "wordpress": fetch_wordpress,
     "viz_baustellen": fetch_viz,
     "kalender": fetch_kalender,
+    "veranstaltungsseite": fetch_veranstaltungsseite,
 }

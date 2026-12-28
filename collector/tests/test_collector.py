@@ -234,6 +234,32 @@ class KalenderTests(unittest.TestCase):
             sources.fetch_kalender({"listing_url": "http://x/{heute}/{ls}"}, ctx)
 
 
+class VeranstaltungsseiteTests(unittest.TestCase):
+    SRC = {"listing_urls": ["https://www.centre-bagatelle.de/veranstaltungen"], "ort_name": "Centre Bagatelle",
+           "link_pattern": r"centre-bagatelle\.de/[a-z0-9_-]+/[^/?#]+/?$", "exclude_prefixes": ["veranstaltungen"]}
+
+    def _ctx(self):
+        pages = {"https://www.centre-bagatelle.de/veranstaltungen": fixture("veranstaltungsseite.html")}
+        return sources.Context(json.loads(json.dumps(CONFIG)), {}, http_text=lambda url: pages[url], now=NOW)
+
+    def test_karten_werden_gelesen(self):
+        items, stats = sources.fetch_veranstaltungsseite(self.SRC, self._ctx())
+        self.assertEqual([i["termine"][0] for i in items], ["2027-01-01", "2027-01-08", "2027-01-16"])
+        self.assertEqual(items[0]["titel"], "Neujahrskonzert mit der Band Shmaltz")
+        self.assertEqual(items[0]["termin_zeit"], "17:00 Uhr")
+        self.assertTrue(items[0]["text"].startswith("Centre Bagatelle · 17:00 Uhr"))
+        self.assertEqual(items[1]["titel"], "Dan Popek: It's Dan-tastic")  # Datum steht vor dem Link
+        self.assertEqual(items[1]["url"], "https://www.centre-bagatelle.de/musik/its-dan-tastic-ii/")
+        self.assertEqual(items[2]["titel"], "Abend mit Gedichten und Musik")  # ohne Überschrift: längstes Textstück
+        titles = " ".join(i["titel"] for i in items)
+        self.assertNotIn("vorbei", titles)       # vergangener Termin
+        self.assertNotIn("Malkurs", titles)      # kein Datum
+        self.assertEqual(stats["relevant"], 3)
+
+    def test_landmarke_verortet(self):
+        self.assertIn("Centre Bagatelle", textutil.find_landmarks("Centre Bagatelle · 17:00 Uhr"))
+
+
 class TermineEinbauTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
