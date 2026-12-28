@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-28T17:07:22Z",
+ "letzter_lauf": "2026-12-28T17:14:49Z",
  "quellen": [
   {
    "id": "polizei",
@@ -12,9 +12,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:07:22Z",
-   "dauer_s": 0.6,
-   "letzter_lauf": "2026-12-28T17:07:22Z"
+   "zuletzt_ok": "2026-12-28T17:14:49Z",
+   "dauer_s": 0.5,
+   "letzter_lauf": "2026-12-28T17:14:49Z"
   },
   {
    "id": "bezirksamt",
@@ -27,9 +27,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:07:22Z",
-   "dauer_s": 0.7,
-   "letzter_lauf": "2026-12-28T17:07:22Z"
+   "zuletzt_ok": "2026-12-28T17:14:49Z",
+   "dauer_s": 0.6,
+   "letzter_lauf": "2026-12-28T17:14:49Z"
   },
   {
    "id": "bezirksamt_jahr",
@@ -42,9 +42,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:07:22Z",
-   "dauer_s": 1.4,
-   "letzter_lauf": "2026-12-28T17:07:22Z"
+   "zuletzt_ok": "2026-12-28T17:14:49Z",
+   "dauer_s": 1.1,
+   "letzter_lauf": "2026-12-28T17:14:49Z"
   },
   {
    "id": "dorfzeitung",
@@ -57,9 +57,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:07:22Z",
-   "dauer_s": 5.8,
-   "letzter_lauf": "2026-12-28T17:07:22Z"
+   "zuletzt_ok": "2026-12-28T17:14:49Z",
+   "dauer_s": 6.1,
+   "letzter_lauf": "2026-12-28T17:14:49Z"
   },
   {
    "id": "strassenbau",
@@ -72,9 +72,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:07:22Z",
-   "dauer_s": 0.5,
-   "letzter_lauf": "2026-12-28T17:07:22Z"
+   "zuletzt_ok": "2026-12-28T17:14:49Z",
+   "dauer_s": 0.6,
+   "letzter_lauf": "2026-12-28T17:14:49Z"
   },
   {
    "id": "ordnungsamt",
@@ -87,9 +87,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:07:22Z",
-   "dauer_s": 0.5,
-   "letzter_lauf": "2026-12-28T17:07:22Z"
+   "zuletzt_ok": "2026-12-28T17:14:49Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-28T17:14:49Z"
   },
   {
    "id": "kalender",
@@ -116,9 +116,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:07:22Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-28T17:07:22Z"
+   "zuletzt_ok": "2026-12-28T17:14:49Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2026-12-28T17:14:49Z"
   },
   {
    "id": "entwicklungsstadt",
@@ -131,9 +131,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:07:22Z",
+   "zuletzt_ok": "2026-12-28T17:14:49Z",
    "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-28T17:07:22Z"
+   "letzter_lauf": "2026-12-28T17:14:49Z"
   },
   {
    "id": "raz",
@@ -146,9 +146,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:07:22Z",
-   "dauer_s": 2.0,
-   "letzter_lauf": "2026-12-28T17:07:22Z"
+   "zuletzt_ok": "2026-12-28T17:14:49Z",
+   "dauer_s": 2.6,
+   "letzter_lauf": "2026-12-28T17:14:49Z"
   },
   {
    "id": "viz",
@@ -161,24 +161,24 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:07:22Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-28T17:07:22Z"
+   "zuletzt_ok": "2026-12-28T17:14:49Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-28T17:14:49Z"
   },
   {
    "id": "viz_tic",
    "name": "VIZ Berlin – Baustellen (Landesmeldestelle)",
    "url": "https://viz.berlin.de/verkehr-in-berlin/baustellen-sperrungen-und-sonstige-storungen/",
    "hinweis": "Rohdaten der Landesmeldestelle, mehr Meldungen als die Verkehrsredaktion. Datumsformat dd.mm.yyyy wird ggf. nicht gelesen.",
-   "gefunden": 317,
+   "gefunden": 316,
    "relevant": 1,
    "quelle": "https://api.viz.berlin.de/tic3/baustellen_sperrungen_tic.json",
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:07:22Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-28T17:07:22Z"
+   "zuletzt_ok": "2026-12-28T17:14:49Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2026-12-28T17:14:49Z"
   },
   {
    "id": "nina",
@@ -190,9 +190,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/110000000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:07:22Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-28T17:07:22Z"
+   "zuletzt_ok": "2026-12-28T17:14:49Z",
+   "dauer_s": 0.4,
+   "letzter_lauf": "2026-12-28T17:14:49Z"
   },
   {
    "id": "feuerwehr",
