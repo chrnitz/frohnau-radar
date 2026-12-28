@@ -3,6 +3,11 @@
 "miss": true,
 "t": 1798409299
 },
+"benediktinerstraße 11, frohnau, berlin": {
+"lat": 52.631465,
+"lng": 13.283104,
+"t": 1798488731
+},
 "beweg, frohnau, berlin": {
 "miss": true,
 "t": 1798409830
@@ -110,6 +115,10 @@
 "miss": true,
 "t": 1798389893
 },
+"schulweg, frohnau, berlin": {
+"miss": true,
+"t": 1798488730
+},
 "schönfließer straße 13, frohnau, berlin": {
 "lat": 52.641635,
 "lng": 13.287602,
@@ -119,6 +128,11 @@
 "lat": 52.639423,
 "lng": 13.29221,
 "t": 1798409833
+},
+"sigismundkorso 13, frohnau, berlin": {
+"lat": 52.630663,
+"lng": 13.282571,
+"t": 1798488730
 },
 "spielplatz, frohnau, berlin": {
 "lat": 52.639593,
