@@ -991,6 +991,106 @@ def fetch_churchdesk_blog(source, ctx):
     return out, stats
 
 
+# --------------------------------------------------------------------------- Jahresprogramm (z. B. Das Buddhistische Haus)
+_DBH_DATE_RE = re.compile(
+    r"^(?:[A-Za-zÄÖÜäöüß]+\s+)?"                      # evtl. Monatsname davor ("Mai 8.05.")
+    r"(?P<d1>\d{1,2})\.(?:(?P<m1>\d{1,2})\.?(?P<y1>\d{2,4})?)?"
+    r"(?:\s*[-–+]\s*(?P<d2>\d{1,2})\.(?P<m2>\d{1,2})\.?(?P<y2>\d{2,4})?)?"
+    r"(?!\d)\s*(?P<rest>.*)$")
+
+
+def _jahr(value):
+    year = int(value)
+    return year + 2000 if year < 100 else year
+
+
+def parse_jahresprogramm(html_src, today):
+    """Liest eine Jahresübersicht mit Zeilen wie '28.02.  Titel', '12.-17.05.  Titel', '29.07-08.08.  Titel'.
+    -> [{'titel','start','ende'}] (nur Einträge, die heute noch nicht vorbei sind)."""
+    text = html_to_text(html_src)
+    m = re.search(r"Jahresprogramm\s+(20\d\d)", text)
+    page_year = int(m.group(1)) if m else today.year
+    out = []
+    for line in text.split("\n"):
+        m = _DBH_DATE_RE.match(line.strip())
+        if not m:
+            continue
+        titel = re.sub(r"^[\s:–-]+|[\s*]+$", "", m.group("rest"))
+        if len(titel) < 4:
+            continue
+        d1, m1, m2, d2 = int(m.group("d1")), m.group("m1"), m.group("m2"), m.group("d2")
+        month_start = int(m1) if m1 else (int(m2) if m2 else None)
+        if month_start is None:
+            continue
+        try:
+            start = date(_jahr(m.group("y1")) if m.group("y1") else page_year, month_start, d1)
+            ende = start
+            if d2:
+                end_month = int(m2)
+                y2 = _jahr(m.group("y2")) if m.group("y2") else start.year
+                ende = date(y2, end_month, int(d2))
+                if ende < start and not m.group("y2"):
+                    ende = date(y2 + 1, end_month, int(d2))
+        except ValueError:
+            continue
+        if ende < today or ende < start:
+            continue
+        out.append({"titel": titel, "start": start, "ende": ende})
+    return out
+
+
+def parse_hinweis_banner(html_src):
+    m = re.search(r'class="messageck_title">(.*?)</div>', html_src or "", re.S)
+    return re.sub(r"\s+", " ", html_to_text(m.group(1))).strip() if m else ""
+
+
+def fetch_jahresprogramm(source, ctx):
+    today = ctx.now.date()
+    events, errors = [], []
+    for url in source["listing_urls"]:
+        try:
+            page = ctx.http_text(url)
+        except netutil.FetchError as exc:
+            errors.append(exc)
+            continue
+        for e in parse_jahresprogramm(page, today):
+            e["url"] = url
+            events.append(e)
+    if errors and len(errors) == len(source["listing_urls"]):
+        raise errors[0]
+    items, seen = [], set()
+    for e in sorted(events, key=lambda x: (x["start"], x["titel"])):
+        key = (e["start"], e["titel"].lower())
+        if key in seen or len(items) >= source.get("max_items", 40):
+            continue
+        seen.add(key)
+        tage = sorted({e["start"], e["ende"]})
+        place = source.get("ort_name") or ""
+        info = "mehrtägig bis %s" % e["ende"].strftime("%d.%m.%Y") if e["ende"] > e["start"] else ""
+        items.append({
+            "uid": "jahresprogramm:%s:%s:%s" % (source["id"], e["start"].isoformat(), hashlib.md5(e["titel"].encode("utf-8")).hexdigest()[:8]),
+            "titel": e["titel"], "text": " · ".join(x for x in (place, info) if x), "url": e["url"],
+            "datum": ctx.now_iso(), "termine": [d.isoformat() for d in tage], "ort": None,
+        })
+    banner_seiten = 0
+    if source.get("banner_url"):
+        try:
+            hinweis = parse_hinweis_banner(ctx.http_text(source["banner_url"]))
+            banner_seiten = 1
+        except netutil.FetchError:
+            hinweis = ""
+        if hinweis:
+            has_date = re.search(r"\d{1,2}\.\s?\d{1,2}\.\s?20\d\d", hinweis)
+            if not has_date or textutil.find_event_dates(hinweis, today):  # abgelaufene Hinweise nicht zeigen
+                items.append({"uid": "hinweis:%s:%s" % (source["id"], hashlib.md5(hinweis.encode("utf-8")).hexdigest()[:10]),
+                              "titel": hinweis, "text": source.get("ort_name") or "", "url": source["banner_url"],
+                              "datum": ctx.now_iso(), "termine": []})
+    stats = {"gefunden": len(events), "relevant": len(items), "hinweis_geprueft": banner_seiten}
+    if items and items[0].get("termine"):
+        stats["zeitraum"] = items[0]["termine"][0] + " bis " + max(i["termine"][-1] for i in items if i.get("termine"))
+    return items, stats
+
+
 FETCHERS = {
     "nina": fetch_nina,
     "berlin_de_listing": fetch_berlin_de,
@@ -1002,4 +1102,5 @@ FETCHERS = {
     "ekbo_wochen": fetch_ekbo_wochen,
     "churchdesk_events": fetch_churchdesk_events,
     "churchdesk_blog": fetch_churchdesk_blog,
+    "jahresprogramm": fetch_jahresprogramm,
 }

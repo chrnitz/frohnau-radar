@@ -382,6 +382,23 @@
       "note": "Abgelöst durch die direkte Quelle der Gemeinde (ChurchDesk). Fand im Live-Betrieb nichts. Liest die Wochenübersichten des Landeskirchen-Portals (alle Gemeinden) und behält nur Termine mit Frohnau-Bezug. Die Gemeinde-Website selbst lädt ihre Termine per Skript nach und ist nicht lesbar. Bedeutung des Wochenzählers (week) noch nicht im Live-Betrieb geprüft."
     },
     {
+      "id": "buddhistisches_haus",
+      "name": "Das Buddhistische Haus – Veranstaltungen",
+      "kind": "jahresprogramm",
+      "enabled": true,
+      "url": "https://das-buddhistische-haus.de/de/veranstaltungen",
+      "listing_urls": [
+        "https://das-buddhistische-haus.de/de/veranstaltungen/jahresprogramm-2026-uebersicht",
+        "https://das-buddhistische-haus.de/de/veranstaltungen/jahresprogramm-2027-uebersicht"
+      ],
+      "banner_url": "https://das-buddhistische-haus.de/de/",
+      "ort_name": "Das Buddhistische Haus, Edelhofdamm 54",
+      "max_items": 40,
+      "min_interval_minutes": 360,
+      "force_category": "oeffentlich",
+      "note": "Liest die Jahresübersichten (Datum + Titel je Zeile) und den Hinweis-Kasten der Startseite. Mehrtägige Seminare zeigen Beginn und Ende. Uhrzeiten stehen nur auf den Einzelseiten der Seminare und werden nicht gelesen."
+    },
+    {
       "id": "feuerwehr",
       "name": "Berliner Feuerwehr",
       "kind": "none",

@@ -390,6 +390,83 @@ class ChurchdeskTests(unittest.TestCase):
             sources.fetch_churchdesk_events(self.SRC, self._ctx("<html>Access denied</html>"))
 
 
+class JahresprogrammTests(unittest.TestCase):
+    SRC = {"id": "buddhistisches_haus", "listing_urls": ["https://x.test/2026", "https://x.test/2027"],
+           "banner_url": "https://x.test/", "ort_name": "Das Buddhistische Haus, Edelhofdamm 54", "max_items": 40}
+    PAGES = {"https://x.test/2026": "dbh_jahresprogramm_2026.html", "https://x.test/2027": "dbh_jahresprogramm.html",
+             "https://x.test/": "dbh_home.html"}
+
+    def _ctx(self, pages=None):
+        pages = pages or self.PAGES
+
+        def http_text(url):
+            if url in pages:
+                return fixture(pages[url])
+            raise sources.netutil.FetchError("HTTP 404 (%s)" % url)
+        return sources.Context(json.loads(json.dumps(CONFIG)), {}, http_text=http_text, now=datetime(2026, 12, 28, 12, 0, tzinfo=timezone.utc))
+
+    def test_zeilen_und_datumsformen(self):
+        from datetime import date
+        ev = sources.parse_jahresprogramm(fixture("dbh_jahresprogramm.html"), date(2026, 12, 28))
+        by = {e["titel"]: e for e in ev}
+        self.assertEqual(len(ev), 10)
+        sem = by["5-tägiges Schweigeseminar mit Dr. Julia Harfensteller (deutsch)"]
+        self.assertEqual((sem["start"].isoformat(), sem["ende"].isoformat()), ("2027-05-12", "2027-05-17"))
+        kurs = by["10-tägiger Vipassanakurs mit Dr. Julia Harfensteller (englisch)"]
+        self.assertEqual((kurs["start"].isoformat(), kurs["ende"].isoformat()), ("2027-07-29", "2027-08-08"))
+        self.assertEqual((by["Katina-Fest"]["start"].isoformat(), by["Katina-Fest"]["ende"].isoformat()), ("2027-10-16", "2027-10-17"))
+        jahr = by["6-tägiger Vipassanakurs mit Dr. Julia Harfensteller (deutsch)"]
+        self.assertEqual((jahr["start"].isoformat(), jahr["ende"].isoformat()), ("2027-12-28", "2028-01-03"))
+        self.assertEqual(by["Tag der Achtsamkeit, eintägiger Achtsamkeitskurs (deutsch)"]["start"].isoformat(), "2027-05-08")
+
+    def test_vergangenes_faellt_weg_laufendes_bleibt(self):
+        from datetime import date
+        ev = sources.parse_jahresprogramm(fixture("dbh_jahresprogramm_2026.html"), date(2026, 12, 28))
+        self.assertEqual([e["start"].isoformat() for e in ev], ["2026-12-26", "2026-12-31"])  # Kurs läuft noch bis 3.1.
+
+    def test_fetch_items(self):
+        items, stats = sources.fetch_jahresprogramm(self.SRC, self._ctx())
+        self.assertEqual(stats["gefunden"], 12)
+        self.assertEqual(len(items), 12)  # Hinweis-Kasten (24.-26.12.) ist abgelaufen und fehlt
+        first = items[0]
+        self.assertEqual(first["termine"], ["2026-12-26", "2027-01-03"])
+        self.assertIn("Edelhofdamm 54", first["text"])
+        self.assertIn("mehrtägig bis 03.01.2027", first["text"])
+        self.assertEqual(len({i["uid"] for i in items}), 12)
+
+    def test_hinweis_kasten_aktuell(self):
+        pages = dict(self.PAGES)
+        items, _ = sources.fetch_jahresprogramm(dict(self.SRC), self._ctx(pages))
+        self.assertFalse([i for i in items if i["uid"].startswith("hinweis:")])
+        # ohne Datum im Hinweis bleibt er stehen
+        import tempfile
+        ctx = self._ctx()
+        orig = ctx.http_text
+        ctx.http_text = lambda url: "<div class=\"messageck_title\">Haus wegen Umbau teilweise geschlossen</div>" if url == "https://x.test/" else orig(url)
+        items, _ = sources.fetch_jahresprogramm(dict(self.SRC), ctx)
+        self.assertEqual([i["titel"] for i in items if i["uid"].startswith("hinweis:")], ["Haus wegen Umbau teilweise geschlossen"])
+
+    def test_eine_seite_faellt_aus(self):
+        pages = dict(self.PAGES)
+        del pages["https://x.test/2026"]
+        items, _ = sources.fetch_jahresprogramm(self.SRC, self._ctx(pages))
+        self.assertEqual(len(items), 10)
+
+    def test_ort_wird_zur_strasse(self):
+        items, _ = sources.fetch_jahresprogramm(self.SRC, self._ctx())
+        queries = []
+
+        class FakeGeo:
+            def lookup(self, query):
+                queries.append(query)
+                return {"lat": 52.6391, "lng": 13.2866}
+        item = collect.build_item({"id": "buddhistisches_haus", "name": "x", "kind": "jahresprogramm", "force_category": "oeffentlich",
+                                   "url": "u"}, items[0], FakeGeo(), CONFIG, "2026-12-28T12:00:00Z")
+        self.assertTrue(any("Edelhofdamm 54" in q for q in queries))
+        self.assertEqual(item["kategorie"], "oeffentlich")
+        self.assertEqual(item["termine"], ["2026-12-26", "2027-01-03"])
+
+
 class VeranstaltungsseiteTests(unittest.TestCase):
     SRC = {"listing_urls": ["https://www.centre-bagatelle.de/veranstaltungen"], "ort_name": "Centre Bagatelle",
            "link_pattern": r"centre-bagatelle\.de/[a-z0-9_-]+/[^/?#]+/?$", "exclude_prefixes": ["veranstaltungen"], "site_words": ["Centre Bagatelle", "Kulturhaus"]}
