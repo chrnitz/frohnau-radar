@@ -1,7 +1,367 @@
 {
- "generiert": "2026-12-28T17:23:06Z",
- "anzahl": 29,
+ "generiert": "2026-12-28T17:26:26Z",
+ "anzahl": 49,
  "meldungen": [
+  {
+   "id": "bagatelle:668251a88cb4",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Sonderveranstaltungen",
+   "text": "Centre Bagatelle · Freitag · 01. · Jan",
+   "url": "https://www.centre-bagatelle.de/events/neujahrskonzert/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T17:26:26Z",
+   "termine": [
+    "2027-01-01"
+   ]
+  },
+  {
+   "id": "bagatelle:2bfc4d350b3e",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Wir freuen uns, Dan Popek wieder bei uns begrüßen zu dürfen! Erleben Sie den preisgekrönten „Klavierakrobaten“ mit seiner mitreißenden Soloshow It’s Dan-tastic: virtuose Musik, akrobatische Einlagen, Humor und beste Unterhaltung auf höchstem Niveau.",
+   "text": "Centre Bagatelle · Freitag · 08. · Jan · Modern / Folk / Crossover",
+   "url": "https://www.centre-bagatelle.de/musik/its-dan-tastic-ii/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T17:26:26Z",
+   "termine": [
+    "2027-01-08"
+   ]
+  },
+  {
+   "id": "bagatelle:ce9249c644cf",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "In einer neuen Ausgabe von „Rendez-vous au Centre Bagatelle“ begrüßt Ulli Zelle seinen langjährigen rbb-Kollegen Raiko Thal zum persönlichen Gespräch! Freuen Sie sich auf spannende Einblicke hinter die Kulissen der Berliner Medienwelt, überraschende Wendungen von „elf 99“ bis zur „rbb24 Abendschau“, seine Leidenschaft für Hertha BSC – und jede Menge Geschichten mit einer gehörigen Portion Berliner Humor.",
+   "text": "Centre Bagatelle · Mittwoch · 13. · Jan · Talk",
+   "url": "https://www.centre-bagatelle.de/entertainment/rendez-vous-au-centre-bagatelle-ulli-zelle-und-raiko-thal/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T17:26:26Z",
+   "termine": [
+    "2027-01-13"
+   ]
+  },
+  {
+   "id": "bagatelle:4b969b052954",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Stilvoll ins neue Jahr starten!",
+   "text": "Centre Bagatelle · Samstag · 16. · Jan · Sonderveranstaltungen · Feiern Sie den traditionellen Neujahrsempfang im Kulturhaus Centre Bagatelle mit klassischer Musik, einem reichhaltigen Buffet und bester Gesellschaft. Sp",
+   "url": "https://www.centre-bagatelle.de/events/neujahrsempfang-willkommen-2027/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T17:26:26Z",
+   "termine": [
+    "2027-01-16"
+   ]
+  },
+  {
+   "id": "bagatelle:30b106b81b40",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Musik für erwachsene Rock-Gourmets: Das Ron Spielman Trio begeistert live mit groovendem Blues-Rock, treibenden Gitarrenriffs und purer Spielfreude.Freuen Sie sich auf einen unvergesslichen, mitreißenden Konzertabend mit guter alter Rockmusik.",
+   "text": "Centre Bagatelle · Freitag · 22. · Jan · Modern / Folk / Crossover",
+   "url": "https://www.centre-bagatelle.de/musik/musik-fuer-erwachsene-rock-gourmets/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T17:26:26Z",
+   "termine": [
+    "2027-01-22"
+   ]
+  },
+  {
+   "id": "bagatelle:b05f6ed7d8d7",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Eröffnungsvernissage von Julia Pietschmann",
+   "text": "Centre Bagatelle · Donnerstag · 28. · Jan · Ausstellungen",
+   "url": "https://www.centre-bagatelle.de/dialog/julia-pietschmann-anladen/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T17:26:26Z",
+   "termine": [
+    "2027-01-28"
+   ]
+  },
+  {
+   "id": "bagatelle:3c67376edacf",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Zwei Gitarren, drei musikalische Welten: Lateinamerikanischen Rhythmen zwischen Jazz und Klassikverschmelzen zu einem leidenschaftlichen Konzerterlebnis voller Emotion und Virtuosität.",
+   "text": "Centre Bagatelle · Sonntag · 07. · Feb · Modern / Folk / Crossover",
+   "url": "https://www.centre-bagatelle.de/musik/lateinamerikanischen-rhythmen-zwischen-jazz-und-klassik/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T17:26:26Z",
+   "termine": [
+    "2027-02-07"
+   ]
+  },
+  {
+   "id": "bagatelle:6e192c592fe8",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Liebe, Leidenschaft und große Gefühle: Claudio Maniscalco lässt die unvergesslichen Lieder Charles Aznavours neu aufleben. Aufgrund der großen Nachfrage kehrt dieser besondere Chansonabend am Valentinstag zurück ins Centre Bagatelle.",
+   "text": "Centre Bagatelle · Sonntag · 14. · Feb · Jazz / Chanson",
+   "url": "https://www.centre-bagatelle.de/musik/aznavour-der-mann-der-tausend-lieder-2/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T17:26:26Z",
+   "termine": [
+    "2027-02-14"
+   ]
+  },
+  {
+   "id": "bagatelle:148a9b3e982f",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Ein Konzert über die vielen Gesichter der Liebe: Berührende Musik für Violine, Mezzosopran und Klavier von Debussy, Fauré, Piazzolla und weiteren Komponisten.",
+   "text": "Centre Bagatelle · Freitag · 19. · Feb · Klassik",
+   "url": "https://www.centre-bagatelle.de/musik/les-chemins-de-lamour/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T17:26:26Z",
+   "termine": [
+    "2027-02-19"
+   ]
+  },
+  {
+   "id": "bagatelle:6d0e6be6033a",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Eine Liebe bringt die Vergangenheit ans Licht: Renate Ahrens liest aus Das verschwundene Land. Mit stimmungsvoller musikalischer Begleitung von Bettina Hartl.",
+   "text": "Centre Bagatelle · Donnerstag · 25. · Feb · Literatur",
+   "url": "https://www.centre-bagatelle.de/dialog/das-verschwundene-land/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T17:26:26Z",
+   "termine": [
+    "2027-02-25"
+   ]
+  },
+  {
+   "id": "bagatelle:2d6861d3ff3d",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Rollende Boogie-Woogie-Grooves, erdiger Blues, virtuose Mundharmonika und gefühlvoller Gesang sorgen für einen Abend voller Rhythmus, Leidenschaft und authentischem Blues-Feeling.",
+   "text": "Centre Bagatelle · Freitag · 26. · Feb · Modern / Folk / Crossover",
+   "url": "https://www.centre-bagatelle.de/musik/quelle-und-rannenberg/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T17:26:26Z",
+   "termine": [
+    "2027-02-26"
+   ]
+  },
+  {
+   "id": "bagatelle:2ebca62b6168",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Mitreißend, vielseitig, voller Energie: BERLIN 21 präsentiert „Three!“. Das Trio swingt und groovt durch Jazz, Latin, Soul und Blues und sorgt für beste Laune.",
+   "text": "Centre Bagatelle · Sonntag · 28. · Feb · Jazz / Chanson",
+   "url": "https://www.centre-bagatelle.de/musik/three/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T17:26:26Z",
+   "termine": [
+    "2027-02-28"
+   ]
+  },
+  {
+   "id": "bagatelle:55520c161d2d",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Ein Comedian, ein Mikrofon und scharfe Blicke auf Alltag, Beziehungen und kleine Absurditäten. Locker, nah dran, ideal zum Abschalten und gemeinsamen Lachen!",
+   "text": "Centre Bagatelle · Freitag · 05. · Mär · Comedy",
+   "url": "https://www.centre-bagatelle.de/entertainment/comedy-bagatelle/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T17:26:26Z",
+   "termine": [
+    "2027-03-05"
+   ]
+  },
+  {
+   "id": "bagatelle:7795dd4af349",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Was macht die Beatles unsterblich? Carsten Gerlitz und Ocke Bandixen gehen dieser Frage mit Witz, Leidenschaft und Musik auf den Grund. Freuen Sie sich auf verblüffende Geschichten, spannende Einblicke und einen Abend, an dem alle mitsingen dürfen!",
+   "text": "Centre Bagatelle · Mittwoch · 10. · Mär · Talk",
+   "url": "https://www.centre-bagatelle.de/entertainment/all-you-need-is-love/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T17:26:26Z",
+   "termine": [
+    "2027-03-10"
+   ]
+  },
+  {
+   "id": "bagatelle:7df8f340e666",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Swing, Soul & Lebensfreude: Die Frohnauer Sängerin Jessica Kandeler und ihre Mega Nice Band begeistern mit fettem Bläsersound, eigenen Songs und Klassikern – ein Abend zum Tanzen!",
+   "text": "Centre Bagatelle · Freitag · 12. · Mär · Modern / Folk / Crossover",
+   "url": "https://www.centre-bagatelle.de/musik/swing-soul-lebensfreude/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T17:26:26Z",
+   "termine": [
+    "2027-03-12"
+   ]
+  },
+  {
+   "id": "bagatelle:a6765440f8b2",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Große Stimmen & Berliner Charme: DIE HAUPTSTADTTENÖRE begeistern mit Arien aus Oper, Operette und unvergessenen Filmschlagern – ein unterhaltsamer Abend voller Witz, Melodie und guter Laune!",
+   "text": "Centre Bagatelle · Freitag · 19. · Mär · Klassik",
+   "url": "https://www.centre-bagatelle.de/musik/aufgehende-sterne-der-harmonie/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T17:26:26Z",
+   "termine": [
+    "2027-03-19"
+   ]
+  },
+  {
+   "id": "bagatelle:1f14bd7fb605",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Back to the „Roaring Twenties“: Das Berliner Jazzorchester Spirit of the Twenties rund um Bandleader Peter Zastrow lässt mit viel Spielfreude die heiße Ära des Oldtime und Hot Jazz wieder aufleben – eine mitreißende Zeitreise direkt in die wilden 1920er!",
+   "text": "Centre Bagatelle · Freitag · 02. · Apr · Jazz / Chanson",
+   "url": "https://www.centre-bagatelle.de/musik/spirit-of-the-twenties/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T17:26:26Z",
+   "termine": [
+    "2027-04-02"
+   ]
+  },
+  {
+   "id": "bagatelle:2523a363c558",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "In Yesul Lees Malerei überlagern sich unterschiedliche Momente, Formen und Farbräume. Die Bilder bleiben in einem Zustand des Werdens und entfalten sich in wechselnden Beziehungen zueinander, zum Raum und zum Blick des Betrachtenden.",
+   "text": "Centre Bagatelle · Donnerstag · 08. · Apr · Ausstellungen",
+   "url": "https://www.centre-bagatelle.de/dialog/yesul-lee/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T17:26:26Z",
+   "termine": [
+    "2027-04-08"
+   ]
+  },
+  {
+   "id": "bagatelle:8f31dc0d5893",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Ob messerscharfes Kurzgedicht oder feinsinniges Klavierlied: Marco Tschirpke serviert mit „EMPIRISCH BELEGTE BRÖTCHEN“ einen klugen, witzigen und unverschämt vergnüglichen Abend voller Sprachwitz, Küchenlyrik und brillanter Klavierkunst!",
+   "text": "Centre Bagatelle · Freitag · 09. · Apr · Comedy",
+   "url": "https://www.centre-bagatelle.de/entertainment/marco-tschirpke/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T17:26:26Z",
+   "termine": [
+    "2027-04-09"
+   ]
+  },
+  {
+   "id": "bagatelle:c73744e64a94",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Chopins Musik erzählt von Liebe und Sehnsucht. Doch wem gehörte sein Herz? Seine leidenschaftlichen Briefe an Tytus eröffnen einen überraschenden Blick auf den Komponisten. Ein bewegendes Konzerterlebnis mit Klaviermusik und Lesung.",
+   "text": "Centre Bagatelle · Sonntag · 11. · Apr · Klassik",
+   "url": "https://www.centre-bagatelle.de/musik/frederic-chopin-liebesbriefe-an-tytus/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T17:26:26Z",
+   "termine": [
+    "2027-04-11"
+   ]
+  },
   {
    "id": "viz_tic:3a7811e4724b",
    "quelle": "viz_tic",
@@ -9,13 +369,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-28T17:23:06Z",
+   "datum": "2026-12-28T17:26:26Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:23:06Z",
+   "abgerufen": "2026-12-28T17:26:26Z",
    "gueltig_bis": "2027-02-28T23:59:00Z"
   },
   {
@@ -448,7 +808,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:23:06Z",
+   "abgerufen": "2026-12-28T17:26:26Z",
    "gueltig_bis": "2027-02-28T17:00:00Z"
   }
  ]
