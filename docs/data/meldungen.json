@@ -1,6 +1,6 @@
 {
- "generiert": "2026-12-28T19:29:28Z",
- "anzahl": 92,
+ "generiert": "2026-12-28T19:42:04Z",
+ "anzahl": 99,
  "meldungen": [
   {
    "id": "viz_tic:3a7811e4724b",
@@ -9,13 +9,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-28T19:29:28Z",
+   "datum": "2026-12-28T19:42:04Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:29:28Z",
+   "abgerufen": "2026-12-28T19:42:04Z",
    "gueltig_bis": "2027-02-28T23:59:00Z"
   },
   {
@@ -1154,6 +1154,51 @@
    "abgerufen": "2026-12-27T16:44:34Z"
   },
   {
+   "id": "ekg_frohnau_news:041b431c5c79",
+   "quelle": "ekg_frohnau_news",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Aktuelles",
+   "titel": "Öffnungszeiten des Gemeindebüros in den Weihnachtsferien",
+   "text": "Am Mittwoch, den 23.12.2026 ist das Gemeindebüro von 16 bis 19 Uhr geöffnet. Am Montag, den 28.12. 2026 und am Mittwoch, den 30.12. 2026 bleibt das Büro geschlossen. Ab Montag, den 4.1.2027 sind wir dann wieder zu den üblichen Zeiten erreichbar.",
+   "url": "https://www.ekg-frohnau.de/b/offnungszeiten-des-gemeindeburos-in-den-weihnachtsferien-248148",
+   "datum": "2026-12-21T09:00:00+00:00",
+   "kategorie": "oeffentlich",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-28T19:40:22Z"
+  },
+  {
+   "id": "ekg_frohnau_news:93f673e782b4",
+   "quelle": "ekg_frohnau_news",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Aktuelles",
+   "titel": "Gottesdienste zur Weihnachtszeit und zum Jahreswechsel",
+   "text": "Hier finden Sie alle Termine der Weihnachtsgottesdienste! Heiligabend 13 Uhr Johanneskirche Christvesper mit Krippenspiel der Jugendlichen Diakonin M. Wiese, Orgel: J. Walter 14 Uhr Gemeindesaal Bärige Weihnachten. Familiengottesdienst für die",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienste-zur-weihnachtszeit-und-zum-jahreswechsel-248032",
+   "datum": "2026-12-18T18:56:14+00:00",
+   "kategorie": "oeffentlich",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-28T19:40:22Z"
+  },
+  {
+   "id": "ekg_frohnau_news:9645ace3c5e1",
+   "quelle": "ekg_frohnau_news",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Aktuelles",
+   "titel": "\"Frohnau spendet Wärme\" - eine Spendenaktion für die Erneuerung unserer Heizung",
+   "text": "Liebe Frohnauerinnen und Frohnauer, unsere Gemeinde ist ein Ort der Gemeinschaft, des lebendigen Glaubens. Dafür braucht es nicht nur spirituelle, sondern auch materielle Wärme. Ganz schlicht: eine funktionierende Heizung. Unsere Heizung ist in",
+   "url": "https://www.ekg-frohnau.de/b/frohnau-spendet-warme-unsere-spendenaktion-fur-die-erneuerung-unserer-heizung-247842",
+   "datum": "2026-12-17T16:58:31+00:00",
+   "kategorie": "oeffentlich",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-28T19:40:22Z"
+  },
+  {
    "id": "dorfzeitung:81e91f1ea4ac",
    "quelle": "dorfzeitung",
    "quelle_name": "Die Dorfzeitung – Frohnau",
@@ -1182,6 +1227,36 @@
    "lng": null,
    "genauigkeit": "ortsteil",
    "abgerufen": "2026-12-27T20:52:44Z"
+  },
+  {
+   "id": "ekg_frohnau_news:7aebf7dc5384",
+   "quelle": "ekg_frohnau_news",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Aktuelles",
+   "titel": "Neuerungen im Jugendhaus Fuchssteinerweg",
+   "text": "Die Jugendlichen nutzen sie seit dem Sommer, und beim nächsten Pfingstzeltlager werden Eltern und Kinder sie mit Freuden in Augenschein nehmen können: Die neue Toiletten- und Duschanlage! In diesem Sommer wurde die Toilettenanlage im Jugendhaus \"",
+   "url": "https://www.ekg-frohnau.de/b/neuerungen-im-jugendhaus-fuchssteinerweg-247248",
+   "datum": "2026-12-14T12:34:22+00:00",
+   "kategorie": "oeffentlich",
+   "ort": "Fuchssteinerweg",
+   "lat": 52.635076,
+   "lng": 13.293863,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T19:40:22Z"
+  },
+  {
+   "id": "ekg_frohnau_news:24180ad87dca",
+   "quelle": "ekg_frohnau_news",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Aktuelles",
+   "titel": "Unser Schaukasten \"Adventlich leben\"",
+   "text": "2. Dezember, 07:45 Uhr. Auf dem Kirchplatz angekommen, sehe ich es von ferne: Der Schaukasten ist leer und so trostlos wie das Wetter. Ein Blick ins Protokoll bestätigt meine Befürchtung: Eine liebe Schaukastenkollegin und ich haben in der Hektik",
+   "url": "https://www.ekg-frohnau.de/b/unser-schaukasten-adventlich-leben-246357",
+   "datum": "2026-12-07T10:50:35+00:00",
+   "kategorie": "oeffentlich",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-28T19:40:22Z"
   },
   {
    "id": "dorfzeitung:7c54c2b9a658",
@@ -1262,6 +1337,21 @@
    "abgerufen": "2026-12-27T20:52:44Z"
   },
   {
+   "id": "ekg_frohnau_news:e3e29fb0534a",
+   "quelle": "ekg_frohnau_news",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Aktuelles",
+   "titel": "Gemeindeblatt Dezember 2026 / Januar 2027 \"Was Ochs und Esel sagen\"",
+   "text": "Hier finden Sie die aktuelle Ausgabe unseres Gemeindeblatts Dezember / Januar. In diesem Heft nehmen wir die tierischen Gäste an der Krippe zum Anlass, um mehreren Aspekten unseres Verhältnisses zu nichtmenschlichen Tieren nachzugehen: dass Tiere",
+   "url": "https://www.ekg-frohnau.de/b/gemeindeblatt-dezember-2026-januar-2027-244693",
+   "datum": "2026-11-25T15:15:42+00:00",
+   "kategorie": "oeffentlich",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-28T19:40:22Z"
+  },
+  {
    "id": "bezirksamt_jahr:406dd2c1f6b1",
    "quelle": "bezirksamt_jahr",
    "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen 2026 (Jahresliste)",
@@ -1320,6 +1410,21 @@
    "lng": 13.291115,
    "genauigkeit": "adresse",
    "abgerufen": "2026-12-27T16:44:34Z"
+  },
+  {
+   "id": "ekg_frohnau_news:a9f9d2bbac07",
+   "quelle": "ekg_frohnau_news",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Aktuelles",
+   "titel": "100 Jahre Kantoreigeschichte",
+   "text": "Zum 100-jährigen Jubiläum der Kantorei haben wir ein Jubiläumsalbum erstellt. Alle Kantoren werden vorgestellt, diverse Konzertplakate sowie zahlreiche Fotos aus Konzerten, Proben, Festen und Reisen sind dort zu finden. Das Proben während der Pand",
+   "url": "https://www.ekg-frohnau.de/b/geschichte-der-kantorei-242721",
+   "datum": "2026-11-12T19:25:26+00:00",
+   "kategorie": "oeffentlich",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-28T19:40:22Z"
   },
   {
    "id": "dorfzeitung:d92b0143f1b9",
@@ -1613,7 +1718,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:29:28Z",
+   "abgerufen": "2026-12-28T19:42:04Z",
    "gueltig_bis": "2027-02-28T17:00:00Z"
   }
  ]

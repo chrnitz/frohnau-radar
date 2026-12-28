@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-28T19:29:28Z",
+ "letzter_lauf": "2026-12-28T19:42:04Z",
  "quellen": [
   {
    "id": "polizei",
@@ -12,9 +12,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:29:28Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-28T19:29:28Z"
+   "zuletzt_ok": "2026-12-28T19:42:04Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2026-12-28T19:42:04Z"
   },
   {
    "id": "bezirksamt",
@@ -27,9 +27,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:29:28Z",
-   "dauer_s": 0.7,
-   "letzter_lauf": "2026-12-28T19:29:28Z"
+   "zuletzt_ok": "2026-12-28T19:42:04Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-28T19:42:04Z"
   },
   {
    "id": "bezirksamt_jahr",
@@ -42,9 +42,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:29:28Z",
-   "dauer_s": 1.3,
-   "letzter_lauf": "2026-12-28T19:29:28Z"
+   "zuletzt_ok": "2026-12-28T19:42:04Z",
+   "dauer_s": 1.6,
+   "letzter_lauf": "2026-12-28T19:42:04Z"
   },
   {
    "id": "dorfzeitung",
@@ -57,9 +57,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:29:28Z",
-   "dauer_s": 6.5,
-   "letzter_lauf": "2026-12-28T19:29:28Z"
+   "zuletzt_ok": "2026-12-28T19:42:04Z",
+   "dauer_s": 7.7,
+   "letzter_lauf": "2026-12-28T19:42:04Z"
   },
   {
    "id": "strassenbau",
@@ -72,9 +72,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:29:28Z",
+   "zuletzt_ok": "2026-12-28T19:42:04Z",
    "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-28T19:29:28Z"
+   "letzter_lauf": "2026-12-28T19:42:04Z"
   },
   {
    "id": "ordnungsamt",
@@ -87,9 +87,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:29:28Z",
-   "dauer_s": 0.7,
-   "letzter_lauf": "2026-12-28T19:29:28Z"
+   "zuletzt_ok": "2026-12-28T19:42:04Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-28T19:42:04Z"
   },
   {
    "id": "kalender",
@@ -131,9 +131,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:29:28Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-28T19:29:28Z"
+   "zuletzt_ok": "2026-12-28T19:42:04Z",
+   "dauer_s": 1.1,
+   "letzter_lauf": "2026-12-28T19:42:04Z"
   },
   {
    "id": "entwicklungsstadt",
@@ -146,9 +146,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:29:28Z",
-   "dauer_s": 1.2,
-   "letzter_lauf": "2026-12-28T19:29:28Z"
+   "zuletzt_ok": "2026-12-28T19:42:04Z",
+   "dauer_s": 1.4,
+   "letzter_lauf": "2026-12-28T19:42:04Z"
   },
   {
    "id": "raz",
@@ -161,9 +161,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:29:28Z",
-   "dauer_s": 2.5,
-   "letzter_lauf": "2026-12-28T19:29:28Z"
+   "zuletzt_ok": "2026-12-28T19:42:04Z",
+   "dauer_s": 3.0,
+   "letzter_lauf": "2026-12-28T19:42:04Z"
   },
   {
    "id": "viz",
@@ -176,24 +176,24 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:29:28Z",
+   "zuletzt_ok": "2026-12-28T19:42:04Z",
    "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-28T19:29:28Z"
+   "letzter_lauf": "2026-12-28T19:42:04Z"
   },
   {
    "id": "viz_tic",
    "name": "VIZ Berlin – Baustellen (Landesmeldestelle)",
    "url": "https://viz.berlin.de/verkehr-in-berlin/baustellen-sperrungen-und-sonstige-storungen/",
    "hinweis": "Rohdaten der Landesmeldestelle, mehr Meldungen als die Verkehrsredaktion. Datumsformat dd.mm.yyyy wird ggf. nicht gelesen.",
-   "gefunden": 313,
+   "gefunden": 312,
    "relevant": 1,
    "quelle": "https://api.viz.berlin.de/tic3/baustellen_sperrungen_tic.json",
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:29:28Z",
-   "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-28T19:29:28Z"
+   "zuletzt_ok": "2026-12-28T19:42:04Z",
+   "dauer_s": 1.4,
+   "letzter_lauf": "2026-12-28T19:42:04Z"
   },
   {
    "id": "nina",
@@ -205,9 +205,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/110000000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:29:28Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-28T19:29:28Z"
+   "zuletzt_ok": "2026-12-28T19:42:04Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2026-12-28T19:42:04Z"
   },
   {
    "id": "frohnauer_sc",
@@ -239,6 +239,22 @@
    "zuletzt_ok": "2026-12-28T19:27:38Z",
    "dauer_s": 6.7,
    "letzter_lauf": "2026-12-28T19:27:38Z"
+  },
+  {
+   "id": "ekg_frohnau_news",
+   "name": "Ev. Kirchengemeinde Frohnau – Aktuelles",
+   "url": "https://www.ekg-frohnau.de/",
+   "hinweis": "Liest das Nachrichten-Widget (Aktuelles) der Gemeinde-Website: Titel, Anfangstext, Datum, Link. Daten wie bei den Terminen aus dem eingebetteten JSON des ChurchDesk-Fensters.",
+   "gefunden": 8,
+   "relevant": 8,
+   "seiten": 2,
+   "seiten_gesamt": 2,
+   "zeitraum": "2024-05-22 bis 2026-12-21",
+   "status": "ok",
+   "fehler": null,
+   "zuletzt_ok": "2026-12-28T19:40:22Z",
+   "dauer_s": 2.5,
+   "letzter_lauf": "2026-12-28T19:40:22Z"
   },
   {
    "id": "ekbo_termine",
