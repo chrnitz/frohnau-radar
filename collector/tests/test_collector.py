@@ -330,6 +330,12 @@ class EkboTests(unittest.TestCase):
             sources.fetch_ekbo_wochen(self.SRC, ctx)
 
 
+class StrassenAbkuerzungTests(unittest.TestCase):
+    def test_str_mit_punkt(self):
+        self.assertEqual(textutil.find_streets("Senheimer Str. 35-37, 13465 Berlin"), [("Senheimer Straße", "35")])
+        self.assertEqual(textutil.find_streets("Zeltinger Platz 18"), [("Zeltinger Platz", "18")])
+
+
 class ChurchdeskTests(unittest.TestCase):
     SRC = {"widget_url": "https://widget.churchdesk.com/de/w/587/event/2zfo1I_iEH4K/{page}/1355051", "max_pages": 6, "max_items": 40,
            "url": "https://www.ekg-frohnau.de/veranstaltungen"}
@@ -348,16 +354,32 @@ class ChurchdeskTests(unittest.TestCase):
                          ["Ökumenischer Gottesdienst zum Jahreswechsel", "Regionaler Gottesdienst  in der Dorfkirche Alt-Hermsdorf", "Taizé-Gebet"])
         self.assertEqual(items[0]["termine"], ["2026-12-31"])
         self.assertEqual(items[0]["termin_zeit"], "18:00 Uhr")      # 17:00 UTC = 18:00 Berlin (Winterzeit)
-        self.assertTrue(items[0]["text"].startswith("Zeltinger Platz 18, 13465 Berlin · 18:00 Uhr · Pfarrerin"))
         self.assertEqual(items[2]["termin_zeit"], "19:30 Uhr")
-        self.assertEqual(items[0]["url"], "https://www.ekg-frohnau.de/b/okumenischer-gottesdienst-zum-jahreswechsel-67231409")
-        # Termin außerhalb von Frohnau (Hermsdorf): keine Straße, damit er nicht falsch verortet wird
-        self.assertNotIn("Almutstraße", items[1]["text"])
+        # Text ohne doppelte Uhrzeit und ohne Adresse (beides steht schon in Etikett und Ort)
+        self.assertEqual(items[0]["text"], "Johanneskirche Frohnau · Pfarrerin Dr. Elisabeth Roth, Gemeindereferentin Katrin Schmidt, Orgel: Olav Zimmermann")
+        self.assertNotIn("Uhr", items[0]["text"])
+        self.assertNotIn("13465", items[0]["text"])
+        # Koordinaten kommen aus der Terminverwaltung
+        self.assertEqual((items[0]["lat"], items[0]["lng"], items[0]["ort"]), (52.6341846, 13.2919723, "Zeltinger Platz 18"))
+        self.assertEqual((items[2]["lat"], items[2]["lng"]), (52.63578, 13.296309))
+        # Hermsdorf liegt außerhalb von Frohnau: kein Pin, aber der Ortsname steht im Text
+        self.assertNotIn("lat", items[1])
         self.assertIn("Dorfkirche Alt-Hermsdorf", items[1]["text"])
+        self.assertEqual(items[0]["url"], "https://www.ekg-frohnau.de/b/okumenischer-gottesdienst-zum-jahreswechsel-67231409")
         self.assertEqual(stats["gefunden"], 5)
         self.assertEqual(stats["relevant"], 3)   # abgesagt und vergangen fehlen
         self.assertEqual(stats["abgesagt"], 1)
         self.assertEqual(len(self.fetched), 1)   # totalPages == 1
+
+    def test_blog_nachrichten(self):
+        src = {"widget_url": "https://widget.churchdesk.com/de/w/587/blog/EZ4ATtRLsbgt/{page}/1355051", "max_pages": 2, "url": "https://www.ekg-frohnau.de/"}
+        items, stats = sources.fetch_churchdesk_blog(src, self._ctx(fixture("churchdesk_blog.html")))
+        self.assertEqual([i["titel"] for i in items], ["Öffnungszeiten des Gemeindebüros in den Weihnachtsferien", "Neuerungen im Jugendhaus Fuchssteinerweg"])
+        self.assertEqual(items[0]["datum"], "2026-12-21T09:00:00+00:00")
+        self.assertFalse(items[1]["text"].endswith("..."))
+        self.assertEqual(items[0]["url"], "https://www.ekg-frohnau.de/b/offnungszeiten-248148")
+        self.assertEqual(stats["gefunden"], 3)
+        self.assertEqual(stats["relevant"], 2)  # Eintrag ohne Titel fehlt
 
     def test_sommerzeit(self):
         self.assertEqual(sources._berlin_local("2027-07-01T17:00:00.000Z"), ("2027-07-01", "19:00"))

@@ -88,7 +88,7 @@ _CAP = r"[A-ZÄÖÜ][a-zäöüß]{2,}"
 # Zusammengesetzt: "Ludolfingerplatz", "Hubertusstraße", "Maximilian-Kolbe-Straße"
 _COMPOUND = re.compile(r"\b((?:%s-)*%s%s)(?:\s+(\d{1,3}[a-z]?)\b)?" % (_CAP, _CAP.replace("{2,}", "{1,}"), _SUFFIX))
 # Zwei Wörter: "Frohnauer Straße", "Zeltinger Platz"
-_TWO_WORDS = re.compile(r"\b(%s)\s+(Straße|Strasse|Platz|Weg|Allee|Damm|Chaussee|Ring|Pfad|Steig|Gasse|Ufer)\b(?:\s+(\d{1,3}[a-z]?)\b)?" % _CAP)
+_TWO_WORDS = re.compile(r"\b(%s)\s+((?:Straße|Strasse|Platz|Weg|Allee|Damm|Chaussee|Ring|Pfad|Steig|Gasse|Ufer)\b|Str\.)(?:\s+(\d{1,3}[a-z]?)\b)?" % _CAP)
 
 _STOP_FIRST = {
     "Der", "Die", "Das", "Den", "Dem", "Des", "Ein", "Eine", "Einen", "Einem", "Auf", "Vom",
@@ -99,6 +99,7 @@ _STOP_FIRST = {
 
 
 def _normalize_street(name):
+    name = re.sub(r"\s+Str\.$", " Straße", name)
     name = re.sub(r"str\.$", "straße", name)
     name = name.replace("Strasse", "Straße").replace("strasse", "straße")
     return name

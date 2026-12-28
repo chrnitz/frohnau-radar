@@ -350,6 +350,20 @@
       "note": "Liest das Termin-Widget (ChurchDesk) der Gemeinde-Website: Titel, Datum, Uhrzeit, Ort, Mitwirkende. Die Seite selbst lädt die Termine per Skript nach. Das Widget liefert die Daten als eingebettetes JSON. 8 Termine pro Seite, es werden bis zu 6 Seiten gelesen."
     },
     {
+      "id": "ekg_frohnau_news",
+      "name": "Ev. Kirchengemeinde Frohnau – Aktuelles",
+      "kind": "churchdesk_blog",
+      "enabled": true,
+      "url": "https://www.ekg-frohnau.de/",
+      "widget_url": "https://widget.churchdesk.com/de/w/587/blog/EZ4ATtRLsbgt/{page}/1355051",
+      "max_pages": 2,
+      "max_items": 12,
+      "min_interval_minutes": 180,
+      "termine": false,
+      "force_category": "oeffentlich",
+      "note": "Liest das Nachrichten-Widget (Aktuelles) der Gemeinde-Website: Titel, Anfangstext, Datum, Link. Daten wie bei den Terminen aus dem eingebetteten JSON des ChurchDesk-Fensters."
+    },
+    {
       "id": "ekbo_termine",
       "name": "Ev. Kirchengemeinde Frohnau – Termine (EKBO-Termine)",
       "kind": "ekbo_wochen",

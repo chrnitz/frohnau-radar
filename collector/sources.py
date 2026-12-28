@@ -912,8 +912,8 @@ def parse_churchdesk_widget(html_src):
         raise netutil.FetchError("Widget-Daten nicht lesbar: %s" % exc)
 
 
-def fetch_churchdesk_events(source, ctx):
-    today = ctx.now.date().isoformat()
+def _churchdesk_pages(source, ctx):
+    """Liest die Seiten eines ChurchDesk-Widgets. -> (items, gelesene Seiten, Seiten gesamt)"""
     raw, pages, total_pages = [], 0, 1
     for n in range(1, int(source.get("max_pages", 6)) + 1):
         try:
@@ -926,6 +926,19 @@ def fetch_churchdesk_events(source, ctx):
         raw.extend(items)
         if n >= total_pages:
             break
+    return raw, pages, total_pages
+
+
+def _in_bbox(lat, lng, bbox):
+    try:
+        return bbox["south"] <= float(lat) <= bbox["north"] and bbox["west"] <= float(lng) <= bbox["east"]
+    except (TypeError, ValueError):
+        return False
+
+
+def fetch_churchdesk_events(source, ctx):
+    today = ctx.now.date().isoformat()
+    raw, pages, total_pages = _churchdesk_pages(source, ctx)
     out, abgesagt = [], 0
     for it in raw:
         if not it.get("startDate"):
@@ -937,21 +950,44 @@ def fetch_churchdesk_events(source, ctx):
         if tag < today:
             continue
         loc = it.get("locationObj") or {}
-        # Nur Orte in Frohnau bekommen eine Adresse (sonst würde "Frohnau" an eine fremde Straße geheftet).
-        ort = loc.get("string") if str(loc.get("zipcode") or "") == "13465" and loc.get("string") else (it.get("locationName") or "")
-        res = ", ".join(r.get("name", "") for r in (it.get("resources") or []) if r.get("name"))
+        lat, lng = loc.get("latitude"), loc.get("longitude")
+        # Koordinaten stammen aus der Terminverwaltung; nur Orte in Frohnau werden gesetzt, fremde Orte (z. B. Hermsdorf) bleiben ohne Pin.
+        am_ort = _in_bbox(lat, lng, ctx.bbox)
         zeit_txt = "%s Uhr" % zeit if not it.get("allDay") else ""
-        info = " · ".join(x for x in (ort, zeit_txt, it.get("contributor") or "", it.get("price") or "") if x)
-        out.append({
+        name = (it.get("locationName") or "").strip()
+        res = ", ".join(r.get("name", "") for r in (it.get("resources") or []) if r.get("name"))
+        info = " · ".join(x for x in (name or res, it.get("contributor") or "", it.get("price") or "") if x)
+        row = {
             "uid": "churchdesk:%s" % it["id"], "titel": (it.get("title") or "").strip(),
-            "text": info or res, "url": it.get("url") or source.get("url"),
+            "text": info, "url": it.get("url") or source.get("url"),
             "datum": ctx.now_iso(), "termine": [tag], "termin_zeit": zeit_txt or None, "ort": None,
-        })
+        }
+        if am_ort:
+            row["lat"], row["lng"] = float(lat), float(lng)
+            row["ort"] = loc.get("address") or None
+        out.append(row)
     out.sort(key=lambda i: (i["termine"][0], i.get("termin_zeit") or ""))
     out = out[: source.get("max_items", 40)]
     stats = {"gefunden": len(raw), "relevant": len(out), "seiten": pages, "seiten_gesamt": total_pages, "abgesagt": abgesagt}
     if out:
         stats["zeitraum"] = out[0]["termine"][0] + " bis " + out[-1]["termine"][0]
+    return out, stats
+
+
+def fetch_churchdesk_blog(source, ctx):
+    """Nachrichten (Blog-Widget) einer Gemeinde: Titel, Anfangstext, Datum, Link."""
+    raw, pages, total_pages = _churchdesk_pages(source, ctx)
+    out = []
+    for it in raw:
+        if not it.get("title") or not it.get("publishDate"):
+            continue
+        summary = re.sub(r"\s*\.\.\.\s*$", "", (it.get("summary") or "").strip())
+        out.append({"uid": "churchdesk-blog:%s" % it["id"], "titel": it["title"].strip(), "text": summary,
+                    "url": it.get("url") or source.get("url"), "datum": it["publishDate"][:19] + "+00:00"})
+    out = out[: source.get("max_items", 20)]
+    stats = {"gefunden": len(raw), "relevant": len(out), "seiten": pages, "seiten_gesamt": total_pages}
+    if out:
+        stats["zeitraum"] = min(o["datum"] for o in out)[:10] + " bis " + max(o["datum"] for o in out)[:10]
     return out, stats
 
 
@@ -965,4 +1001,5 @@ FETCHERS = {
     "newsliste": fetch_newsliste,
     "ekbo_wochen": fetch_ekbo_wochen,
     "churchdesk_events": fetch_churchdesk_events,
+    "churchdesk_blog": fetch_churchdesk_blog,
 }
