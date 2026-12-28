@@ -151,3 +151,11 @@ body[data-view="liste"] .mapwrap,body[data-view="quellen"] .mapwrap,body[data-vi
 .dep .tm small{display:block;font-size:11px;color:var(--dim)}
 .dep .late{color:#e0a030}.dep .ontime{color:var(--accent)}.dep.cx .to,.dep.cx .tm b{text-decoration:line-through;color:var(--faint)}
 .dep .cxl{color:#e06060;font-size:11px;font-family:var(--mono)}
+
+/* Termine */
+.tbtn{flex:none;background:var(--bg3);border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer;color:var(--dim);white-space:nowrap}
+.tbtn[aria-pressed="true"]{color:var(--text);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--bg3));font-weight:600}
+.termin{display:inline-block;margin:0 0 6px;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;
+  color:var(--text);background:color-mix(in srgb,var(--c,var(--accent)) 22%,transparent);border:1px solid color-mix(in srgb,var(--c,var(--accent)) 50%,transparent)}
+.pin{position:relative}
+.pin .cal{position:absolute;top:-7px;right:-7px;font-style:normal;font-size:11px;line-height:1;background:var(--bg2);border-radius:50%;padding:1px}

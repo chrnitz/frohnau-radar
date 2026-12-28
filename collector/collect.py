@@ -90,6 +90,16 @@ def build_item(source, raw, geocoder, cfg, now_iso):
     }
     if raw.get("gueltig_bis"):
         item["gueltig_bis"] = raw["gueltig_bis"]
+    if "termine" in raw:  # schon von der Quelle geliefert (Veranstaltungskalender)
+        termine = raw["termine"]
+    elif wants_termine(source, category):
+        termine = textutil.find_event_dates(text_all, raw["datum"])
+    else:
+        termine = []
+    if termine:
+        item["termine"] = termine
+    if raw.get("termin_zeit"):
+        item["termin_zeit"] = raw["termin_zeit"]
     if item["lat"] is None:
         place = locate(raw["titel"] + "\n" + raw["text"], geocoder)
         if place:
@@ -99,6 +109,13 @@ def build_item(source, raw, geocoder, cfg, now_iso):
         elif not item["ort"]:
             item["ort"] = "Frohnau"
     return item
+
+
+def wants_termine(source, category):
+    """Termine im Text suchen? Nicht bei Polizei/Feuerwehr (Vorfälle), Warnungen und Baustellendaten."""
+    if source.get("termine") is False or source.get("kind") in ("nina", "viz_baustellen"):
+        return False
+    return category not in ("polizei", "feuerwehr")
 
 
 def locate(text, geocoder):
@@ -145,6 +162,7 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
     status_list = []
     new_items = {}
     replace_sources = set()  # Quellen, deren Meldungen bei Erfolg komplett ersetzt werden (z. B. Baustellen)
+    kept_sources = set()     # ersetzende Quellen, die in diesem Lauf übersprungen wurden: Bestand bleibt
 
     for source in config["sources"]:
         sid = source["id"]
@@ -155,6 +173,20 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
             entry.update({"id": sid, "name": source["name"], "url": source.get("url"), "hinweis": source.get("note")})
             status_list.append(entry)
             continue
+        interval = source.get("min_interval_minutes")
+        last_ok = prev.get("zuletzt_ok")
+        if interval and last_ok and prev.get("status") == "ok":
+            try:
+                age_min = (now - datetime.strptime(last_ok, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)).total_seconds() / 60
+            except ValueError:
+                age_min = None
+            if age_min is not None and 0 <= age_min < interval:  # noch frisch: Quelle diesmal überspringen
+                entry.update(prev)
+                entry.update({"id": sid, "name": source["name"], "url": source.get("url"), "hinweis": source.get("note")})
+                status_list.append(entry)
+                if source["kind"] in ("viz_baustellen", "nina", "kalender"):
+                    kept_sources.add(sid)
+                continue
         if not source.get("enabled", True) or source["kind"] not in sources.FETCHERS:
             entry.update({"status": "deaktiviert", "gefunden": 0, "relevant": 0, "zuletzt_ok": prev.get("zuletzt_ok")})
             status_list.append(entry)
@@ -164,12 +196,14 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
             raw_items, stats = sources.FETCHERS[source["kind"]](source, ctx)
             entry.update(stats)
             entry.update({"status": "ok", "fehler": None, "zuletzt_ok": now_iso})
-            if source["kind"] in ("viz_baustellen", "nina"):
+            if source["kind"] in ("viz_baustellen", "nina", "kalender"):
                 replace_sources.add(sid)
             for raw in raw_items:
                 if not raw.get("titel"):
                     continue
                 item = build_item(source, raw, geocoder, config, now_iso)
+                if source["kind"] == "kalender" and item["id"] in existing:
+                    item["datum"] = existing[item["id"]]["datum"]  # Zeitpunkt der ersten Sichtung behalten
                 new_items[item["id"]] = item
         except Exception as exc:  # eine kaputte Quelle darf den Lauf nicht stoppen
             entry.update({
@@ -186,7 +220,7 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
     by_id = {src["id"]: src for src in config["sources"]}
     cutoff = (now - timedelta(days=config.get("retention_days", 120))).strftime("%Y-%m-%d")
     for mid, item in existing.items():
-        if item["quelle"] in replace_sources:
+        if item["quelle"] in replace_sources and item["quelle"] not in kept_sources:
             continue
         if item["datum"][:10] < cutoff:
             continue
@@ -198,6 +232,13 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
                 force=src.get("force_category"),
                 title=item["titel"],
             )
+            if "termine" not in item:  # Bestand ohne Terminfeld einmalig nachrüsten (aus dem gespeicherten Auszug)
+                if wants_termine(src, item["kategorie"]):
+                    item["termine"] = textutil.find_event_dates(item["titel"] + "\n" + item.get("text", ""), item["datum"]) or []
+                else:
+                    item["termine"] = []
+                if not item["termine"]:
+                    del item["termine"]
         merged[mid] = item
     merged.update({k: v for k, v in new_items.items()
                    if v["quelle"] in replace_sources or v["datum"][:10] >= cutoff})

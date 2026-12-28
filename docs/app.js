@@ -15,7 +15,7 @@ const BOUNDS = [[52.622, 13.272], [52.646, 13.310]]; // Startausschnitt: Kern vo
 const CLUSTER_PX = 38;
 const REFRESH_MS = 5 * 60 * 1000;
 
-const state = { data: null, status: null, links: null, lauf: null, cat: "all", days: 30, q: "", selected: null, view: "karte", onlyApprox: false, idFilter: null };
+const state = { data: null, status: null, links: null, lauf: null, cat: "all", days: 30, q: "", selected: null, view: "karte", onlyApprox: false, idFilter: null, termine: false };
 let map = null, layer = null;
 
 const $ = (id) => document.getElementById(id);
@@ -59,6 +59,25 @@ function ago(iso) {
 }
 const rel = (s) => (s && s.length === 10 ? fmtDate(s) : ago(s));
 
+/* Termine: Der Collector speichert erkannte Veranstaltungsdaten (m.termine, ISO-Tage). Der nächste, der noch aussteht, wird hier bestimmt. */
+const todayIso = () => new Date().toLocaleDateString("sv-SE"); // JJJJ-MM-TT in Ortszeit des Geräts
+function nextTermin(m) {
+  if (!m.termine || !m.termine.length) return null;
+  const t = todayIso();
+  return m.termine.find((d) => d >= t) || null;
+}
+function fmtTermin(iso, zeit) {
+  const d = new Date(iso + "T12:00:00");
+  if (isNaN(d)) return "";
+  const wd = d.toLocaleDateString("de-DE", { weekday: "short" }).replace(".", "");
+  const dm = String(d.getDate()).padStart(2, "0") + "." + String(d.getMonth() + 1).padStart(2, "0") + ".";
+  const year = d.getFullYear() !== new Date().getFullYear() ? d.getFullYear() : "";
+  const diff = Math.round((d - new Date(todayIso() + "T12:00:00")) / 864e5);
+  const lead = diff === 0 ? "heute · " : diff === 1 ? "morgen · " : "";
+  return "📅 " + lead + wd + " " + dm + year + (zeit ? " · " + zeit : "");
+}
+const terminLine = (m) => { const t = nextTermin(m); return t ? fmtTermin(t, m.termin_zeit) : null; };
+
 /* ---------------------------------------------------------------- Daten */
 async function getJson(path) {
   const res = await fetch(path, { cache: "no-store" });
@@ -80,7 +99,8 @@ function base() {
   const cutoff = state.days ? Date.now() - state.days * 864e5 : 0;
   const q = state.q.trim().toLowerCase();
   return (state.data.meldungen || []).filter((m) => {
-    if (cutoff && m.quelle !== "viz") { const d = parseDatum(m.datum); if (d && d.getTime() < cutoff) return false; }
+    if (state.termine && !nextTermin(m)) return false;
+    if (cutoff && !state.termine && m.quelle !== "viz") { const d = parseDatum(m.datum); if (d && d.getTime() < cutoff) return false; }
     if (q && !(m.titel + " " + (m.text || "") + " " + (m.ort || "")).toLowerCase().includes(q)) return false;
     if (state.idFilter && !state.idFilter.has(m.id)) return false;
     return !state.onlyApprox || m.lat == null;
@@ -90,13 +110,20 @@ const visible = () => base().filter((m) => state.cat === "all" || m.kategorie ==
 
 /* ---------------------------------------------------------------- Rendern */
 function renderAll() {
-  renderStand(); renderChips(); renderList(); renderMap(); renderDetail(); renderSources();
+  renderStand(); renderTermineButton(); renderChips(); renderList(); renderMap(); renderDetail(); renderSources();
 }
 
 function renderStand() {
   const n = (state.data.meldungen || []).length;
   const t = state.lauf || (state.status && state.status.letzter_lauf);
   $("stand").textContent = t ? "geprüft " + ago(t) + " · " + n + " Meldungen" : n + " Meldungen";
+}
+
+function renderTermineButton() {
+  const n = (state.data.meldungen || []).filter((m) => nextTermin(m)).length;
+  const b = $("termine");
+  b.setAttribute("aria-pressed", String(state.termine));
+  b.textContent = "📅 Termine" + (n ? " (" + n + ")" : "");
 }
 
 function renderChips() {
@@ -111,6 +138,7 @@ function renderChips() {
 
 function renderList() {
   const items = visible();
+  if (state.termine) items.sort((a, b) => (nextTermin(a) + (a.termin_zeit || "")).localeCompare(nextTermin(b) + (b.termin_zeit || "")));
   $("count").textContent = "(" + items.length + ")";
   const box = $("list");
   box.replaceChildren();
@@ -122,7 +150,7 @@ function renderList() {
   if (!items.length) {
     const total = (state.data.meldungen || []).length;
     box.append(h("div", { class: "empty" }, total
-      ? "Keine Meldungen für diese Filter."
+      ? (state.termine ? "Keine kommenden Termine gefunden." : "Keine Meldungen für diese Filter.")
       : "Noch keine Meldungen. Der Collector läuft regelmäßig; sobald er Treffer mit Frohnau-Bezug findet, erscheinen sie hier."));
     return;
   }
@@ -130,6 +158,7 @@ function renderList() {
     const c = catOf(m.kategorie);
     box.append(h("button", { class: "card", style: "--c:" + c.color, "aria-current": String(state.selected === m.id), onclick: () => selectItem(m.id, { fly: true, toMap: true }) },
       h("div", { class: "meta" }, h("span", { class: "cat" }, c.icon + " " + c.label), h("span", null, rel(m.datum))),
+      terminLine(m) ? h("div", { class: "termin" }, terminLine(m)) : null,
       h("h3", null, m.titel),
       m.text ? h("p", null, m.text.length > 150 ? m.text.slice(0, 150).trimEnd() + " …" : m.text) : null,
       h("div", { class: "ort" }, m.lat != null ? "📍 " + (m.ort || "Frohnau") : "📍 Ort ungefähr (Ortsteil Frohnau)")));
@@ -151,7 +180,7 @@ function initMap() {
 function pinIcon(m, selected) {
   const c = catOf(m.kategorie), s = selected ? 32 : 24;
   return L.divIcon({ className: "", iconSize: [s, s], iconAnchor: [s / 2, s / 2],
-    html: '<div class="pin' + (selected ? " sel" : "") + '" style="--c:' + c.color + ";width:" + s + "px;height:" + s + 'px">' + c.icon + "</div>" });
+    html: '<div class="pin' + (selected ? " sel" : "") + '" style="--c:' + c.color + ";width:" + s + "px;height:" + s + 'px">' + c.icon + (nextTermin(m) ? '<i class="cal">📅</i>' : "") + "</div>" });
 }
 
 /* Pins, die auf dem Bildschirm zu nah beieinander liegen, werden zu einer Gruppe zusammengefasst. */
@@ -227,6 +256,7 @@ function renderDetail() {
   box.replaceChildren(
     h("button", { class: "close", "aria-label": "Schließen", onclick: () => selectItem(null) }, "×"),
     h("div", { class: "meta" }, h("span", { class: "cat" }, c.icon + " " + c.label), " · " + rel(m.datum)),
+    terminLine(m) ? h("div", { class: "termin" }, terminLine(m)) : null,
     h("h2", null, m.titel),
     m.text ? h("p", null, m.text) : null,
     h("div", { class: "facts" },
@@ -419,6 +449,7 @@ function init() {
     const saved = localStorage.getItem("frohnau-radar-tage");
     if (saved !== null && [...$("days").options].some((o) => o.value === saved)) { $("days").value = saved; state.days = parseInt(saved, 10); }
   } catch (e) { /* Speicher gesperrt: Standardwert bleibt */ }
+  $("termine").addEventListener("click", () => { state.termine = !state.termine; state.idFilter = null; selectItem(null); renderAll(); });
   $("days").addEventListener("change", (e) => {
     state.days = parseInt(e.target.value, 10);
     try { localStorage.setItem("frohnau-radar-tage", e.target.value); } catch (err) { /* ignorieren */ }

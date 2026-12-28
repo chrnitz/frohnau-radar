@@ -7,6 +7,7 @@ import re
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
+from html.parser import HTMLParser
 from urllib.parse import urljoin
 
 import netutil
@@ -405,9 +406,122 @@ def fetch_nina(source, ctx):
     raise last_error or netutil.FetchError("keine Daten-Adresse konfiguriert")
 
 
+# --------------------------------------------------------------------------- Berlin-Veranstaltungskalender
+class _KalenderParser(HTMLParser):
+    """Liest die Trefferliste von berlin.de/land/kalender: Links mit 'detail=<ID>' gruppieren die Einträge."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.groups = []      # [{"id","href","titel","chunks":[...]}]
+        self._cur = None
+        self._href = None
+        self._anchor = []
+        self._skip = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style", "noscript"):
+            self._skip += 1
+        if tag == "a":
+            href = dict(attrs).get("href") or ""
+            self._href, self._anchor = href, []
+            m = re.search(r"[?&]detail=(\d+)", href)
+            if m and (self._cur is None or self._cur["id"] != m.group(1)):
+                self._cur = {"id": m.group(1), "href": href, "titel": "", "chunks": []}
+                self.groups.append(self._cur)
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "noscript"):
+            self._skip = max(0, self._skip - 1)
+        if tag == "a":
+            text = re.sub(r"\s+", " ", "".join(self._anchor)).strip()
+            if self._cur is not None and self._href and "detail=" in self._href and text \
+                    and not self._cur["titel"] and not text.lower().startswith("zur veranstaltung"):
+                self._cur["titel"] = text
+            self._href = None
+
+    def handle_data(self, data):
+        if self._skip:
+            return
+        if self._href is not None:
+            self._anchor.append(data)
+        if self._cur is not None:
+            self._cur["chunks"].append(data)
+
+
+_TERMIN_RE = re.compile(r"Termin:\s*(\d{2})\.(\d{2})\.(\d{4})(?:\s+(\d{1,2}:\d{2})(?:\s*-\s*(\d{1,2}:\d{2}))?)?")
+_ORT_RE = re.compile(r"Veranstaltungsort:\s*(.+?)\s*(?:Zur Veranstaltung|$)", re.DOTALL)
+
+
+def parse_kalender(html_src, base_url):
+    """-> [{'id','titel','url','tag' (ISO-Datum),'von','bis','ort'}]"""
+    parser = _KalenderParser()
+    parser.feed(html_src or "")
+    parser.close()
+    out = []
+    for g in parser.groups:
+        text = re.sub(r"\s+", " ", " ".join(g["chunks"])).strip()
+        t = _TERMIN_RE.search(text)
+        if not g["titel"] or not t:
+            continue
+        o = _ORT_RE.search(text)
+        out.append({
+            "id": g["id"], "titel": g["titel"], "url": urljoin(base_url, g["href"]),
+            "tag": "%s-%s-%s" % (t.group(3), t.group(2), t.group(1)),
+            "von": t.group(4), "bis": t.group(5),
+            "ort": re.sub(r"\s+", " ", o.group(1)).strip() if o else "",
+        })
+    return out
+
+
+def fetch_kalender(source, ctx):
+    """Veranstaltungskalender des Bezirks (Stadtbibliothek u. a.): nur Einträge mit Frohnau-Bezug,
+    je Serie (gleicher Titel und Ort) höchstens 'max_per_serie' kommende Termine."""
+    template = source["listing_url"]
+    size = source.get("page_size", 10)
+    heute = ctx.now.strftime("%d.%m.%Y")
+    events, seen_ids, pages = [], set(), 0
+    for page in range(source.get("max_pages", 12)):
+        url = template.format(heute=heute, ls=page * size)
+        try:
+            html_src = ctx.http_text(url)
+        except netutil.FetchError:
+            if page == 0:
+                raise
+            break
+        found = parse_kalender(html_src, url)
+        pages += 1
+        fresh = [e for e in found if e["id"] not in seen_ids]
+        if not fresh:
+            break
+        for e in fresh:
+            seen_ids.add(e["id"])
+        events.extend(fresh)
+        if len(found) < size:
+            break
+    relevant = [e for e in events if mentions_frohnau(e["titel"] + "\n" + e["ort"], ctx.keywords)]
+    relevant.sort(key=lambda e: (e["tag"], e["von"] or ""))
+    per_serie, items = {}, []
+    for e in relevant:
+        key = (e["titel"].lower(), e["ort"].lower())
+        if per_serie.get(key, 0) >= source.get("max_per_serie", 3):
+            continue
+        per_serie[key] = per_serie.get(key, 0) + 1
+        zeit = ""
+        if e["von"]:
+            zeit = e["von"] + ("–" + e["bis"] if e["bis"] else "") + " Uhr"
+        items.append({
+            "uid": "kalender:" + e["id"], "titel": e["titel"],
+            "text": " · ".join(x for x in (e["ort"], zeit) if x),
+            "url": e["url"], "datum": ctx.now_iso(), "termine": [e["tag"]], "termin_zeit": zeit or None,
+            "ort": None,
+        })
+    return items, {"gefunden": len(events), "relevant": len(items), "seiten": pages}
+
+
 FETCHERS = {
     "nina": fetch_nina,
     "berlin_de_listing": fetch_berlin_de,
     "wordpress": fetch_wordpress,
     "viz_baustellen": fetch_viz,
+    "kalender": fetch_kalender,
 }

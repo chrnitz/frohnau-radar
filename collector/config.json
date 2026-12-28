@@ -199,6 +199,20 @@
       "note": "Meldungen des Ordnungsamts (Sperrmüll-Kieztage, Verkehrs- und Ordnungsthemen). Nur Meldungen mit Frohnau-Bezug. Listenadresse noch nicht im Live-Betrieb geprüft."
     },
     {
+      "id": "kalender",
+      "name": "Berlin-Kalender – Stadtbibliothek Reinickendorf (Frohnau-Termine)",
+      "kind": "kalender",
+      "enabled": true,
+      "url": "https://www.berlin.de/land/kalender/index.php?c=9",
+      "listing_url": "https://www.berlin.de/land/kalender/index.php?c=9&date_start={heute}&ls={ls}",
+      "page_size": 10,
+      "max_pages": 12,
+      "max_per_serie": 3,
+      "min_interval_minutes": 180,
+      "force_category": "oeffentlich",
+      "note": "Liest die Trefferliste des Bezirkskalenders (12 Seiten, ca. 7 Wochen) und behält Einträge mit Frohnau-Bezug, z. B. Vorlesestunde Stadtteilbibliothek Frohnau; je Serie höchstens 3 Termine. Noch nicht im Live-Betrieb geprüft."
+    },
+    {
       "id": "forsten",
       "name": "Senatsverwaltung – Pressemitteilungen (u. a. Berliner Forsten, Forstamt Tegel)",
       "kind": "berlin_de_listing",

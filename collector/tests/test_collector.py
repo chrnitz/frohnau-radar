@@ -175,6 +175,84 @@ class StreetKeywordTests(unittest.TestCase):
         self.assertFalse(textutil.mentions_frohnau("Sperrung Kurfürstendamm und Hauptstraße", ctx.keywords))
 
 
+class TermineTests(unittest.TestCase):
+    def test_termine_im_text(self):
+        f = textutil.find_event_dates
+        self.assertEqual(f("Vortrag am 2. Dezember um 19 Uhr", "2026-11-29"), ["2026-12-02"])
+        self.assertEqual(f("Markt am 5. und 6. Dezember", "2026-11-29"), ["2026-12-05", "2026-12-06"])
+        self.assertEqual(f("Samstag, 17. Januar 2027, 19:30 Uhr", "2026-12-28"), ["2027-01-17"])
+        self.assertEqual(f("Sitzung am 14.01. um 19.30 Uhr", "2026-12-28"), ["2027-01-14"])
+
+    def test_keine_falschen_termine(self):
+        f = textutil.find_event_dates
+        self.assertEqual(f("Pressemitteilung vom 29.11.2026. Sperrung bis 31.12.", "2026-11-29"), [])
+        self.assertEqual(f("Am 8. Mai 1945 endete der Krieg", "2026-11-29"), [])
+        self.assertEqual(f("Beginn um 10.30 Uhr, Preis 3.50 Euro", "2026-12-28"), [])
+        self.assertEqual(f("Der 31. Februar", "2026-12-28"), [])
+
+    def test_bis_zaehlt_nur_mit_beginn(self):
+        self.assertEqual(textutil.find_event_dates("Ausstellung vom 5.1. bis 31.3.", "2026-12-28"), ["2027-01-05", "2027-03-31"])
+
+    def test_wants_termine(self):
+        self.assertTrue(collect.wants_termine({"kind": "wordpress"}, "oeffentlich"))
+        self.assertFalse(collect.wants_termine({"kind": "wordpress"}, "polizei"))
+        self.assertFalse(collect.wants_termine({"kind": "nina"}, "oeffentlich"))
+        self.assertFalse(collect.wants_termine({"kind": "wordpress", "termine": False}, "oeffentlich"))
+
+
+class KalenderTests(unittest.TestCase):
+    def _ctx(self, pages):
+        return sources.Context(json.loads(json.dumps(CONFIG)), {}, http_text=lambda url: pages[url], now=NOW)
+
+    def test_parse_kalender(self):
+        ev = sources.parse_kalender(fixture("kalender_liste.html"), "https://www.berlin.de/land/kalender/index.php?c=9")
+        self.assertEqual(len(ev), 5)
+        self.assertEqual(ev[0]["titel"], "Vorlesestunde in der Stadtteilbibliothek Frohnau")
+        self.assertEqual((ev[0]["tag"], ev[0]["von"], ev[0]["bis"]), ("2027-01-08", "15:00", "16:00"))
+        self.assertEqual(ev[0]["ort"], "Stadtteilbibliothek Frohnau in Reinickendorf")
+        self.assertTrue(ev[0]["url"].startswith("https://www.berlin.de/land/kalender/index.php?detail=1001"))
+        self.assertEqual(ev[3]["bis"], None)
+
+    def test_fetch_kalender_filtert_und_begrenzt_serien(self):
+        src = {"listing_url": "http://x/?d={heute}&ls={ls}", "page_size": 10, "max_pages": 3, "max_per_serie": 3}
+        pages = {"http://x/?d=27.12.2026&ls=0": fixture("kalender_liste.html")}
+        items, stats = sources.fetch_kalender(src, self._ctx(pages))
+        self.assertEqual(stats["gefunden"], 5)
+        self.assertEqual([i["termine"] for i in items], [["2027-01-08"], ["2027-01-15"], ["2027-01-22"]])  # Tegel raus, 4. Termin raus
+        self.assertEqual(items[0]["termin_zeit"], "15:00–16:00 Uhr")
+        self.assertEqual(items[2]["termin_zeit"], "15:00 Uhr")
+
+    def test_fetch_kalender_fehler_erste_seite(self):
+        def boom(url):
+            raise sources.netutil.FetchError("HTTP 404")
+        ctx = sources.Context(json.loads(json.dumps(CONFIG)), {}, http_text=boom, now=NOW)
+        with self.assertRaises(sources.netutil.FetchError):
+            sources.fetch_kalender({"listing_url": "http://x/{heute}/{ls}"}, ctx)
+
+
+class TermineEinbauTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.geo = Geocoder(os.path.join(self.tmp, "g.json"), "test", CONFIG["frohnau"]["bbox"], delay=0, fetch_json=lambda u: [])
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_item_bekommt_termine(self):
+        src = {"id": "dorfzeitung", "name": "Dorfzeitung", "kind": "wordpress", "fallback_category": "oeffentlich"}
+        raw = {"uid": "u1", "titel": "Neujahrskonzert", "text": "Das Konzert findet am 10. Januar um 17 Uhr statt.",
+               "url": "https://example.org/1", "datum": "2026-12-20"}
+        item = collect.build_item(src, raw, self.geo, CONFIG, "2026-12-27T12:00:00Z")
+        self.assertEqual(item["termine"], ["2027-01-10"])
+
+    def test_polizei_ohne_termine(self):
+        src = {"id": "polizei", "name": "Polizei", "kind": "berlin_de_listing", "force_category": "polizei"}
+        raw = {"uid": "u2", "titel": "Einbruch", "text": "Der Täter flüchtete am 30. Dezember.", "url": "https://example.org/2",
+               "datum": "2026-12-20"}
+        item = collect.build_item(src, raw, self.geo, CONFIG, "2026-12-27T12:00:00Z")
+        self.assertNotIn("termine", item)
+
+
 class EndToEndTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
@@ -185,6 +263,7 @@ class EndToEndTests(unittest.TestCase):
             "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.9000001.php": fixture("polizei_article_frohnau.html"),
             "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.9000002.php": fixture("polizei_article_other.html"),
             "https://die-dorfzeitung.de/category/frohnau/feed/": fixture("dorfzeitung_feed.xml"),
+            "https://www.berlin.de/land/kalender/index.php?c=9&date_start=27.12.2026&ls=0": fixture("kalender_liste.html"),
         }
         self.fetched = []
 
@@ -248,6 +327,36 @@ class EndToEndTests(unittest.TestCase):
         self.assertEqual(status["polizei"]["status"], "ok")
         self.assertEqual(status["bezirksamt"]["status"], "fehler")
         self.assertEqual(status["feuerwehr"]["status"], "deaktiviert")
+
+    def test_kalender_wird_gedrosselt_und_behaelt_erste_sichtung(self):
+        self.run_collect()
+        data = collect.load_json(os.path.join(self.out, "meldungen.json"), {})
+        kal = [m for m in data["meldungen"] if m["quelle"] == "kalender"]
+        self.assertEqual(len(kal), 3)
+        self.assertEqual(kal[0]["kategorie"], "oeffentlich")
+        self.assertEqual(sorted(m["termine"][0] for m in kal), ["2027-01-08", "2027-01-15", "2027-01-22"])
+        self.fetched.clear()
+        result = self.run_collect()  # gleiche Zeit: Quelle ist frisch, wird übersprungen, Bestand bleibt
+        self.assertFalse([u for u in self.fetched if "kalender" in u])
+        again = collect.load_json(os.path.join(self.out, "meldungen.json"), {})
+        self.assertEqual(len([m for m in again["meldungen"] if m["quelle"] == "kalender"]), 3)
+        self.assertEqual({s["id"]: s for s in result["status"]}["kalender"]["status"], "ok")
+
+    def test_bestand_ohne_termine_wird_nachgeruestet(self):
+        self.run_collect()
+        path = os.path.join(self.out, "meldungen.json")
+        data = collect.load_json(path, {})
+        for m in data["meldungen"]:
+            if m["quelle"] == "dorfzeitung":
+                m.pop("termine", None)
+                m["text"] = "Konzert am 17. Januar 2027 in der Kirche."
+                m["datum"] = "2026-12-20"
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(data, fh)
+        self.run_collect()
+        data = collect.load_json(path, {})
+        dz = [m for m in data["meldungen"] if m["quelle"] == "dorfzeitung"]
+        self.assertTrue(dz and all(m.get("termine") == ["2027-01-17"] for m in dz))
 
     def test_second_run_is_idempotent_and_skips_known_articles(self):
         self.run_collect()
