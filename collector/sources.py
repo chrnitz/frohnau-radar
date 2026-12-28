@@ -5,7 +5,7 @@ import json
 import hashlib
 import re
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlparse
@@ -710,6 +710,70 @@ def fetch_veranstaltungsseite(source, ctx):
     return items, stats
 
 
+# --------------------------------------------------------------------------- Neuigkeitenliste eines Vereins (z. B. Frohnauer SC)
+_PUB_DATE_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(20\d{2})\b")
+
+
+def parse_news_cards(html_src, base_url, link_re, today):
+    """Liest eine Neuigkeitenliste: Links auf Meldungen, in deren Nähe das Veröffentlichungsdatum steht.
+    Einträge ohne Datum werden ausgelassen. -> [{'titel','url','tag','info'}]"""
+    parser = _CardParser()
+    parser.feed(html_src or "")
+    parser.close()
+    out, seen = [], set()
+    for card in parser.cards:
+        url = urljoin(base_url, card["href"]).split("#")[0]
+        if not link_re.search(url) or url in seen:
+            continue
+        tag = None
+        for chunks in (card["chunks"], card["pre"]):
+            m = _PUB_DATE_RE.search(" ".join(chunks))
+            if m:
+                try:
+                    tag = date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
+                except ValueError:
+                    tag = None
+                break
+        if tag is None or tag > today:
+            continue
+        titel = card["heading"]
+        rest = [c for c in card["chunks"] if not _PUB_DATE_RE.search(c) and len(c) > 1]
+        if not titel and rest:
+            titel = max(rest, key=len)
+        if not titel:
+            continue
+        seen.add(url)
+        info = [c for c in rest if c != titel]
+        out.append({"titel": titel, "url": url, "tag": tag.isoformat(), "info": " · ".join(info)[:120]})
+    return out
+
+
+def fetch_newsliste(source, ctx):
+    link_re = re.compile(source["link_pattern"])
+    today = ctx.now.date()
+    entries, errors = [], []
+    for url in source["listing_urls"]:
+        try:
+            entries.extend(parse_news_cards(ctx.http_text(url), url, link_re, today))
+        except netutil.FetchError as exc:
+            errors.append(exc)
+    if errors and len(errors) == len(source["listing_urls"]):
+        raise errors[0]
+    items, seen = [], set()
+    for e in sorted(entries, key=lambda x: x["tag"], reverse=True):
+        if e["url"] in seen or len(items) >= source.get("max_items", 15):
+            continue
+        seen.add(e["url"])
+        ort = source.get("ort_name") or ""
+        items.append({"uid": e["url"], "titel": e["titel"],
+                      "text": " · ".join(x for x in (ort, e["info"]) if x),
+                      "url": e["url"], "datum": e["tag"] + "T12:00:00+00:00"})
+    stats = {"gefunden": len(entries), "relevant": len(items)}
+    if items:
+        stats["zeitraum"] = items[-1]["datum"][:10] + " bis " + items[0]["datum"][:10]
+    return items, stats
+
+
 FETCHERS = {
     "nina": fetch_nina,
     "berlin_de_listing": fetch_berlin_de,
@@ -717,4 +781,5 @@ FETCHERS = {
     "viz_baustellen": fetch_viz,
     "kalender": fetch_kalender,
     "veranstaltungsseite": fetch_veranstaltungsseite,
+    "newsliste": fetch_newsliste,
 }

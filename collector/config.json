@@ -321,6 +321,22 @@
       "note": "Aktive Warnungen des Bundes (NINA: Unwetter des DWD, Katastrophenschutz, Polizei) für das Land Berlin. Gelten für ganz Berlin, nicht nur Frohnau. Region 110000000000 und Datenformat noch nicht im Live-Betrieb geprüft."
     },
     {
+      "id": "frohnauer_sc",
+      "name": "Frohnauer SC – News",
+      "kind": "newsliste",
+      "enabled": true,
+      "url": "https://frohnauersc.de/index.php?article_id=121",
+      "listing_urls": [
+        "https://frohnauersc.de/index.php?article_id=121"
+      ],
+      "link_pattern": "frohnauersc\\.de/index\\.php\\?article_id=121&news=\\d+",
+      "ort_name": "Frohnauer SC, Schönfließer Straße 13",
+      "max_items": 15,
+      "min_interval_minutes": 180,
+      "force_category": "oeffentlich",
+      "note": "Liest die News-Liste des Vereins (Einträge mit Datum) und verortet sie am Poloplatz. Nur Titel, Datum und Link; Einträge ohne Datum werden übersprungen. Seitenaufbau (REDAXO) bisher nur aus einer Zusammenfassung bekannt, noch nicht im Live-Betrieb geprüft."
+    },
+    {
       "id": "feuerwehr",
       "name": "Berliner Feuerwehr",
       "kind": "none",

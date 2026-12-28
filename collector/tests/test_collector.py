@@ -234,6 +234,38 @@ class KalenderTests(unittest.TestCase):
             sources.fetch_kalender({"listing_url": "http://x/{heute}/{ls}"}, ctx)
 
 
+class NewslisteTests(unittest.TestCase):
+    HTML = """<html><body><div class="news">
+    <a href="index.php?article_id=121&amp;news=1120#news-top"><span>1. Herren</span><h3>Wichtige Hinweise zum Spiel!</h3><span>01.07.2026</span></a>
+    <a href="index.php?article_id=121&amp;news=1119#news-top"><h3>Zurück an die alte Wirkungsstätte!</h3><span>Verein</span><span>30.06.2026</span></a>
+    <span>14.05.2026</span><a href="index.php?article_id=121&amp;news=1108#news-top"><span>Trainerteam 2026/2027</span></a>
+    <a href="index.php?article_id=121&amp;news=1090#news-top"><h3>Neue Öffnungszeiten</h3><span>Verein</span></a>
+    <a href="index.php?article_id=79">Saller Vereinsshop 05.05.2026</a>
+    <a href="index.php?article_id=121&amp;news=1999#news-top"><h3>Zukunft</h3><span>01.01.2030</span></a>
+    </div></body></html>"""
+    SRC = {"listing_urls": ["https://frohnauersc.de/index.php?article_id=121"],
+           "link_pattern": r"frohnauersc\.de/index\.php\?article_id=121&news=\d+",
+           "ort_name": "Frohnauer SC, Schönfließer Straße 13", "max_items": 15}
+
+    def test_nur_datierte_meldungen(self):
+        ctx = sources.Context(json.loads(json.dumps(CONFIG)), {}, http_text=lambda u: self.HTML, now=NOW)
+        items, stats = sources.fetch_newsliste(self.SRC, ctx)
+        self.assertEqual([i["titel"] for i in items],
+                         ["Wichtige Hinweise zum Spiel!", "Zurück an die alte Wirkungsstätte!", "Trainerteam 2026/2027"])
+        self.assertEqual(items[0]["datum"][:10], "2026-07-01")
+        self.assertEqual(items[2]["datum"][:10], "2026-05-14")  # Datum steht vor dem Link
+        self.assertTrue(items[0]["text"].startswith("Frohnauer SC, Schönfließer Straße 13"))
+        self.assertEqual(items[0]["url"], "https://frohnauersc.de/index.php?article_id=121&news=1120")
+        self.assertEqual(stats["relevant"], 3)  # ohne Datum, Zukunft und fremder Link ausgelassen
+
+    def test_fehler_wird_weitergegeben(self):
+        def boom(u):
+            raise sources.netutil.FetchError("HTTP 500")
+        ctx = sources.Context(json.loads(json.dumps(CONFIG)), {}, http_text=boom, now=NOW)
+        with self.assertRaises(sources.netutil.FetchError):
+            sources.fetch_newsliste(self.SRC, ctx)
+
+
 class VeranstaltungsseiteTests(unittest.TestCase):
     SRC = {"listing_urls": ["https://www.centre-bagatelle.de/veranstaltungen"], "ort_name": "Centre Bagatelle",
            "link_pattern": r"centre-bagatelle\.de/[a-z0-9_-]+/[^/?#]+/?$", "exclude_prefixes": ["veranstaltungen"], "site_words": ["Centre Bagatelle", "Kulturhaus"]}
