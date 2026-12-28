@@ -467,6 +467,56 @@ class JahresprogrammTests(unittest.TestCase):
         self.assertEqual(item["termine"], ["2026-12-26", "2027-01-03"])
 
 
+class SchulkalenderTests(unittest.TestCase):
+    SRC = {"id": "ev_schule_termine", "json_url": "https://x.test/termine", "url": "https://x.test/seite",
+           "ort_name": "Evangelische Schule Frohnau, Sigismundkorso 13", "max_items": 30,
+           "include": ["tag der offenen tür", "fest\\b", "konzert", "theater"],
+           "exclude": ["ferien", "fontanehaus", "elternabend"]}
+
+    def _ctx(self, data):
+        return sources.Context(json.loads(json.dumps(CONFIG)), {}, http_json=lambda url: data,
+                               now=datetime(2026, 12, 28, 12, 0, tzinfo=timezone.utc))
+
+    def test_nur_oeffentliches_am_eigenen_ort(self):
+        items, stats = sources.fetch_schulkalender(self.SRC, self._ctx(json.loads(fixture("schulkalender.json"))))
+        self.assertEqual(stats["gefunden"], 8)
+        self.assertEqual([i["titel"] for i in items],
+                         ["Schulfest und Tag der offenen Tür in der Grunschule", "Sommerfest der Oberstufe"])
+        fest = items[0]
+        self.assertEqual(fest["termine"], ["2027-06-18"])
+        self.assertEqual(fest["termin_zeit"], "16:00 Uhr")
+        sommer = items[1]
+        self.assertEqual(sommer["termine"], ["2027-07-01", "2027-07-02"])  # Ende 3.7. 00:00 ist exklusiv
+        self.assertIsNone(sommer["termin_zeit"])
+        self.assertIn("vorläufig", sommer["text"])
+        self.assertIn("mehrtägig bis 02.07.2027", sommer["text"])
+
+    def test_falsches_format_ist_ein_fehler(self):
+        with self.assertRaises(sources.netutil.FetchError):
+            sources.fetch_schulkalender(self.SRC, self._ctx({"fehler": True}))
+
+    def test_ort_default_verortet_ohne_strasse(self):
+        queries = []
+
+        class FakeGeo:
+            def lookup(self, query):
+                queries.append(query)
+                return {"lat": 52.6402, "lng": 13.2951}
+        src = {"id": "ev_schule_news", "name": "x", "kind": "wordpress", "force_category": "oeffentlich", "termine": False,
+               "ort_default": "Sigismundkorso 13, Frohnau"}
+        raw = {"uid": "u1", "titel": "Der erste Schnee ist gefallen!", "text": "Die Kinder freuen sich.", "url": "https://x.test/a",
+               "datum": "2026-12-11T10:00:00+00:00"}
+        item = collect.build_item(src, raw, FakeGeo(), CONFIG, "2026-12-28T12:00:00Z")
+        self.assertEqual(item["genauigkeit"], "adresse")
+        self.assertEqual(item["ort"], "Sigismundkorso 13")
+        self.assertTrue(any("Sigismundkorso 13" in q for q in queries))
+        # Nennt der Text eine eigene Straße, hat die Vorrang
+        raw2 = dict(raw, uid="u2", text="Konzert am Zeltinger Platz 18.")
+        queries.clear()
+        item2 = collect.build_item(src, raw2, FakeGeo(), CONFIG, "2026-12-28T12:00:00Z")
+        self.assertTrue(item2["ort"].startswith("Zeltinger"))
+
+
 class VeranstaltungsseiteTests(unittest.TestCase):
     SRC = {"listing_urls": ["https://www.centre-bagatelle.de/veranstaltungen"], "ort_name": "Centre Bagatelle",
            "link_pattern": r"centre-bagatelle\.de/[a-z0-9_-]+/[^/?#]+/?$", "exclude_prefixes": ["veranstaltungen"], "site_words": ["Centre Bagatelle", "Kulturhaus"]}

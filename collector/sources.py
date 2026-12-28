@@ -1091,6 +1091,59 @@ def fetch_jahresprogramm(source, ctx):
     return items, stats
 
 
+# --------------------------------------------------------------------------- Schulkalender (öffentliches JSON, z. B. Evangelische Schule Frohnau)
+def parse_schulkalender(data, today, include, exclude, ok_orte=("", "schule")):
+    """-> [{'id','titel','start','ende','zeit','kommentar'}] für öffentlich interessante Termine ab heute.
+    include/exclude: Listen von Regeln (ohne Beachtung der Groß-/Kleinschreibung). Termine an anderen Orten fallen weg."""
+    inc = [re.compile(x, re.IGNORECASE) for x in include]
+    exc = [re.compile(x, re.IGNORECASE) for x in exclude]
+    out = []
+    for e in data if isinstance(data, list) else []:
+        titel = re.sub(r"\s+", " ", e.get("title") or "").strip()
+        props = e.get("extendedProps") or {}
+        if not titel or not inc or not any(r.search(titel) for r in inc) or any(r.search(titel) for r in exc):
+            continue
+        if (props.get("ort") or "").strip().lower() not in ok_orte:
+            continue
+        try:
+            start = datetime.strptime(e["start"][:19], "%Y-%m-%d %H:%M:%S")
+            ende = datetime.strptime(e["end"][:19], "%Y-%m-%d %H:%M:%S")
+        except (KeyError, ValueError, TypeError):
+            continue
+        all_day = bool(e.get("allDay"))
+        last_day = (ende - timedelta(days=1)).date() if all_day else ende.date()  # bei ganztägigen Terminen ist das Ende exklusiv
+        if last_day < start.date():
+            last_day = start.date()
+        if last_day < today:
+            continue
+        out.append({"id": e.get("id"), "titel": titel, "start": start.date(), "ende": last_day,
+                    "zeit": None if all_day else start.strftime("%H:%M Uhr"),
+                    "kommentar": (props.get("kommentar") or "").strip()})
+    return out
+
+
+def fetch_schulkalender(source, ctx):
+    data = ctx.http_json(source["json_url"])
+    if not isinstance(data, list):
+        raise netutil.FetchError("Schulkalender: unerwartetes Datenformat")
+    events = parse_schulkalender(data, ctx.now.date(), source.get("include", []), source.get("exclude", []))
+    items = []
+    for e in sorted(events, key=lambda x: (x["start"], x["titel"]))[: source.get("max_items", 30)]:
+        tage = sorted({e["start"], e["ende"]})
+        info = ["mehrtägig bis %s" % e["ende"].strftime("%d.%m.%Y")] if e["ende"] > e["start"] else []
+        if e["kommentar"]:
+            info.append(e["kommentar"])
+        items.append({
+            "uid": "schulkalender:%s:%s:%s" % (source["id"], e["id"], e["start"].isoformat()), "titel": e["titel"],
+            "text": " · ".join(x for x in [source.get("ort_name") or ""] + info if x), "url": source.get("url"),
+            "datum": ctx.now_iso(), "termine": [d.isoformat() for d in tage], "termin_zeit": e["zeit"], "ort": None,
+        })
+    stats = {"gefunden": len(data), "relevant": len(items)}
+    if items:
+        stats["zeitraum"] = items[0]["termine"][0] + " bis " + max(i["termine"][-1] for i in items)
+    return items, stats
+
+
 FETCHERS = {
     "nina": fetch_nina,
     "berlin_de_listing": fetch_berlin_de,
@@ -1103,4 +1156,5 @@ FETCHERS = {
     "churchdesk_events": fetch_churchdesk_events,
     "churchdesk_blog": fetch_churchdesk_blog,
     "jahresprogramm": fetch_jahresprogramm,
+    "schulkalender": fetch_schulkalender,
 }

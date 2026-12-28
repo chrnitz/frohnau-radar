@@ -83,7 +83,7 @@ def mentions_frohnau(text, keywords=("Frohnau", "13465")):
 
 
 # ---------------------------------------------------------------- Straßen
-_SUFFIX = r"(?:stra(?:ß|ss)e|str\.|weg|allee|platz|damm|chaussee|ring|pfad|steig|gasse|ufer|zeile|promenade)"
+_SUFFIX = r"(?:stra(?:ß|ss)e|str\.|weg|allee|platz|damm|chaussee|ring|pfad|steig|gasse|ufer|zeile|promenade|korso)"
 _CAP = r"[A-ZÄÖÜ][a-zäöüß]{2,}"
 # Zusammengesetzt: "Ludolfingerplatz", "Hubertusstraße", "Maximilian-Kolbe-Straße"
 _COMPOUND = re.compile(r"\b((?:%s-)*%s%s)(?:\s+(\d{1,3}[a-z]?)\b)?" % (_CAP, _CAP.replace("{2,}", "{1,}"), _SUFFIX))
