@@ -1,7 +1,23 @@
 {
- "generiert": "2026-12-28T17:26:26Z",
+ "generiert": "2026-12-28T17:27:50Z",
  "anzahl": 49,
  "meldungen": [
+  {
+   "id": "viz_tic:3a7811e4724b",
+   "quelle": "viz_tic",
+   "quelle_name": "VIZ Berlin – Baustellen (Landesmeldestelle)",
+   "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
+   "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
+   "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
+   "datum": "2026-12-28T17:27:50Z",
+   "kategorie": "verkehr",
+   "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
+   "lat": 52.62724,
+   "lng": 13.2891,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T17:27:50Z",
+   "gueltig_bis": "2027-02-28T23:59:00Z"
+  },
   {
    "id": "bagatelle:668251a88cb4",
    "quelle": "bagatelle",
@@ -361,22 +377,6 @@
    "termine": [
     "2027-04-11"
    ]
-  },
-  {
-   "id": "viz_tic:3a7811e4724b",
-   "quelle": "viz_tic",
-   "quelle_name": "VIZ Berlin – Baustellen (Landesmeldestelle)",
-   "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
-   "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
-   "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-28T17:26:26Z",
-   "kategorie": "verkehr",
-   "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
-   "lat": 52.62724,
-   "lng": 13.2891,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:26:26Z",
-   "gueltig_bis": "2027-02-28T23:59:00Z"
   },
   {
    "id": "dorfzeitung:748878df979c",
@@ -808,7 +808,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:26:26Z",
+   "abgerufen": "2026-12-28T17:27:50Z",
    "gueltig_bis": "2027-02-28T17:00:00Z"
   }
  ]
