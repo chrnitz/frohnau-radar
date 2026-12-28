@@ -1,6 +1,6 @@
 {
- "generiert": "2026-12-28T17:38:48Z",
- "anzahl": 49,
+ "generiert": "2026-12-28T18:18:20Z",
+ "anzahl": 52,
  "meldungen": [
   {
    "id": "viz_tic:3a7811e4724b",
@@ -9,13 +9,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-28T17:38:48Z",
+   "datum": "2026-12-28T18:18:20Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:38:48Z",
+   "abgerufen": "2026-12-28T18:18:20Z",
    "gueltig_bis": "2027-02-28T23:59:00Z"
   },
   {
@@ -796,6 +796,51 @@
    "abgerufen": "2026-12-27T22:17:00Z"
   },
   {
+   "id": "frohnauer_sc:5c94e3b49ccc",
+   "quelle": "frohnauer_sc",
+   "quelle_name": "Frohnauer SC – News",
+   "titel": "Wichtige Hinweise zum Spiel!",
+   "text": "Frohnauer SC, Schönfließer Straße 13 · 1. Herren",
+   "url": "https://frohnauersc.de/index.php?article_id=121&news=1120",
+   "datum": "2026-07-01T12:00:00+00:00",
+   "kategorie": "oeffentlich",
+   "ort": "Schönfließer Straße 13",
+   "lat": 52.641635,
+   "lng": 13.287602,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T17:54:20Z"
+  },
+  {
+   "id": "frohnauer_sc:d6df77aae334",
+   "quelle": "frohnauer_sc",
+   "quelle_name": "Frohnauer SC – News",
+   "titel": "Zurück an die alte Wirkungsstätte!",
+   "text": "Frohnauer SC, Schönfließer Straße 13 · Verein",
+   "url": "https://frohnauersc.de/index.php?article_id=121&news=1119",
+   "datum": "2026-06-30T12:00:00+00:00",
+   "kategorie": "oeffentlich",
+   "ort": "Schönfließer Straße 13",
+   "lat": 52.641635,
+   "lng": 13.287602,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T17:54:20Z"
+  },
+  {
+   "id": "frohnauer_sc:57d432b6b604",
+   "quelle": "frohnauer_sc",
+   "quelle_name": "Frohnauer SC – News",
+   "titel": "DANKE OLE!",
+   "text": "Frohnauer SC, Schönfließer Straße 13 · 1. Herren",
+   "url": "https://frohnauersc.de/index.php?article_id=121&news=1111",
+   "datum": "2026-06-16T12:00:00+00:00",
+   "kategorie": "oeffentlich",
+   "ort": "Schönfließer Straße 13",
+   "lat": 52.641635,
+   "lng": 13.287602,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T17:54:20Z"
+  },
+  {
    "id": "viz:9cf73b5fce33",
    "quelle": "viz",
    "quelle_name": "VIZ Berlin – Baustellen (Verkehrsredaktion)",
@@ -808,7 +853,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:38:48Z",
+   "abgerufen": "2026-12-28T18:18:20Z",
    "gueltig_bis": "2027-02-28T17:00:00Z"
   }
  ]
