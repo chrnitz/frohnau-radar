@@ -479,7 +479,7 @@ def fetch_kalender(source, ctx):
     template = source["listing_url"]
     size = source.get("page_size", 10)
     heute = ctx.now.strftime("%d.%m.%Y")
-    events, seen_ids, pages = [], set(), 0
+    events, seen_ids, pages, per_page, misses = [], set(), 0, [], 0
     for page in range(source.get("max_pages", 12)):
         url = template.format(heute=heute, ls=page * size)
         try:
@@ -491,12 +491,13 @@ def fetch_kalender(source, ctx):
         found = parse_kalender(html_src, url)
         pages += 1
         fresh = [e for e in found if e["id"] not in seen_ids]
-        if not fresh:
-            break
+        per_page.append(len(fresh))
         for e in fresh:
             seen_ids.add(e["id"])
         events.extend(fresh)
-        if len(found) < size:
+        # Nur bei zwei Seiten ohne neue Einträge hintereinander aufhören (eine kurze Seite allein ist kein Ende)
+        misses = misses + 1 if not fresh else 0
+        if misses >= 2:
             break
     relevant = [e for e in events if mentions_frohnau(e["titel"] + "\n" + e["ort"], ctx.keywords)]
     relevant.sort(key=lambda e: (e["tag"], e["von"] or ""))
@@ -515,7 +516,12 @@ def fetch_kalender(source, ctx):
             "url": e["url"], "datum": ctx.now_iso(), "termine": [e["tag"]], "termin_zeit": zeit or None,
             "ort": None,
         })
-    return items, {"gefunden": len(events), "relevant": len(items), "seiten": pages}
+    stats = {"gefunden": len(events), "relevant": len(items), "seiten": pages, "je_seite": per_page}
+    if events:  # Diagnose: welcher Zeitraum wurde gelesen?
+        tage = sorted(e["tag"] for e in events)
+        stats["zeitraum"] = tage[0] + " bis " + tage[-1]
+        stats["orte"] = sorted({e["ort"] for e in events})[:12]
+    return items, stats
 
 
 FETCHERS = {

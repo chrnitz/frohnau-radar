@@ -215,9 +215,13 @@ class KalenderTests(unittest.TestCase):
 
     def test_fetch_kalender_filtert_und_begrenzt_serien(self):
         src = {"listing_url": "http://x/?d={heute}&ls={ls}", "page_size": 10, "max_pages": 3, "max_per_serie": 3}
-        pages = {"http://x/?d=27.12.2026&ls=0": fixture("kalender_liste.html")}
+        leer = "<html><body></body></html>"
+        pages = {"http://x/?d=27.12.2026&ls=0": fixture("kalender_liste.html"),
+                 "http://x/?d=27.12.2026&ls=10": leer, "http://x/?d=27.12.2026&ls=20": leer}
         items, stats = sources.fetch_kalender(src, self._ctx(pages))
         self.assertEqual(stats["gefunden"], 5)
+        self.assertEqual(stats["je_seite"], [5, 0, 0])
+        self.assertEqual(stats["zeitraum"], "2027-01-08 bis 2027-01-29")
         self.assertEqual([i["termine"] for i in items], [["2027-01-08"], ["2027-01-15"], ["2027-01-22"]])  # Tegel raus, 4. Termin raus
         self.assertEqual(items[0]["termin_zeit"], "15:00–16:00 Uhr")
         self.assertEqual(items[2]["termin_zeit"], "15:00 Uhr")
