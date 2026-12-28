@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-28T19:18:38Z",
+ "letzter_lauf": "2026-12-28T19:27:38Z",
  "quellen": [
   {
    "id": "polizei",
@@ -12,9 +12,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:18:38Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-28T19:18:38Z"
+   "zuletzt_ok": "2026-12-28T19:27:38Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-28T19:27:38Z"
   },
   {
    "id": "bezirksamt",
@@ -27,9 +27,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:18:38Z",
-   "dauer_s": 0.7,
-   "letzter_lauf": "2026-12-28T19:18:38Z"
+   "zuletzt_ok": "2026-12-28T19:27:38Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-28T19:27:38Z"
   },
   {
    "id": "bezirksamt_jahr",
@@ -42,9 +42,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:18:38Z",
-   "dauer_s": 1.4,
-   "letzter_lauf": "2026-12-28T19:18:38Z"
+   "zuletzt_ok": "2026-12-28T19:27:38Z",
+   "dauer_s": 1.9,
+   "letzter_lauf": "2026-12-28T19:27:38Z"
   },
   {
    "id": "dorfzeitung",
@@ -57,9 +57,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:18:38Z",
-   "dauer_s": 6.3,
-   "letzter_lauf": "2026-12-28T19:18:38Z"
+   "zuletzt_ok": "2026-12-28T19:27:38Z",
+   "dauer_s": 7.0,
+   "letzter_lauf": "2026-12-28T19:27:38Z"
   },
   {
    "id": "strassenbau",
@@ -72,9 +72,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:18:38Z",
-   "dauer_s": 0.7,
-   "letzter_lauf": "2026-12-28T19:18:38Z"
+   "zuletzt_ok": "2026-12-28T19:27:38Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2026-12-28T19:27:38Z"
   },
   {
    "id": "ordnungsamt",
@@ -87,9 +87,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:18:38Z",
-   "dauer_s": 0.7,
-   "letzter_lauf": "2026-12-28T19:18:38Z"
+   "zuletzt_ok": "2026-12-28T19:27:38Z",
+   "dauer_s": 1.3,
+   "letzter_lauf": "2026-12-28T19:27:38Z"
   },
   {
    "id": "kalender",
@@ -112,12 +112,13 @@
    "hinweis": "Liest die Veranstaltungsseite (Links mit Datum in der Nähe) und verortet die Termine am Centre Bagatelle. Der Titel wird von der Einzelseite geholt (einmalig je Termin).",
    "gefunden": 20,
    "relevant": 20,
+   "titel_neu": 20,
    "zeitraum": "2027-01-01 bis 2027-04-11",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:26:26Z",
-   "dauer_s": 3.4,
-   "letzter_lauf": "2026-12-28T17:26:26Z"
+   "zuletzt_ok": "2026-12-28T19:27:38Z",
+   "dauer_s": 30.5,
+   "letzter_lauf": "2026-12-28T19:27:38Z"
   },
   {
    "id": "forsten",
@@ -130,9 +131,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:18:38Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-28T19:18:38Z"
+   "zuletzt_ok": "2026-12-28T19:27:38Z",
+   "dauer_s": 1.6,
+   "letzter_lauf": "2026-12-28T19:27:38Z"
   },
   {
    "id": "entwicklungsstadt",
@@ -145,9 +146,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:18:38Z",
-   "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-28T19:18:38Z"
+   "zuletzt_ok": "2026-12-28T19:27:38Z",
+   "dauer_s": 1.2,
+   "letzter_lauf": "2026-12-28T19:27:38Z"
   },
   {
    "id": "raz",
@@ -160,9 +161,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:18:38Z",
-   "dauer_s": 2.4,
-   "letzter_lauf": "2026-12-28T19:18:38Z"
+   "zuletzt_ok": "2026-12-28T19:27:38Z",
+   "dauer_s": 2.9,
+   "letzter_lauf": "2026-12-28T19:27:38Z"
   },
   {
    "id": "viz",
@@ -175,24 +176,24 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:18:38Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-28T19:18:38Z"
+   "zuletzt_ok": "2026-12-28T19:27:38Z",
+   "dauer_s": 1.2,
+   "letzter_lauf": "2026-12-28T19:27:38Z"
   },
   {
    "id": "viz_tic",
    "name": "VIZ Berlin – Baustellen (Landesmeldestelle)",
    "url": "https://viz.berlin.de/verkehr-in-berlin/baustellen-sperrungen-und-sonstige-storungen/",
    "hinweis": "Rohdaten der Landesmeldestelle, mehr Meldungen als die Verkehrsredaktion. Datumsformat dd.mm.yyyy wird ggf. nicht gelesen.",
-   "gefunden": 314,
+   "gefunden": 313,
    "relevant": 1,
    "quelle": "https://api.viz.berlin.de/tic3/baustellen_sperrungen_tic.json",
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:18:38Z",
-   "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-28T19:18:38Z"
+   "zuletzt_ok": "2026-12-28T19:27:38Z",
+   "dauer_s": 1.4,
+   "letzter_lauf": "2026-12-28T19:27:38Z"
   },
   {
    "id": "nina",
@@ -204,9 +205,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/110000000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:18:38Z",
-   "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-28T19:18:38Z"
+   "zuletzt_ok": "2026-12-28T19:27:38Z",
+   "dauer_s": 0.6,
+   "letzter_lauf": "2026-12-28T19:27:38Z"
   },
   {
    "id": "frohnauer_sc",
@@ -223,10 +224,27 @@
    "letzter_lauf": "2026-12-28T17:54:20Z"
   },
   {
+   "id": "ekg_frohnau",
+   "name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "url": "https://www.ekg-frohnau.de/veranstaltungen",
+   "hinweis": "Liest das Termin-Widget (ChurchDesk) der Gemeinde-Website: Titel, Datum, Uhrzeit, Ort, Mitwirkende. Die Seite selbst lädt die Termine per Skript nach. Das Widget liefert die Daten als eingebettetes JSON. 8 Termine pro Seite, es werden bis zu 6 Seiten gelesen.",
+   "gefunden": 48,
+   "relevant": 40,
+   "seiten": 6,
+   "seiten_gesamt": 17,
+   "abgesagt": 0,
+   "zeitraum": "2026-12-31 bis 2027-04-04",
+   "status": "ok",
+   "fehler": null,
+   "zuletzt_ok": "2026-12-28T19:27:38Z",
+   "dauer_s": 6.7,
+   "letzter_lauf": "2026-12-28T19:27:38Z"
+  },
+  {
    "id": "ekbo_termine",
    "name": "Ev. Kirchengemeinde Frohnau – Termine (EKBO-Termine)",
    "url": "https://ekbo-termine.de/veranstaltungen-in-der-woche",
-   "hinweis": "Liest die Wochenübersichten des Landeskirchen-Portals (alle Gemeinden) und behält nur Termine mit Frohnau-Bezug. Die Gemeinde-Website selbst lädt ihre Termine per Skript nach und ist nicht lesbar. Bedeutung des Wochenzählers (week) noch nicht im Live-Betrieb geprüft.",
+   "hinweis": "Abgelöst durch die direkte Quelle der Gemeinde (ChurchDesk). Fand im Live-Betrieb nichts. Liest die Wochenübersichten des Landeskirchen-Portals (alle Gemeinden) und behält nur Termine mit Frohnau-Bezug. Die Gemeinde-Website selbst lädt ihre Termine per Skript nach und ist nicht lesbar. Bedeutung des Wochenzählers (week) noch nicht im Live-Betrieb geprüft.",
    "gefunden": 0,
    "relevant": 0,
    "wochen_gelesen": 9,
