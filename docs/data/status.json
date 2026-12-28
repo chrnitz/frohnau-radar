@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-28T17:23:06Z",
+ "letzter_lauf": "2026-12-28T17:27:50Z",
  "quellen": [
   {
    "id": "polizei",
@@ -12,9 +12,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:23:06Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-28T17:23:06Z"
+   "zuletzt_ok": "2026-12-28T17:27:50Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2026-12-28T17:27:50Z"
   },
   {
    "id": "bezirksamt",
@@ -27,9 +27,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:23:06Z",
-   "dauer_s": 0.7,
-   "letzter_lauf": "2026-12-28T17:23:06Z"
+   "zuletzt_ok": "2026-12-28T17:27:50Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-28T17:27:50Z"
   },
   {
    "id": "bezirksamt_jahr",
@@ -42,9 +42,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:23:06Z",
-   "dauer_s": 1.5,
-   "letzter_lauf": "2026-12-28T17:23:06Z"
+   "zuletzt_ok": "2026-12-28T17:27:50Z",
+   "dauer_s": 1.6,
+   "letzter_lauf": "2026-12-28T17:27:50Z"
   },
   {
    "id": "dorfzeitung",
@@ -57,9 +57,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:23:06Z",
-   "dauer_s": 6.7,
-   "letzter_lauf": "2026-12-28T17:23:06Z"
+   "zuletzt_ok": "2026-12-28T17:27:50Z",
+   "dauer_s": 6.8,
+   "letzter_lauf": "2026-12-28T17:27:50Z"
   },
   {
    "id": "strassenbau",
@@ -72,9 +72,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:23:06Z",
+   "zuletzt_ok": "2026-12-28T17:27:50Z",
    "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-28T17:23:06Z"
+   "letzter_lauf": "2026-12-28T17:27:50Z"
   },
   {
    "id": "ordnungsamt",
@@ -87,9 +87,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:23:06Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-28T17:23:06Z"
+   "zuletzt_ok": "2026-12-28T17:27:50Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-28T17:27:50Z"
   },
   {
    "id": "kalender",
@@ -106,6 +106,20 @@
    "letzter_lauf": "2026-12-28T17:03:54Z"
   },
   {
+   "id": "bagatelle",
+   "name": "Centre Bagatelle – Veranstaltungen",
+   "url": "https://www.centre-bagatelle.de/veranstaltungen",
+   "hinweis": "Liest die Veranstaltungsseite (Links mit Datum in der Nähe) und verortet die Termine am Centre Bagatelle. Noch nicht im Live-Betrieb geprüft; der Aufbau der Seite ist nur aus dem Text bekannt.",
+   "gefunden": 20,
+   "relevant": 20,
+   "zeitraum": "2027-01-01 bis 2027-04-11",
+   "status": "ok",
+   "fehler": null,
+   "zuletzt_ok": "2026-12-28T17:26:26Z",
+   "dauer_s": 3.4,
+   "letzter_lauf": "2026-12-28T17:26:26Z"
+  },
+  {
    "id": "forsten",
    "name": "Senatsverwaltung – Pressemitteilungen (u. a. Berliner Forsten, Forstamt Tegel)",
    "url": "https://www.berlin.de/sen/uvk/presse/pressemitteilungen/",
@@ -116,9 +130,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:23:06Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-28T17:23:06Z"
+   "zuletzt_ok": "2026-12-28T17:27:50Z",
+   "dauer_s": 1.2,
+   "letzter_lauf": "2026-12-28T17:27:50Z"
   },
   {
    "id": "entwicklungsstadt",
@@ -131,9 +145,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:23:06Z",
-   "dauer_s": 1.4,
-   "letzter_lauf": "2026-12-28T17:23:06Z"
+   "zuletzt_ok": "2026-12-28T17:27:50Z",
+   "dauer_s": 1.3,
+   "letzter_lauf": "2026-12-28T17:27:50Z"
   },
   {
    "id": "raz",
@@ -146,9 +160,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:23:06Z",
-   "dauer_s": 2.6,
-   "letzter_lauf": "2026-12-28T17:23:06Z"
+   "zuletzt_ok": "2026-12-28T17:27:50Z",
+   "dauer_s": 3.0,
+   "letzter_lauf": "2026-12-28T17:27:50Z"
   },
   {
    "id": "viz",
@@ -161,24 +175,24 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:23:06Z",
+   "zuletzt_ok": "2026-12-28T17:27:50Z",
    "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-28T17:23:06Z"
+   "letzter_lauf": "2026-12-28T17:27:50Z"
   },
   {
    "id": "viz_tic",
    "name": "VIZ Berlin – Baustellen (Landesmeldestelle)",
    "url": "https://viz.berlin.de/verkehr-in-berlin/baustellen-sperrungen-und-sonstige-storungen/",
    "hinweis": "Rohdaten der Landesmeldestelle, mehr Meldungen als die Verkehrsredaktion. Datumsformat dd.mm.yyyy wird ggf. nicht gelesen.",
-   "gefunden": 315,
+   "gefunden": 314,
    "relevant": 1,
    "quelle": "https://api.viz.berlin.de/tic3/baustellen_sperrungen_tic.json",
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:23:06Z",
+   "zuletzt_ok": "2026-12-28T17:27:50Z",
    "dauer_s": 1.2,
-   "letzter_lauf": "2026-12-28T17:23:06Z"
+   "letzter_lauf": "2026-12-28T17:27:50Z"
   },
   {
    "id": "nina",
@@ -190,9 +204,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/110000000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T17:23:06Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-28T17:23:06Z"
+   "zuletzt_ok": "2026-12-28T17:27:50Z",
+   "dauer_s": 1.4,
+   "letzter_lauf": "2026-12-28T17:27:50Z"
   },
   {
    "id": "feuerwehr",
