@@ -1,5 +1,5 @@
 {
- "generiert": "2026-12-28T07:48:42Z",
+ "generiert": "2026-12-28T17:03:54Z",
  "anzahl": 29,
  "meldungen": [
   {
@@ -9,13 +9,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-28T07:48:42Z",
+   "datum": "2026-12-28T17:03:54Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T07:48:42Z",
+   "abgerufen": "2026-12-28T17:03:54Z",
    "gueltig_bis": "2027-02-28T23:59:00Z"
   },
   {
@@ -121,7 +121,10 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-27T16:44:34Z"
+   "abgerufen": "2026-12-27T16:44:34Z",
+   "termine": [
+    "2026-12-02"
+   ]
   },
   {
    "id": "bezirksamt_jahr:21932469af05",
@@ -211,7 +214,10 @@
    "lat": 52.628624,
    "lng": 13.295531,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T16:44:34Z"
+   "abgerufen": "2026-12-27T16:44:34Z",
+   "termine": [
+    "2026-11-12"
+   ]
   },
   {
    "id": "dorfzeitung:266c3c4d4c82",
@@ -241,7 +247,10 @@
    "lat": 52.635076,
    "lng": 13.293863,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T22:17:00Z"
+   "abgerufen": "2026-12-27T22:17:00Z",
+   "termine": [
+    "2026-11-02"
+   ]
   },
   {
    "id": "dorfzeitung:6d4d33d0a023",
@@ -256,7 +265,10 @@
    "lat": 52.647422,
    "lng": 13.303217,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T22:17:00Z"
+   "abgerufen": "2026-12-27T22:17:00Z",
+   "termine": [
+    "2026-11-04"
+   ]
   },
   {
    "id": "dorfzeitung:c20cbb76991b",
@@ -436,7 +448,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T07:48:42Z",
+   "abgerufen": "2026-12-28T17:03:54Z",
    "gueltig_bis": "2027-02-28T17:00:00Z"
   }
  ]

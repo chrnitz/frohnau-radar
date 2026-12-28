@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-28T07:48:42Z",
+ "letzter_lauf": "2026-12-28T17:03:54Z",
  "quellen": [
   {
    "id": "polizei",
@@ -7,29 +7,29 @@
    "url": "https://www.berlin.de/polizei/polizeimeldungen/",
    "hinweis": "Listenseite wird abgerufen, jede neue Meldung geladen und nur behalten, wenn 'Frohnau' oder 13465 im Text vorkommt.",
    "gefunden": 45,
-   "geladen": 0,
+   "geladen": 6,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T07:48:42Z",
-   "dauer_s": 0.6,
-   "letzter_lauf": "2026-12-28T07:48:42Z"
+   "zuletzt_ok": "2026-12-28T17:03:54Z",
+   "dauer_s": 3.6,
+   "letzter_lauf": "2026-12-28T17:03:54Z"
   },
   {
    "id": "bezirksamt",
    "name": "Bezirksamt Reinickendorf – Pressemitteilungen",
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/",
    "hinweis": "Adresse der Listenseite ist noch nicht im Live-Betrieb geprüft.",
-   "gefunden": 26,
-   "geladen": 0,
+   "gefunden": 27,
+   "geladen": 1,
    "relevant": 2,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T07:48:42Z",
-   "dauer_s": 0.6,
-   "letzter_lauf": "2026-12-28T07:48:42Z"
+   "zuletzt_ok": "2026-12-28T17:03:54Z",
+   "dauer_s": 1.1,
+   "letzter_lauf": "2026-12-28T17:03:54Z"
   },
   {
    "id": "bezirksamt_jahr",
@@ -42,24 +42,24 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T07:48:42Z",
-   "dauer_s": 1.2,
-   "letzter_lauf": "2026-12-28T07:48:42Z"
+   "zuletzt_ok": "2026-12-28T17:03:54Z",
+   "dauer_s": 1.4,
+   "letzter_lauf": "2026-12-28T17:03:54Z"
   },
   {
    "id": "dorfzeitung",
    "name": "Die Dorfzeitung – Frohnau",
    "url": "https://die-dorfzeitung.de/category/frohnau/",
    "hinweis": "Alle Artikel der Kategorie Frohnau, bis zu vier Feed-Seiten (ca. 40 Artikel). Die Anzahl unter „mit Frohnau-Bezug“ umfasst auch früher übernommene Artikel.",
-   "gefunden": 40,
+   "gefunden": 20,
    "geladen": 0,
-   "relevant": 40,
-   "quelle": "feed",
+   "relevant": 20,
+   "quelle": "html",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T07:48:42Z",
-   "dauer_s": 6.7,
-   "letzter_lauf": "2026-12-28T07:48:42Z"
+   "zuletzt_ok": "2026-12-28T17:03:54Z",
+   "dauer_s": 123.4,
+   "letzter_lauf": "2026-12-28T17:03:54Z"
   },
   {
    "id": "strassenbau",
@@ -72,9 +72,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T07:48:42Z",
-   "dauer_s": 0.6,
-   "letzter_lauf": "2026-12-28T07:48:42Z"
+   "zuletzt_ok": "2026-12-28T17:03:54Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2026-12-28T17:03:54Z"
   },
   {
    "id": "ordnungsamt",
@@ -87,9 +87,23 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T07:48:42Z",
-   "dauer_s": 0.7,
-   "letzter_lauf": "2026-12-28T07:48:42Z"
+   "zuletzt_ok": "2026-12-28T17:03:54Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-28T17:03:54Z"
+  },
+  {
+   "id": "kalender",
+   "name": "Berlin-Kalender – Stadtbibliothek Reinickendorf (Frohnau-Termine)",
+   "url": "https://www.berlin.de/land/kalender/index.php?c=9",
+   "hinweis": "Liest die Trefferliste des Bezirkskalenders (12 Seiten, ca. 7 Wochen) und behält Einträge mit Frohnau-Bezug, z. B. Vorlesestunde Stadtteilbibliothek Frohnau; je Serie höchstens 3 Termine. Noch nicht im Live-Betrieb geprüft.",
+   "gefunden": 21,
+   "relevant": 0,
+   "seiten": 3,
+   "status": "ok",
+   "fehler": null,
+   "zuletzt_ok": "2026-12-28T17:03:54Z",
+   "dauer_s": 4.3,
+   "letzter_lauf": "2026-12-28T17:03:54Z"
   },
   {
    "id": "forsten",
@@ -102,9 +116,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T07:48:42Z",
-   "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-28T07:48:42Z"
+   "zuletzt_ok": "2026-12-28T17:03:54Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2026-12-28T17:03:54Z"
   },
   {
    "id": "entwicklungsstadt",
@@ -117,9 +131,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T07:48:42Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-28T07:48:42Z"
+   "zuletzt_ok": "2026-12-28T17:03:54Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2026-12-28T17:03:54Z"
   },
   {
    "id": "raz",
@@ -132,39 +146,39 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T07:48:42Z",
-   "dauer_s": 2.6,
-   "letzter_lauf": "2026-12-28T07:48:42Z"
+   "zuletzt_ok": "2026-12-28T17:03:54Z",
+   "dauer_s": 2.3,
+   "letzter_lauf": "2026-12-28T17:03:54Z"
   },
   {
    "id": "viz",
    "name": "VIZ Berlin – Baustellen (Verkehrsredaktion)",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
    "hinweis": "Offene VIZ-Daten, nur Meldungen von besonderem verkehrlichem Interesse (vor allem Hauptstraßen). Die alte Adresse ist seit Juli 2025 eingefroren und wird nicht mehr benutzt.",
-   "gefunden": 163,
+   "gefunden": 161,
    "relevant": 1,
    "quelle": "https://api.viz.berlin.de/daten/baustellen_sperrungen_viz.json",
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T07:48:42Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-28T07:48:42Z"
+   "zuletzt_ok": "2026-12-28T17:03:54Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-28T17:03:54Z"
   },
   {
    "id": "viz_tic",
    "name": "VIZ Berlin – Baustellen (Landesmeldestelle)",
    "url": "https://viz.berlin.de/verkehr-in-berlin/baustellen-sperrungen-und-sonstige-storungen/",
    "hinweis": "Rohdaten der Landesmeldestelle, mehr Meldungen als die Verkehrsredaktion. Datumsformat dd.mm.yyyy wird ggf. nicht gelesen.",
-   "gefunden": 310,
+   "gefunden": 317,
    "relevant": 1,
    "quelle": "https://api.viz.berlin.de/tic3/baustellen_sperrungen_tic.json",
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T07:48:42Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-28T07:48:42Z"
+   "zuletzt_ok": "2026-12-28T17:03:54Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-28T17:03:54Z"
   },
   {
    "id": "nina",
@@ -176,9 +190,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/110000000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T07:48:42Z",
-   "dauer_s": 0.4,
-   "letzter_lauf": "2026-12-28T07:48:42Z"
+   "zuletzt_ok": "2026-12-28T17:03:54Z",
+   "dauer_s": 1.3,
+   "letzter_lauf": "2026-12-28T17:03:54Z"
   },
   {
    "id": "feuerwehr",

@@ -739,6 +739,11 @@
 "relevant": false,
 "t": "2026-12-27T21:05:08Z"
 },
+"https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1756408.php": {
+"kw": "2bf711d0",
+"relevant": false,
+"t": "2026-12-28T17:03:54Z"
+},
 "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/ordnungsamt/aktuelles/artikel.1298388.php": {
 "kw": "2bf711d0",
 "relevant": false,
@@ -974,6 +979,36 @@
 "relevant": false,
 "t": "2026-12-27T21:03:11Z"
 },
+"https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756448.php": {
+"kw": "2bf711d0",
+"relevant": false,
+"t": "2026-12-28T17:03:54Z"
+},
+"https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756464.php": {
+"kw": "2bf711d0",
+"relevant": false,
+"t": "2026-12-28T17:03:54Z"
+},
+"https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756523.php": {
+"kw": "2bf711d0",
+"relevant": false,
+"t": "2026-12-28T17:03:54Z"
+},
+"https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756540.php": {
+"kw": "2bf711d0",
+"relevant": false,
+"t": "2026-12-28T17:03:54Z"
+},
+"https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756562.php": {
+"kw": "2bf711d0",
+"relevant": false,
+"t": "2026-12-28T17:03:54Z"
+},
+"https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756570.php": {
+"kw": "2bf711d0",
+"relevant": false,
+"t": "2026-12-28T17:03:54Z"
+},
 "https://www.berlin.de/sen/uvk/presse/pressemitteilungen/2026/pressemitteilung.1746799.php": {
 "kw": "2bf711d0",
 "relevant": false,
@@ -1039,6 +1074,11 @@
 "relevant": false,
 "t": "2026-12-27T21:03:11Z"
 },
+"https://www.entwicklungsstadt.de/berlins-radwege-bilanz-2026-so-wenig-wurde-seit-jahren-nicht-gebaut/": {
+"kw": "2bf711d0",
+"relevant": false,
+"t": "2026-12-28T17:03:54Z"
+},
 "https://www.entwicklungsstadt.de/das-hat-unsere-leser-2026-bewegt-die-zehn-meistgelesenen-artikel-des-jahres/": {
 "kw": "2bf711d0",
 "relevant": false,
@@ -1059,24 +1099,69 @@
 "relevant": false,
 "t": "2026-12-27T21:03:11Z"
 },
+"https://www.entwicklungsstadt.de/laerm-und-verkehrssicherheit-berlin-plant-tempo-30-fuer-reinickendorfer-strassen/": {
+"kw": "2bf711d0",
+"relevant": false,
+"t": "2026-12-28T17:03:54Z"
+},
+"https://www.entwicklungsstadt.de/magnetschwebebahn-in-berlin-was-ist-aus-bondes-plaenen-fuer-spandau-geworden/": {
+"kw": "2bf711d0",
+"relevant": false,
+"t": "2026-12-28T17:03:54Z"
+},
 "https://www.entwicklungsstadt.de/neubau-am-kadewe-passauer-strasse-erhaelt-ein-neues-gesicht/": {
 "kw": "2bf711d0",
 "relevant": false,
 "t": "2026-12-27T21:03:11Z"
+},
+"https://www.entwicklungsstadt.de/neue-baeume-und-pflanzkuebel-frankfurt-baut-die-begruenung-der-altstadt-aus/": {
+"kw": "2bf711d0",
+"relevant": false,
+"t": "2026-12-28T17:03:54Z"
 },
 "https://www.entwicklungsstadt.de/park-sanssouci-garnisonkirche-und-co-so-veraendern-sich-potsdams-ausflugsziele-2027/": {
 "kw": "2bf711d0",
 "relevant": false,
 "t": "2026-12-27T21:03:11Z"
 },
+"https://www.entwicklungsstadt.de/potsdam-am-stern-propotsdam-baut-85-neue-wohnungen-in-der-newtonstrasse/": {
+"kw": "2bf711d0",
+"relevant": false,
+"t": "2026-12-28T17:03:54Z"
+},
+"https://www.entwicklungsstadt.de/reichskanzlei-bunker-in-berlin-mitte-neues-gutachten-stellt-abriss-infrage/": {
+"kw": "2bf711d0",
+"relevant": false,
+"t": "2026-12-28T17:03:54Z"
+},
 "https://www.entwicklungsstadt.de/spreepark-vor-der-wiedereroeffnung-das-erwartet-besucher-2027/": {
 "kw": "2bf711d0",
 "relevant": false,
 "t": "2026-12-27T21:03:11Z"
 },
+"https://www.entwicklungsstadt.de/streit-um-schilleroper-auf-st-pauli-hamburg-greift-jetzt-selbst-ein/": {
+"kw": "2bf711d0",
+"relevant": false,
+"t": "2026-12-28T17:03:54Z"
+},
+"https://www.entwicklungsstadt.de/u-bahn-rekord-in-berlin-bvg-bringt-204-neue-wagen-in-den-betrieb/": {
+"kw": "2bf711d0",
+"relevant": false,
+"t": "2026-12-28T17:03:54Z"
+},
 "https://www.entwicklungsstadt.de/vom-kongresszentrum-zum-krisenstuetzpunkt-neue-plaene-fuer-das-berliner-icc/": {
 "kw": "2bf711d0",
 "relevant": false,
 "t": "2026-12-28T07:48:42Z"
+},
+"https://www.entwicklungsstadt.de/zum-spreepark-fehlt-noch-ein-sicherer-fussweg-berlin-baut-den-dammweg-um/": {
+"kw": "2bf711d0",
+"relevant": false,
+"t": "2026-12-28T17:03:54Z"
+},
+"https://www.entwicklungsstadt.de/zwischen-uni-und-friedenspark-in-leipzig-waechst-ein-neues-wohnquartier/": {
+"kw": "2bf711d0",
+"relevant": false,
+"t": "2026-12-28T17:03:54Z"
 }
 }
