@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-28T19:16:49Z",
+ "letzter_lauf": "2026-12-28T19:18:38Z",
  "quellen": [
   {
    "id": "polizei",
@@ -12,9 +12,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:16:49Z",
+   "zuletzt_ok": "2026-12-28T19:18:38Z",
    "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-28T19:16:49Z"
+   "letzter_lauf": "2026-12-28T19:18:38Z"
   },
   {
    "id": "bezirksamt",
@@ -27,9 +27,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:16:49Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-28T19:16:49Z"
+   "zuletzt_ok": "2026-12-28T19:18:38Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2026-12-28T19:18:38Z"
   },
   {
    "id": "bezirksamt_jahr",
@@ -42,9 +42,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:16:49Z",
-   "dauer_s": 1.9,
-   "letzter_lauf": "2026-12-28T19:16:49Z"
+   "zuletzt_ok": "2026-12-28T19:18:38Z",
+   "dauer_s": 1.4,
+   "letzter_lauf": "2026-12-28T19:18:38Z"
   },
   {
    "id": "dorfzeitung",
@@ -57,9 +57,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:16:49Z",
-   "dauer_s": 8.2,
-   "letzter_lauf": "2026-12-28T19:16:49Z"
+   "zuletzt_ok": "2026-12-28T19:18:38Z",
+   "dauer_s": 6.3,
+   "letzter_lauf": "2026-12-28T19:18:38Z"
   },
   {
    "id": "strassenbau",
@@ -72,9 +72,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:16:49Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-28T19:16:49Z"
+   "zuletzt_ok": "2026-12-28T19:18:38Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2026-12-28T19:18:38Z"
   },
   {
    "id": "ordnungsamt",
@@ -87,9 +87,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:16:49Z",
-   "dauer_s": 1.3,
-   "letzter_lauf": "2026-12-28T19:16:49Z"
+   "zuletzt_ok": "2026-12-28T19:18:38Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2026-12-28T19:18:38Z"
   },
   {
    "id": "kalender",
@@ -130,9 +130,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:16:49Z",
-   "dauer_s": 1.6,
-   "letzter_lauf": "2026-12-28T19:16:49Z"
+   "zuletzt_ok": "2026-12-28T19:18:38Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-28T19:18:38Z"
   },
   {
    "id": "entwicklungsstadt",
@@ -145,9 +145,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:16:49Z",
-   "dauer_s": 1.3,
-   "letzter_lauf": "2026-12-28T19:16:49Z"
+   "zuletzt_ok": "2026-12-28T19:18:38Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2026-12-28T19:18:38Z"
   },
   {
    "id": "raz",
@@ -160,9 +160,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:16:49Z",
-   "dauer_s": 2.9,
-   "letzter_lauf": "2026-12-28T19:16:49Z"
+   "zuletzt_ok": "2026-12-28T19:18:38Z",
+   "dauer_s": 2.4,
+   "letzter_lauf": "2026-12-28T19:18:38Z"
   },
   {
    "id": "viz",
@@ -175,9 +175,9 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:16:49Z",
-   "dauer_s": 1.2,
-   "letzter_lauf": "2026-12-28T19:16:49Z"
+   "zuletzt_ok": "2026-12-28T19:18:38Z",
+   "dauer_s": 1.1,
+   "letzter_lauf": "2026-12-28T19:18:38Z"
   },
   {
    "id": "viz_tic",
@@ -190,9 +190,9 @@
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:16:49Z",
-   "dauer_s": 1.5,
-   "letzter_lauf": "2026-12-28T19:16:49Z"
+   "zuletzt_ok": "2026-12-28T19:18:38Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2026-12-28T19:18:38Z"
   },
   {
    "id": "nina",
@@ -204,9 +204,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/110000000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T19:16:49Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-28T19:16:49Z"
+   "zuletzt_ok": "2026-12-28T19:18:38Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2026-12-28T19:18:38Z"
   },
   {
    "id": "frohnauer_sc",
