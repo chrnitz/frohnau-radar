@@ -337,10 +337,23 @@
       "note": "Liest die News-Liste des Vereins (Einträge mit Datum) und verortet sie am Poloplatz. Nur Titel, Datum und Link; Einträge ohne Datum werden übersprungen. Seitenaufbau (REDAXO) bisher nur aus einer Zusammenfassung bekannt, noch nicht im Live-Betrieb geprüft."
     },
     {
+      "id": "ekg_frohnau",
+      "name": "Ev. Kirchengemeinde Frohnau – Termine",
+      "kind": "churchdesk_events",
+      "enabled": true,
+      "url": "https://www.ekg-frohnau.de/veranstaltungen",
+      "widget_url": "https://widget.churchdesk.com/de/w/587/event/2zfo1I_iEH4K/{page}/1355051",
+      "max_pages": 6,
+      "max_items": 40,
+      "min_interval_minutes": 180,
+      "force_category": "oeffentlich",
+      "note": "Liest das Termin-Widget (ChurchDesk) der Gemeinde-Website: Titel, Datum, Uhrzeit, Ort, Mitwirkende. Die Seite selbst lädt die Termine per Skript nach. Das Widget liefert die Daten als eingebettetes JSON. 8 Termine pro Seite, es werden bis zu 6 Seiten gelesen."
+    },
+    {
       "id": "ekbo_termine",
       "name": "Ev. Kirchengemeinde Frohnau – Termine (EKBO-Termine)",
       "kind": "ekbo_wochen",
-      "enabled": true,
+      "enabled": false,
       "url": "https://ekbo-termine.de/veranstaltungen-in-der-woche",
       "week_url": "https://ekbo-termine.de/veranstaltungen-in-der-woche?week={week}",
       "detail_url": "https://www.ekbo-termine.de/veranstaltung_im_detail{id}.html",
@@ -351,7 +364,7 @@
       "max_detail_per_run": 25,
       "min_interval_minutes": 360,
       "force_category": "oeffentlich",
-      "note": "Liest die Wochenübersichten des Landeskirchen-Portals (alle Gemeinden) und behält nur Termine mit Frohnau-Bezug. Die Gemeinde-Website selbst lädt ihre Termine per Skript nach und ist nicht lesbar. Bedeutung des Wochenzählers (week) noch nicht im Live-Betrieb geprüft."
+      "note": "Abgelöst durch die direkte Quelle der Gemeinde (ChurchDesk). Fand im Live-Betrieb nichts. Liest die Wochenübersichten des Landeskirchen-Portals (alle Gemeinden) und behält nur Termine mit Frohnau-Bezug. Die Gemeinde-Website selbst lädt ihre Termine per Skript nach und ist nicht lesbar. Bedeutung des Wochenzählers (week) noch nicht im Live-Betrieb geprüft."
     },
     {
       "id": "feuerwehr",

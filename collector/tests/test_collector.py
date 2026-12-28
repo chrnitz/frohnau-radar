@@ -330,6 +330,44 @@ class EkboTests(unittest.TestCase):
             sources.fetch_ekbo_wochen(self.SRC, ctx)
 
 
+class ChurchdeskTests(unittest.TestCase):
+    SRC = {"widget_url": "https://widget.churchdesk.com/de/w/587/event/2zfo1I_iEH4K/{page}/1355051", "max_pages": 6, "max_items": 40,
+           "url": "https://www.ekg-frohnau.de/veranstaltungen"}
+
+    def _ctx(self, html):
+        self.fetched = []
+
+        def http_text(url):
+            self.fetched.append(url)
+            return html
+        return sources.Context(json.loads(json.dumps(CONFIG)), {}, http_text=http_text, now=NOW)
+
+    def test_termine_aus_widget(self):
+        items, stats = sources.fetch_churchdesk_events(self.SRC, self._ctx(fixture("churchdesk_widget.html")))
+        self.assertEqual([i["titel"] for i in items],
+                         ["Ökumenischer Gottesdienst zum Jahreswechsel", "Regionaler Gottesdienst  in der Dorfkirche Alt-Hermsdorf", "Taizé-Gebet"])
+        self.assertEqual(items[0]["termine"], ["2026-12-31"])
+        self.assertEqual(items[0]["termin_zeit"], "18:00 Uhr")      # 17:00 UTC = 18:00 Berlin (Winterzeit)
+        self.assertTrue(items[0]["text"].startswith("Zeltinger Platz 18, 13465 Berlin · 18:00 Uhr · Pfarrerin"))
+        self.assertEqual(items[2]["termin_zeit"], "19:30 Uhr")
+        self.assertEqual(items[0]["url"], "https://www.ekg-frohnau.de/b/okumenischer-gottesdienst-zum-jahreswechsel-67231409")
+        # Termin außerhalb von Frohnau (Hermsdorf): keine Straße, damit er nicht falsch verortet wird
+        self.assertNotIn("Almutstraße", items[1]["text"])
+        self.assertIn("Dorfkirche Alt-Hermsdorf", items[1]["text"])
+        self.assertEqual(stats["gefunden"], 5)
+        self.assertEqual(stats["relevant"], 3)   # abgesagt und vergangen fehlen
+        self.assertEqual(stats["abgesagt"], 1)
+        self.assertEqual(len(self.fetched), 1)   # totalPages == 1
+
+    def test_sommerzeit(self):
+        self.assertEqual(sources._berlin_local("2027-07-01T17:00:00.000Z"), ("2027-07-01", "19:00"))
+        self.assertEqual(sources._berlin_local("2027-01-08T23:30:00.000Z"), ("2027-01-09", "00:30"))
+
+    def test_seite_ohne_daten_ist_fehler(self):
+        with self.assertRaises(sources.netutil.FetchError):
+            sources.fetch_churchdesk_events(self.SRC, self._ctx("<html>Access denied</html>"))
+
+
 class VeranstaltungsseiteTests(unittest.TestCase):
     SRC = {"listing_urls": ["https://www.centre-bagatelle.de/veranstaltungen"], "ort_name": "Centre Bagatelle",
            "link_pattern": r"centre-bagatelle\.de/[a-z0-9_-]+/[^/?#]+/?$", "exclude_prefixes": ["veranstaltungen"], "site_words": ["Centre Bagatelle", "Kulturhaus"]}

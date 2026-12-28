@@ -5,7 +5,7 @@ import json
 import hashlib
 import re
 import xml.etree.ElementTree as ET
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlparse
@@ -874,6 +874,87 @@ def fetch_ekbo_wochen(source, ctx):
     return items, stats
 
 
+# --------------------------------------------------------------------------- ChurchDesk-Termin-Widget (z. B. Ev. Kirchengemeinde Frohnau)
+_NEXT_DATA_RE = re.compile(r'<script[^>]*id="__NEXT_DATA__"[^>]*>(.*?)</script>', re.DOTALL)
+
+
+def _berlin_local(iso_utc):
+    """'2026-12-31T17:00:00.000Z' -> (datum 'YYYY-MM-DD', 'HH:MM') in Berliner Ortszeit."""
+    dt = datetime.fromisoformat(iso_utc.replace("Z", "+00:00"))
+    try:
+        from zoneinfo import ZoneInfo
+        local = dt.astimezone(ZoneInfo("Europe/Berlin"))
+    except Exception:  # ohne Zeitzonendatenbank: Sommerzeit nach EU-Regel (letzter Sonntag März/Oktober)
+        def last_sunday(year, month):
+            d = date(year, month, 31)
+            while d.weekday() != 6:
+                d = date.fromordinal(d.toordinal() - 1)
+            return d
+        y = dt.year
+        start = datetime(y, 3, last_sunday(y, 3).day, 1, 0, tzinfo=timezone.utc)
+        end = datetime(y, 10, last_sunday(y, 10).day, 1, 0, tzinfo=timezone.utc)
+        offset = 2 if start <= dt < end else 1
+        local = (dt.replace(tzinfo=None) + timedelta(hours=offset))
+    return local.strftime("%Y-%m-%d"), local.strftime("%H:%M")
+
+
+def parse_churchdesk_widget(html_src):
+    """Liest das eingebettete JSON (__NEXT_DATA__) der Widget-Seite. -> (items, seite, seiten_gesamt)"""
+    m = _NEXT_DATA_RE.search(html_src or "")
+    if not m:
+        raise netutil.FetchError("Widget-Seite ohne __NEXT_DATA__ (Seitenaufbau geändert oder Zugriff blockiert)")
+    try:
+        data = json.loads(m.group(1))
+        props = data["props"]["pageProps"]
+        widget = props["widget"]
+        return widget["items"], int(widget.get("pageNumber") or props.get("pageNumber") or 1), int(widget.get("totalPages") or 1)
+    except (ValueError, KeyError, TypeError) as exc:
+        raise netutil.FetchError("Widget-Daten nicht lesbar: %s" % exc)
+
+
+def fetch_churchdesk_events(source, ctx):
+    today = ctx.now.date().isoformat()
+    raw, pages, total_pages = [], 0, 1
+    for n in range(1, int(source.get("max_pages", 6)) + 1):
+        try:
+            items, _, total_pages = parse_churchdesk_widget(ctx.http_text(source["widget_url"].format(page=n)))
+        except netutil.FetchError:
+            if n == 1:
+                raise
+            break
+        pages += 1
+        raw.extend(items)
+        if n >= total_pages:
+            break
+    out, abgesagt = [], 0
+    for it in raw:
+        if not it.get("startDate"):
+            continue
+        if it.get("cancelledAt"):
+            abgesagt += 1
+            continue
+        tag, zeit = _berlin_local(it["startDate"])
+        if tag < today:
+            continue
+        loc = it.get("locationObj") or {}
+        # Nur Orte in Frohnau bekommen eine Adresse (sonst würde "Frohnau" an eine fremde Straße geheftet).
+        ort = loc.get("string") if str(loc.get("zipcode") or "") == "13465" and loc.get("string") else (it.get("locationName") or "")
+        res = ", ".join(r.get("name", "") for r in (it.get("resources") or []) if r.get("name"))
+        zeit_txt = "%s Uhr" % zeit if not it.get("allDay") else ""
+        info = " · ".join(x for x in (ort, zeit_txt, it.get("contributor") or "", it.get("price") or "") if x)
+        out.append({
+            "uid": "churchdesk:%s" % it["id"], "titel": (it.get("title") or "").strip(),
+            "text": info or res, "url": it.get("url") or source.get("url"),
+            "datum": ctx.now_iso(), "termine": [tag], "termin_zeit": zeit_txt or None, "ort": None,
+        })
+    out.sort(key=lambda i: (i["termine"][0], i.get("termin_zeit") or ""))
+    out = out[: source.get("max_items", 40)]
+    stats = {"gefunden": len(raw), "relevant": len(out), "seiten": pages, "seiten_gesamt": total_pages, "abgesagt": abgesagt}
+    if out:
+        stats["zeitraum"] = out[0]["termine"][0] + " bis " + out[-1]["termine"][0]
+    return out, stats
+
+
 FETCHERS = {
     "nina": fetch_nina,
     "berlin_de_listing": fetch_berlin_de,
@@ -883,4 +964,5 @@ FETCHERS = {
     "veranstaltungsseite": fetch_veranstaltungsseite,
     "newsliste": fetch_newsliste,
     "ekbo_wochen": fetch_ekbo_wochen,
+    "churchdesk_events": fetch_churchdesk_events,
 }
