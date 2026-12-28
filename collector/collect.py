@@ -23,7 +23,7 @@ from geo import Geocoder  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 SEEN_LIMIT = 3000
-REPLACE_KINDS = ("viz_baustellen", "nina", "kalender", "veranstaltungsseite")  # Meldungen werden bei Erfolg komplett ersetzt
+REPLACE_KINDS = ("viz_baustellen", "nina", "kalender", "veranstaltungsseite", "ekbo_wochen")  # Meldungen werden bei Erfolg komplett ersetzt
 STATUS_REFRESH_HOURS = 6
 
 
@@ -203,7 +203,7 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
                 if not raw.get("titel"):
                     continue
                 item = build_item(source, raw, geocoder, config, now_iso)
-                if source["kind"] in ("kalender", "veranstaltungsseite") and item["id"] in existing:
+                if source["kind"] in ("kalender", "veranstaltungsseite", "ekbo_wochen") and item["id"] in existing:
                     item["datum"] = existing[item["id"]]["datum"]  # Zeitpunkt der ersten Sichtung behalten
                 new_items[item["id"]] = item
         except Exception as exc:  # eine kaputte Quelle darf den Lauf nicht stoppen

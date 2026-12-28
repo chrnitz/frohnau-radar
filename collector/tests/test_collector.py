@@ -266,6 +266,70 @@ class NewslisteTests(unittest.TestCase):
             sources.fetch_newsliste(self.SRC, ctx)
 
 
+class EkboTests(unittest.TestCase):
+    SRC = {"week_url": "https://ekbo-termine.de/veranstaltungen-in-der-woche?week={week}",
+           "detail_url": "https://www.ekbo-termine.de/veranstaltung_im_detail{id}.html", "weeks_from": 0, "weeks_to": 1,
+           "ort_name": "Johanneskirche Frohnau, Zeltinger Platz 18", "max_items": 30, "max_detail_per_run": 25}
+    WEEK0 = """<h1>Veranstaltungen in der Woche vom 28.12.2026 bis 03.01.2027</h1>
+      <div>Do, 31.12. 17 Uhr <a href="/veranstaltung_im_detail700001.html?popup=3">Silvestergottesdienst</a> Ev. Kirchengemeinde Frohnau</div>
+      <div>Fr, 1.1. 11 Uhr <a href="/veranstaltung_im_detail700002.html?popup=3">Neujahrsgottesdienst</a> Ev. Kirchengemeinde Klitten, Boxberg</div>"""
+    WEEK1 = """<h1>Veranstaltungen in der Woche vom 04.01.2027 bis 10.01.2027</h1>
+      <div>So, 10.1. 10 Uhr <a href="/veranstaltung_im_detail700003.html?popup=3">Gottesdienst - auch im Livestream</a> Kirchengemeinde Frohnau</div>"""
+    PAGES = {
+        "https://ekbo-termine.de/veranstaltungen-in-der-woche?week=0": WEEK0,
+        "https://ekbo-termine.de/veranstaltungen-in-der-woche?week=1": WEEK1,
+        "https://www.ekbo-termine.de/veranstaltung_im_detail700001.html":
+            "<html><head><title>Do, 31.12.2026 17 Uhr : Silvestergottesdienst</title></head><body>Johanneskirche Frohnau Zeltinger Platz 18 13465 Berlin</body></html>",
+        "https://www.ekbo-termine.de/veranstaltung_im_detail700002.html":
+            "<html><head><title>Fr, 1.1.2027 11 Uhr : Neujahrsgottesdienst</title></head><body>Boxberg Klitten</body></html>",
+        "https://www.ekbo-termine.de/veranstaltung_im_detail700003.html":
+            "<html><head><title>So, 10.1.2027 10 Uhr : Gottesdienst - auch im Livestream</title></head><body>Zeltinger Platz 18, Frohnau</body></html>",
+    }
+
+    def _ctx(self, seen=None):
+        self.fetched = []
+
+        def http_text(url):
+            self.fetched.append(url)
+            if url in self.PAGES:
+                return self.PAGES[url]
+            raise sources.netutil.FetchError("HTTP 404 (%s)" % url)
+        return sources.Context(json.loads(json.dumps(CONFIG)), seen if seen is not None else {}, http_text=http_text, now=NOW)
+
+    def test_detail_titel(self):
+        d = sources.parse_ekbo_detail("<title>So, 15.2.2026 10 Uhr : Gottesdienst - auch im Livestream</title>", None)
+        self.assertEqual(d, {"tag": "2026-02-15", "zeit": "10:00 Uhr", "titel": "Gottesdienst - auch im Livestream"})
+        d = sources.parse_ekbo_detail("<title>Sa, 25.1.2025 9 Uhr : Studientage: Der Kirchbau</title>", None)
+        self.assertEqual(d["titel"], "Studientage: Der Kirchbau")
+        self.assertIsNone(sources.parse_ekbo_detail("<title>Veranstaltungen</title>", None))
+
+    def test_nur_frohnau_termine(self):
+        ctx = self._ctx()
+        items, stats = sources.fetch_ekbo_wochen(self.SRC, ctx)
+        self.assertEqual([i["titel"] for i in items], ["Silvestergottesdienst", "Gottesdienst - auch im Livestream"])
+        self.assertEqual(items[0]["termine"], ["2026-12-31"])
+        self.assertEqual(items[0]["termin_zeit"], "17:00 Uhr")
+        self.assertTrue(items[0]["text"].startswith("Johanneskirche Frohnau, Zeltinger Platz 18"))
+        self.assertNotIn("Neujahrsgottesdienst", " ".join(i["titel"] for i in items))  # fremde Gemeinde: geprüft, aber verworfen
+        self.assertEqual(stats["wochen_gelesen"], 2)
+        self.assertEqual(stats["wochen"], "28.12.2026 … 10.01.2027")
+
+    def test_einzelseiten_werden_gemerkt(self):
+        seen = {}
+        sources.fetch_ekbo_wochen(self.SRC, self._ctx(seen))
+        ctx = self._ctx(seen)
+        items, _ = sources.fetch_ekbo_wochen(self.SRC, ctx)
+        self.assertEqual(len(items), 2)
+        self.assertEqual([u for u in self.fetched if "detail" in u], [])  # nichts erneut geladen, auch das Verworfene nicht
+
+    def test_fehler_wenn_keine_woche_lesbar(self):
+        def boom(u):
+            raise sources.netutil.FetchError("HTTP 500")
+        ctx = sources.Context(json.loads(json.dumps(CONFIG)), {}, http_text=boom, now=NOW)
+        with self.assertRaises(sources.netutil.FetchError):
+            sources.fetch_ekbo_wochen(self.SRC, ctx)
+
+
 class VeranstaltungsseiteTests(unittest.TestCase):
     SRC = {"listing_urls": ["https://www.centre-bagatelle.de/veranstaltungen"], "ort_name": "Centre Bagatelle",
            "link_pattern": r"centre-bagatelle\.de/[a-z0-9_-]+/[^/?#]+/?$", "exclude_prefixes": ["veranstaltungen"], "site_words": ["Centre Bagatelle", "Kulturhaus"]}

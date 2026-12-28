@@ -774,6 +774,106 @@ def fetch_newsliste(source, ctx):
     return items, stats
 
 
+# --------------------------------------------------------------------------- Landeskirchen-Terminportal (ekbo-termine.de), Wochenübersichten
+_EKBO_LINK_RE = re.compile(r"veranstaltung_im_detail(\d+)\.html")
+_EKBO_TITLE_RE = re.compile(
+    r"^\s*(?:[A-Za-zäöüÄÖÜ]{2,},\s*)?(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\s+(\d{1,2})(?::(\d{2}))?\s*Uhr)?\s*:\s*(.+?)\s*$")
+_WOCHE_RE = re.compile(r"Woche vom (\d{2}\.\d{2}\.\d{4}) bis (\d{2}\.\d{2}\.\d{4})")
+
+
+def parse_ekbo_week(html_src):
+    """-> ([(id, fenstertext)], 'Zeitraum der Woche' oder None). Fenster = Text rund um den Link zur Einzelseite."""
+    out, seen = [], set()
+    for m in _EKBO_LINK_RE.finditer(html_src or ""):
+        if m.group(1) in seen:
+            continue
+        seen.add(m.group(1))
+        window = html_src[max(0, m.start() - 700): m.end() + 1000]
+        out.append((m.group(1), html_to_text(window)))
+    w = _WOCHE_RE.search(html_to_text(html_src or ""))
+    return out, ("%s bis %s" % (w.group(1), w.group(2)) if w else None)
+
+
+def parse_ekbo_detail(html_src, today):
+    """Liest eine Einzelseite: Titel der Form 'So, 15.2.2026 10 Uhr : Gottesdienst'. -> dict oder None"""
+    tp = _TitleParser()
+    tp.feed(html_src or "")
+    tp.close()
+    for raw in (tp.og, tp.title, tp.h1):
+        m = _EKBO_TITLE_RE.match(re.sub(r"\s+", " ", raw or "").replace(" | EKBO", ""))
+        if not m:
+            continue
+        try:
+            tag = date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
+        except ValueError:
+            continue
+        zeit = None
+        if m.group(4):
+            zeit = "%s:%s Uhr" % (m.group(4).zfill(2), m.group(5) or "00")
+        return {"tag": tag.isoformat(), "zeit": zeit, "titel": m.group(6)}
+    return None
+
+
+def fetch_ekbo_wochen(source, ctx):
+    today = ctx.now.date()
+    base = source["week_url"]
+    kandidaten, wochen, fehler, gelesen = [], [], [], 0
+    for n in range(int(source.get("weeks_from", 0)), int(source.get("weeks_to", 8)) + 1):
+        try:
+            page = ctx.http_text(base.format(week=n))
+        except netutil.FetchError as exc:
+            fehler.append(exc)
+            continue
+        gelesen += 1
+        entries, zeitraum = parse_ekbo_week(page)
+        if zeitraum:
+            wochen.append(zeitraum)
+        for ev_id, text in entries:
+            if ev_id not in [k[0] for k in kandidaten] and mentions_frohnau(text, ctx.keywords):
+                kandidaten.append((ev_id, text))
+    if fehler and not gelesen:
+        raise fehler[0]
+    items, budget = [], source.get("max_detail_per_run", 25)
+    pruefen = 0
+    for ev_id, _ in kandidaten:
+        url = source["detail_url"].format(id=ev_id)
+        known = ctx.seen.get(url) or {}
+        if not known.get("ev") and known.get("kw") == ctx.kw_hash and known.get("relevant") is False:
+            continue
+        ev = known.get("ev")
+        if not ev:
+            if budget <= 0:
+                continue
+            budget -= 1
+            pruefen += 1
+            try:
+                page = ctx.http_text(url)
+            except netutil.FetchError:
+                continue
+            det = parse_ekbo_detail(page, today)
+            body = html_to_text(page)
+            if not det or not mentions_frohnau(body, ctx.keywords):
+                ctx.seen[url] = {"relevant": False, "t": ctx.now_iso(), "kw": ctx.kw_hash}
+                continue
+            ort = (source.get("ort_name") or "") if "zeltinger platz" in body.lower() else ""
+            ev = {"titel": det["titel"], "tag": det["tag"], "zeit": det["zeit"],
+                  "text": " · ".join(x for x in (ort, det["zeit"] or "") if x)}
+            ctx.seen[url] = {"relevant": True, "t": ctx.now_iso(), "kw": ctx.kw_hash, "ev": ev}
+        if ev["tag"] < today.isoformat():
+            continue
+        items.append({"uid": "ekbo:" + ev_id, "titel": ev["titel"], "text": ev["text"], "url": url,
+                      "datum": ctx.now_iso(), "termine": [ev["tag"]], "termin_zeit": ev["zeit"], "ort": None})
+        if len(items) >= source.get("max_items", 30):
+            break
+    items.sort(key=lambda i: (i["termine"][0], i.get("termin_zeit") or ""))
+    stats = {"gefunden": len(kandidaten), "relevant": len(items), "wochen_gelesen": gelesen, "neu_geprueft": pruefen}
+    if wochen:
+        stats["wochen"] = wochen[0].split(" bis ")[0] + " … " + wochen[-1].split(" bis ")[-1]
+    if items:
+        stats["zeitraum"] = items[0]["termine"][0] + " bis " + items[-1]["termine"][0]
+    return items, stats
+
+
 FETCHERS = {
     "nina": fetch_nina,
     "berlin_de_listing": fetch_berlin_de,
@@ -782,4 +882,5 @@ FETCHERS = {
     "kalender": fetch_kalender,
     "veranstaltungsseite": fetch_veranstaltungsseite,
     "newsliste": fetch_newsliste,
+    "ekbo_wochen": fetch_ekbo_wochen,
 }
