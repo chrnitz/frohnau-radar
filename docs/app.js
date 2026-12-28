@@ -322,7 +322,9 @@ function setView(v) {
 /* ---------------------------------------------------------------- S-Bahn Frohnau
    Live-Abfahrten direkt aus dem Browser über die öffentliche VBB-Schnittstelle (transport.rest, ohne Schlüssel).
    S Frohnau hat die VBB-Haltestellen-ID 900092201. Fällt die Schnittstelle aus, steht hier ein Hinweis mit Links. */
-const SBAHN_API = "https://v6.vbb.transport.rest/stops/900092201/departures?duration=90&results=40&subway=false&tram=false&ferry=false&express=false&regional=false&language=de";
+const SBAHN_PATH = "/stops/900092201/departures?duration=90&results=40&subway=false&tram=false&ferry=false&express=false&regional=false&language=de";
+// Der öffentliche VBB-Dienst fällt gelegentlich aus; dann wird der BVG-Dienst (gleiche Haltestellennummer) versucht.
+const SBAHN_APIS = ["https://v6.vbb.transport.rest", "https://v6.bvg.transport.rest"].map((u) => u + SBAHN_PATH);
 const sbahnState = { at: 0, timer: null, busy: false };
 
 function fmtClock(iso) {
@@ -384,11 +386,12 @@ function serviceBlocks() {
   ]);
 }
 
-function renderSbahn(list, err) {
+function renderSbahn(list, err, detail) {
   const box = $("sbahn");
   box.replaceChildren(h("div", { class: "sec" }, "🚆 Nächste S-Bahn ab S Frohnau"));
   if (err) {
-    box.append(h("div", { class: "empty" }, "Die Abfahrten konnten gerade nicht geladen werden. Bitte später erneut versuchen."));
+    box.append(h("div", { class: "empty" }, "Die Abfahrten konnten gerade nicht geladen werden. Bitte später erneut versuchen.",
+      detail ? h("div", { class: "hint", style: "margin-top:8px" }, "Technische Angabe: " + detail) : null));
   } else {
     const now = Date.now() - 60000;
     const deps = list.filter((d) => new Date(d.when || d.plannedWhen).getTime() >= now);
@@ -423,18 +426,30 @@ async function loadSbahn() {
   if (!sbahnState.busy) {
     sbahnState.busy = true;
     try {
-      const ctrl = new AbortController();
-      const to = setTimeout(() => ctrl.abort(), 10000);
-      const res = await fetch(SBAHN_API, { signal: ctrl.signal, cache: "no-store" });
-      clearTimeout(to);
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const j = await res.json();
-      const list = Array.isArray(j) ? j : j.departures;
-      if (!Array.isArray(list)) throw new Error("Unerwartetes Format");
-      renderSbahn(list, false);
+      const problems = [];
+      let list = null;
+      for (const api of SBAHN_APIS) {
+        const host = api.split("/")[2];
+        try {
+          const ctrl = new AbortController();
+          const to = setTimeout(() => ctrl.abort(), 10000);
+          const res = await fetch(api, { signal: ctrl.signal, cache: "no-store" });
+          clearTimeout(to);
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const j = await res.json();
+          const l = Array.isArray(j) ? j : j.departures;
+          if (!Array.isArray(l)) throw new Error("unerwartetes Format");
+          list = l;
+          break;
+        } catch (e) {
+          problems.push(host + ": " + (e.name === "AbortError" ? "Zeitüberschreitung" : (e.message === "Failed to fetch" ? "keine Verbindung oder blockiert" : e.message)));
+        }
+      }
+      if (list) renderSbahn(list, false);
+      else { console.error("S-Bahn:", problems); renderSbahn([], true, problems.join(" · ")); }
     } catch (e) {
       console.error("S-Bahn:", e);
-      renderSbahn([], true);
+      renderSbahn([], true, String(e.message || e));
     } finally { sbahnState.busy = false; }
   }
   sbahnState.timer = setTimeout(loadSbahn, 30000);
