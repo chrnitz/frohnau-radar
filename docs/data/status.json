@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-29T03:33:59Z",
+ "letzter_lauf": "2026-12-29T03:58:37Z",
  "quellen": [
   {
    "id": "polizei",
@@ -13,9 +13,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:33:59Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-29T03:33:59Z"
+   "zuletzt_ok": "2026-12-29T03:58:37Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-29T03:58:37Z"
   },
   {
    "id": "bezirksamt",
@@ -29,9 +29,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:33:59Z",
-   "dauer_s": 0.6,
-   "letzter_lauf": "2026-12-29T03:33:59Z"
+   "zuletzt_ok": "2026-12-29T03:58:37Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-29T03:58:37Z"
   },
   {
    "id": "bezirksamt_jahr",
@@ -45,9 +45,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:33:59Z",
-   "dauer_s": 1.6,
-   "letzter_lauf": "2026-12-29T03:33:59Z"
+   "zuletzt_ok": "2026-12-29T03:58:37Z",
+   "dauer_s": 1.5,
+   "letzter_lauf": "2026-12-29T03:58:37Z"
   },
   {
    "id": "dorfzeitung",
@@ -61,9 +61,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:33:59Z",
-   "dauer_s": 6.6,
-   "letzter_lauf": "2026-12-29T03:33:59Z"
+   "zuletzt_ok": "2026-12-29T03:58:37Z",
+   "dauer_s": 8.2,
+   "letzter_lauf": "2026-12-29T03:58:37Z"
   },
   {
    "id": "strassenbau",
@@ -77,9 +77,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:33:59Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-29T03:33:59Z"
+   "zuletzt_ok": "2026-12-29T03:58:37Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2026-12-29T03:58:37Z"
   },
   {
    "id": "ordnungsamt",
@@ -93,9 +93,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:33:59Z",
-   "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-29T03:33:59Z"
+   "zuletzt_ok": "2026-12-29T03:58:37Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-29T03:58:37Z"
   },
   {
    "id": "kalender",
@@ -159,9 +159,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:33:59Z",
-   "dauer_s": 1.2,
-   "letzter_lauf": "2026-12-29T03:33:59Z"
+   "zuletzt_ok": "2026-12-29T03:58:37Z",
+   "dauer_s": 1.5,
+   "letzter_lauf": "2026-12-29T03:58:37Z"
   },
   {
    "id": "entwicklungsstadt_suche",
@@ -191,9 +191,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:33:59Z",
+   "zuletzt_ok": "2026-12-29T03:58:37Z",
    "dauer_s": 1.2,
-   "letzter_lauf": "2026-12-29T03:33:59Z"
+   "letzter_lauf": "2026-12-29T03:58:37Z"
   },
   {
    "id": "raz",
@@ -207,9 +207,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:33:59Z",
-   "dauer_s": 2.6,
-   "letzter_lauf": "2026-12-29T03:33:59Z"
+   "zuletzt_ok": "2026-12-29T03:58:37Z",
+   "dauer_s": 2.8,
+   "letzter_lauf": "2026-12-29T03:58:37Z"
   },
   {
    "id": "viz",
@@ -223,9 +223,9 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:33:59Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-29T03:33:59Z"
+   "zuletzt_ok": "2026-12-29T03:58:37Z",
+   "dauer_s": 1.5,
+   "letzter_lauf": "2026-12-29T03:58:37Z"
   },
   {
    "id": "viz_tic",
@@ -239,9 +239,9 @@
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:33:59Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-29T03:33:59Z"
+   "zuletzt_ok": "2026-12-29T03:58:37Z",
+   "dauer_s": 1.7,
+   "letzter_lauf": "2026-12-29T03:58:37Z"
   },
   {
    "id": "nina",
@@ -254,9 +254,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/110000000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:33:59Z",
+   "zuletzt_ok": "2026-12-29T03:58:37Z",
    "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-29T03:33:59Z"
+   "letzter_lauf": "2026-12-29T03:58:37Z"
   },
   {
    "id": "frohnauer_sc",
@@ -379,14 +379,18 @@
   },
   {
    "id": "sbahn",
-   "name": "S-Bahn Berlin – Meldungen Frohnau",
-   "url": "https://sbahn-meldungen.de/berlin/bahnhoefe/frohnau",
-   "hinweis": "Noch nicht angebunden.",
+   "name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
+   "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
+   "hinweis": "Wertet die Echtzeitdaten der nächsten 4 Stunden am S-Bahnhof Frohnau aus (S1, S85, Bus 125 und 220): amtliche Störungshinweise, ausfallende Abfahrten, Verspätungen über 10 Minuten. 0 Meldungen heißt: aktuell keine Störung. Lieferant ist die Community-Schnittstelle transport.rest, ohne Gewähr.",
    "rev": null,
-   "status": "deaktiviert",
-   "gefunden": 0,
+   "gefunden": 100,
    "relevant": 0,
-   "zuletzt_ok": null
+   "dienst": "v6.vbb.transport.rest",
+   "status": "ok",
+   "fehler": null,
+   "zuletzt_ok": "2026-12-29T03:58:37Z",
+   "dauer_s": 1.8,
+   "letzter_lauf": "2026-12-29T03:58:37Z"
   }
  ]
 }
