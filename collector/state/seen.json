@@ -38,6 +38,11 @@
 "relevant": true,
 "t": "2026-12-29T15:50:32Z"
 },
+"https://die-dorfzeitung.de/ausstellung-gesichter-nepals/": {
+"kw": "33c591bc",
+"relevant": false,
+"t": "2026-12-29T20:10:50Z"
+},
 "https://die-dorfzeitung.de/auto-zerstoert-schaufensterscheibe-in-frohnau/": {
 "relevant": true,
 "t": "2026-12-27T16:44:34Z"
@@ -88,9 +93,9 @@
 "t": "2026-12-27T22:17:00Z"
 },
 "https://die-dorfzeitung.de/bundespolizeiorchester-spielt-benefizkonzert-in-der-johanneskirche-frohnau/": {
-"kw": "2bf711d0",
-"relevant": true,
-"t": "2026-12-27T22:17:00Z"
+"kw": "33c591bc",
+"relevant": false,
+"t": "2026-12-29T20:15:09Z"
 },
 "https://die-dorfzeitung.de/burgfrauenstrasse-in-frohnau-wird-fuer-restarbeiten-eine-nacht-voll-gesperrt/": {
 "relevant": true,
@@ -179,6 +184,11 @@
 "relevant": true,
 "t": "2026-12-27T16:44:34Z"
 },
+"https://die-dorfzeitung.de/gedenken-opfer-mauer-24/": {
+"kw": "33c591bc",
+"relevant": false,
+"t": "2026-12-29T20:10:50Z"
+},
 "https://die-dorfzeitung.de/gespraech-in-hermsdorf-ueber-den-einfluss-der-kirchen-auf-die-politik/": {
 "kw": "ff3779d6",
 "relevant": true,
@@ -189,10 +199,15 @@
 "relevant": true,
 "t": "2026-12-27T22:17:00Z"
 },
-"https://die-dorfzeitung.de/glienicker-und-hermsdorfer-gehen-zum-65-jahrestag-des-mauerbaus-ueber-die-schildower-strasse/": {
-"kw": "ff3779d6",
+"https://die-dorfzeitung.de/glienicke-bau-von-60-seniorenwohnungen-soll-ab-februar-weitergehen/": {
+"kw": "33c591bc",
 "relevant": true,
-"t": "2026-12-29T15:50:32Z"
+"t": "2026-12-29T20:10:50Z"
+},
+"https://die-dorfzeitung.de/glienicker-und-hermsdorfer-gehen-zum-65-jahrestag-des-mauerbaus-ueber-die-schildower-strasse/": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z"
 },
 "https://die-dorfzeitung.de/grabstein-der-frohnauer-pfarrerin-margarete-stirm-kommt-nach-tegel/": {
 "kw": "2bf711d0",
@@ -272,6 +287,11 @@
 "relevant": true,
 "t": "2026-12-29T15:50:32Z"
 },
+"https://die-dorfzeitung.de/neues-berufliches-gymnasium-glienicke-oeffnet-am-10-oktober-seine-tueren/": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:10:50Z"
+},
 "https://die-dorfzeitung.de/pilotprojekt-buergerverein-unterstuetzt-gruenpflege-in-frohnau/": {
 "kw": "2bf711d0",
 "relevant": true,
@@ -282,15 +302,25 @@
 "relevant": true,
 "t": "2026-12-29T15:50:32Z"
 },
+"https://die-dorfzeitung.de/probefahrt-des-x26-war-ein-voller-erfolg/": {
+"kw": "33c591bc",
+"relevant": false,
+"t": "2026-12-29T20:10:50Z"
+},
 "https://die-dorfzeitung.de/rechteckbrunnen-am-ludolfingerplatz-sprudelt-wieder/": {
 "kw": "2bf711d0",
 "relevant": true,
 "t": "2026-12-27T22:17:00Z"
 },
 "https://die-dorfzeitung.de/reinickendorf-und-glienicke-gedenken-gemeinsam-der-maueropfer/": {
-"kw": "2bf711d0",
+"kw": "33c591bc",
 "relevant": true,
-"t": "2026-12-27T22:17:00Z"
+"t": "2026-12-29T20:10:50Z"
+},
+"https://die-dorfzeitung.de/reinickendorf-und-glienicke-setzen-sich-weiter-fuer-einfuehrung-des-x26-ein/": {
+"kw": "33c591bc",
+"relevant": false,
+"t": "2026-12-29T20:10:50Z"
 },
 "https://die-dorfzeitung.de/sch-auf-noten-segen-vor-der-zeugnisvergabe/": {
 "kw": "ff3779d6",
@@ -325,6 +355,11 @@
 "kw": "ff3779d6",
 "relevant": true,
 "t": "2026-12-29T15:50:32Z"
+},
+"https://die-dorfzeitung.de/szenische-lesung-entenschnabel/": {
+"kw": "33c591bc",
+"relevant": false,
+"t": "2026-12-29T20:10:50Z"
 },
 "https://die-dorfzeitung.de/tag-der-offenen-tuer-im-dominikus-krankenhaus/": {
 "kw": "ff3779d6",
@@ -385,54 +420,54 @@
 "t": "2026-12-27T22:17:00Z"
 },
 "https://raz-zeitung.de/15-jaehriger-fuhr-an-reisebus-steuer-durch-berlin/?utm_source=rss&utm_medium=rss&utm_campaign=15-jaehriger-fuhr-an-reisebus-steuer-durch-berlin": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://raz-zeitung.de/alte-buecher-finden-neues-zuhause/?utm_source=rss&utm_medium=rss&utm_campaign=alte-buecher-finden-neues-zuhause": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://raz-zeitung.de/boeller-banausen-und-die-deutsche-bummelbahn/?utm_source=rss&utm_medium=rss&utm_campaign=boeller-banausen-und-die-deutsche-bummelbahn": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://raz-zeitung.de/brand-in-tegeler-industriebetrieb/?utm_source=rss&utm_medium=rss&utm_campaign=brand-in-tegeler-industriebetrieb": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://raz-zeitung.de/ein-offenes-ohr-gegen-einsamkeit/?utm_source=rss&utm_medium=rss&utm_campaign=ein-offenes-ohr-gegen-einsamkeit": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://raz-zeitung.de/kino-in-tegel-cinestar-eroeffnet-neuen-imax-saal/?utm_source=rss&utm_medium=rss&utm_campaign=kino-in-tegel-cinestar-eroeffnet-neuen-imax-saal": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://raz-zeitung.de/neue-kita-elia-in-reinickendorf-eroeffnet/?utm_source=rss&utm_medium=rss&utm_campaign=neue-kita-elia-in-reinickendorf-eroeffnet": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://raz-zeitung.de/ollenhauerstrasse-erneuter-protest-gegen-geplante-baumfaellungen/?utm_source=rss&utm_medium=rss&utm_campaign=ollenhauerstrasse-erneuter-protest-gegen-geplante-baumfaellungen": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://raz-zeitung.de/raz-verlag-macht-weihnachtspause/?utm_source=rss&utm_medium=rss&utm_campaign=raz-verlag-macht-weihnachtspause": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://raz-zeitung.de/verkehrsunfaelle-bei-flucht-vor-polizei-verursacht/?utm_source=rss&utm_medium=rss&utm_campaign=verkehrsunfaelle-bei-flucht-vor-polizei-verursacht": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2025/pressemitteilung.1622245.php": {
 "kw": "e1cf9034",
@@ -2557,132 +2592,132 @@
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1746778.php": {
 "kw": "e1cf9034",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1746864.php": {
 "kw": "e1cf9034",
 "relevant": true,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1747969.php": {
 "kw": "e1cf9034",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1748442.php": {
 "kw": "e1cf9034",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1748466.php": {
 "kw": "e1cf9034",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1748472.php": {
 "kw": "e1cf9034",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1748542.php": {
 "kw": "e1cf9034",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1748621.php": {
 "kw": "e1cf9034",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1749082.php": {
 "kw": "e1cf9034",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1749592.php": {
 "kw": "e1cf9034",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1750168.php": {
 "kw": "e1cf9034",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1750413.php": {
 "kw": "e1cf9034",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1752003.php": {
 "kw": "e1cf9034",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1752185.php": {
 "kw": "e1cf9034",
 "relevant": true,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1752377.php": {
 "kw": "e1cf9034",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1752382.php": {
 "kw": "e1cf9034",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1752410.php": {
 "kw": "e1cf9034",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1752662.php": {
 "kw": "e1cf9034",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1753332.php": {
 "kw": "e1cf9034",
 "relevant": true,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1753359.php": {
 "kw": "e1cf9034",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1753851.php": {
 "kw": "e1cf9034",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1754294.php": {
 "kw": "e1cf9034",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1755894.php": {
 "kw": "e1cf9034",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1755905.php": {
 "kw": "e1cf9034",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1756181.php": {
 "kw": "e1cf9034",
 "relevant": true,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1756408.php": {
 "kw": "e1cf9034",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:15:09Z"
 },
 "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/ordnungsamt/aktuelles/artikel.1298388.php": {
 "kw": "e1cf9034",
@@ -2780,204 +2815,204 @@
 "t": "2026-12-29T15:24:30Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1755609.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1755632.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1755634.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1755668.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1755854.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1755873.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1755879.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1755903.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1755985.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756040.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756049.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756237.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756245.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756247.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756249.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756251.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756253.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756255.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756256.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756258.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756259.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756294.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756295.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756296.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756298.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756301.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756302.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756304.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756448.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756464.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756523.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756540.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756562.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756570.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756698.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756739.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756762.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756792.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756931.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T15:24:30Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756941.php": {
-"kw": "e1cf9034",
+"kw": "3068794a",
 "relevant": false,
-"t": "2026-12-29T17:28:11Z"
+"t": "2026-12-29T20:10:50Z"
 },
 "https://www.berlin.de/sen/uvk/presse/pressemitteilungen/2026/pressemitteilung.1746799.php": {
 "kw": "e1cf9034",
@@ -3559,9 +3594,278 @@
 "relevant": true,
 "t": "2026-12-28T20:11:45Z"
 },
+"https://www.glienicke.eu/portal/meldungen/alle-weiterfuehrenden-schulen-oberhavels-auf-einen-blick-904013249-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/ariane-faescher-wird-geschaeftsfuehrerin-der-wasser-nord-verwaltungs-gmbh-904013259-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/der-herbst-ist-da-gartenabfaelle-umweltgerecht-entsorgen-904013225-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/die-bratwurst-beim-feuerwehrfest-bleibt-steuerfrei-904013270-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/erinnerung-an-den-fuehrerscheintausch-vor-fristablauf-904013235-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/geh-und-radweg-entlang-des-kindelfliesses-wieder-frei-904013226-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/gemeinsam-fuer-glienicke-verstaerken-sie-unser-team--904013247-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/glienicker-kurier-ausgabe-dezember-2026-und-januar-2027-904013260-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/glienicker-kurier-ausgabe-november-2026-904013240-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/glienicker-kurier-ausgabe-oktober-2026-904013220-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/grosse-wuensche-an-den-weihnachtsmann-von-der-klasse-3b-904013268-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/grueffelo-co-begeistern-grundschueler-904013250-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/hausmeister-in-m-w-d-fuer-die-grundschule-gesucht-904013223-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/in-gedenken-an-michael-bittner-904013244-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/information-zur-kurzzeitigen-evakuierung-der-grundschule-904013251-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/kanalreinigung-und-tv-inspektion-in-mehreren-strassen-904013246-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/kein-zahlungsverkehr-im-rathaus-zum-jahreswechsel-904013264-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/kommunen-tauschen-sich-zu-aktuellen-zukunftsthemen-aus-904013263-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/kosten-zwingen-zu-fahrplan-kuerzungen-im-busverkehr-904013262-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/kreismusikschule-passt-gebuehren-an-904013224-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/lebendiger-adventskalender-2026-904013255-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/massnahmen-zur-erhaltung-der-pappel-904013252-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/neue-gebuehren-und-tourenplaene-abfallkalender-ist-online-904013261-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/oeffnungszeiten-der-verwaltung-an-weihnachten-und-zum-jahreswechsel-904013265-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/orange-bank-am-dorfteich-gegen-gewalt-904013253-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/planung-zur-zusammenlegung-der-kitas-mischka-und-bieselmaeuse-904013236-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/postfiliale-in-glienicke-wieder-geoeffnet-904013229-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/renovierung-des-piratenspielplatzes-904013245-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/rueckkehr-zur-eigenstaendigen-bauverwaltung-904013271-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/schliesstage-der-kommunalen-kitas-und-des-horts-fuer-2027-904013239-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/schuleingangsuntersuchung-jetzt-online-termin-buchen-904013258-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/sicherheitsluecke-landkreis-oberhavel-setzt-website-vorsorglich-offline-904013234-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/strassenreinigung-antworten-auf-die-wichtigsten-fragen-904013231-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/teil-2-fragen-an-die-verwaltung-antworten-fuer-alle-904013227-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/trinkwasserpreise-steigen-ab-1-januar-2027-904013272-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/update-zur-chaussee-residenz-glienicke--904013256-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/urteil-zur-schildower-strasse-ist-rechtskraeftig-904013254-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/warum-ueber-die-hebesaetze-erneut-beraten-wird-904013218-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/weihnachtsbaum-abholung-904013275-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"https://www.glienicke.eu/portal/meldungen/winterdienst-in-der-gemeinde-wer-ist-wofuer-zustaendig--904013269-22451.html": {
+"kw": "33c591bc",
+"relevant": true,
+"t": "2026-12-29T20:15:09Z",
+"versuche": 1
+},
+"stand:polizei_bb": {
+"kw": "33c591bc",
+"letzte": 5718139,
+"offen": {
+"https://polizei.brandenburg.de/pressemeldung/betrug-mit-vermeintlicher-online-geldanl/5718100": 0,
+"https://polizei.brandenburg.de/pressemeldung/einbrecher-schlagen-fenster-ein/5716859": 0,
+"https://polizei.brandenburg.de/pressemeldung/einbruch-misslungen/5718102": 0,
+"https://polizei.brandenburg.de/pressemeldung/hoher-schaden-nach-einbruch/5717711": 0,
+"https://polizei.brandenburg.de/pressemeldung/in-einfamilienhaeuser-eingebrochen/5717944": 0,
+"https://polizei.brandenburg.de/pressemeldung/in-einfamilienhaus-eingedrungen-/5717058": 0,
+"https://polizei.brandenburg.de/pressemeldung/in-einfamilienhaus-eingedrungen/5713683": 0,
+"https://polizei.brandenburg.de/pressemeldung/in-einfamilienhaus-eingedrungen/5717134": 0,
+"https://polizei.brandenburg.de/pressemeldung/in-haeuser-eingebrochen/5718101": 0,
+"https://polizei.brandenburg.de/pressemeldung/in-zwei-einfamilienhaeuser-eingedrungen/5715747": 0,
+"https://polizei.brandenburg.de/pressemeldung/mit-parkenden-fahrzeugen-zusammengestoss/5711104": 0,
+"https://polizei.brandenburg.de/pressemeldung/nachbar-stoert-einbrecher/5718103": 0,
+"https://polizei.brandenburg.de/pressemeldung/pkw-in-brand-gesetzt/5717349": 0,
+"https://polizei.brandenburg.de/pressemeldung/transporter-nach-einbruch-entwendet/5718023": 0,
+"https://polizei.brandenburg.de/pressemeldung/ueber-die-terrassentuer-eingestiegen-/5714301": 0,
+"https://polizei.brandenburg.de/pressemeldung/zusammenstoss-mit-geparktem-pkw-/5718025": 0
+},
+"relevant": true,
+"t": "2026-12-29T20:10:50Z"
+},
 "vollstaendig:bezirksamt_jahr": {
 "kw": "e1cf9034",
 "relevant": false,
-"t": "2026-12-29T17:28:11Z"
+"t": "2026-12-29T20:15:09Z"
+},
+"vollstaendig:glienicke_verkehr": {
+"kw": "33c591bc",
+"relevant": false,
+"t": "2026-12-29T20:15:09Z"
 }
 }
