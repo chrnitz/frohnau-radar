@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-29T03:29:25Z",
+ "letzter_lauf": "2026-12-29T03:33:59Z",
  "quellen": [
   {
    "id": "polizei",
@@ -13,9 +13,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:29:25Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-29T03:29:25Z"
+   "zuletzt_ok": "2026-12-29T03:33:59Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-29T03:33:59Z"
   },
   {
    "id": "bezirksamt",
@@ -29,9 +29,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:29:25Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-29T03:29:25Z"
+   "zuletzt_ok": "2026-12-29T03:33:59Z",
+   "dauer_s": 0.6,
+   "letzter_lauf": "2026-12-29T03:33:59Z"
   },
   {
    "id": "bezirksamt_jahr",
@@ -45,9 +45,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:29:25Z",
-   "dauer_s": 1.8,
-   "letzter_lauf": "2026-12-29T03:29:25Z"
+   "zuletzt_ok": "2026-12-29T03:33:59Z",
+   "dauer_s": 1.6,
+   "letzter_lauf": "2026-12-29T03:33:59Z"
   },
   {
    "id": "dorfzeitung",
@@ -61,9 +61,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:29:25Z",
-   "dauer_s": 7.6,
-   "letzter_lauf": "2026-12-29T03:29:25Z"
+   "zuletzt_ok": "2026-12-29T03:33:59Z",
+   "dauer_s": 6.6,
+   "letzter_lauf": "2026-12-29T03:33:59Z"
   },
   {
    "id": "strassenbau",
@@ -77,9 +77,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:29:25Z",
-   "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-29T03:29:25Z"
+   "zuletzt_ok": "2026-12-29T03:33:59Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-29T03:33:59Z"
   },
   {
    "id": "ordnungsamt",
@@ -93,9 +93,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:29:25Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-29T03:29:25Z"
+   "zuletzt_ok": "2026-12-29T03:33:59Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2026-12-29T03:33:59Z"
   },
   {
    "id": "kalender",
@@ -159,9 +159,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:29:25Z",
-   "dauer_s": 1.5,
-   "letzter_lauf": "2026-12-29T03:29:25Z"
+   "zuletzt_ok": "2026-12-29T03:33:59Z",
+   "dauer_s": 1.2,
+   "letzter_lauf": "2026-12-29T03:33:59Z"
   },
   {
    "id": "entwicklungsstadt_suche",
@@ -191,9 +191,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:29:25Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-29T03:29:25Z"
+   "zuletzt_ok": "2026-12-29T03:33:59Z",
+   "dauer_s": 1.2,
+   "letzter_lauf": "2026-12-29T03:33:59Z"
   },
   {
    "id": "raz",
@@ -207,9 +207,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:29:25Z",
+   "zuletzt_ok": "2026-12-29T03:33:59Z",
    "dauer_s": 2.6,
-   "letzter_lauf": "2026-12-29T03:29:25Z"
+   "letzter_lauf": "2026-12-29T03:33:59Z"
   },
   {
    "id": "viz",
@@ -223,9 +223,9 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:29:25Z",
-   "dauer_s": 1.5,
-   "letzter_lauf": "2026-12-29T03:29:25Z"
+   "zuletzt_ok": "2026-12-29T03:33:59Z",
+   "dauer_s": 1.1,
+   "letzter_lauf": "2026-12-29T03:33:59Z"
   },
   {
    "id": "viz_tic",
@@ -239,9 +239,9 @@
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:29:25Z",
-   "dauer_s": 1.8,
-   "letzter_lauf": "2026-12-29T03:29:25Z"
+   "zuletzt_ok": "2026-12-29T03:33:59Z",
+   "dauer_s": 1.1,
+   "letzter_lauf": "2026-12-29T03:33:59Z"
   },
   {
    "id": "nina",
@@ -254,9 +254,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/110000000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:29:25Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-29T03:29:25Z"
+   "zuletzt_ok": "2026-12-29T03:33:59Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2026-12-29T03:33:59Z"
   },
   {
    "id": "frohnauer_sc",
@@ -325,13 +325,15 @@
    "url": "https://das-buddhistische-haus.de/de/veranstaltungen",
    "hinweis": "Liest die Jahresübersichten (Datum + Titel je Zeile) und den Hinweis-Kasten der Startseite. Mehrtägige Seminare zeigen Beginn und Ende. Uhrzeiten stehen nur auf den Einzelseiten der Seminare und werden nicht gelesen.",
    "rev": null,
-   "status": "fehler",
-   "fehler": "FetchError: URLError: <urlopen error [Errno 101] Network is unreachable> (https://das-buddhistische-haus.de/de/veranstaltungen/jahresprogramm-2026-uebersicht)",
    "gefunden": 4,
    "relevant": 3,
-   "zuletzt_ok": "2026-12-28T20:01:48Z",
-   "dauer_s": 138.3,
-   "letzter_lauf": "2026-12-29T03:29:25Z"
+   "hinweis_geprueft": 1,
+   "zeitraum": "2026-12-26 bis 2028-01-03",
+   "status": "ok",
+   "fehler": null,
+   "zuletzt_ok": "2026-12-29T03:33:59Z",
+   "dauer_s": 3.4,
+   "letzter_lauf": "2026-12-29T03:33:59Z"
   },
   {
    "id": "ev_schule_news",

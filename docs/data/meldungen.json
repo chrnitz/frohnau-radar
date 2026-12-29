@@ -1,5 +1,5 @@
 {
- "generiert": "2026-12-29T03:29:25Z",
+ "generiert": "2026-12-29T03:33:59Z",
  "anzahl": 129,
  "meldungen": [
   {
@@ -9,13 +9,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-29T03:29:25Z",
+   "datum": "2026-12-29T03:33:59Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T03:29:25Z",
+   "abgerufen": "2026-12-29T03:33:59Z",
    "gueltig_bis": "2027-02-28T23:59:00Z"
   },
   {
@@ -50,7 +50,7 @@
    "lat": 52.635742,
    "lng": 13.302808,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:01:48Z",
+   "abgerufen": "2026-12-29T03:33:59Z",
    "termine": [
     "2026-12-26",
     "2027-01-03"
@@ -69,7 +69,7 @@
    "lat": 52.635742,
    "lng": 13.302808,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:01:48Z",
+   "abgerufen": "2026-12-29T03:33:59Z",
    "termine": [
     "2026-12-31"
    ]
@@ -87,7 +87,7 @@
    "lat": 52.635742,
    "lng": 13.302808,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:01:48Z",
+   "abgerufen": "2026-12-29T03:33:59Z",
    "termine": [
     "2027-12-28",
     "2028-01-03"
@@ -2043,7 +2043,7 @@
    "text": "Newsletter abonnieren EWS PLUS testen Aus dem ehemaligen Waldhotel in Frohnau soll eine Einrichtung für wohnungslose Menschen mit Pflegebedarf und Familien mit Kindern werden. Wie das Gebäude künftig genutzt werden soll, beschäftigt viele Menschen im Viertel.",
    "url": "https://www.entwicklungsstadt.de/umnutzung-des-waldhotels-in-frohnau-besteht-grosser-gespraechsbedarf/",
    "datum": "2026-09-07T09:30:37Z",
-   "kategorie": "oeffentlich",
+   "kategorie": "wohnen",
    "ort": "Centre Bagatelle",
    "lat": 52.634748,
    "lng": 13.2929,
@@ -2126,7 +2126,7 @@
    "text": "Newsletter abonnieren EWS PLUS testen In einem früheren Hotel in Berlin-Reinickendorf sollen künftig wohnungslose Familien und ältere Menschen mit Pflegebedarf leben. Das Projekt im Villenviertel Frohnau bietet Platz für bis zu 54 Personen.",
    "url": "https://www.entwicklungsstadt.de/wohnprojekt-im-villenviertel-hotel-wird-fuer-wohnungslose-umgebaut/",
    "datum": "2026-07-23T11:58:07Z",
-   "kategorie": "politik",
+   "kategorie": "wohnen",
    "ort": "Centre Bagatelle",
    "lat": 52.634748,
    "lng": 13.2929,
@@ -2195,7 +2195,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T03:29:25Z",
+   "abgerufen": "2026-12-29T03:33:59Z",
    "gueltig_bis": "2027-02-28T17:00:00Z"
   }
  ]
