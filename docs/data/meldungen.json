@@ -1,6 +1,6 @@
 {
- "generiert": "2026-12-29T20:27:43Z",
- "anzahl": 397,
+ "generiert": "2026-12-29T20:38:25Z",
+ "anzahl": 375,
  "meldungen": [
   {
    "id": "viz_tic:3a7811e4724b",
@@ -9,106 +9,18 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-29T20:27:43Z",
+   "datum": "2026-12-29T20:38:25Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:27:43Z",
+   "abgerufen": "2026-12-29T20:38:25Z",
    "orte": [
     "frohnau",
     "hermsdorf"
    ],
    "gueltig_bis": "2027-02-28T23:59:00Z"
-  },
-  {
-   "id": "glienicke_termine:019c3e71cb2a",
-   "quelle": "glienicke_termine",
-   "quelle_name": "Gemeinde Glienicke/Nordbahn – Veranstaltungskalender",
-   "titel": "Sitzung des Klimabeirates",
-   "text": "19:00 Uhr · Veranstaltungskalender der Gemeinde",
-   "url": "https://www.glienicke.eu/regional/veranstaltungen/sitzung-des-klimabeirates-904006022-22451.html",
-   "datum": "2026-12-29T20:10:50Z",
-   "kategorie": "oeffentlich",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
-   "orte": [
-    "glienicke"
-   ],
-   "termine": [
-    "2027-01-14"
-   ],
-   "termin_zeit": "19:00"
-  },
-  {
-   "id": "glienicke_termine:03162d0345c6",
-   "quelle": "glienicke_termine",
-   "quelle_name": "Gemeinde Glienicke/Nordbahn – Veranstaltungskalender",
-   "titel": "17. Sitzung des Ausschusses für Technische Infrastruktur und Gewerbe",
-   "text": "18:30 Uhr · Veranstaltungskalender der Gemeinde",
-   "url": "https://www.glienicke.eu/regional/veranstaltungen/17-sitzung-des-ausschusses-fuer-technische-infrastruktur-und-gewerbe-904005996-22451.html",
-   "datum": "2026-12-29T20:10:50Z",
-   "kategorie": "oeffentlich",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
-   "orte": [
-    "glienicke"
-   ],
-   "termine": [
-    "2027-04-06"
-   ],
-   "termin_zeit": "18:30"
-  },
-  {
-   "id": "glienicke_termine:0b887b712820",
-   "quelle": "glienicke_termine",
-   "quelle_name": "Gemeinde Glienicke/Nordbahn – Veranstaltungskalender",
-   "titel": "27. Sitzung der Gemeindevertretung Glienicke/Nordbahn",
-   "text": "18:30 Uhr · Veranstaltungskalender der Gemeinde",
-   "url": "https://www.glienicke.eu/regional/veranstaltungen/27-sitzung-der-gemeindevertretung-glienicke-nordbahn-904005972-22451.html",
-   "datum": "2026-12-29T20:10:50Z",
-   "kategorie": "oeffentlich",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
-   "orte": [
-    "glienicke"
-   ],
-   "termine": [
-    "2027-03-09"
-   ],
-   "termin_zeit": "18:30"
-  },
-  {
-   "id": "glienicke_termine:0fca78d71d08",
-   "quelle": "glienicke_termine",
-   "quelle_name": "Gemeinde Glienicke/Nordbahn – Veranstaltungskalender",
-   "titel": "5. Sitzung des zeitweiligen Ausschusses ´Neubau/Erweiterung Schul- und Hortcampus",
-   "text": "18:30 Uhr · Veranstaltungskalender der Gemeinde",
-   "url": "https://www.glienicke.eu/regional/veranstaltungen/5-sitzung-des-zeitweiligen-ausschusses-neubau-erweiterung-schul-und-hortcampus--904005969-22451.html",
-   "datum": "2026-12-29T20:10:50Z",
-   "kategorie": "wohnen",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
-   "orte": [
-    "glienicke"
-   ],
-   "termine": [
-    "2027-02-11"
-   ],
-   "termin_zeit": "18:30"
   },
   {
    "id": "glienicke_termine:207029cc92e3",
@@ -123,7 +35,7 @@
    "lat": 52.635842,
    "lng": 13.319428,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:38:25Z",
    "orte": [
     "glienicke"
    ],
@@ -131,160 +43,6 @@
     "2027-02-12"
    ],
    "termin_zeit": "18:00"
-  },
-  {
-   "id": "glienicke_termine:2657760abd89",
-   "quelle": "glienicke_termine",
-   "quelle_name": "Gemeinde Glienicke/Nordbahn – Veranstaltungskalender",
-   "titel": "3. Sitzung der AG Wahl",
-   "text": "19:00 Uhr · Veranstaltungskalender der Gemeinde",
-   "url": "https://www.glienicke.eu/regional/veranstaltungen/3-sitzung-der-ag-wahl-904005983-22451.html",
-   "datum": "2026-12-29T20:10:50Z",
-   "kategorie": "politik",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
-   "orte": [
-    "glienicke"
-   ],
-   "termine": [
-    "2027-01-07"
-   ],
-   "termin_zeit": "19:00"
-  },
-  {
-   "id": "glienicke_termine:3549dabd91a8",
-   "quelle": "glienicke_termine",
-   "quelle_name": "Gemeinde Glienicke/Nordbahn – Veranstaltungskalender",
-   "titel": "Sitzung des Seniorenbeirates",
-   "text": "Märkische Allee 72 · 16:00 Uhr · Veranstaltungskalender der Gemeinde",
-   "url": "https://www.glienicke.eu/regional/veranstaltungen/sitzung-des-seniorenbeirates-904006012-22451.html",
-   "datum": "2026-12-29T20:10:50Z",
-   "kategorie": "oeffentlich",
-   "ort": "Märkische Allee 72",
-   "lat": 52.632333,
-   "lng": 13.323274,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
-   "orte": [
-    "glienicke"
-   ],
-   "termine": [
-    "2027-01-11"
-   ],
-   "termin_zeit": "16:00"
-  },
-  {
-   "id": "glienicke_termine:460dab01f9a0",
-   "quelle": "glienicke_termine",
-   "quelle_name": "Gemeinde Glienicke/Nordbahn – Veranstaltungskalender",
-   "titel": "Sitzung des Seniorenbeirates",
-   "text": "Märkische Allee 72 · 16:00 Uhr · Veranstaltungskalender der Gemeinde",
-   "url": "https://www.glienicke.eu/regional/veranstaltungen/sitzung-des-seniorenbeirates-904006013-22451.html",
-   "datum": "2026-12-29T20:10:50Z",
-   "kategorie": "oeffentlich",
-   "ort": "Märkische Allee 72",
-   "lat": 52.632333,
-   "lng": 13.323274,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
-   "orte": [
-    "glienicke"
-   ],
-   "termine": [
-    "2027-03-08"
-   ],
-   "termin_zeit": "16:00"
-  },
-  {
-   "id": "glienicke_termine:5429b8c50b02",
-   "quelle": "glienicke_termine",
-   "quelle_name": "Gemeinde Glienicke/Nordbahn – Veranstaltungskalender",
-   "titel": "16. Sitzung des Ausschusses für Technische Infrastruktur und Gewerbe",
-   "text": "18:30 Uhr · Veranstaltungskalender der Gemeinde",
-   "url": "https://www.glienicke.eu/regional/veranstaltungen/16-sitzung-des-ausschusses-fuer-technische-infrastruktur-und-gewerbe-904005967-22451.html",
-   "datum": "2026-12-29T20:10:50Z",
-   "kategorie": "oeffentlich",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
-   "orte": [
-    "glienicke"
-   ],
-   "termine": [
-    "2027-02-09"
-   ],
-   "termin_zeit": "18:30"
-  },
-  {
-   "id": "glienicke_termine:560571efae62",
-   "quelle": "glienicke_termine",
-   "quelle_name": "Gemeinde Glienicke/Nordbahn – Veranstaltungskalender",
-   "titel": "eventuelle Fortsetzung der 26. Sitzung der Gemeindevertretung Glienicke/Nordbahn",
-   "text": "18:30 Uhr · Veranstaltungskalender der Gemeinde",
-   "url": "https://www.glienicke.eu/regional/veranstaltungen/eventuelle-fortsetzung-der-26-sitzung-der-gemeindevertretung-glienicke-nordbahn-904005973-22451.html",
-   "datum": "2026-12-29T20:10:50Z",
-   "kategorie": "oeffentlich",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
-   "orte": [
-    "glienicke"
-   ],
-   "termine": [
-    "2027-03-10"
-   ],
-   "termin_zeit": "18:30"
-  },
-  {
-   "id": "glienicke_termine:5aa9064d21ab",
-   "quelle": "glienicke_termine",
-   "quelle_name": "Gemeinde Glienicke/Nordbahn – Veranstaltungskalender",
-   "titel": "Sitzung des Klimabeirates",
-   "text": "19:00 Uhr · Veranstaltungskalender der Gemeinde",
-   "url": "https://www.glienicke.eu/regional/veranstaltungen/sitzung-des-klimabeirates-904006023-22451.html",
-   "datum": "2026-12-29T20:10:50Z",
-   "kategorie": "oeffentlich",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
-   "orte": [
-    "glienicke"
-   ],
-   "termine": [
-    "2027-02-18"
-   ],
-   "termin_zeit": "19:00"
-  },
-  {
-   "id": "glienicke_termine:62e07691db83",
-   "quelle": "glienicke_termine",
-   "quelle_name": "Gemeinde Glienicke/Nordbahn – Veranstaltungskalender",
-   "titel": "Sitzung des Seniorenbeirates",
-   "text": "Märkische Allee 72 · 16:00 Uhr · Veranstaltungskalender der Gemeinde",
-   "url": "https://www.glienicke.eu/regional/veranstaltungen/sitzung-des-seniorenbeirates-904006033-22451.html",
-   "datum": "2026-12-29T20:10:50Z",
-   "kategorie": "oeffentlich",
-   "ort": "Märkische Allee 72",
-   "lat": 52.632333,
-   "lng": 13.323274,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
-   "orte": [
-    "glienicke"
-   ],
-   "termine": [
-    "2027-02-15"
-   ],
-   "termin_zeit": "16:00"
   },
   {
    "id": "glienicke_termine:6684517b50d2",
@@ -299,7 +57,7 @@
    "lat": 52.632333,
    "lng": 13.323274,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:38:25Z",
    "orte": [
     "glienicke"
    ],
@@ -307,50 +65,6 @@
     "2027-02-16"
    ],
    "termin_zeit": "14:00"
-  },
-  {
-   "id": "glienicke_termine:759269d8607b",
-   "quelle": "glienicke_termine",
-   "quelle_name": "Gemeinde Glienicke/Nordbahn – Veranstaltungskalender",
-   "titel": "Sitzung des Seniorenbeirates",
-   "text": "Märkische Allee 72 · 16:00 Uhr · Veranstaltungskalender der Gemeinde",
-   "url": "https://www.glienicke.eu/regional/veranstaltungen/sitzung-des-seniorenbeirates-904006014-22451.html",
-   "datum": "2026-12-29T20:10:50Z",
-   "kategorie": "oeffentlich",
-   "ort": "Märkische Allee 72",
-   "lat": 52.632333,
-   "lng": 13.323274,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
-   "orte": [
-    "glienicke"
-   ],
-   "termine": [
-    "2027-04-12"
-   ],
-   "termin_zeit": "16:00"
-  },
-  {
-   "id": "glienicke_termine:767ffaff5646",
-   "quelle": "glienicke_termine",
-   "quelle_name": "Gemeinde Glienicke/Nordbahn – Veranstaltungskalender",
-   "titel": "Sitzung des Klimabeirates",
-   "text": "19:00 Uhr · Veranstaltungskalender der Gemeinde",
-   "url": "https://www.glienicke.eu/regional/veranstaltungen/sitzung-des-klimabeirates-904006024-22451.html",
-   "datum": "2026-12-29T20:10:50Z",
-   "kategorie": "oeffentlich",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
-   "orte": [
-    "glienicke"
-   ],
-   "termine": [
-    "2027-03-11"
-   ],
-   "termin_zeit": "19:00"
   },
   {
    "id": "glienicke_termine:8c14d7b71a56",
@@ -365,7 +79,7 @@
    "lat": 52.632333,
    "lng": 13.323274,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:38:25Z",
    "orte": [
     "glienicke"
    ],
@@ -373,28 +87,6 @@
     "2027-03-03"
    ],
    "termin_zeit": "14:00"
-  },
-  {
-   "id": "glienicke_termine:8f1cccda0303",
-   "quelle": "glienicke_termine",
-   "quelle_name": "Gemeinde Glienicke/Nordbahn – Veranstaltungskalender",
-   "titel": "15. Sitzung des Ausschusses für Planen, Bauen, Wohnen und Umwelt (Planungsausschuss)",
-   "text": "18:30 Uhr · Veranstaltungskalender der Gemeinde",
-   "url": "https://www.glienicke.eu/regional/veranstaltungen/15-sitzung-des-ausschusses-fuer-planen-bauen-wohnen-und-umwelt-planungsausschuss--904005968-22451.html",
-   "datum": "2026-12-29T20:10:50Z",
-   "kategorie": "oeffentlich",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
-   "orte": [
-    "glienicke"
-   ],
-   "termine": [
-    "2027-02-10"
-   ],
-   "termin_zeit": "18:30"
   },
   {
    "id": "glienicke_termine:98532364aebb",
@@ -409,7 +101,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:38:25Z",
    "orte": [
     "glienicke"
    ],
@@ -417,28 +109,6 @@
     "2026-12-31"
    ],
    "termin_zeit": "10:30–13:00"
-  },
-  {
-   "id": "glienicke_termine:9f6243d89dad",
-   "quelle": "glienicke_termine",
-   "quelle_name": "Gemeinde Glienicke/Nordbahn – Veranstaltungskalender",
-   "titel": "Sitzung des Klimabeirates",
-   "text": "19:00 Uhr · Veranstaltungskalender der Gemeinde",
-   "url": "https://www.glienicke.eu/regional/veranstaltungen/sitzung-des-klimabeirates-904006025-22451.html",
-   "datum": "2026-12-29T20:10:50Z",
-   "kategorie": "oeffentlich",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
-   "orte": [
-    "glienicke"
-   ],
-   "termine": [
-    "2027-04-15"
-   ],
-   "termin_zeit": "19:00"
   },
   {
    "id": "glienicke_termine:a84afc37ebef",
@@ -453,7 +123,7 @@
    "lat": 52.630057,
    "lng": 13.319563,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:38:25Z",
    "orte": [
     "glienicke"
    ],
@@ -474,7 +144,7 @@
    "lat": 52.632333,
    "lng": 13.323274,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:38:25Z",
    "orte": [
     "glienicke"
    ],
@@ -482,28 +152,6 @@
     "2027-02-02"
    ],
    "termin_zeit": "14:00"
-  },
-  {
-   "id": "glienicke_termine:b890712e48a5",
-   "quelle": "glienicke_termine",
-   "quelle_name": "Gemeinde Glienicke/Nordbahn – Veranstaltungskalender",
-   "titel": "21. Sitzung des Hauptausschusses",
-   "text": "18:30 Uhr · Veranstaltungskalender der Gemeinde",
-   "url": "https://www.glienicke.eu/regional/veranstaltungen/21-sitzung-des-hauptausschusses-904005970-22451.html",
-   "datum": "2026-12-29T20:10:50Z",
-   "kategorie": "oeffentlich",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
-   "orte": [
-    "glienicke"
-   ],
-   "termine": [
-    "2027-02-24"
-   ],
-   "termin_zeit": "18:30"
   },
   {
    "id": "glienicke_termine:c158df393aef",
@@ -518,7 +166,7 @@
    "lat": 52.632333,
    "lng": 13.323274,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:38:25Z",
    "orte": [
     "glienicke"
    ],
@@ -526,116 +174,6 @@
     "2027-01-19"
    ],
    "termin_zeit": "14:30"
-  },
-  {
-   "id": "glienicke_termine:d29d5f6e3eec",
-   "quelle": "glienicke_termine",
-   "quelle_name": "Gemeinde Glienicke/Nordbahn – Veranstaltungskalender",
-   "titel": "16. Sitzung des Ausschusses für Planen, Bauen, Wohnen und Umwelt (Planungsausschuss)",
-   "text": "18:30 Uhr · Veranstaltungskalender der Gemeinde",
-   "url": "https://www.glienicke.eu/regional/veranstaltungen/16-sitzung-des-ausschusses-fuer-planen-bauen-wohnen-und-umwelt-planungsausschuss--904005997-22451.html",
-   "datum": "2026-12-29T20:10:50Z",
-   "kategorie": "oeffentlich",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
-   "orte": [
-    "glienicke"
-   ],
-   "termine": [
-    "2027-04-07"
-   ],
-   "termin_zeit": "18:30"
-  },
-  {
-   "id": "glienicke_termine:d2f49d08cb07",
-   "quelle": "glienicke_termine",
-   "quelle_name": "Gemeinde Glienicke/Nordbahn – Veranstaltungskalender",
-   "titel": "6. Sitzung des zeitweiligen Ausschusses ´Neubau/Erweiterung Schul- und Hortcampus",
-   "text": "18:30 Uhr · Veranstaltungskalender der Gemeinde",
-   "url": "https://www.glienicke.eu/regional/veranstaltungen/6-sitzung-des-zeitweiligen-ausschusses-neubau-erweiterung-schul-und-hortcampus--904005998-22451.html",
-   "datum": "2026-12-29T20:10:50Z",
-   "kategorie": "wohnen",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
-   "orte": [
-    "glienicke"
-   ],
-   "termine": [
-    "2027-04-08"
-   ],
-   "termin_zeit": "18:30"
-  },
-  {
-   "id": "glienicke_termine:e0dee58ffd88",
-   "quelle": "glienicke_termine",
-   "quelle_name": "Gemeinde Glienicke/Nordbahn – Veranstaltungskalender",
-   "titel": "22. Sitzung des Hauptausschusses",
-   "text": "Hauptstraße 19 · 18:30 Uhr · Veranstaltungskalender der Gemeinde",
-   "url": "https://www.glienicke.eu/regional/veranstaltungen/22-sitzung-des-hauptausschusses-904005999-22451.html",
-   "datum": "2026-12-29T20:10:50Z",
-   "kategorie": "oeffentlich",
-   "ort": "Hauptstraße 19",
-   "lat": 52.630496,
-   "lng": 13.319263,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
-   "orte": [
-    "glienicke"
-   ],
-   "termine": [
-    "2027-04-28"
-   ],
-   "termin_zeit": "18:30"
-  },
-  {
-   "id": "glienicke_termine:e442e83de310",
-   "quelle": "glienicke_termine",
-   "quelle_name": "Gemeinde Glienicke/Nordbahn – Veranstaltungskalender",
-   "titel": "eventuelle Fortsetzung der 21. Sitzung des Hauptausschusses",
-   "text": "18:30 Uhr · Veranstaltungskalender der Gemeinde",
-   "url": "https://www.glienicke.eu/regional/veranstaltungen/eventuelle-fortsetzung-der-21-sitzung-des-hauptausschusses-904005971-22451.html",
-   "datum": "2026-12-29T20:10:50Z",
-   "kategorie": "oeffentlich",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
-   "orte": [
-    "glienicke"
-   ],
-   "termine": [
-    "2027-02-25"
-   ],
-   "termin_zeit": "18:30"
-  },
-  {
-   "id": "glienicke_termine:e87f4f11421f",
-   "quelle": "glienicke_termine",
-   "quelle_name": "Gemeinde Glienicke/Nordbahn – Veranstaltungskalender",
-   "titel": "17. Sitzung des Ausschusses für Soziales, Bildung, Kultur und Sport",
-   "text": "18:30 Uhr · Veranstaltungskalender der Gemeinde",
-   "url": "https://www.glienicke.eu/regional/veranstaltungen/17-sitzung-des-ausschusses-fuer-soziales-bildung-kultur-und-sport-904005995-22451.html",
-   "datum": "2026-12-29T20:10:50Z",
-   "kategorie": "oeffentlich",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
-   "orte": [
-    "glienicke"
-   ],
-   "termine": [
-    "2027-04-05"
-   ],
-   "termin_zeit": "18:30"
   },
   {
    "id": "glienicke_termine:edf58b142522",
@@ -650,7 +188,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:38:25Z",
    "orte": [
     "glienicke"
    ],
@@ -658,28 +196,6 @@
     "2027-01-23"
    ],
    "termin_zeit": "10:00–13:00"
-  },
-  {
-   "id": "glienicke_termine:ffb59305c294",
-   "quelle": "glienicke_termine",
-   "quelle_name": "Gemeinde Glienicke/Nordbahn – Veranstaltungskalender",
-   "titel": "16. Sitzung des Ausschusses für Soziales, Bildung, Kultur und Sport",
-   "text": "18:30 Uhr · Veranstaltungskalender der Gemeinde",
-   "url": "https://www.glienicke.eu/regional/veranstaltungen/16-sitzung-des-ausschusses-fuer-soziales-bildung-kultur-und-sport-904005966-22451.html",
-   "datum": "2026-12-29T20:10:50Z",
-   "kategorie": "oeffentlich",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
-   "orte": [
-    "glienicke"
-   ],
-   "termine": [
-    "2027-02-08"
-   ],
-   "termin_zeit": "18:30"
   },
   {
    "id": "sbahn:b518d5f59bfd",
@@ -694,7 +210,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:27:43Z",
+   "abgerufen": "2026-12-29T20:38:25Z",
    "orte": [
     "frohnau"
    ]
@@ -730,7 +246,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:27:43Z",
+   "abgerufen": "2026-12-29T20:38:25Z",
    "orte": [
     "frohnau"
    ]
@@ -748,7 +264,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:27:43Z",
+   "abgerufen": "2026-12-29T20:38:25Z",
    "orte": [
     "frohnau"
    ]
@@ -766,7 +282,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:27:43Z",
+   "abgerufen": "2026-12-29T20:38:25Z",
    "orte": [
     "frohnau"
    ]
@@ -2390,7 +1906,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:27:43Z",
+   "abgerufen": "2026-12-29T20:38:25Z",
    "orte": [
     "hermsdorf"
    ],
@@ -2468,7 +1984,7 @@
    "lat": 52.63544,
    "lng": 13.295141,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:27:43Z",
+   "abgerufen": "2026-12-29T20:38:25Z",
    "orte": [
     "frohnau"
    ],
@@ -3053,7 +2569,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:27:43Z",
+   "abgerufen": "2026-12-29T20:38:25Z",
    "orte": [
     "hermsdorf"
    ],
@@ -5901,7 +5417,7 @@
    "lat": 52.633984,
    "lng": 13.291996,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:27:43Z",
+   "abgerufen": "2026-12-29T20:38:25Z",
    "orte": [
     "frohnau"
    ],
@@ -6160,7 +5676,7 @@
    "lat": 52.625545,
    "lng": 13.326691,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:27:43Z",
+   "abgerufen": "2026-12-29T20:38:25Z",
    "orte": [
     "glienicke",
     "hermsdorf"
@@ -7799,7 +7315,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:27:43Z",
+   "abgerufen": "2026-12-29T20:38:25Z",
    "orte": [
     "frohnau",
     "hermsdorf"
