@@ -1,21 +1,25 @@
 {
- "letzter_lauf": "2026-12-29T09:27:24Z",
+ "letzter_lauf": "2026-12-29T15:24:30Z",
  "quellen": [
   {
    "id": "polizei",
    "name": "Polizei Berlin – Pressemeldungen",
    "url": "https://www.berlin.de/polizei/polizeimeldungen/",
-   "hinweis": "Listenseite wird abgerufen, jede neue Meldung geladen und nur behalten, wenn 'Frohnau' oder 13465 im Text vorkommt.",
+   "hinweis": "Listenseite wird abgerufen, jede neue Meldung geladen und nur behalten, wenn Frohnau, Hermsdorf, eine der Postleitzahlen oder eine bekannte Straße im Text vorkommt.",
    "rev": null,
-   "gefunden": 45,
-   "geladen": 1,
+   "gefunden": 47,
+   "geladen": 40,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T09:27:24Z",
-   "dauer_s": 1.6,
-   "letzter_lauf": "2026-12-29T09:27:24Z"
+   "zuletzt_ok": "2026-12-29T15:24:30Z",
+   "dauer_s": 32.7,
+   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ]
   },
   {
    "id": "bezirksamt",
@@ -23,31 +27,39 @@
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/",
    "hinweis": "Adresse der Listenseite ist noch nicht im Live-Betrieb geprüft.",
    "rev": null,
-   "gefunden": 27,
-   "geladen": 0,
-   "relevant": 2,
+   "gefunden": 26,
+   "geladen": 26,
+   "relevant": 4,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T09:27:24Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-29T09:27:24Z"
+   "zuletzt_ok": "2026-12-29T15:24:30Z",
+   "dauer_s": 30.3,
+   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ]
   },
   {
    "id": "bezirksamt_jahr",
    "name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/",
-   "hinweis": "Liest die Jahresliste des laufenden Jahres, bei Bedarf auch des Vorjahres, damit der ganze Zeitraum der letzten 90 Tage erfasst wird. Nur Meldungen mit Frohnau-Bezug (unscharf: Straßen, Orte, Schreibvarianten). Noch nicht im Live-Betrieb geprüft.",
+   "hinweis": "Liest die Jahresliste des laufenden Jahres, bei Bedarf auch des Vorjahres, damit der ganze Zeitraum der letzten 90 Tage erfasst wird. Nur Meldungen mit Bezug zu Frohnau oder Hermsdorf (unscharf: Straßen, Orte, Schreibvarianten). Noch nicht im Live-Betrieb geprüft.",
    "rev": null,
    "gefunden": 100,
-   "geladen": 0,
-   "relevant": 10,
+   "geladen": 14,
+   "relevant": 6,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T09:27:24Z",
-   "dauer_s": 1.7,
-   "letzter_lauf": "2026-12-29T09:27:24Z"
+   "zuletzt_ok": "2026-12-29T15:24:30Z",
+   "dauer_s": 14.1,
+   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ]
   },
   {
    "id": "dorfzeitung",
@@ -61,15 +73,18 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T09:27:24Z",
-   "dauer_s": 6.9,
-   "letzter_lauf": "2026-12-29T09:27:24Z"
+   "zuletzt_ok": "2026-12-29T15:24:30Z",
+   "dauer_s": 7.1,
+   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "strassenbau",
    "name": "Bezirksamt Reinickendorf – Straßen- und Grünflächenamt (Straßenbau)",
    "url": "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/strassenbau/",
-   "hinweis": "Baumaßnahmen des Straßenbaus (z. B. Senheimer Straße, Fürstendamm). Nur Seiten mit Frohnau-Bezug. Adresse der Listenseite noch nicht im Live-Betrieb geprüft.",
+   "hinweis": "Baumaßnahmen des Straßenbaus (z. B. Senheimer Straße, Fürstendamm). Nur Seiten mit Bezug zu Frohnau oder Hermsdorf. Adresse der Listenseite noch nicht im Live-Betrieb geprüft.",
    "rev": null,
    "gefunden": 4,
    "geladen": 0,
@@ -77,15 +92,19 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T09:27:24Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-29T09:27:24Z"
+   "zuletzt_ok": "2026-12-29T15:24:30Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ]
   },
   {
    "id": "ordnungsamt",
    "name": "Bezirksamt Reinickendorf – Ordnungsamt (Aktuelles, u. a. BSR-Kieztage)",
    "url": "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/ordnungsamt/aktuelles/",
-   "hinweis": "Meldungen des Ordnungsamts (Sperrmüll-Kieztage, Verkehrs- und Ordnungsthemen). Nur Meldungen mit Frohnau-Bezug. Listenadresse noch nicht im Live-Betrieb geprüft.",
+   "hinweis": "Meldungen des Ordnungsamts (Sperrmüll-Kieztage, Verkehrs- und Ordnungsthemen). Nur Meldungen mit Bezug zu Frohnau oder Hermsdorf. Listenadresse noch nicht im Live-Betrieb geprüft.",
    "rev": null,
    "gefunden": 3,
    "geladen": 0,
@@ -93,9 +112,13 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T09:27:24Z",
+   "zuletzt_ok": "2026-12-29T15:24:30Z",
    "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-29T09:27:24Z"
+   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ]
   },
   {
    "id": "kalender",
@@ -121,15 +144,13 @@
    ],
    "zeitraum": "2026-12-29 bis 2027-02-11",
    "orte": [
-    "Bibliothek im Märkischen Viertel in Reinickendorf",
-    "Humboldt-Bibliothek Tegel in Reinickendorf",
-    "Stadtteilbibliothek Reinickendorf- West in Reinickendorf"
+    "frohnau"
    ],
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T09:27:24Z",
-   "dauer_s": 19.2,
-   "letzter_lauf": "2026-12-29T09:27:24Z"
+   "zuletzt_ok": "2026-12-29T15:24:30Z",
+   "dauer_s": 21.0,
+   "letzter_lauf": "2026-12-29T15:24:30Z"
   },
   {
    "id": "bagatelle",
@@ -143,15 +164,18 @@
    "zeitraum": "2027-01-01 bis 2027-04-11",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T09:27:24Z",
-   "dauer_s": 3.2,
-   "letzter_lauf": "2026-12-29T09:27:24Z"
+   "zuletzt_ok": "2026-12-29T15:24:30Z",
+   "dauer_s": 3.4,
+   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "forsten",
    "name": "Senatsverwaltung – Pressemitteilungen (u. a. Berliner Forsten, Forstamt Tegel)",
    "url": "https://www.berlin.de/sen/uvk/presse/pressemitteilungen/",
-   "hinweis": "Das Forstamt Tegel hat keine eigene Meldungsseite und keinen Feed; seine Meldungen (Sturmschäden, Waldsperrungen) erscheinen hier. Nur Meldungen mit Frohnau-Bezug. Listenadresse ungeprüft.",
+   "hinweis": "Das Forstamt Tegel hat keine eigene Meldungsseite und keinen Feed; seine Meldungen (Sturmschäden, Waldsperrungen) erscheinen hier. Nur Meldungen mit Bezug zu Frohnau oder Hermsdorf. Listenadresse ungeprüft.",
    "rev": null,
    "gefunden": 9,
    "geladen": 0,
@@ -159,9 +183,13 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T09:27:24Z",
-   "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-29T09:27:24Z"
+   "zuletzt_ok": "2026-12-29T15:24:30Z",
+   "dauer_s": 1.5,
+   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ]
   },
   {
    "id": "entwicklungsstadt_suche",
@@ -170,14 +198,17 @@
    "hinweis": "Liest die Suchergebnisse zu „Frohnau“ (3 Seiten, ca. 25 Beiträge) und lädt jeden Beitrag einmal. Übernommen wird, wenn Frohnau oder eine Frohnauer Straße im Titel steht oder Frohnau im Text mindestens 3-mal vorkommt; beiläufige Erwähnungen fallen weg.",
    "rev": null,
    "gefunden": 25,
-   "geladen": 25,
+   "geladen": 0,
    "relevant": 11,
    "quelle": "html",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:29:25Z",
-   "dauer_s": 41.8,
-   "letzter_lauf": "2026-12-29T03:29:25Z"
+   "zuletzt_ok": "2026-12-29T15:24:30Z",
+   "dauer_s": 6.6,
+   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "entwicklungsstadt",
@@ -191,15 +222,18 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T09:27:24Z",
-   "dauer_s": 1.2,
-   "letzter_lauf": "2026-12-29T09:27:24Z"
+   "zuletzt_ok": "2026-12-29T15:24:30Z",
+   "dauer_s": 1.3,
+   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "raz",
    "name": "Reinickendorfer Allgemeine Zeitung",
    "url": "https://www.raz-zeitung.de/",
-   "hinweis": "Lokalzeitung für Reinickendorf, nur Beiträge mit Frohnau-Bezug. Ob die Webseite einen Feed anbietet, ist ungeprüft; die Zeitung erscheint 14-täglich als PDF.",
+   "hinweis": "Lokalzeitung für Reinickendorf, nur Beiträge mit Bezug zu Frohnau oder Hermsdorf. Ob die Webseite einen Feed anbietet, ist ungeprüft; die Zeitung erscheint 14-täglich als PDF.",
    "rev": null,
    "gefunden": 10,
    "geladen": 0,
@@ -207,9 +241,13 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T09:27:24Z",
-   "dauer_s": 2.7,
-   "letzter_lauf": "2026-12-29T09:27:24Z"
+   "zuletzt_ok": "2026-12-29T15:24:30Z",
+   "dauer_s": 8.0,
+   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ]
   },
   {
    "id": "viz",
@@ -223,9 +261,13 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T09:27:24Z",
-   "dauer_s": 1.2,
-   "letzter_lauf": "2026-12-29T09:27:24Z"
+   "zuletzt_ok": "2026-12-29T15:24:30Z",
+   "dauer_s": 1.4,
+   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ]
   },
   {
    "id": "viz_tic",
@@ -233,30 +275,38 @@
    "url": "https://viz.berlin.de/verkehr-in-berlin/baustellen-sperrungen-und-sonstige-storungen/",
    "hinweis": "Rohdaten der Landesmeldestelle, mehr Meldungen als die Verkehrsredaktion. Datumsformat dd.mm.yyyy wird ggf. nicht gelesen.",
    "rev": null,
-   "gefunden": 317,
+   "gefunden": 311,
    "relevant": 1,
    "quelle": "https://api.viz.berlin.de/tic3/baustellen_sperrungen_tic.json",
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T09:27:24Z",
-   "dauer_s": 1.3,
-   "letzter_lauf": "2026-12-29T09:27:24Z"
+   "zuletzt_ok": "2026-12-29T15:24:30Z",
+   "dauer_s": 1.4,
+   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ]
   },
   {
    "id": "nina",
    "name": "Amtliche Warnmeldungen Berlin (NINA/DWD)",
    "url": "https://warnung.bund.de/",
-   "hinweis": "Aktive Warnungen des Bundes (NINA: Unwetter des DWD, Katastrophenschutz, Polizei) für das Land Berlin. Gelten für ganz Berlin, nicht nur Frohnau. Region 110000000000 und Datenformat noch nicht im Live-Betrieb geprüft.",
+   "hinweis": "Aktive Warnungen des Bundes (NINA: Unwetter des DWD, Katastrophenschutz, Polizei) für das Land Berlin. Gelten für ganz Berlin und erscheinen deshalb bei beiden Ortsteilen. Region 110000000000 und Datenformat noch nicht im Live-Betrieb geprüft.",
    "rev": null,
    "gefunden": 0,
    "relevant": 0,
    "quelle": "https://warnung.bund.de/api31/dashboard/110000000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T09:27:24Z",
-   "dauer_s": 0.6,
-   "letzter_lauf": "2026-12-29T09:27:24Z"
+   "zuletzt_ok": "2026-12-29T15:24:30Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ]
   },
   {
    "id": "frohnauer_sc",
@@ -269,9 +319,12 @@
    "zeitraum": "2024-03-18 bis 2026-07-01",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T09:27:24Z",
-   "dauer_s": 1.3,
-   "letzter_lauf": "2026-12-29T09:27:24Z"
+   "zuletzt_ok": "2026-12-29T15:24:30Z",
+   "dauer_s": 1.4,
+   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ekg_frohnau",
@@ -287,9 +340,12 @@
    "zeitraum": "2026-12-31 bis 2027-04-04",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T09:27:24Z",
-   "dauer_s": 6.7,
-   "letzter_lauf": "2026-12-29T09:27:24Z"
+   "zuletzt_ok": "2026-12-29T15:24:30Z",
+   "dauer_s": 6.3,
+   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ekg_frohnau_news",
@@ -304,9 +360,12 @@
    "zeitraum": "2024-05-22 bis 2026-12-21",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T09:27:24Z",
-   "dauer_s": 1.6,
-   "letzter_lauf": "2026-12-29T09:27:24Z"
+   "zuletzt_ok": "2026-12-29T15:24:30Z",
+   "dauer_s": 1.7,
+   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ekbo_termine",
@@ -317,7 +376,10 @@
    "status": "deaktiviert",
    "gefunden": 0,
    "relevant": 0,
-   "zuletzt_ok": "2026-12-28T19:16:49Z"
+   "zuletzt_ok": "2026-12-28T19:16:49Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "buddhistisches_haus",
@@ -331,9 +393,12 @@
    "zeitraum": "2026-12-26 bis 2028-01-03",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:33:59Z",
-   "dauer_s": 3.4,
-   "letzter_lauf": "2026-12-29T03:33:59Z"
+   "zuletzt_ok": "2026-12-29T15:24:30Z",
+   "dauer_s": 3.8,
+   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ev_schule_news",
@@ -347,9 +412,12 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T09:27:24Z",
-   "dauer_s": 4.4,
-   "letzter_lauf": "2026-12-29T09:27:24Z"
+   "zuletzt_ok": "2026-12-29T15:24:30Z",
+   "dauer_s": 3.8,
+   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ev_schule_termine",
@@ -362,9 +430,12 @@
    "zeitraum": "2027-06-18 bis 2027-06-18",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T03:29:25Z",
-   "dauer_s": 1.4,
-   "letzter_lauf": "2026-12-29T03:29:25Z"
+   "zuletzt_ok": "2026-12-29T15:24:30Z",
+   "dauer_s": 1.5,
+   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "feuerwehr",
@@ -375,7 +446,10 @@
    "status": "deaktiviert",
    "gefunden": 0,
    "relevant": 0,
-   "zuletzt_ok": null
+   "zuletzt_ok": null,
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "sbahn",
@@ -383,14 +457,17 @@
    "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
    "hinweis": "Wertet die Echtzeitdaten der nächsten 4 Stunden am S-Bahnhof Frohnau aus (S1, S85, Bus 125 und 220): amtliche Störungshinweise, ausfallende Abfahrten, Verspätungen über 10 Minuten. 0 Meldungen heißt: aktuell keine Störung. Lieferant ist die Community-Schnittstelle transport.rest, ohne Gewähr.",
    "rev": null,
-   "gefunden": 100,
-   "relevant": 0,
+   "gefunden": 101,
+   "relevant": 3,
    "dienst": "v6.vbb.transport.rest",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T09:27:24Z",
-   "dauer_s": 16.2,
-   "letzter_lauf": "2026-12-29T09:27:24Z"
+   "zuletzt_ok": "2026-12-29T15:24:30Z",
+   "dauer_s": 2.6,
+   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ]
   }
  ]
 }

@@ -12,6 +12,10 @@
 "miss": true,
 "t": 1798409830
 },
+"beweg, hermsdorf, berlin": {
+"miss": true,
+"t": 1798557930
+},
 "burgfrauenstraße, frohnau, berlin": {
 "lat": 52.628624,
 "lng": 13.295531,
@@ -133,6 +137,14 @@
 "lng": 13.287602,
 "t": 1798480483
 },
+"senftenberger ring 3a, hermsdorf, berlin": {
+"miss": true,
+"t": 1798557927
+},
+"senftenberger ring, hermsdorf, berlin": {
+"miss": true,
+"t": 1798557928
+},
 "senheimer straße, frohnau, berlin": {
 "lat": 52.639423,
 "lng": 13.29221,
@@ -148,9 +160,22 @@
 "lng": 13.289282,
 "t": 1798409199
 },
+"spießweg 7, hermsdorf, berlin": {
+"miss": true,
+"t": 1798557930
+},
+"spießweg, hermsdorf, berlin": {
+"miss": true,
+"t": 1798557932
+},
 "sportplatz, frohnau, berlin": {
 "miss": true,
 "t": 1798409831
+},
+"stadtteilbibliothek frohnau, berlin": {
+"lat": 52.63544,
+"lng": 13.295141,
+"t": 1798557927
 },
 "stargardstraße, frohnau, berlin": {
 "miss": true,
