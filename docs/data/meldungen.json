@@ -1,5 +1,5 @@
 {
- "generiert": "2026-12-29T20:38:25Z",
+ "generiert": "2026-12-29T20:42:13Z",
  "anzahl": 375,
  "meldungen": [
   {
@@ -9,13 +9,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-29T20:38:25Z",
+   "datum": "2026-12-29T20:42:13Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:38:25Z",
+   "abgerufen": "2026-12-29T20:42:13Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -210,7 +210,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:38:25Z",
+   "abgerufen": "2026-12-29T20:42:13Z",
    "orte": [
     "frohnau"
    ]
@@ -246,7 +246,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:38:25Z",
+   "abgerufen": "2026-12-29T20:42:13Z",
    "orte": [
     "frohnau"
    ]
@@ -264,7 +264,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:38:25Z",
+   "abgerufen": "2026-12-29T20:42:13Z",
    "orte": [
     "frohnau"
    ]
@@ -282,7 +282,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:38:25Z",
+   "abgerufen": "2026-12-29T20:42:13Z",
    "orte": [
     "frohnau"
    ]
@@ -1744,7 +1744,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:27:43Z",
+   "abgerufen": "2026-12-29T20:42:13Z",
    "orte": [
     "hermsdorf"
    ]
@@ -1906,7 +1906,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:38:25Z",
+   "abgerufen": "2026-12-29T20:42:13Z",
    "orte": [
     "hermsdorf"
    ],
@@ -1984,7 +1984,7 @@
    "lat": 52.63544,
    "lng": 13.295141,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:38:25Z",
+   "abgerufen": "2026-12-29T20:42:13Z",
    "orte": [
     "frohnau"
    ],
@@ -2569,7 +2569,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:38:25Z",
+   "abgerufen": "2026-12-29T20:42:13Z",
    "orte": [
     "hermsdorf"
    ],
@@ -5417,7 +5417,7 @@
    "lat": 52.633984,
    "lng": 13.291996,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:38:25Z",
+   "abgerufen": "2026-12-29T20:42:13Z",
    "orte": [
     "frohnau"
    ],
@@ -5676,7 +5676,7 @@
    "lat": 52.625545,
    "lng": 13.326691,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:38:25Z",
+   "abgerufen": "2026-12-29T20:42:13Z",
    "orte": [
     "glienicke",
     "hermsdorf"
@@ -7315,7 +7315,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:38:25Z",
+   "abgerufen": "2026-12-29T20:42:13Z",
    "orte": [
     "frohnau",
     "hermsdorf"
