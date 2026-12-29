@@ -2974,6 +2974,11 @@
 "relevant": false,
 "t": "2026-12-29T15:24:30Z"
 },
+"https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1756941.php": {
+"kw": "e1cf9034",
+"relevant": false,
+"t": "2026-12-29T17:28:11Z"
+},
 "https://www.berlin.de/sen/uvk/presse/pressemitteilungen/2026/pressemitteilung.1746799.php": {
 "kw": "e1cf9034",
 "relevant": false,
@@ -3557,6 +3562,6 @@
 "vollstaendig:bezirksamt_jahr": {
 "kw": "e1cf9034",
 "relevant": false,
-"t": "2026-12-29T16:20:16Z"
+"t": "2026-12-29T17:28:11Z"
 }
 }

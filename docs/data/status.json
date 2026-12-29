@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-29T16:20:16Z",
+ "letzter_lauf": "2026-12-29T17:28:11Z",
  "quellen": [
   {
    "id": "polizei",
@@ -8,15 +8,15 @@
    "hinweis": "Listenseite wird abgerufen, jede neue Meldung geladen und nur behalten, wenn Frohnau, Hermsdorf, eine der Postleitzahlen oder eine bekannte Straße im Text vorkommt.",
    "rev": null,
    "seiten": 1,
-   "gefunden": 47,
-   "geladen": 0,
+   "gefunden": 48,
+   "geladen": 1,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T16:20:16Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-29T16:20:16Z",
+   "zuletzt_ok": "2026-12-29T17:28:11Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2026-12-29T17:28:11Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -35,9 +35,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T16:20:16Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-29T16:20:16Z",
+   "zuletzt_ok": "2026-12-29T17:28:11Z",
+   "dauer_s": 0.5,
+   "letzter_lauf": "2026-12-29T17:28:11Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -56,9 +56,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T16:20:16Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-29T16:20:16Z",
+   "zuletzt_ok": "2026-12-29T17:28:11Z",
+   "dauer_s": 0.6,
+   "letzter_lauf": "2026-12-29T17:28:11Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -76,9 +76,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T16:20:16Z",
-   "dauer_s": 7.0,
-   "letzter_lauf": "2026-12-29T16:20:16Z",
+   "zuletzt_ok": "2026-12-29T17:28:11Z",
+   "dauer_s": 6.5,
+   "letzter_lauf": "2026-12-29T17:28:11Z",
    "orte": [
     "frohnau"
    ]
@@ -95,9 +95,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T16:20:16Z",
-   "dauer_s": 6.6,
-   "letzter_lauf": "2026-12-29T16:20:16Z",
+   "zuletzt_ok": "2026-12-29T17:28:11Z",
+   "dauer_s": 5.8,
+   "letzter_lauf": "2026-12-29T17:28:11Z",
    "orte": [
     "hermsdorf"
    ]
@@ -114,9 +114,9 @@
    "laut_plan_beendet": 3,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T16:20:16Z",
-   "dauer_s": 0.7,
-   "letzter_lauf": "2026-12-29T16:20:16Z",
+   "zuletzt_ok": "2026-12-29T17:28:11Z",
+   "dauer_s": 0.6,
+   "letzter_lauf": "2026-12-29T17:28:11Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -135,9 +135,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T16:20:16Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-29T16:20:16Z",
+   "zuletzt_ok": "2026-12-29T17:28:11Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-29T17:28:11Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -187,9 +187,9 @@
    "zeitraum": "2027-01-01 bis 2027-04-11",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:24:30Z",
-   "dauer_s": 3.4,
-   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "zuletzt_ok": "2026-12-29T17:28:11Z",
+   "dauer_s": 2.9,
+   "letzter_lauf": "2026-12-29T17:28:11Z",
    "orte": [
     "frohnau"
    ]
@@ -207,9 +207,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T16:20:16Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-29T16:20:16Z",
+   "zuletzt_ok": "2026-12-29T17:28:11Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2026-12-29T17:28:11Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -246,9 +246,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T16:20:16Z",
-   "dauer_s": 1.4,
-   "letzter_lauf": "2026-12-29T16:20:16Z",
+   "zuletzt_ok": "2026-12-29T17:28:11Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2026-12-29T17:28:11Z",
    "orte": [
     "frohnau"
    ]
@@ -265,9 +265,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T16:20:16Z",
-   "dauer_s": 3.0,
-   "letzter_lauf": "2026-12-29T16:20:16Z",
+   "zuletzt_ok": "2026-12-29T17:28:11Z",
+   "dauer_s": 4.7,
+   "letzter_lauf": "2026-12-29T17:28:11Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -285,9 +285,9 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T16:20:16Z",
-   "dauer_s": 1.5,
-   "letzter_lauf": "2026-12-29T16:20:16Z",
+   "zuletzt_ok": "2026-12-29T17:28:11Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-29T17:28:11Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -299,15 +299,15 @@
    "url": "https://viz.berlin.de/verkehr-in-berlin/baustellen-sperrungen-und-sonstige-storungen/",
    "hinweis": "Rohdaten der Landesmeldestelle, mehr Meldungen als die Verkehrsredaktion. Datumsformat dd.mm.yyyy wird ggf. nicht gelesen.",
    "rev": null,
-   "gefunden": 315,
+   "gefunden": 311,
    "relevant": 1,
    "quelle": "https://api.viz.berlin.de/tic3/baustellen_sperrungen_tic.json",
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T16:20:16Z",
-   "dauer_s": 2.0,
-   "letzter_lauf": "2026-12-29T16:20:16Z",
+   "zuletzt_ok": "2026-12-29T17:28:11Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-29T17:28:11Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -324,9 +324,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/110000000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T16:20:16Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-29T16:20:16Z",
+   "zuletzt_ok": "2026-12-29T17:28:11Z",
+   "dauer_s": 0.5,
+   "letzter_lauf": "2026-12-29T17:28:11Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -501,14 +501,14 @@
    "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
    "hinweis": "Wertet die Echtzeitdaten der nächsten 4 Stunden am S-Bahnhof Frohnau aus (S1, S85, Bus 125 und 220): amtliche Störungshinweise, ausfallende Abfahrten, Verspätungen über 10 Minuten. 0 Meldungen heißt: aktuell keine Störung. Lieferant ist die Community-Schnittstelle transport.rest, ohne Gewähr.",
    "rev": null,
-   "gefunden": 100,
-   "relevant": 3,
+   "gefunden": 93,
+   "relevant": 4,
    "dienst": "v6.vbb.transport.rest",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T16:20:16Z",
-   "dauer_s": 2.5,
-   "letzter_lauf": "2026-12-29T16:20:16Z",
+   "zuletzt_ok": "2026-12-29T17:28:11Z",
+   "dauer_s": 3.9,
+   "letzter_lauf": "2026-12-29T17:28:11Z",
    "orte": [
     "frohnau"
    ]
