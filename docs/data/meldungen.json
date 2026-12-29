@@ -1,5 +1,5 @@
 {
- "generiert": "2026-12-29T15:24:30Z",
+ "generiert": "2026-12-29T15:28:08Z",
  "anzahl": 136,
  "meldungen": [
   {
@@ -9,13 +9,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-29T15:24:30Z",
+   "datum": "2026-12-29T15:28:08Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
+   "abgerufen": "2026-12-29T15:28:08Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -35,7 +35,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T15:24:30Z",
+   "abgerufen": "2026-12-29T15:28:08Z",
    "orte": [
     "frohnau"
    ]
@@ -53,7 +53,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T15:24:30Z",
+   "abgerufen": "2026-12-29T15:28:08Z",
    "orte": [
     "frohnau"
    ]
@@ -71,7 +71,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T15:24:30Z",
+   "abgerufen": "2026-12-29T15:28:08Z",
    "orte": [
     "frohnau"
    ]
@@ -1823,7 +1823,7 @@
    "text": "Mit der Berliner Ehrennadel geehrt: Christa Nagel und Manfred Scholz © BA Rdf Am 30. November 2026 wurden im Festsaal des Roten Rathauses zwölf Berliner Ehrennadeln für besonderes soziales Engagement verliehen. Zwei Auszeichnungen gingen an die Reinickendorfer Ehrenamtlichen Christa Nagel und Manfred Scholz.",
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1746160.php",
    "datum": "2026-12-01",
-   "kategorie": "oeffentlich",
+   "kategorie": "verwaltung",
    "ort": "Centre Bagatelle",
    "lat": 52.634748,
    "lng": 13.2929,
@@ -1970,7 +1970,7 @@
    "text": "Am Zeltinger Platz ist damit begonnen worden, einen Zaun zum Schutz der dortigen Rosenpflanzungen zu errichten. Die Maßnahme erfolgt in Abstimmung mit den zuständigen Denkmalschutzbehörden und soll dazu beitragen, die Rosenbeete vor weiteren Beschädigungen zu bewahren.",
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1744917.php",
    "datum": "2026-11-27",
-   "kategorie": "politik",
+   "kategorie": "verwaltung",
    "ort": "Zeltinger Platz",
    "lat": 52.633616,
    "lng": 13.291115,
@@ -2019,7 +2019,7 @@
   {
    "id": "bezirksamt_jahr:406dd2c1f6b1",
    "quelle": "bezirksamt_jahr",
-   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen 2026 (Jahresliste)",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
    "titel": "Reinickendorf ehrt stille Helden des Alltags",
    "text": "v.l.: Michael Grothe, Dagmar Wehle, Bezirksbürgermeister Sebastian Pieper, Sabine und Jörg Nußbäumer, Barbara Ellen Speckner, Fatma Batmanoglu, BVV-Vorsteherin Emine Demirbüken-Wegner, Regina Vollbrecht.",
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1743122.php",
@@ -2029,9 +2029,12 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-27T20:52:44Z",
+   "abgerufen": "2026-12-29T15:28:08Z",
    "orte": [
     "frohnau"
+   ],
+   "termine": [
+    "2027-02-01"
    ]
   },
   {
@@ -2716,7 +2719,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
+   "abgerufen": "2026-12-29T15:28:08Z",
    "orte": [
     "frohnau",
     "hermsdorf"

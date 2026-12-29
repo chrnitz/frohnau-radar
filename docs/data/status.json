@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-29T15:24:30Z",
+ "letzter_lauf": "2026-12-29T15:28:08Z",
  "quellen": [
   {
    "id": "polizei",
@@ -8,14 +8,14 @@
    "hinweis": "Listenseite wird abgerufen, jede neue Meldung geladen und nur behalten, wenn Frohnau, Hermsdorf, eine der Postleitzahlen oder eine bekannte Straße im Text vorkommt.",
    "rev": null,
    "gefunden": 47,
-   "geladen": 40,
+   "geladen": 0,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:24:30Z",
-   "dauer_s": 32.7,
-   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "zuletzt_ok": "2026-12-29T15:28:08Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2026-12-29T15:28:08Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -28,14 +28,14 @@
    "hinweis": "Adresse der Listenseite ist noch nicht im Live-Betrieb geprüft.",
    "rev": null,
    "gefunden": 26,
-   "geladen": 26,
+   "geladen": 0,
    "relevant": 4,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:24:30Z",
-   "dauer_s": 30.3,
-   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "zuletzt_ok": "2026-12-29T15:28:08Z",
+   "dauer_s": 0.6,
+   "letzter_lauf": "2026-12-29T15:28:08Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -48,14 +48,14 @@
    "hinweis": "Liest die Jahresliste des laufenden Jahres, bei Bedarf auch des Vorjahres, damit der ganze Zeitraum der letzten 90 Tage erfasst wird. Nur Meldungen mit Bezug zu Frohnau oder Hermsdorf (unscharf: Straßen, Orte, Schreibvarianten). Noch nicht im Live-Betrieb geprüft.",
    "rev": null,
    "gefunden": 100,
-   "geladen": 14,
-   "relevant": 6,
+   "geladen": 60,
+   "relevant": 13,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:24:30Z",
-   "dauer_s": 14.1,
-   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "zuletzt_ok": "2026-12-29T15:28:08Z",
+   "dauer_s": 36.7,
+   "letzter_lauf": "2026-12-29T15:28:08Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -73,9 +73,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:24:30Z",
-   "dauer_s": 7.1,
-   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "zuletzt_ok": "2026-12-29T15:28:08Z",
+   "dauer_s": 6.3,
+   "letzter_lauf": "2026-12-29T15:28:08Z",
    "orte": [
     "frohnau"
    ]
@@ -87,14 +87,14 @@
    "hinweis": "Baumaßnahmen des Straßenbaus (z. B. Senheimer Straße, Fürstendamm). Nur Seiten mit Bezug zu Frohnau oder Hermsdorf. Adresse der Listenseite noch nicht im Live-Betrieb geprüft.",
    "rev": null,
    "gefunden": 4,
-   "geladen": 0,
+   "geladen": 4,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:24:30Z",
-   "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "zuletzt_ok": "2026-12-29T15:28:08Z",
+   "dauer_s": 3.1,
+   "letzter_lauf": "2026-12-29T15:28:08Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -107,14 +107,14 @@
    "hinweis": "Meldungen des Ordnungsamts (Sperrmüll-Kieztage, Verkehrs- und Ordnungsthemen). Nur Meldungen mit Bezug zu Frohnau oder Hermsdorf. Listenadresse noch nicht im Live-Betrieb geprüft.",
    "rev": null,
    "gefunden": 3,
-   "geladen": 0,
+   "geladen": 3,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:24:30Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "zuletzt_ok": "2026-12-29T15:28:08Z",
+   "dauer_s": 2.7,
+   "letzter_lauf": "2026-12-29T15:28:08Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -178,14 +178,14 @@
    "hinweis": "Das Forstamt Tegel hat keine eigene Meldungsseite und keinen Feed; seine Meldungen (Sturmschäden, Waldsperrungen) erscheinen hier. Nur Meldungen mit Bezug zu Frohnau oder Hermsdorf. Listenadresse ungeprüft.",
    "rev": null,
    "gefunden": 9,
-   "geladen": 0,
+   "geladen": 9,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:24:30Z",
-   "dauer_s": 1.5,
-   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "zuletzt_ok": "2026-12-29T15:28:08Z",
+   "dauer_s": 9.6,
+   "letzter_lauf": "2026-12-29T15:28:08Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -222,9 +222,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:24:30Z",
-   "dauer_s": 1.3,
-   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "zuletzt_ok": "2026-12-29T15:28:08Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-29T15:28:08Z",
    "orte": [
     "frohnau"
    ]
@@ -241,9 +241,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:24:30Z",
-   "dauer_s": 8.0,
-   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "zuletzt_ok": "2026-12-29T15:28:08Z",
+   "dauer_s": 2.2,
+   "letzter_lauf": "2026-12-29T15:28:08Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -261,9 +261,9 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:24:30Z",
-   "dauer_s": 1.4,
-   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "zuletzt_ok": "2026-12-29T15:28:08Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-29T15:28:08Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -281,9 +281,9 @@
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:24:30Z",
-   "dauer_s": 1.4,
-   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "zuletzt_ok": "2026-12-29T15:28:08Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-29T15:28:08Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -300,9 +300,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/110000000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:24:30Z",
-   "dauer_s": 0.7,
-   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "zuletzt_ok": "2026-12-29T15:28:08Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-29T15:28:08Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -462,9 +462,9 @@
    "dienst": "v6.vbb.transport.rest",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:24:30Z",
-   "dauer_s": 2.6,
-   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "zuletzt_ok": "2026-12-29T15:28:08Z",
+   "dauer_s": 5.4,
+   "letzter_lauf": "2026-12-29T15:28:08Z",
    "orte": [
     "frohnau"
    ]
