@@ -173,6 +173,11 @@
 "lng": 13.319563,
 "t": 1798575189
 },
+"hauptstraße 67, glienicke/nordbahn": {
+"lat": 52.631303,
+"lng": 13.317062,
+"t": 1798576000
+},
 "hauptstraße, glienicke/nordbahn": {
 "lat": 52.630641,
 "lng": 13.313554,
@@ -292,6 +297,11 @@
 "lat": 52.638811,
 "lng": 13.295307,
 "t": 1798409843
+},
+"moskauer straße, glienicke/nordbahn": {
+"lat": 52.628489,
+"lng": 13.324851,
+"t": 1798575999
 },
 "märkische allee 72, glienicke/nordbahn": {
 "lat": 52.632333,
@@ -423,6 +433,10 @@
 "lng": 13.292083,
 "t": 1798559535
 },
+"spring, glienicke/nordbahn": {
+"miss": true,
+"t": 1798576002
+},
 "stadtteilbibliothek frohnau, berlin": {
 "lat": 52.63544,
 "lng": 13.295141,
@@ -449,6 +463,10 @@
 "lat": 52.614305,
 "lng": 13.312906,
 "t": 1798559520
+},
+"verkehrsweg, glienicke/nordbahn": {
+"miss": true,
+"t": 1798575999
 },
 "wachsmuthstraße 25, hermsdorf, berlin": {
 "lat": 52.617456,
