@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-29T06:21:35Z",
+ "letzter_lauf": "2026-12-29T06:27:39Z",
  "quellen": [
   {
    "id": "polizei",
@@ -13,9 +13,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T06:21:35Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-29T06:21:35Z"
+   "zuletzt_ok": "2026-12-29T06:27:39Z",
+   "dauer_s": 0.5,
+   "letzter_lauf": "2026-12-29T06:27:39Z"
   },
   {
    "id": "bezirksamt",
@@ -29,9 +29,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T06:21:35Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-29T06:21:35Z"
+   "zuletzt_ok": "2026-12-29T06:27:39Z",
+   "dauer_s": 0.5,
+   "letzter_lauf": "2026-12-29T06:27:39Z"
   },
   {
    "id": "bezirksamt_jahr",
@@ -45,9 +45,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T06:21:35Z",
-   "dauer_s": 1.5,
-   "letzter_lauf": "2026-12-29T06:21:35Z"
+   "zuletzt_ok": "2026-12-29T06:27:39Z",
+   "dauer_s": 1.3,
+   "letzter_lauf": "2026-12-29T06:27:39Z"
   },
   {
    "id": "dorfzeitung",
@@ -61,9 +61,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T06:21:35Z",
-   "dauer_s": 7.3,
-   "letzter_lauf": "2026-12-29T06:21:35Z"
+   "zuletzt_ok": "2026-12-29T06:27:39Z",
+   "dauer_s": 6.2,
+   "letzter_lauf": "2026-12-29T06:27:39Z"
   },
   {
    "id": "strassenbau",
@@ -71,15 +71,13 @@
    "url": "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/strassenbau/",
    "hinweis": "Baumaßnahmen des Straßenbaus (z. B. Senheimer Straße, Fürstendamm). Nur Seiten mit Frohnau-Bezug. Adresse der Listenseite noch nicht im Live-Betrieb geprüft.",
    "rev": null,
+   "status": "fehler",
+   "fehler": "FetchError: HTTP 429 (https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/strassenbau/)",
    "gefunden": 4,
-   "geladen": 0,
    "relevant": 0,
-   "nicht_lesbar": 0,
-   "status": "ok",
-   "fehler": null,
    "zuletzt_ok": "2026-12-29T06:21:35Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-29T06:21:35Z"
+   "dauer_s": 9.9,
+   "letzter_lauf": "2026-12-29T06:27:39Z"
   },
   {
    "id": "ordnungsamt",
@@ -93,9 +91,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T06:21:35Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-29T06:21:35Z"
+   "zuletzt_ok": "2026-12-29T06:27:39Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-29T06:27:39Z"
   },
   {
    "id": "kalender",
@@ -159,9 +157,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T06:21:35Z",
-   "dauer_s": 1.2,
-   "letzter_lauf": "2026-12-29T06:21:35Z"
+   "zuletzt_ok": "2026-12-29T06:27:39Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-29T06:27:39Z"
   },
   {
    "id": "entwicklungsstadt_suche",
@@ -191,9 +189,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T06:21:35Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-29T06:21:35Z"
+   "zuletzt_ok": "2026-12-29T06:27:39Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-29T06:27:39Z"
   },
   {
    "id": "raz",
@@ -207,9 +205,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T06:21:35Z",
-   "dauer_s": 2.5,
-   "letzter_lauf": "2026-12-29T06:21:35Z"
+   "zuletzt_ok": "2026-12-29T06:27:39Z",
+   "dauer_s": 2.3,
+   "letzter_lauf": "2026-12-29T06:27:39Z"
   },
   {
    "id": "viz",
@@ -223,9 +221,9 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T06:21:35Z",
-   "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-29T06:21:35Z"
+   "zuletzt_ok": "2026-12-29T06:27:39Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2026-12-29T06:27:39Z"
   },
   {
    "id": "viz_tic",
@@ -233,15 +231,15 @@
    "url": "https://viz.berlin.de/verkehr-in-berlin/baustellen-sperrungen-und-sonstige-storungen/",
    "hinweis": "Rohdaten der Landesmeldestelle, mehr Meldungen als die Verkehrsredaktion. Datumsformat dd.mm.yyyy wird ggf. nicht gelesen.",
    "rev": null,
-   "gefunden": 307,
+   "gefunden": 308,
    "relevant": 1,
    "quelle": "https://api.viz.berlin.de/tic3/baustellen_sperrungen_tic.json",
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T06:21:35Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-29T06:21:35Z"
+   "zuletzt_ok": "2026-12-29T06:27:39Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-29T06:27:39Z"
   },
   {
    "id": "nina",
@@ -254,9 +252,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/110000000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T06:21:35Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-29T06:21:35Z"
+   "zuletzt_ok": "2026-12-29T06:27:39Z",
+   "dauer_s": 0.4,
+   "letzter_lauf": "2026-12-29T06:27:39Z"
   },
   {
    "id": "frohnauer_sc",
@@ -383,13 +381,14 @@
    "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
    "hinweis": "Wertet die Echtzeitdaten der nächsten 4 Stunden am S-Bahnhof Frohnau aus (S1, S85, Bus 125 und 220): amtliche Störungshinweise, ausfallende Abfahrten, Verspätungen über 10 Minuten. 0 Meldungen heißt: aktuell keine Störung. Lieferant ist die Community-Schnittstelle transport.rest, ohne Gewähr.",
    "rev": null,
-   "status": "fehler",
-   "fehler": "FetchError: v6.vbb.transport.rest: TimeoutError: The read operation timed out (https://v6.vbb.transport.rest/stops/900092201/departures?duration=240&results=100&remarks=true&language=de) · v6.bvg.transport.rest: HTTP 503 (https://v6.bvg.transport.rest/stops/900092201/departures?duration=240&",
    "gefunden": 100,
    "relevant": 1,
-   "zuletzt_ok": "2026-12-29T06:19:13Z",
-   "dauer_s": 111.9,
-   "letzter_lauf": "2026-12-29T06:21:35Z"
+   "dienst": "v6.vbb.transport.rest",
+   "status": "ok",
+   "fehler": null,
+   "zuletzt_ok": "2026-12-29T06:27:39Z",
+   "dauer_s": 7.0,
+   "letzter_lauf": "2026-12-29T06:27:39Z"
   }
  ]
 }
