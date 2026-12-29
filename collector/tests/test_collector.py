@@ -827,6 +827,18 @@ class BaustellenTests(unittest.TestCase):
         self.assertEqual((out[0]["orte"], out[0]["laeuft_bis"]), (["frohnau", "hermsdorf"], "2027-01-01"))
 
 
+class KeineStrasseTests(unittest.TestCase):
+    def test_woerter_die_keine_strassen_sind(self):
+        text = "Läufer und Käufer der Bäckerei Laufer trafen sich am Sportplatz und am Spielplatz 3 neben dem Gehweg."
+        self.assertEqual(textutil.find_streets(text), [])
+        namen = [n for n, _ in textutil.find_streets("Vom Zeltinger Platz über Fuchsring und Laurinsteig.")]
+        self.assertEqual(sorted(namen), ["Fuchsring", "Laurinsteig", "Zeltinger Platz"])
+
+    def test_gesperrter_steg_ist_verkehr(self):
+        t = "Fürst-Bismarck-Steg über das Tegeler Fließ ab sofort gesperrt"
+        self.assertEqual(textutil.classify(t, title=t), "verkehr")
+
+
 class EndToEndTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
@@ -966,6 +978,19 @@ class EndToEndTests(unittest.TestCase):
             json.dump(data, fh)
         self.run_collect()
         self.assertTrue(all(m["orte"] == ["frohnau"] for m in collect.load_json(path, {})["meldungen"]))
+
+    def test_alte_fehlverortung_wird_korrigiert(self):
+        self.run_collect()
+        path = os.path.join(self.out, "meldungen.json")
+        data = collect.load_json(path, {})
+        for m in data["meldungen"]:
+            if "S1" in m["titel"]:
+                m.update({"ort": "Läufer", "lat": 52.63, "lng": 13.29, "genauigkeit": "adresse"})
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(data, fh)
+        self.run_collect()
+        m = [x for x in collect.load_json(path, {})["meldungen"] if "S1" in x["titel"]][0]
+        self.assertEqual((m["ort"], m["lat"], m["genauigkeit"]), ("Frohnau", None, "ortsteil"))
 
     def test_second_run_is_idempotent_and_skips_known_articles(self):
         self.run_collect()

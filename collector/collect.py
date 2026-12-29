@@ -283,6 +283,11 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
                 force=src.get("force_category"),
                 title=item["titel"],
             )
+            if textutil.keine_strasse(item.get("ort")):  # frühere Fehlverortung (z. B. "Läufer"): neu suchen
+                place = locate(item["titel"] + "\n" + item.get("text", ""), geocoder, item.get("orte") or ["frohnau"], config)
+                item["lat"], item["lng"] = (place["lat"], place["lng"]) if place else (None, None)
+                item["ort"] = place["ort"] if place else " / ".join(config[o].get("name", o) for o in item.get("orte") or ["frohnau"])
+                item["genauigkeit"] = "adresse" if place else "ortsteil"
             if "laeuft_bis" not in item:  # Bestand: aus Titel und gespeichertem Auszug nachrüsten
                 bauende = bauende_im_text(src, item["kategorie"], item["titel"], item.get("text", ""), item["datum"])
                 if bauende:

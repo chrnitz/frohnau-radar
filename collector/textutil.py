@@ -108,6 +108,22 @@ _STOP_FIRST = {
 }
 
 
+# Wörter, die wie Straßen enden, aber keine sind
+_KEINE_STRASSE = {
+    "spielplatz", "sportplatz", "parkplatz", "marktplatz", "arbeitsplatz", "stellplatz", "festplatz", "bolzplatz", "fußballplatz",
+    "ausbildungsplatz", "studienplatz", "schulplatz", "kitaplatz", "tennisplatz", "campingplatz", "vorplatz", "sitzplatz", "startplatz",
+    "schulweg", "radweg", "gehweg", "fußweg", "heimweg", "umweg", "hinweg", "rückweg", "waldweg", "feldweg", "wanderweg", "beweg", "mauerweg",
+    "fahrradstraße", "einbahnstraße", "nebenstraße", "wohnstraße", "spielstraße", "bundesstraße", "landstraße", "sackgasse",
+    "bürgersteig", "bahnsteig", "aussteig", "einsteig", "bahndamm", "staudamm", "hering", "mehring", "thüring", "strandpromenade", "uferpromenade",
+}
+
+
+def keine_strasse(name):
+    """Ist das Wort nur scheinbar ein Straßenname? 'Läufer' und 'Käufer' enden zufällig auf '-ufer'."""
+    wort = re.sub(r"\s+\d+[a-z]?$", "", name or "").strip().lower()
+    return wort in _KEINE_STRASSE or (" " not in wort and "-" not in wort and wort.endswith("ufer"))
+
+
 def _normalize_street(name):
     name = re.sub(r"\s+Str\.$", " Straße", name)
     name = re.sub(r"str\.$", "straße", name)
@@ -130,7 +146,7 @@ def find_streets(text, limit=3):
     for _, name, number in sorted(candidates, key=lambda c: c[0]):
         name = _normalize_street(name)
         key = name.lower()
-        if key in seen:
+        if key in seen or keine_strasse(name):
             continue
         seen.add(key)
         found.append((name, number))
@@ -154,7 +170,7 @@ CAT_KEYWORDS = [
     ("feuerwehr", [r"feuerwehr", r"\bbrand\b", r"brannte", r"löscharbeiten", r"rettungsdienst", r"rettungswagen", r"\bbrände\b"]),
     ("polizei", [r"polizei", r"festnahme", r"einbruch", r"tatverdächtig", r"diebstahl"]),
     # "Bahnhof" allein zählt nicht: S-Bahnhof Frohnau kommt oft nur als Ortsangabe vor.
-    ("verkehr", [r"s-bahn(?!hof)", r"\bs1\b", r"\bs8\b", r"\bs85\b", r"sperrung", r"baustelle", r"verkehr", r"ersatzverkehr", r"fahrbahn", r"umleitung", r"\bbvg\b", r"\bbuslinie", r"\bbusse?\b", r"zugausfall", r"zugverkehr"]),
+    ("verkehr", [r"s-bahn(?!hof)", r"\bs1\b", r"\bs8\b", r"\bs85\b", r"sperrung", r"\bgesperrt", r"baustelle", r"verkehr", r"ersatzverkehr", r"fahrbahn", r"umleitung", r"\bbvg\b", r"\bbuslinie", r"\bbusse?\b", r"zugausfall", r"zugverkehr"]),
     ("wohnen", [r"neubau", r"bebauungsplan", r"wohnungsbau", r"wohnungen", r"bauprojekt", r"bauvorhaben", r"grundstück", r"baugenehmigung", r"quartier", r"nachverdichtung"]),
     ("politik", [r"\bbvv\b", r"bezirksverordnet", r"bürgermeister", r"\bcdu\b", r"\bspd\b", r"\bgrüne", r"\bafd\b", r"\blinke\b", r"\bfdp\b", r"\bwahl", r"\bantrag", r"stadtrat", r"stadträtin", r"abgeordnet"]),
     ("verwaltung", [r"bezirksamt", r"\bamt\b", r"behörde", r"genehmigung", r"bürgeramt", r"verwaltung"]),
