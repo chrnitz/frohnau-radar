@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-29T02:01:12Z",
+ "letzter_lauf": "2026-12-29T03:29:25Z",
  "quellen": [
   {
    "id": "polizei",
@@ -13,9 +13,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T02:01:12Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-29T02:01:12Z"
+   "zuletzt_ok": "2026-12-29T03:29:25Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-29T03:29:25Z"
   },
   {
    "id": "bezirksamt",
@@ -29,9 +29,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T02:01:12Z",
+   "zuletzt_ok": "2026-12-29T03:29:25Z",
    "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-29T02:01:12Z"
+   "letzter_lauf": "2026-12-29T03:29:25Z"
   },
   {
    "id": "bezirksamt_jahr",
@@ -45,9 +45,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T02:01:12Z",
-   "dauer_s": 1.7,
-   "letzter_lauf": "2026-12-29T02:01:12Z"
+   "zuletzt_ok": "2026-12-29T03:29:25Z",
+   "dauer_s": 1.8,
+   "letzter_lauf": "2026-12-29T03:29:25Z"
   },
   {
    "id": "dorfzeitung",
@@ -61,9 +61,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T02:01:12Z",
+   "zuletzt_ok": "2026-12-29T03:29:25Z",
    "dauer_s": 7.6,
-   "letzter_lauf": "2026-12-29T02:01:12Z"
+   "letzter_lauf": "2026-12-29T03:29:25Z"
   },
   {
    "id": "strassenbau",
@@ -77,9 +77,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T02:01:12Z",
+   "zuletzt_ok": "2026-12-29T03:29:25Z",
    "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-29T02:01:12Z"
+   "letzter_lauf": "2026-12-29T03:29:25Z"
   },
   {
    "id": "ordnungsamt",
@@ -93,9 +93,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T02:01:12Z",
+   "zuletzt_ok": "2026-12-29T03:29:25Z",
    "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-29T02:01:12Z"
+   "letzter_lauf": "2026-12-29T03:29:25Z"
   },
   {
    "id": "kalender",
@@ -159,9 +159,25 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T02:01:12Z",
-   "dauer_s": 1.2,
-   "letzter_lauf": "2026-12-29T02:01:12Z"
+   "zuletzt_ok": "2026-12-29T03:29:25Z",
+   "dauer_s": 1.5,
+   "letzter_lauf": "2026-12-29T03:29:25Z"
+  },
+  {
+   "id": "entwicklungsstadt_suche",
+   "name": "Entwicklungsstadt Berlin – Suche „Frohnau“",
+   "url": "https://www.entwicklungsstadt.de/?s=Frohnau",
+   "hinweis": "Liest die Suchergebnisse zu „Frohnau“ (3 Seiten, ca. 25 Beiträge) und lädt jeden Beitrag einmal. Übernommen wird, wenn Frohnau oder eine Frohnauer Straße im Titel steht oder Frohnau im Text mindestens 3-mal vorkommt; beiläufige Erwähnungen fallen weg.",
+   "rev": null,
+   "gefunden": 25,
+   "geladen": 25,
+   "relevant": 11,
+   "quelle": "html",
+   "status": "ok",
+   "fehler": null,
+   "zuletzt_ok": "2026-12-29T03:29:25Z",
+   "dauer_s": 41.8,
+   "letzter_lauf": "2026-12-29T03:29:25Z"
   },
   {
    "id": "entwicklungsstadt",
@@ -175,9 +191,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T02:01:12Z",
+   "zuletzt_ok": "2026-12-29T03:29:25Z",
    "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-29T02:01:12Z"
+   "letzter_lauf": "2026-12-29T03:29:25Z"
   },
   {
    "id": "raz",
@@ -191,9 +207,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T02:01:12Z",
-   "dauer_s": 2.7,
-   "letzter_lauf": "2026-12-29T02:01:12Z"
+   "zuletzt_ok": "2026-12-29T03:29:25Z",
+   "dauer_s": 2.6,
+   "letzter_lauf": "2026-12-29T03:29:25Z"
   },
   {
    "id": "viz",
@@ -207,9 +223,9 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T02:01:12Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-29T02:01:12Z"
+   "zuletzt_ok": "2026-12-29T03:29:25Z",
+   "dauer_s": 1.5,
+   "letzter_lauf": "2026-12-29T03:29:25Z"
   },
   {
    "id": "viz_tic",
@@ -217,15 +233,15 @@
    "url": "https://viz.berlin.de/verkehr-in-berlin/baustellen-sperrungen-und-sonstige-storungen/",
    "hinweis": "Rohdaten der Landesmeldestelle, mehr Meldungen als die Verkehrsredaktion. Datumsformat dd.mm.yyyy wird ggf. nicht gelesen.",
    "rev": null,
-   "gefunden": 307,
+   "gefunden": 305,
    "relevant": 1,
    "quelle": "https://api.viz.berlin.de/tic3/baustellen_sperrungen_tic.json",
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T02:01:12Z",
-   "dauer_s": 1.3,
-   "letzter_lauf": "2026-12-29T02:01:12Z"
+   "zuletzt_ok": "2026-12-29T03:29:25Z",
+   "dauer_s": 1.8,
+   "letzter_lauf": "2026-12-29T03:29:25Z"
   },
   {
    "id": "nina",
@@ -238,9 +254,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/110000000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T02:01:12Z",
+   "zuletzt_ok": "2026-12-29T03:29:25Z",
    "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-29T02:01:12Z"
+   "letzter_lauf": "2026-12-29T03:29:25Z"
   },
   {
    "id": "frohnauer_sc",
@@ -309,15 +325,13 @@
    "url": "https://das-buddhistische-haus.de/de/veranstaltungen",
    "hinweis": "Liest die Jahresübersichten (Datum + Titel je Zeile) und den Hinweis-Kasten der Startseite. Mehrtägige Seminare zeigen Beginn und Ende. Uhrzeiten stehen nur auf den Einzelseiten der Seminare und werden nicht gelesen.",
    "rev": null,
+   "status": "fehler",
+   "fehler": "FetchError: URLError: <urlopen error [Errno 101] Network is unreachable> (https://das-buddhistische-haus.de/de/veranstaltungen/jahresprogramm-2026-uebersicht)",
    "gefunden": 4,
    "relevant": 3,
-   "hinweis_geprueft": 1,
-   "zeitraum": "2026-12-26 bis 2028-01-03",
-   "status": "ok",
-   "fehler": null,
    "zuletzt_ok": "2026-12-28T20:01:48Z",
-   "dauer_s": 4.9,
-   "letzter_lauf": "2026-12-28T20:01:48Z"
+   "dauer_s": 138.3,
+   "letzter_lauf": "2026-12-29T03:29:25Z"
   },
   {
    "id": "ev_schule_news",
@@ -346,9 +360,9 @@
    "zeitraum": "2027-06-18 bis 2027-06-18",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-28T20:11:45Z",
-   "dauer_s": 1.2,
-   "letzter_lauf": "2026-12-28T20:11:45Z"
+   "zuletzt_ok": "2026-12-29T03:29:25Z",
+   "dauer_s": 1.4,
+   "letzter_lauf": "2026-12-29T03:29:25Z"
   },
   {
    "id": "feuerwehr",

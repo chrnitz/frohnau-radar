@@ -1,6 +1,6 @@
 {
- "generiert": "2026-12-29T02:01:12Z",
- "anzahl": 123,
+ "generiert": "2026-12-29T03:29:25Z",
+ "anzahl": 129,
  "meldungen": [
   {
    "id": "viz_tic:3a7811e4724b",
@@ -9,13 +9,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-29T02:01:12Z",
+   "datum": "2026-12-29T03:29:25Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T02:01:12Z",
+   "abgerufen": "2026-12-29T03:29:25Z",
    "gueltig_bis": "2027-02-28T23:59:00Z"
   },
   {
@@ -31,7 +31,7 @@
    "lat": 52.630663,
    "lng": 13.282571,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:11:45Z",
+   "abgerufen": "2026-12-29T03:29:25Z",
    "termine": [
     "2027-06-18"
    ],
@@ -1826,6 +1826,21 @@
    ]
   },
   {
+   "id": "entwicklungsstadt_suche:7448f31042df",
+   "quelle": "entwicklungsstadt_suche",
+   "quelle_name": "Entwicklungsstadt Berlin – Suche „Frohnau“",
+   "titel": "Fuchssteinerweg in Frohnau: Nächste Baustelle dauert bis Ende 2027",
+   "text": "Newsletter abonnieren EWS PLUS testen In Frohnau steht die nächste Straßenbaustelle bevor. Nach den Arbeiten an der Zeltinger Straße wird nun der Fuchssteinerweg erneuert. Die Bauarbeiten sollen bis zum vierten Quartal 2027 dauern. 1.",
+   "url": "https://www.entwicklungsstadt.de/fuchssteinerweg-in-frohnau-naechste-baustelle-dauert-bis-ende-2027/",
+   "datum": "2026-10-23T09:47:42Z",
+   "kategorie": "verkehr",
+   "ort": "Fuchssteinerweg",
+   "lat": 52.635076,
+   "lng": 13.293863,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T03:29:25Z"
+  },
+  {
    "id": "ev_schule_news:fcc59600a31a",
    "quelle": "ev_schule_news",
    "quelle_name": "Evangelische Schule Frohnau – News",
@@ -2021,6 +2036,21 @@
    "abgerufen": "2026-12-27T22:17:00Z"
   },
   {
+   "id": "entwicklungsstadt_suche:1080af25a188",
+   "quelle": "entwicklungsstadt_suche",
+   "quelle_name": "Entwicklungsstadt Berlin – Suche „Frohnau“",
+   "titel": "Umnutzung des Waldhotels: In Frohnau besteht großer Gesprächsbedarf",
+   "text": "Newsletter abonnieren EWS PLUS testen Aus dem ehemaligen Waldhotel in Frohnau soll eine Einrichtung für wohnungslose Menschen mit Pflegebedarf und Familien mit Kindern werden. Wie das Gebäude künftig genutzt werden soll, beschäftigt viele Menschen im Viertel.",
+   "url": "https://www.entwicklungsstadt.de/umnutzung-des-waldhotels-in-frohnau-besteht-grosser-gespraechsbedarf/",
+   "datum": "2026-09-07T09:30:37Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T03:29:25Z"
+  },
+  {
    "id": "dorfzeitung:5a95eceb4c1b",
    "quelle": "dorfzeitung",
    "quelle_name": "Die Dorfzeitung – Frohnau",
@@ -2034,6 +2064,78 @@
    "lng": 13.295531,
    "genauigkeit": "adresse",
    "abgerufen": "2026-12-27T22:17:00Z"
+  },
+  {
+   "id": "entwicklungsstadt_suche:8ac08c9980e4",
+   "quelle": "entwicklungsstadt_suche",
+   "quelle_name": "Entwicklungsstadt Berlin – Suche „Frohnau“",
+   "titel": "Frohnau: Edelhofdamm wird dauerhaft für Autos freigegeben",
+   "text": "Newsletter abonnieren EWS PLUS testen Die Bauarbeiten an der Zeltinger Straße in Frohnau sind abgeschlossen. Damit endet die vorübergehende Umleitung über den Edelhofdamm. Die Straße bleibt aber auch künftig für Autos und Motorräder geöffnet.",
+   "url": "https://www.entwicklungsstadt.de/verkehr-in-frohnau-edelhofdamm-bleibt-trotz-fahrradstrasse-fuer-autos-offen/",
+   "datum": "2026-08-27T08:37:49Z",
+   "kategorie": "verkehr",
+   "ort": "Edelhofdamm",
+   "lat": 52.635454,
+   "lng": 13.299051,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T03:29:25Z"
+  },
+  {
+   "id": "entwicklungsstadt_suche:b91d835b0ffe",
+   "quelle": "entwicklungsstadt_suche",
+   "quelle_name": "Entwicklungsstadt Berlin – Suche „Frohnau“",
+   "titel": "Neue Nutzung für das Waldhotel in Frohnau: Bezirk lädt zur Infoveranstaltung",
+   "text": "Newsletter abonnieren EWS PLUS testen Das ehemalige Waldhotel in Frohnau soll künftig als Unterkunft für wohnungslose Familien und pflegebedürftige Menschen genutzt werden. Das Vorhaben hatte zuletzt für Diskussionen gesorgt. Nun will der Bezirk über die Pläne informieren.",
+   "url": "https://www.entwicklungsstadt.de/neue-nutzung-fuer-das-waldhotel-in-frohnau-bezirk-laedt-zur-infoveranstaltung/",
+   "datum": "2026-08-14T10:03:33Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T03:29:25Z",
+   "termine": [
+    "2026-08-15",
+    "2026-08-28"
+   ]
+  },
+  {
+   "id": "entwicklungsstadt_suche:6d748ca3da3e",
+   "quelle": "entwicklungsstadt_suche",
+   "quelle_name": "Entwicklungsstadt Berlin – Suche „Frohnau“",
+   "titel": "Letzter Bauabschnitt: Reinickendorf erneuert Zeltinger Straße",
+   "text": "Newsletter abonnieren EWS PLUS testen Die Zeltinger Straße in Frohnau wird umfassend saniert. Für die Erneuerung der Fahrbahn ist der Abschnitt zwischen Markgrafenstraße und Zerndorfer Weg ab dem 10. August vollständig gesperrt.",
+   "url": "https://www.entwicklungsstadt.de/letzter-bauabschnitt-reinickendorf-erneuert-zeltinger-strasse/",
+   "datum": "2026-08-07T09:36:01Z",
+   "kategorie": "verkehr",
+   "ort": "Zeltinger Straße",
+   "lat": 52.636987,
+   "lng": 13.294783,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T03:29:25Z",
+   "termine": [
+    "2026-08-10",
+    "2026-08-25"
+   ]
+  },
+  {
+   "id": "entwicklungsstadt_suche:8a9ea3e4ea4f",
+   "quelle": "entwicklungsstadt_suche",
+   "quelle_name": "Entwicklungsstadt Berlin – Suche „Frohnau“",
+   "titel": "Waldhotel Frohnau: Wohnprojekt für 54 Wohnungslose sorgt für Diskussionen",
+   "text": "Newsletter abonnieren EWS PLUS testen In einem früheren Hotel in Berlin-Reinickendorf sollen künftig wohnungslose Familien und ältere Menschen mit Pflegebedarf leben. Das Projekt im Villenviertel Frohnau bietet Platz für bis zu 54 Personen.",
+   "url": "https://www.entwicklungsstadt.de/wohnprojekt-im-villenviertel-hotel-wird-fuer-wohnungslose-umgebaut/",
+   "datum": "2026-07-23T11:58:07Z",
+   "kategorie": "politik",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T03:29:25Z",
+   "termine": [
+    "2026-07-29",
+    "2026-08-28"
+   ]
   },
   {
    "id": "frohnauer_sc:5c94e3b49ccc",
@@ -2093,7 +2195,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T02:01:12Z",
+   "abgerufen": "2026-12-29T03:29:25Z",
    "gueltig_bis": "2027-02-28T17:00:00Z"
   }
  ]
