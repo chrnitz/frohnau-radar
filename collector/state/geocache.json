@@ -81,10 +81,20 @@
 "lng": 13.305751,
 "t": 1798559538
 },
+"forststraße 62, hermsdorf, berlin": {
+"lat": 52.60704,
+"lng": 13.294035,
+"t": 1798560677
+},
 "frohnauer straße, hermsdorf, berlin": {
 "lat": 52.625713,
 "lng": 13.29147,
 "t": 1798559525
+},
+"fuchssteiner weg, frohnau, berlin": {
+"lat": 52.635076,
+"lng": 13.293863,
+"t": 1798560675
 },
 "fuchssteinerweg 20, frohnau, berlin": {
 "lat": 52.63578,
@@ -137,6 +147,14 @@
 "lng": 13.283922,
 "t": 1798409838
 },
+"karolinenstraße 19, hermsdorf, berlin": {
+"miss": true,
+"t": 1798560671
+},
+"karolinenstraße, hermsdorf, berlin": {
+"miss": true,
+"t": 1798560671
+},
 "kasinoturm, berlin": {
 "miss": true,
 "t": 1798409299
@@ -179,6 +197,14 @@
 "lat": 52.617146,
 "lng": 13.316011,
 "t": 1798559526
+},
+"markstraße, frohnau, berlin": {
+"miss": true,
+"t": 1798560673
+},
+"markstraße, hermsdorf, berlin": {
+"miss": true,
+"t": 1798560674
 },
 "mehring, frohnau, berlin": {
 "miss": true,
@@ -326,6 +352,10 @@
 "lat": 52.647422,
 "lng": 13.303217,
 "t": 1798409832
+},
+"würdiger platz, frohnau, berlin": {
+"miss": true,
+"t": 1798560672
 },
 "zeltinger platz 18, frohnau, berlin": {
 "lat": 52.633984,

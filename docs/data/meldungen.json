@@ -1,6 +1,6 @@
 {
- "generiert": "2026-12-29T16:07:21Z",
- "anzahl": 204,
+ "generiert": "2026-12-29T16:10:17Z",
+ "anzahl": 212,
  "meldungen": [
   {
    "id": "viz_tic:3a7811e4724b",
@@ -9,13 +9,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-29T16:07:21Z",
+   "datum": "2026-12-29T16:10:17Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T16:07:21Z",
+   "abgerufen": "2026-12-29T16:10:17Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -35,7 +35,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T16:07:21Z",
+   "abgerufen": "2026-12-29T16:10:17Z",
    "orte": [
     "frohnau"
    ]
@@ -53,7 +53,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T16:07:21Z",
+   "abgerufen": "2026-12-29T16:10:17Z",
    "orte": [
     "frohnau"
    ]
@@ -71,7 +71,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T16:07:21Z",
+   "abgerufen": "2026-12-29T16:10:17Z",
    "orte": [
     "frohnau"
    ]
@@ -3552,7 +3552,7 @@
    "text": "Am Dienstag, 22. September 2026 um 18.30 Uhr verleihen die kommunalen Galerien des Bezirks Reinickendorf und der Kunstverein Centre Bagatelle bereits zum 8. Mal gemeinsam einen Förderpreis für junge Berliner Künstlerinnen und Künstler.",
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1704695.php",
    "datum": "2026-08-19",
-   "kategorie": "oeffentlich",
+   "kategorie": "verwaltung",
    "ort": "Centre Bagatelle",
    "lat": 52.634748,
    "lng": 13.2929,
@@ -3617,7 +3617,7 @@
    "text": "Der Eigentümer des ehemaligen Waldhotels in Frohnau und das Bezirksamt Reinickendorf möchten auf einer öffentlichen Informationsveranstaltung über die Einzelheiten der geplanten Nutzung als Gemeinschaftsunterkunft für wohnungslose Familien und wohnungslose pflegebedürftige Menschen informieren.",
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1703164.php",
    "datum": "2026-08-14",
-   "kategorie": "oeffentlich",
+   "kategorie": "verwaltung",
    "ort": "Centre Bagatelle",
    "lat": 52.634748,
    "lng": 13.2929,
@@ -3779,7 +3779,7 @@
    "text": "Anlässlich des 65. Jahrestages des Berliner Mauerbaus erinnern das Bezirksamt und die Bezirksverordnetenversammlung Reinickendorf sowie die Gemeinde Glienicke/Nordbahn am Donnerstag, den 13.",
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1700040.php",
    "datum": "2026-08-05",
-   "kategorie": "oeffentlich",
+   "kategorie": "politik",
    "ort": "Edelhofdamm",
    "lat": 52.635454,
    "lng": 13.299051,
@@ -3924,6 +3924,24 @@
    ]
   },
   {
+   "id": "bezirksamt_jahr:50fafb44b78f",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Frohnauer SC ist Berliner Meister der D-Junioren",
+   "text": "Riesenfreude beim U13-Juniorenteam des Frohnauer SC und Sportstadtrat Harald Muschner (CDU) über den Gewinn der Berliner Meisterschaft © ©BA Rdf Großer Erfolg für den Reinickendorfer Fußball: Die D-Junioren des Frohnauer SC haben am 5. Juli im Stadion Rehberge die Berliner Meisterschaft gewonnen.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1690840.php",
+   "datum": "2026-07-07",
+   "kategorie": "politik",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T16:10:17Z",
+   "orte": [
+    "frohnau"
+   ]
+  },
+  {
    "id": "dorfzeitung_hermsdorf:b9fdd634bbdd",
    "quelle": "dorfzeitung_hermsdorf",
    "quelle_name": "Die Dorfzeitung – Hermsdorf",
@@ -3999,6 +4017,46 @@
    ]
   },
   {
+   "id": "bezirksamt_jahr:0568d084c9be",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Fête de la Musique 2026 – Reinickendorf beeindruckt als Partnerbezirk",
+   "text": "Der 21. Juni war ein besonderer Sonntag. An diesem längsten Tag des Jahres wurden Straßen, Plätze, Höfe, Kirchen und Kulturorte in Berlin mit Musik von der Fête de la Musique erfüllt. Auch in Reinickendorf entstanden an diesem Tag überall Räume der Begegnung, an denen Menschen ihre Leidenschaft für Musik teilten.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1687551.php",
+   "datum": "2026-06-30",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T16:10:17Z",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ]
+  },
+  {
+   "id": "bezirksamt_jahr:4f8da7ffd199",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Berliner Wärmewende: Wie aus Plänen konkrete Projekte werden – im Einfamilienhaus, im Denkmal, in Reinickendorf",
+   "text": "Das Bezirksamt Reinickendorf lädt gemeinsam mit der Stadtbibliothek Reinickendorf zu einer Informationsveranstaltung rund um die kommunale Wärmeplanung und ihre praktische Umsetzung ein. Die Veranstaltung findet am 7. Juli 2026 um 19 Uhr in der Humboldt-Bibliothek, Karolinenstraße 19, 13507 Berlin, statt.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1687722.php",
+   "datum": "2026-06-30",
+   "kategorie": "oeffentlich",
+   "ort": "Hermsdorf",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T16:10:17Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "termine": [
+    "2026-07-07"
+   ]
+  },
+  {
    "id": "dorfzeitung_hermsdorf:30b55b1130c9",
    "quelle": "dorfzeitung_hermsdorf",
    "quelle_name": "Die Dorfzeitung – Hermsdorf",
@@ -4014,6 +4072,104 @@
    "abgerufen": "2026-12-29T15:50:32Z",
    "orte": [
     "hermsdorf"
+   ]
+  },
+  {
+   "id": "bezirksamt_jahr:0a1d41c01b1f",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Würdiger Platz für Grabstein von Frohnauer Pfarrerin",
+   "text": "Der Grabstein der früheren Frohnauer Pfarrerin Dr. Margarete Stirm (1930-2004) bekommt einen würdigen Platz auf dem evangelischen Martin-Luther-Kirchhof in Berlin-Tegel.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1685522.php",
+   "datum": "2026-06-24",
+   "kategorie": "oeffentlich",
+   "ort": "Hainbuchenstraße 64",
+   "lat": 52.63471,
+   "lng": 13.271695,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T16:10:17Z",
+   "orte": [
+    "frohnau"
+   ]
+  },
+  {
+   "id": "bezirksamt_jahr:d0ea762233b8",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Neues Programmheft der Volkshochschule Reinickendorf erschienen: Kurse des Herbstsemesters ab sofort buchbar!",
+   "text": "Das neue Programmheft der Volkshochschule (VHS) Reinickendorf ist erschienen. Es liegt ab sofort an zahlreichen Auslagestellen im Bezirk und darüber hinaus aus. Interessierte können aus mehr als 900 Kursen wählen. Die Angebote des Herbstsemesters sind bereits buchbar. Das Kursprogramm umfasst bewährte und neue Themen.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1685229.php",
+   "datum": "2026-06-24",
+   "kategorie": "politik",
+   "ort": "Fuchssteiner Weg",
+   "lat": 52.635076,
+   "lng": 13.293863,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T16:10:17Z",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ]
+  },
+  {
+   "id": "bezirksamt_jahr:4ad87b4b9652",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Ein Jahrhundert Leben liegt hinter Anneliese Oleck – voller Erinnerungen, Erfahrungen und Geschichten",
+   "text": "Jubilarin Anneliese Oleck hier mit Sohn Michael und Bezirksbürgermeisterin Emine Demirbüken-Wegner, die im Namen des Bezirksamtes herzlich gratulierte. © BA Rdf Wenn Anneliese Oleck erzählt, wird Geschichte lebendig.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1685076.php",
+   "datum": "2026-06-23",
+   "kategorie": "politik",
+   "ort": "Hermsdorf",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T16:10:17Z",
+   "orte": [
+    "hermsdorf"
+   ]
+  },
+  {
+   "id": "bezirksamt_jahr:808a48ded2f2",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Reinickendorf feiert am Sonntag die Fête de la Musique 2026",
+   "text": "© BA Rdf Es ist so weit! Am kommenden Sonntag, den 21. Juni verwandelt sich ganz Berlin wieder in eine große Sommer-Bühne. Die Fête de la Musique ist das größte kostenfreie Live-Musik-Event Berlins.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1683774.php",
+   "datum": "2026-06-19",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T16:10:17Z",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ],
+   "termine": [
+    "2026-06-21"
+   ]
+  },
+  {
+   "id": "bezirksamt_jahr:96030d9be97c",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Wasserbüffel übernehmen erneut Landschaftspflege am Tegeler Fließ",
+   "text": "Ab Freitag, dem 19. Juni 2026, beweiden erneut Wasserbüffel die Flächen entlang des Tegeler Fließes im Reinickendorfer Ortsteil Hermsdorf. Im Beisein von Bezirksbürgermeisterin Emine Demirbüken-Wegner (CDU) sowie des für das Umwelt- und Naturschutzamt zuständigen Bezirksstadtrats Sebastian Pieper (CDU) werden die …",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1683014.php",
+   "datum": "2026-06-18",
+   "kategorie": "politik",
+   "ort": "Forststraße 62",
+   "lat": 52.60704,
+   "lng": 13.294035,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T16:10:17Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "termine": [
+    "2026-06-19"
    ]
   },
   {
@@ -4086,7 +4242,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T16:07:21Z",
+   "abgerufen": "2026-12-29T16:10:17Z",
    "orte": [
     "frohnau",
     "hermsdorf"
