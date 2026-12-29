@@ -1,9 +1,187 @@
 {
  "quelle": "OpenStreetMap-Mitwirkende (ODbL), Stand der Daten Juli 2026",
  "apotheken": [
-  {"name": "Elch-Apotheke", "adresse": "Ludolfingerplatz 2", "lat": 52.6331147, "lng": 13.2887685, "zeiten": "Mo–Fr 8:30–19:00, Sa 8:30–14:00", "tel": "030 40632891", "web": "https://www.elch-apotheke-frohnau.de/"},
-  {"name": "Park-Apotheke", "adresse": "Zeltinger Platz 7", "lat": 52.6339256, "lng": 13.2896726, "zeiten": "Mo–Fr 8:30–18:30, Sa 8:30–14:00", "tel": "030 4011058", "web": "http://www.park-apotheke-frohnau.de/"},
-  {"name": "Ludolfinger-Apotheke", "adresse": "", "lat": 52.6325774, "lng": 13.2869838, "zeiten": "Mo–Fr 8:30–19:00, Sa 8:30–14:00", "tel": "030 4011033", "web": "https://www.ludolfinger-apotheke.de"}
+  {
+   "name": "Elch-Apotheke",
+   "adresse": "Ludolfingerplatz 2",
+   "lat": 52.6331147,
+   "lng": 13.2887685,
+   "zeiten": "Mo–Fr 8:30–19:00, Sa 8:30–14:00",
+   "tel": "030 40632891",
+   "web": "https://www.elch-apotheke-frohnau.de/"
+  },
+  {
+   "name": "Park-Apotheke",
+   "adresse": "Zeltinger Platz 7",
+   "lat": 52.6339256,
+   "lng": 13.2896726,
+   "zeiten": "Mo–Fr 8:30–18:30, Sa 8:30–14:00",
+   "tel": "030 4011058",
+   "web": "http://www.park-apotheke-frohnau.de/"
+  },
+  {
+   "name": "Ludolfinger-Apotheke",
+   "adresse": "",
+   "lat": 52.6325774,
+   "lng": 13.2869838,
+   "zeiten": "Mo–Fr 8:30–19:00, Sa 8:30–14:00",
+   "tel": "030 4011033",
+   "web": "https://www.ludolfinger-apotheke.de"
+  }
  ],
- "notdienst_url": "https://www.aponet.de/notdienstsuche/13465-Berlin"
+ "notdienst_url": "https://www.aponet.de/notdienstsuche/13465-Berlin",
+ "laden": [
+  {
+   "anbieter": "ubitricity",
+   "lat": 52.634175,
+   "lng": 13.2962612,
+   "punkte": 1,
+   "leistung": "3,7 kW (Typ 2)",
+   "zeiten": "rund um die Uhr",
+   "preis": "kostenpflichtig, Preis je kWh beim Anbieter bzw. in der App",
+   "web": "https://www.ubitricity.com/"
+  },
+  {
+   "anbieter": "ubitricity",
+   "lat": 52.6353146,
+   "lng": 13.2982593,
+   "punkte": 1,
+   "leistung": "3,7 kW (Typ 2)",
+   "zeiten": "rund um die Uhr",
+   "preis": "kostenpflichtig, Preis je kWh beim Anbieter bzw. in der App",
+   "web": "https://www.ubitricity.com/"
+  },
+  {
+   "anbieter": "ubitricity",
+   "lat": 52.635444,
+   "lng": 13.2988049,
+   "punkte": 1,
+   "leistung": "3,7 kW (Typ 2)",
+   "zeiten": "rund um die Uhr",
+   "preis": "kostenpflichtig, Preis je kWh beim Anbieter bzw. in der App",
+   "web": "https://www.ubitricity.com/"
+  },
+  {
+   "anbieter": "ubitricity",
+   "lat": 52.6355377,
+   "lng": 13.3018652,
+   "punkte": 1,
+   "leistung": "3,7 kW (Typ 2)",
+   "zeiten": "rund um die Uhr",
+   "preis": "kostenpflichtig, Preis je kWh beim Anbieter bzw. in der App",
+   "web": "https://www.ubitricity.com/"
+  },
+  {
+   "anbieter": "ubitricity",
+   "lat": 52.6354271,
+   "lng": 13.3013854,
+   "punkte": 1,
+   "leistung": "3,7 kW (Typ 2)",
+   "zeiten": "rund um die Uhr",
+   "preis": "kostenpflichtig, Preis je kWh beim Anbieter bzw. in der App",
+   "web": "https://www.ubitricity.com/"
+  },
+  {
+   "anbieter": "ubitricity",
+   "lat": 52.6342965,
+   "lng": 13.296759,
+   "punkte": 1,
+   "leistung": "3,7 kW (Typ 2)",
+   "zeiten": "rund um die Uhr",
+   "preis": "kostenpflichtig, Preis je kWh beim Anbieter bzw. in der App",
+   "web": "https://www.ubitricity.com/"
+  },
+  {
+   "anbieter": "ubitricity",
+   "lat": 52.6338127,
+   "lng": 13.292848,
+   "punkte": 1,
+   "leistung": "3,7 kW (Typ 2)",
+   "zeiten": "rund um die Uhr",
+   "preis": "kostenpflichtig, Preis je kWh beim Anbieter bzw. in der App",
+   "web": "https://www.ubitricity.com/"
+  },
+  {
+   "anbieter": "ubitricity",
+   "lat": 52.6285656,
+   "lng": 13.2768609,
+   "punkte": 1,
+   "leistung": "3,7 kW (Typ 2)",
+   "zeiten": "",
+   "preis": "kostenpflichtig, Preis je kWh beim Anbieter bzw. in der App",
+   "web": "https://www.ubitricity.com/"
+  },
+  {
+   "anbieter": "ubitricity",
+   "lat": 52.6287675,
+   "lng": 13.2771749,
+   "punkte": 1,
+   "leistung": "3,7 kW (Typ 2)",
+   "zeiten": "",
+   "preis": "kostenpflichtig, Preis je kWh beim Anbieter bzw. in der App",
+   "web": "https://www.ubitricity.com/"
+  },
+  {
+   "anbieter": "ubitricity",
+   "lat": 52.6271353,
+   "lng": 13.3148722,
+   "punkte": 1,
+   "leistung": "3,7 kW (Typ 2)",
+   "zeiten": "rund um die Uhr",
+   "preis": "kostenpflichtig, Preis je kWh beim Anbieter bzw. in der App",
+   "web": "https://www.ubitricity.com/"
+  },
+  {
+   "anbieter": "ubitricity",
+   "lat": 52.6272509,
+   "lng": 13.3145089,
+   "punkte": 1,
+   "leistung": "3,7 kW (Typ 2)",
+   "zeiten": "rund um die Uhr",
+   "preis": "kostenpflichtig, Preis je kWh beim Anbieter bzw. in der App",
+   "web": "https://www.ubitricity.com/"
+  },
+  {
+   "anbieter": "ubitricity",
+   "lat": 52.6273985,
+   "lng": 13.3140839,
+   "punkte": 1,
+   "leistung": "3,7 kW (Typ 2)",
+   "zeiten": "rund um die Uhr",
+   "preis": "kostenpflichtig, Preis je kWh beim Anbieter bzw. in der App",
+   "web": "https://www.ubitricity.com/"
+  },
+  {
+   "anbieter": "ubitricity",
+   "lat": 52.6276561,
+   "lng": 13.3128228,
+   "punkte": 1,
+   "leistung": "3,7 kW (Typ 2)",
+   "zeiten": "rund um die Uhr",
+   "preis": "kostenpflichtig, Preis je kWh beim Anbieter bzw. in der App",
+   "web": "https://www.ubitricity.com/"
+  },
+  {
+   "anbieter": "EWE Go",
+   "lat": 52.6352604,
+   "lng": 13.3078859,
+   "punkte": 2,
+   "leistung": "",
+   "zeiten": "",
+   "preis": "kostenpflichtig, Preis je kWh beim Anbieter bzw. in der App",
+   "web": "https://www.ewe-go.de/",
+   "hinweis": "am McDonald's, Rand von Frohnau"
+  },
+  {
+   "anbieter": "e.dis",
+   "lat": 52.6312327,
+   "lng": 13.3182004,
+   "punkte": 2,
+   "leistung": "",
+   "zeiten": "",
+   "preis": "kostenpflichtig, Preis je kWh beim Anbieter bzw. in der App",
+   "web": ""
+  }
+ ],
+ "laden_quelle": "OpenStreetMap-Mitwirkende (ODbL). Preise ändern sich und stehen nicht in den offenen Daten."
 }

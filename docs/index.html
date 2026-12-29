@@ -7,7 +7,7 @@
 <title>Frohnauer Radar</title>
 <meta name="description" content="Lokale Meldungen aus Berlin-Frohnau: Polizei, Verkehr, Baustellen, Verwaltung und mehr – automatisch aus öffentlichen Quellen, auf der Karte verortet.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body data-view="karte">
 <header class="top">
@@ -27,6 +27,7 @@
     <input id="search" type="search" placeholder="Suchen …" aria-label="Meldungen durchsuchen" autocomplete="off">
     <button id="termine" class="tbtn" type="button" aria-pressed="false" title="Nur Meldungen mit kommendem Termin, nach Datum sortiert">📅 Termine</button>
     <button id="apo" class="tbtn" type="button" aria-pressed="false" title="Apotheken in Frohnau auf der Karte zeigen">💊 Apotheken</button>
+    <button id="lade" class="tbtn" type="button" aria-pressed="false" title="Ladesäulen für E-Autos auf der Karte zeigen">🔌 Laden</button>
     <select id="days" aria-label="Zeitraum" title="Meldungen der letzten Tage; Termine der nächsten Tage">
       <option value="7">7 Tage</option>
       <option value="30" selected>30 Tage</option>
@@ -66,6 +67,6 @@
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="app.js?v=17"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>

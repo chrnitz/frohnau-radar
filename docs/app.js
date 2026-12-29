@@ -184,32 +184,44 @@ function initMap() {
   }).addTo(map);
   map.fitBounds(BOUNDS);
   layer = L.layerGroup().addTo(map);
-  orteLayer = L.layerGroup();
+  orteLayer = { apo: L.layerGroup(), lade: L.layerGroup() };
   map.on("click", () => selectItem(null));
   map.on("zoomend", () => renderMap());
 }
 
 function esc2(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 
-/* Feste Orte (Apotheken) als eigene Ebene, unabhängig von den Meldungen. */
+/* Feste Orte (Apotheken, Ladesäulen) als eigene Ebenen, unabhängig von den Meldungen. */
+function ortePopup(kind, a) {
+  const o = state.orte || {};
+  const link = (u, t) => (/^https?:/.test(u || "") ? '<br><a href="' + esc2(u) + '" target="_blank" rel="noopener">' + t + "</a>" : "");
+  if (kind === "apo") {
+    const tel = a.tel ? '<br>Tel. <a href="tel:' + esc2(a.tel.replace(/\s/g, "")) + '">' + esc2(a.tel) + "</a>" : "";
+    return "<b>" + esc2(a.name) + "</b>" + (a.adresse ? "<br>" + esc2(a.adresse) + ", Frohnau" : "") + "<br>" + esc2(a.zeiten) + tel +
+      link(a.web, "Webseite") + link(o.notdienst_url, "Heutiger Notdienst (aponet)");
+  }
+  return "<b>Ladesäule · " + esc2(a.anbieter) + "</b><br>" + (a.punkte || 1) + " Ladepunkt" + ((a.punkte || 1) > 1 ? "e" : "") +
+    (a.leistung ? ", " + esc2(a.leistung) : "") + (a.zeiten ? "<br>" + esc2(a.zeiten) : "") + (a.hinweis ? "<br>" + esc2(a.hinweis) : "") +
+    "<br>Preis: " + esc2(a.preis || "beim Anbieter erfragen") + link(a.web, "Anbieter");
+}
+
 function renderOrte() {
   if (!map || !orteLayer) return;
-  orteLayer.clearLayers();
-  const on = !!state.zeigeApo;
-  const b = $("apo");
-  if (b) b.setAttribute("aria-pressed", on ? "true" : "false");
-  if (!on || !state.orte) { map.removeLayer(orteLayer); return; }
-  for (const a of state.orte.apotheken || []) {
-    const tel = a.tel ? '<br>Tel. <a href="tel:' + esc2(a.tel.replace(/\s/g, "")) + '">' + esc2(a.tel) + "</a>" : "";
-    const web = /^https?:/.test(a.web || "") ? '<br><a href="' + esc2(a.web) + '" target="_blank" rel="noopener">Webseite</a>' : "";
-    const html = "<b>" + esc2(a.name) + "</b>" + (a.adresse ? "<br>" + esc2(a.adresse) + ", Frohnau" : "") +
-      "<br>" + esc2(a.zeiten) + tel + web +
-      '<br><a href="' + esc2(state.orte.notdienst_url) + '" target="_blank" rel="noopener">Heutiger Notdienst (aponet)</a>';
-    L.marker([a.lat, a.lng], { zIndexOffset: -100, icon: L.divIcon({ className: "", iconSize: [26, 26], iconAnchor: [13, 13],
-      html: '<div class="pin apo" style="width:26px;height:26px">💊</div>' }) })
-      .bindPopup(html).addTo(orteLayer);
+  const defs = [["apo", "apotheken", "💊", "zeigeApo"], ["lade", "laden", "🔌", "zeigeLade"]];
+  for (const [kind, key, icon, flag] of defs) {
+    const lg = orteLayer[kind];
+    lg.clearLayers();
+    const on = !!state[flag];
+    const b = $(kind);
+    if (b) b.setAttribute("aria-pressed", on ? "true" : "false");
+    if (!on || !state.orte) { map.removeLayer(lg); continue; }
+    for (const a of state.orte[key] || []) {
+      L.marker([a.lat, a.lng], { zIndexOffset: -100, icon: L.divIcon({ className: "", iconSize: [26, 26], iconAnchor: [13, 13],
+        html: '<div class="pin ' + kind + '" style="width:26px;height:26px">' + icon + "</div>" }) })
+        .bindPopup(ortePopup(kind, a)).addTo(lg);
+    }
+    lg.addTo(map);
   }
-  orteLayer.addTo(map);
 }
 
 function pinIcon(m, selected) {
@@ -504,6 +516,7 @@ function init() {
     if (saved !== null && [...$("days").options].some((o) => o.value === saved)) { $("days").value = saved; state.days = parseInt(saved, 10); }
   } catch (e) { /* Speicher gesperrt: Standardwert bleibt */ }
   $("apo").addEventListener("click", () => { state.zeigeApo = !state.zeigeApo; renderOrte(); });
+  $("lade").addEventListener("click", () => { state.zeigeLade = !state.zeigeLade; renderOrte(); });
   $("termine").addEventListener("click", () => { state.termine = !state.termine; state.idFilter = null; selectItem(null); renderAll(); });
   $("days").addEventListener("change", (e) => {
     state.days = parseInt(e.target.value, 10);

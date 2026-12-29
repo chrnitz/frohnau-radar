@@ -161,3 +161,4 @@ body[data-view="liste"] .mapwrap,body[data-view="quellen"] .mapwrap,body[data-vi
 .pin .cal{position:absolute;top:-7px;right:-7px;font-style:normal;font-size:11px;line-height:1;background:var(--bg2);border-radius:50%;padding:1px}
 
 .pin.apo{background:#fff;border:2px solid #2e9e5b;font-size:14px;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+.pin.lade{background:#fff;border:2px solid #1f7ae0;font-size:14px;box-shadow:0 1px 5px rgba(0,0,0,.5)}
