@@ -96,6 +96,10 @@
 "lng": 13.293863,
 "t": 1798409829
 },
+"gewässerufer, hermsdorf, berlin": {
+"miss": true,
+"t": 1798559793
+},
 "hainbuchenstraße 64, frohnau, berlin": {
 "lat": 52.63471,
 "lng": 13.271695,
@@ -186,6 +190,10 @@
 "lat": 52.644209,
 "lng": 13.300469,
 "t": 1798409841
+},
+"pforzheimer straße, hermsdorf, berlin": {
+"miss": true,
+"t": 1798559792
 },
 "s-bahnhof frohnau, berlin": {
 "miss": true,
@@ -297,6 +305,10 @@
 "lat": 52.620987,
 "lng": 13.313401,
 "t": 1798559528
+},
+"wanderweg, hermsdorf, berlin": {
+"miss": true,
+"t": 1798559791
 },
 "wildkanzelweg 28, frohnau, berlin": {
 "lat": 52.647422,
