@@ -559,6 +559,60 @@ class WordpressSucheTests(unittest.TestCase):
             sources.fetch_wordpress(self.SRC, ctx)
 
 
+class VbbStoerungenTests(unittest.TestCase):
+    SRC = {"id": "sbahn", "url": "https://x.test/", "ort_name": "S-Bahnhof Frohnau", "min_ausfaelle": 2, "min_verspaetungen": 3,
+           "api_urls": ["https://a.test/dep", "https://b.test/dep"]}
+
+    def _ctx(self, answers):
+        def http_json(url):
+            a = answers[url]
+            if isinstance(a, Exception):
+                raise a
+            return json.loads(fixture(a))
+        return sources.Context(json.loads(json.dumps(CONFIG)), {}, http_json=http_json, now=NOW)
+
+    def test_warnung_ausfall_verspaetung(self):
+        items, stats = sources.fetch_vbb_stoerungen(self.SRC, self._ctx({"https://a.test/dep": "vbb_abfahrten.json"}))
+        by = {i["titel"]: i for i in items}
+        self.assertEqual(stats["gefunden"], 7)
+        warn = by["S1: Zugausfälle wegen Weichenstörung"]
+        self.assertEqual(warn["gueltig_bis"][:10], "2026-12-29")
+        self.assertIn("Linien S1", warn["text"])
+        self.assertIn("S-Bahnhof Frohnau", warn["text"])
+        self.assertNotIn("<b>", warn["text"])
+        self.assertIn("2 Abfahrten fallen aus (S1, S85)", by)
+        self.assertIn("Verspätungen über 10 Minuten (S1, S85)", by)
+        self.assertIn("Ersatzverkehr mit Bussen", by)          # status-Hinweis ohne Titel: Text wird Titel
+        self.assertNotIn("Geringe Auslastung erwartet", by)    # einfache Hinweise zählen nicht
+        self.assertEqual(len({i["uid"] for i in items}), len(items))
+
+    def test_ruhiger_betrieb_keine_meldungen(self):
+        items, stats = sources.fetch_vbb_stoerungen(self.SRC, self._ctx({"https://a.test/dep": "vbb_ruhig.json"}))
+        self.assertEqual(items, [])
+        self.assertEqual(stats["gefunden"], 1)
+
+    def test_ausweichdienst_und_totalausfall(self):
+        err = sources.netutil.FetchError("HTTP 429")
+        items, stats = sources.fetch_vbb_stoerungen(self.SRC, self._ctx({"https://a.test/dep": err, "https://b.test/dep": "vbb_ruhig.json"}))
+        self.assertEqual(stats["dienst"], "b.test")
+        with self.assertRaises(sources.netutil.FetchError) as cm:
+            sources.fetch_vbb_stoerungen(self.SRC, self._ctx({"https://a.test/dep": err, "https://b.test/dep": err}))
+        self.assertIn("a.test", str(cm.exception))
+
+    def test_ort_wird_der_bahnhof(self):
+        items, _ = sources.fetch_vbb_stoerungen(self.SRC, self._ctx({"https://a.test/dep": "vbb_abfahrten.json"}))
+        queries = []
+
+        class FakeGeo:
+            def lookup(self, query):
+                queries.append(query)
+                return {"lat": 52.6334, "lng": 13.2897}
+        item = collect.build_item(dict(self.SRC, name="x", kind="vbb_stoerungen", force_category="verkehr"), items[0], FakeGeo(), CONFIG, "2026-12-29T04:00:00Z")
+        self.assertEqual(item["kategorie"], "verkehr")
+        self.assertEqual(item["ort"], "S-Bahnhof Frohnau")
+        self.assertNotIn("termine", item)
+
+
 class VeranstaltungsseiteTests(unittest.TestCase):
     SRC = {"listing_urls": ["https://www.centre-bagatelle.de/veranstaltungen"], "ort_name": "Centre Bagatelle",
            "link_pattern": r"centre-bagatelle\.de/[a-z0-9_-]+/[^/?#]+/?$", "exclude_prefixes": ["veranstaltungen"], "site_words": ["Centre Bagatelle", "Kulturhaus"]}

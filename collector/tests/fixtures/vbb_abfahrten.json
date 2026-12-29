@@ -1,0 +1,11 @@
+{"departures":[
+{"tripId":"1","when":"2026-12-29T05:10:00+01:00","plannedWhen":"2026-12-29T05:10:00+01:00","delay":0,"direction":"S Wannsee","line":{"name":"S1","product":"suburban"},
+ "remarks":[{"type":"hint","text":"Geringe Auslastung erwartet"},{"type":"warning","summary":"S1: Zugausfälle wegen Weichenstörung","text":"Wegen einer Weichenstörung <b>fallen</b> einzelne Züge aus.","validUntil":"2026-12-29T09:00:00+01:00"}]},
+{"tripId":"2","when":"2026-12-29T05:30:00+01:00","plannedWhen":"2026-12-29T05:30:00+01:00","delay":720,"direction":"S Wannsee","line":{"name":"S1","product":"suburban"},
+ "remarks":[{"type":"warning","summary":"S1: Zugausfälle wegen Weichenstörung","text":"Wegen einer Weichenstörung fallen einzelne Züge aus."}]},
+{"tripId":"3","when":"2026-12-29T05:40:00+01:00","plannedWhen":"2026-12-29T05:40:00+01:00","delay":900,"direction":"Oranienburg","line":{"name":"S1","product":"suburban"},"remarks":[]},
+{"tripId":"4","when":"2026-12-29T05:50:00+01:00","plannedWhen":"2026-12-29T05:50:00+01:00","delay":660,"direction":"Oranienburg","line":{"name":"S85","product":"suburban"},"remarks":[]},
+{"tripId":"5","plannedWhen":"2026-12-29T06:00:00+01:00","when":null,"cancelled":true,"direction":"S Wannsee","line":{"name":"S85","product":"suburban"},"remarks":[]},
+{"tripId":"6","plannedWhen":"2026-12-29T06:10:00+01:00","when":null,"cancelled":true,"direction":"S Wannsee","line":{"name":"S1","product":"suburban"},"remarks":[{"type":"status","text":"Ersatzverkehr mit Bussen"}]},
+{"tripId":"7","when":"2026-12-29T05:20:00+01:00","plannedWhen":"2026-12-29T05:20:00+01:00","delay":0,"direction":"Hermsdorf","line":{"name":"220","product":"bus"},"remarks":[{"type":"hint","summary":"BVG"}]}
+]}

@@ -460,11 +460,19 @@
     },
     {
       "id": "sbahn",
-      "name": "S-Bahn Berlin – Meldungen Frohnau",
-      "kind": "none",
-      "enabled": false,
-      "url": "https://sbahn-meldungen.de/berlin/bahnhoefe/frohnau",
-      "note": "Noch nicht angebunden."
+      "name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
+      "kind": "vbb_stoerungen",
+      "enabled": true,
+      "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
+      "api_urls": [
+        "https://v6.vbb.transport.rest/stops/900092201/departures?duration=240&results=100&remarks=true&language=de",
+        "https://v6.bvg.transport.rest/stops/900092201/departures?duration=240&results=100&remarks=true&language=de"
+      ],
+      "ort_name": "S-Bahnhof Frohnau",
+      "force_category": "verkehr",
+      "min_ausfaelle": 2,
+      "min_verspaetungen": 3,
+      "note": "Wertet die Echtzeitdaten der nächsten 4 Stunden am S-Bahnhof Frohnau aus (S1, S85, Bus 125 und 220): amtliche Störungshinweise, ausfallende Abfahrten, Verspätungen über 10 Minuten. 0 Meldungen heißt: aktuell keine Störung. Lieferant ist die Community-Schnittstelle transport.rest, ohne Gewähr."
     }
   ]
 }

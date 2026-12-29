@@ -1175,6 +1175,70 @@ def fetch_schulkalender(source, ctx):
     return items, stats
 
 
+# --------------------------------------------------------------------------- Störungen an einer Haltestelle (VBB-Abfahrten, transport.rest)
+def _vbb_clean(text):
+    return re.sub(r"\s+", " ", html_to_text(text or "")).strip()
+
+
+def parse_vbb_stoerungen(data, source, now_iso):
+    """Aus einer Abfahrtsliste: amtliche Warnungen (remarks), Ausfälle und größere Verspätungen -> Meldungen."""
+    deps = data.get("departures") if isinstance(data, dict) else data
+    if not isinstance(deps, list):
+        raise netutil.FetchError("VBB-Abfahrten: unerwartetes Datenformat")
+    place = source.get("ort_name") or ""
+    items, notes = [], {}
+    for d in deps:
+        line = ((d.get("line") or {}).get("name") or "").strip()
+        for r in d.get("remarks") or []:
+            if not isinstance(r, dict) or r.get("type") not in ("warning", "status"):
+                continue
+            summary, text = _vbb_clean(r.get("summary")), _vbb_clean(r.get("text"))
+            if not (summary or text):
+                continue
+            key = (summary or text)[:200]
+            entry = notes.setdefault(key, {"summary": summary, "text": text, "lines": [], "until": r.get("validUntil")})
+            if line and line not in entry["lines"]:
+                entry["lines"].append(line)
+    for key, n in notes.items():
+        titel = n["summary"] or (n["text"][:90] + ("…" if len(n["text"]) > 90 else ""))
+        body = " · ".join(x for x in [place, ("Linien " + ", ".join(sorted(n["lines"]))) if n["lines"] else "",
+                                       n["text"] if n["text"] and n["text"] != titel else ""] if x)
+        item = {"uid": "vbb:%s:%s" % (source["id"], hashlib.md5(key.encode("utf-8")).hexdigest()[:12]),
+                "titel": titel, "text": body, "url": source.get("url"), "datum": now_iso, "termine": []}
+        if n["until"]:
+            try:
+                item["gueltig_bis"] = _to_utc_iso(n["until"])
+            except Exception:  # noqa: BLE001
+                pass
+        items.append(item)
+    cancelled = [d for d in deps if d.get("cancelled")]
+    if len(cancelled) >= int(source.get("min_ausfaelle", 2)):
+        lines = sorted({((d.get("line") or {}).get("name") or "?") for d in cancelled})
+        items.append({"uid": "vbb:%s:ausfall" % source["id"], "titel": "%d Abfahrten fallen aus (%s)" % (len(cancelled), ", ".join(lines)),
+                      "text": " · ".join(x for x in [place, "in den nächsten Stunden, Stand der Echtzeitdaten des VBB"] if x),
+                      "url": source.get("url"), "datum": now_iso, "termine": []})
+    late = [d for d in deps if isinstance(d.get("delay"), (int, float)) and d["delay"] >= 600 and not d.get("cancelled")]
+    if len(late) >= int(source.get("min_verspaetungen", 3)):
+        lines = sorted({((d.get("line") or {}).get("name") or "?") for d in late})
+        items.append({"uid": "vbb:%s:verspaetung" % source["id"], "titel": "Verspätungen über 10 Minuten (%s)" % ", ".join(lines),
+                      "text": " · ".join(x for x in [place, "%d Abfahrten betroffen, Stand der Echtzeitdaten des VBB" % len(late)] if x),
+                      "url": source.get("url"), "datum": now_iso, "termine": []})
+    return items, len(deps)
+
+
+def fetch_vbb_stoerungen(source, ctx):
+    errors = []
+    for url in source["api_urls"]:
+        try:
+            data = ctx.http_json(url)
+            items, n = parse_vbb_stoerungen(data, source, ctx.now_iso())
+        except netutil.FetchError as exc:
+            errors.append("%s: %s" % (urlparse(url).netloc, exc))
+            continue
+        return items, {"gefunden": n, "relevant": len(items), "dienst": urlparse(url).netloc}
+    raise netutil.FetchError(" · ".join(errors)[:280])
+
+
 FETCHERS = {
     "nina": fetch_nina,
     "berlin_de_listing": fetch_berlin_de,
@@ -1188,4 +1252,5 @@ FETCHERS = {
     "churchdesk_blog": fetch_churchdesk_blog,
     "jahresprogramm": fetch_jahresprogramm,
     "schulkalender": fetch_schulkalender,
+    "vbb_stoerungen": fetch_vbb_stoerungen,
 }

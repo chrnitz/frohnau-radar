@@ -367,6 +367,8 @@ const SERVICE_BLOCKS = [
     ["Ordnungsamt Reinickendorf – Aktuelles", "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/ordnungsamt/aktuelles/", "u. a. Hinweise zu BSR-Kieztagen im Bezirk"],
   ]},
   { title: "⚡ Störungen & Warnungen", hint: "Bei Gefahr für Leib und Leben: 112. Einen Stromausfall bitte nicht über 110 oder 112 melden, sondern beim Netzbetreiber.", links: [
+    ["BVG: aktuelle Störungen und Umleitungen", "https://www.bvg.de/de/verbindungen/stoerungsmeldungen", "Bus 125 und 220, Baustellen und Umleitungen"],
+    ["S-Bahn Berlin: Störungen und Bauarbeiten", "https://sbahn.berlin/fahren/fahrplan/fahrplanaenderungen/", "Linien S1 und S85 ab S Frohnau"],
     ["Stromausfall – Störungsmanagement Stromnetz Berlin", "https://www.stromnetz.berlin/fur-berlin/leichte-sprache/stoerungsmanagement-ls/", "Telefon 0800 211 25 25, kostenlos, rund um die Uhr"],
     ["Defekte Straßenlaterne melden", "https://www.stromnetz.berlin/en/lighting/operation-lighting-systems/", "Störungsnummer öffentliche Beleuchtung 0800 110 2010"],
     ["Wasser: Störung oder Rohrbruch melden", "https://www.bwb.de/de/kundenservice.php", "Berliner Wasserbetriebe, Entstörungsdienst 0800 292 75 87"],
