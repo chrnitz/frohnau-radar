@@ -1,6 +1,6 @@
 {
- "generiert": "2026-12-29T06:29:50Z",
- "anzahl": 131,
+ "generiert": "2026-12-29T09:27:24Z",
+ "anzahl": 129,
  "meldungen": [
   {
    "id": "viz_tic:3a7811e4724b",
@@ -9,46 +9,14 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-29T06:29:50Z",
+   "datum": "2026-12-29T09:27:24Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:29:50Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "gueltig_bis": "2027-02-28T23:59:00Z"
-  },
-  {
-   "id": "sbahn:21a2ff27b0d2",
-   "quelle": "sbahn",
-   "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
-   "titel": "Umleitung",
-   "text": "S-Bahnhof Frohnau · Linien 125 · Bus 125: Umleitung aufgrund von Bauarbeiten zwischen Drewitzer Straße und Donnersmarckplatz via Zeltinger Platz/S Frohnau. [KARTE/MAP]",
-   "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
-   "datum": "2026-12-29T06:29:50Z",
-   "kategorie": "verkehr",
-   "ort": "Donnersmarckplatz",
-   "lat": 52.62974,
-   "lng": 13.279666,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:29:50Z",
-   "gueltig_bis": "2027-01-31T22:59:00Z"
-  },
-  {
-   "id": "sbahn:8272a34dda43",
-   "quelle": "sbahn",
-   "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
-   "titel": "Störung.",
-   "text": "S-Bahnhof Frohnau · Linien S1 · Wegen der Reparatur an einem Signal in Humboldthain kommt es zu Verspätungen und Ausfällen. Die Dauer der Störung ist unbekannt. Wir bitten um Entschuldigung.",
-   "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
-   "datum": "2026-12-29T06:19:13Z",
-   "kategorie": "verkehr",
-   "ort": "Frohnau",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T06:29:50Z",
-   "gueltig_bis": "2026-12-29T09:00:00Z"
   },
   {
    "id": "ev_schule_termine:892ac8c1f6f9",
@@ -138,7 +106,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2026-12-31"
    ],
@@ -157,7 +125,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2026-12-31"
    ],
@@ -176,7 +144,7 @@
    "lat": 52.615043,
    "lng": 13.3179812,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-01-03"
    ],
@@ -195,7 +163,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-01-08"
    ],
@@ -214,7 +182,7 @@
    "lat": 52.6357449,
    "lng": 13.2962628,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-01-08"
    ],
@@ -233,7 +201,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-01-10"
    ],
@@ -252,7 +220,7 @@
    "lat": 52.6393821,
    "lng": 13.2918529,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-01-10"
    ],
@@ -271,7 +239,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-01-10"
    ],
@@ -290,7 +258,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-01-14"
    ],
@@ -309,7 +277,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-01-15"
    ],
@@ -328,7 +296,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-01-17"
    ],
@@ -347,7 +315,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-01-17"
    ],
@@ -366,7 +334,7 @@
    "lat": 52.6357449,
    "lng": 13.2962628,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-01-22"
    ],
@@ -385,7 +353,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-01-22"
    ],
@@ -404,7 +372,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-01-24"
    ],
@@ -423,7 +391,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-01-24"
    ],
@@ -442,7 +410,7 @@
    "lat": 52.6357449,
    "lng": 13.2962628,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-01-29"
    ],
@@ -461,7 +429,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-01-31"
    ],
@@ -480,7 +448,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-02-07"
    ],
@@ -499,7 +467,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-02-07"
    ],
@@ -518,7 +486,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-02-12"
    ],
@@ -537,7 +505,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-02-14"
    ],
@@ -556,7 +524,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-02-14"
    ],
@@ -575,7 +543,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-02-15"
    ],
@@ -594,7 +562,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-02-21"
    ],
@@ -613,7 +581,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-02-21"
    ],
@@ -632,7 +600,7 @@
    "lat": 52.6357449,
    "lng": 13.2962628,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-02-26"
    ],
@@ -651,7 +619,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-02-28"
    ],
@@ -670,7 +638,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-02-28"
    ],
@@ -689,7 +657,7 @@
    "lat": 52.6393821,
    "lng": 13.2918529,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-03-05"
    ],
@@ -708,7 +676,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-03-07"
    ],
@@ -727,7 +695,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-03-07"
    ],
@@ -746,7 +714,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-03-12"
    ],
@@ -765,7 +733,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-03-14"
    ],
@@ -784,7 +752,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-03-14"
    ],
@@ -803,7 +771,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-03-21"
    ],
@@ -822,7 +790,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-03-21"
    ],
@@ -841,7 +809,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-03-26"
    ],
@@ -860,7 +828,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-03-28"
    ],
@@ -879,7 +847,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-04-04"
    ],
@@ -898,7 +866,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-01-01"
    ]
@@ -916,7 +884,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-01-08"
    ]
@@ -934,7 +902,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-01-13"
    ]
@@ -952,7 +920,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-01-16"
    ]
@@ -970,7 +938,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-01-22"
    ]
@@ -988,7 +956,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-01-28"
    ]
@@ -1006,7 +974,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-02-07"
    ]
@@ -1024,7 +992,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-02-14"
    ]
@@ -1042,7 +1010,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-02-19"
    ]
@@ -1060,7 +1028,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-02-25"
    ]
@@ -1078,7 +1046,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-02-26"
    ]
@@ -1096,7 +1064,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-02-28"
    ]
@@ -1114,7 +1082,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-03-05"
    ]
@@ -1132,7 +1100,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-03-10"
    ]
@@ -1150,7 +1118,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-03-12"
    ]
@@ -1168,7 +1136,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-03-19"
    ]
@@ -1186,7 +1154,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-04-02"
    ]
@@ -1204,7 +1172,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-04-08"
    ]
@@ -1222,7 +1190,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-04-09"
    ]
@@ -1240,7 +1208,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "termine": [
     "2027-04-11"
    ]
@@ -1273,7 +1241,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T06:19:13Z"
+   "abgerufen": "2026-12-29T09:27:24Z"
   },
   {
    "id": "ev_schule_news:f443341227d7",
@@ -1303,7 +1271,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T06:19:13Z"
+   "abgerufen": "2026-12-29T09:27:24Z"
   },
   {
    "id": "ekg_frohnau_news:9645ace3c5e1",
@@ -1318,7 +1286,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T06:19:13Z"
+   "abgerufen": "2026-12-29T09:27:24Z"
   },
   {
    "id": "dorfzeitung:81e91f1ea4ac",
@@ -1363,7 +1331,7 @@
    "lat": 52.635076,
    "lng": 13.293863,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z"
+   "abgerufen": "2026-12-29T09:27:24Z"
   },
   {
    "id": "ev_schule_news:574a9a89e99a",
@@ -1408,7 +1376,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T06:19:13Z"
+   "abgerufen": "2026-12-29T09:27:24Z"
   },
   {
    "id": "ev_schule_news:4d42047fa533",
@@ -1621,7 +1589,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T06:19:13Z"
+   "abgerufen": "2026-12-29T09:27:24Z"
   },
   {
    "id": "ev_schule_news:af77a45cd45c",
@@ -1741,7 +1709,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T06:19:13Z"
+   "abgerufen": "2026-12-29T09:27:24Z"
   },
   {
    "id": "ev_schule_news:4a4f53fc02eb",
@@ -2182,7 +2150,7 @@
    "lat": 52.641635,
    "lng": 13.287602,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z"
+   "abgerufen": "2026-12-29T09:27:24Z"
   },
   {
    "id": "frohnauer_sc:d6df77aae334",
@@ -2197,7 +2165,7 @@
    "lat": 52.641635,
    "lng": 13.287602,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z"
+   "abgerufen": "2026-12-29T09:27:24Z"
   },
   {
    "id": "frohnauer_sc:57d432b6b604",
@@ -2212,7 +2180,7 @@
    "lat": 52.641635,
    "lng": 13.287602,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:19:13Z"
+   "abgerufen": "2026-12-29T09:27:24Z"
   },
   {
    "id": "viz:9cf73b5fce33",
@@ -2227,7 +2195,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:29:50Z",
+   "abgerufen": "2026-12-29T09:27:24Z",
    "gueltig_bis": "2027-02-28T17:00:00Z"
   }
  ]
