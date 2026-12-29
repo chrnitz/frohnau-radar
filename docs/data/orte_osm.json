@@ -1,0 +1,128 @@
+{
+ "apotheken": [
+  {
+   "name": "Hirsch-Apotheke",
+   "adresse": "Heinsestraße 47",
+   "orte": [
+    "hermsdorf"
+   ],
+   "lat": 52.6184112,
+   "lng": 13.3053245,
+   "zeiten": "Mo–Fr 8:30–18:30, Sa 8:30–14:00",
+   "tel": "",
+   "web": ""
+  },
+  {
+   "name": "Leuchtturm Apotheke",
+   "adresse": "Heinsestraße 32-34",
+   "orte": [
+    "hermsdorf"
+   ],
+   "lat": 52.6169159,
+   "lng": 13.3070697,
+   "zeiten": "Mo–Fr 8:00–19:00, Sa 8:30–14:00, So,PH geschlossen",
+   "tel": "030 40508240",
+   "web": "http://www.leuchtturmapotheke.de"
+  },
+  {
+   "name": "Waldsee-Apotheke",
+   "adresse": "Berliner Straße 41",
+   "orte": [
+    "hermsdorf"
+   ],
+   "lat": 52.6208593,
+   "lng": 13.3136912,
+   "zeiten": "",
+   "tel": "030 4041045",
+   "web": "http://www.waldsee-apotheke.de"
+  }
+ ],
+ "laden": [
+  {
+   "anbieter": "Anbieter unbekannt",
+   "adresse": "",
+   "orte": [
+    "hermsdorf"
+   ],
+   "lat": 52.6165173,
+   "lng": 13.3082899,
+   "punkte": 2,
+   "leistung": "",
+   "zeiten": "",
+   "preis": "Preis je kWh beim Anbieter bzw. in der App",
+   "web": ""
+  },
+  {
+   "anbieter": "Berliner Stadtwerke",
+   "adresse": "Wickhofstraße 14",
+   "orte": [
+    "hermsdorf"
+   ],
+   "lat": 52.6155081,
+   "lng": 13.3137457,
+   "punkte": 2,
+   "leistung": "",
+   "zeiten": "",
+   "preis": "Preis je kWh beim Anbieter bzw. in der App",
+   "web": ""
+  },
+  {
+   "anbieter": "ubitricity",
+   "adresse": "",
+   "orte": [
+    "hermsdorf"
+   ],
+   "lat": 52.6271353,
+   "lng": 13.3148722,
+   "punkte": 1,
+   "leistung": "",
+   "zeiten": "rund um die Uhr",
+   "preis": "Preis je kWh beim Anbieter bzw. in der App",
+   "web": "https://www.ubitricity.com/"
+  },
+  {
+   "anbieter": "ubitricity",
+   "adresse": "",
+   "orte": [
+    "hermsdorf"
+   ],
+   "lat": 52.6272509,
+   "lng": 13.3145089,
+   "punkte": 1,
+   "leistung": "",
+   "zeiten": "rund um die Uhr",
+   "preis": "Preis je kWh beim Anbieter bzw. in der App",
+   "web": "https://www.ubitricity.com/"
+  },
+  {
+   "anbieter": "ubitricity",
+   "adresse": "",
+   "orte": [
+    "hermsdorf"
+   ],
+   "lat": 52.6273985,
+   "lng": 13.3140839,
+   "punkte": 1,
+   "leistung": "",
+   "zeiten": "rund um die Uhr",
+   "preis": "Preis je kWh beim Anbieter bzw. in der App",
+   "web": "https://www.ubitricity.com/"
+  },
+  {
+   "anbieter": "ubitricity",
+   "adresse": "",
+   "orte": [
+    "hermsdorf"
+   ],
+   "lat": 52.6276561,
+   "lng": 13.3128228,
+   "punkte": 1,
+   "leistung": "",
+   "zeiten": "rund um die Uhr",
+   "preis": "Preis je kWh beim Anbieter bzw. in der App",
+   "web": "https://www.ubitricity.com/"
+  }
+ ],
+ "generiert": "2026-12-29T16:18:09Z",
+ "quelle": "OpenStreetMap-Mitwirkende (ODbL)"
+}
