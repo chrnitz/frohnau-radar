@@ -5,7 +5,7 @@
   "max_geocode_calls_per_run": 60,
   "orte": [
     "frohnau",
-    "hermsdorf"
+    "hermsdorf", "glienicke"
   ],
   "frohnau": {
     "name": "Frohnau",
@@ -215,10 +215,51 @@
       ]
     }
   },
+  "glienicke": {
+    "name": "Glienicke/Nordbahn",
+    "geo_name": "Glienicke/Nordbahn",
+    "strassen": ["Am Sandkrug", "Am Kindelfließ", "Am Erlengrund", "Pirschgang", "Bussardheck"],
+    "center": [52.633, 13.325],
+    "bbox": {
+      "south": 52.62,
+      "north": 52.645,
+      "west": 13.3,
+      "east": 13.364
+    },
+    "grenze": [
+      [52.64278, 13.30943],
+      [52.63998, 13.32967],
+      [52.63513, 13.33794],
+      [52.63802, 13.3544],
+      [52.63573, 13.36141],
+      [52.63076, 13.35537],
+      [52.62885, 13.34653],
+      [52.62374, 13.34398],
+      [52.62265, 13.33668],
+      [52.62806, 13.31037],
+      [52.62719, 13.30261],
+      [52.63001, 13.31028],
+      [52.63725, 13.30586]
+    ],
+    "keywords": [
+      "Glienicke/Nordbahn",
+      "Glienicke / Nordbahn",
+      "Glienicke-Nordbahn",
+      "Glienicke (Nordbahn)",
+      "Glienicke Nordbahn",
+      "16548",
+      "Gemeinde Glienicke",
+      "Gymnasium Glienicke",
+      "Reinickendorf und Glienicke"
+    ],
+    "street_keywords": [],
+    "ignorieren": [],
+    "landmarken": {}
+  },
   "sources": [
     {
       "id": "polizei",
-      "orte": ["frohnau", "hermsdorf"],
+      "orte": ["frohnau", "hermsdorf", "glienicke"],
       "name": "Polizei Berlin – Pressemeldungen",
       "kind": "berlin_de_listing",
       "enabled": true,
@@ -227,11 +268,11 @@
       "link_pattern": "href=\"([^\"]*polizeimeldungen/\\d{4}/pressemitteilung\\.\\d+\\.php)\"",
       "max_links": 40,
       "force_category": "polizei",
-      "note": "Listenseite wird abgerufen, jede neue Meldung geladen und nur behalten, wenn Frohnau, Hermsdorf, eine der Postleitzahlen oder eine bekannte Straße im Text vorkommt."
+      "note": "Listenseite wird abgerufen, jede neue Meldung geladen und nur behalten, wenn Frohnau, Hermsdorf, Glienicke/Nordbahn, eine der Postleitzahlen oder eine bekannte Straße im Text vorkommt."
     },
     {
       "id": "bezirksamt",
-      "orte": ["frohnau", "hermsdorf"],
+      "orte": ["frohnau", "hermsdorf", "glienicke"],
       "name": "Bezirksamt Reinickendorf – Pressemitteilungen",
       "kind": "berlin_de_listing",
       "enabled": true,
@@ -403,7 +444,7 @@
     },
     {
       "id": "raz",
-      "orte": ["frohnau", "hermsdorf"],
+      "orte": ["frohnau", "hermsdorf", "glienicke"],
       "name": "Reinickendorfer Allgemeine Zeitung",
       "kind": "wordpress",
       "enabled": true,
@@ -413,11 +454,11 @@
       "max_links": 30,
       "require_keyword": true,
       "fallback_category": "oeffentlich",
-      "note": "Lokalzeitung für Reinickendorf, nur Beiträge mit Bezug zu Frohnau oder Hermsdorf. Ob die Webseite einen Feed anbietet, ist ungeprüft; die Zeitung erscheint 14-täglich als PDF."
+      "note": "Lokalzeitung für Reinickendorf, nur Beiträge mit Bezug zu Frohnau, Hermsdorf oder Glienicke/Nordbahn. Ob die Webseite einen Feed anbietet, ist ungeprüft; die Zeitung erscheint 14-täglich als PDF."
     },
     {
       "id": "viz",
-      "orte": ["frohnau", "hermsdorf"],
+      "orte": ["frohnau", "hermsdorf", "glienicke"],
       "name": "VIZ Berlin – Baustellen (Verkehrsredaktion)",
       "kind": "viz_baustellen",
       "enabled": true,
@@ -430,7 +471,7 @@
     },
     {
       "id": "viz_tic",
-      "orte": ["frohnau", "hermsdorf"],
+      "orte": ["frohnau", "hermsdorf", "glienicke"],
       "name": "VIZ Berlin – Baustellen (Landesmeldestelle)",
       "kind": "viz_baustellen",
       "enabled": true,
@@ -453,7 +494,7 @@
         "https://nina.api.proxy.bund.dev/api31/dashboard/110000000000.json"
       ],
       "force_category": "oeffentlich",
-      "note": "Aktive Warnungen des Bundes (NINA: Unwetter des DWD, Katastrophenschutz, Polizei) für das Land Berlin. Gelten für ganz Berlin und erscheinen deshalb bei beiden Ortsteilen. Region 110000000000 und Datenformat noch nicht im Live-Betrieb geprüft."
+      "note": "Aktive Warnungen des Bundes (NINA: Unwetter des DWD, Katastrophenschutz, Polizei) für das Land Berlin. Gelten für ganz Berlin und erscheinen deshalb bei Frohnau und Hermsdorf. Region 110000000000 und Datenformat noch nicht im Live-Betrieb geprüft."
     },
     {
       "id": "frohnauer_sc",
@@ -568,9 +609,144 @@
       "note": "Liest den öffentlichen Schulkalender (Einbettung auf der Terminseite) und zeigt nur Termine mit öffentlichem Interesse (Stichwörter: Tag der offenen Tür, Fest, Konzert, Aufführung u. a.). Interne Termine (Konferenzen, Abitur, Klassenfahrten, Ferien) werden ausgelassen. Termine an anderen Orten fallen weg."
     },
     {
+      "id": "glienicke_verkehr",
+      "orte": [
+        "glienicke"
+      ],
+      "name": "Gemeinde Glienicke/Nordbahn – Verkehrsmeldungen",
+      "kind": "nolis",
+      "enabled": true,
+      "url": "https://www.glienicke.eu/bauen-wirtschaft/verkehr/verkehrsmeldungen/",
+      "listing_url": "https://www.glienicke.eu/portal/meldungen/uebersicht-0-22451.html?rubrik=904000018",
+      "max_pages": 3,
+      "force_category": "verkehr",
+      "note": "Baustellen und Sperrungen, die die Gemeinde veröffentlicht. Baustellen auf Landesstraßen und der B96 stehen zusätzlich nur auf der Karte des Landesbetriebs Straßenwesen, die keine offenen Daten anbietet."
+    },
+    {
+      "id": "glienicke_aktuelles",
+      "orte": [
+        "glienicke"
+      ],
+      "name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
+      "kind": "nolis",
+      "enabled": true,
+      "url": "https://www.glienicke.eu/mein-glienicke/aktuelles/",
+      "listing_url": "https://www.glienicke.eu/portal/meldungen/uebersicht-0-22451.html?rubrik=904000002",
+      "max_pages": 9,
+      "fallback_category": "verwaltung",
+      "note": "Alle Meldungen des Rathauses der letzten Monate. Ist die Einzelseite nicht lesbar, wird der Anreißer der Übersicht verwendet."
+    },
+    {
+      "id": "glienicke_termine",
+      "orte": [
+        "glienicke"
+      ],
+      "name": "Gemeinde Glienicke/Nordbahn – Veranstaltungskalender",
+      "kind": "nolis_termine",
+      "enabled": true,
+      "url": "https://www.glienicke.eu/freizeit-kultur/veranstaltungskalender/",
+      "listing_urls": [
+        "https://www.glienicke.eu/freizeit-kultur/veranstaltungskalender/",
+        "https://www.glienicke.eu/freizeit-kultur/veranstaltungskalender?p0=2&naviID=904000453&brotID=904000453&typ=1&site=163&id=-1&owner=22451&webcode_id=0&navi_typ=1"
+      ],
+      "min_interval_minutes": 180,
+      "note": "Die nächsten rund 30 Veranstaltungen und Sitzungen, Abruf alle drei Stunden."
+    },
+    {
+      "id": "polizei_bb",
+      "orte": [
+        "glienicke"
+      ],
+      "name": "Polizei Brandenburg – Glienicke/Nordbahn",
+      "kind": "polizei_bb",
+      "enabled": true,
+      "url": "https://polizei.brandenburg.de/pressemeldungen",
+      "listing_url": "https://polizei.brandenburg.de/pressemeldungen",
+      "ort": "Glienicke/Nordbahn",
+      "kreis": "Oberhavel",
+      "max_pages": 25,
+      "min_interval_minutes": 55,
+      "force_category": "polizei",
+      "start_urls": [
+        "https://polizei.brandenburg.de/pressemeldung/hoher-schaden-nach-einbruch/5717711",
+        "https://polizei.brandenburg.de/pressemeldung/pkw-in-brand-gesetzt/5717349",
+        "https://polizei.brandenburg.de/pressemeldung/in-einfamilienhaus-eingedrungen/5717134",
+        "https://polizei.brandenburg.de/pressemeldung/in-einfamilienhaus-eingedrungen-/5717058",
+        "https://polizei.brandenburg.de/pressemeldung/einbrecher-schlagen-fenster-ein/5716859",
+        "https://polizei.brandenburg.de/pressemeldung/in-zwei-einfamilienhaeuser-eingedrungen/5715747",
+        "https://polizei.brandenburg.de/pressemeldung/ueber-die-terrassentuer-eingestiegen-/5714301",
+        "https://polizei.brandenburg.de/pressemeldung/in-einfamilienhaus-eingedrungen/5713683",
+        "https://polizei.brandenburg.de/pressemeldung/mit-parkenden-fahrzeugen-zusammengestoss/5711104"
+      ],
+      "note": "Landesweite Liste, höchstens einmal pro Stunde. Geladen werden Meldungen aus Glienicke/Nordbahn und dem Landkreis Oberhavel, behalten nur solche mit Bezug zu Glienicke/Nordbahn. Die Seite schützt Teile mit einer Sicherheitsabfrage; kommt der Collector nicht durch, steht hier ein Fehler."
+    },
+    {
+      "id": "feuerwehr_glienicke",
+      "orte": [
+        "glienicke"
+      ],
+      "name": "Freiwillige Feuerwehr Glienicke/Nordbahn – Einsätze",
+      "kind": "feuerwehr_liste",
+      "enabled": true,
+      "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze",
+      "listing_url": "https://www.ffw-glienicke-nordbahn.de/einsaetze",
+      "ort_name": "Glienicke",
+      "min_interval_minutes": 55,
+      "force_category": "feuerwehr",
+      "note": "Einsatzliste der Feuerwehr, meist ohne genaue Straße. Einzelne Einsätze liegen in Nachbarorten. Einsätze mit Personen im Gleis werden nicht übernommen."
+    },
+    {
+      "id": "oberhavel_presse",
+      "orte": [
+        "glienicke"
+      ],
+      "name": "Landkreis Oberhavel – Pressemitteilungen",
+      "kind": "oberhavel_presse",
+      "enabled": true,
+      "url": "https://www.oberhavel.de/Quicknavigation/Presse/Pressemitteilungen/",
+      "listing_url": "https://www.oberhavel.de/Quicknavigation/Presse/Pressemitteilungen/",
+      "fallback_category": "verwaltung",
+      "note": "Die 15 neuesten Mitteilungen, nur solche, die Glienicke/Nordbahn im Artikel nennen. Kreisweite Themen ohne Ortsnennung erscheinen nicht."
+    },
+    {
+      "id": "dorfzeitung_glienicke",
+      "orte": [
+        "glienicke"
+      ],
+      "name": "Die Dorfzeitung – Glienicke",
+      "kind": "wordpress",
+      "enabled": true,
+      "url": "https://die-dorfzeitung.de/?s=Glienicke%2FNordbahn",
+      "feed_url": "https://die-dorfzeitung.de/?s=Glienicke%2FNordbahn&feed=rss2",
+      "listing_url": "https://die-dorfzeitung.de/?s=Glienicke%2FNordbahn",
+      "max_links": 20,
+      "schlagwort": "Glienicke/Nordbahn",
+      "require_keyword": true,
+      "fallback_category": "oeffentlich",
+      "note": "Artikel mit dem Schlagwort Glienicke/Nordbahn. Eine eigene Rubrik für Glienicke gibt es nicht."
+    },
+    {
+      "id": "nina_ohv",
+      "orte": [
+        "glienicke"
+      ],
+      "name": "Amtliche Warnmeldungen Oberhavel (NINA/DWD)",
+      "kind": "nina",
+      "enabled": true,
+      "url": "https://warnung.bund.de/",
+      "data_urls": [
+        "https://warnung.bund.de/api31/dashboard/120650000000.json",
+        "https://nina.api.proxy.bund.dev/api31/dashboard/120650000000.json"
+      ],
+      "ort_name": "Landkreis Oberhavel (Warnung)",
+      "force_category": "oeffentlich",
+      "note": "Aktive Warnungen des Bundes für den Landkreis Oberhavel. Gilt dieselbe Warnung auch für Berlin, erscheint sie einmal."
+    },
+    {
       "id": "osm_orte",
-      "orte": ["hermsdorf"],
-      "name": "OpenStreetMap – Apotheken und Ladesäulen Hermsdorf",
+      "rev": "glienicke",
+      "orte": ["hermsdorf", "glienicke"],
+      "name": "OpenStreetMap – Apotheken und Ladesäulen Hermsdorf und Glienicke",
       "kind": "osm_orte",
       "enabled": true,
       "url": "https://www.openstreetmap.org/",
@@ -579,7 +755,7 @@
         "https://overpass-api.de/api/interpreter"
       ],
       "min_interval_minutes": 10080,
-      "note": "Füllt die Schalter Apotheken und Laden für Hermsdorf, Abruf einmal pro Woche. Öffnungszeiten und Ladesäulen stammen von Freiwilligen und können fehlen oder veraltet sein. Die Orte in Frohnau stehen fest in docs/data/orte.json."
+      "note": "Füllt die Schalter Apotheken und Laden für Hermsdorf und Glienicke, Abruf einmal pro Woche. Öffnungszeiten und Ladesäulen stammen von Freiwilligen und können fehlen oder veraltet sein. Die Orte in Frohnau stehen fest in docs/data/orte.json."
     },
     {
       "id": "feuerwehr",

@@ -179,6 +179,10 @@
   },
   {
    "anbieter": "EWE Go",
+   "orte": [
+    "frohnau",
+    "glienicke"
+   ],
    "lat": 52.6352604,
    "lng": 13.3078859,
    "punkte": 2,
@@ -190,6 +194,9 @@
   },
   {
    "anbieter": "e.dis",
+   "orte": [
+    "glienicke"
+   ],
    "lat": 52.6312327,
    "lng": 13.3182004,
    "punkte": 2,

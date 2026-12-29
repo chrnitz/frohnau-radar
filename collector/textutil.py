@@ -99,6 +99,8 @@ _CAP = r"[A-ZÄÖÜ][a-zäöüß]{2,}"
 _COMPOUND = re.compile(r"\b((?:%s-)*%s%s)(?:\s+(\d{1,3}[a-z]?)\b)?" % (_CAP, _CAP.replace("{2,}", "{1,}"), _SUFFIX))
 # Zwei Wörter: "Frohnauer Straße", "Zeltinger Platz"
 _TWO_WORDS = re.compile(r"\b(%s)\s+((?:Straße|Strasse|Platz|Weg|Allee|Damm|Chaussee|Ring|Pfad|Steig|Gasse|Ufer)\b|Str\.)(?:\s+(\d{1,3}[a-z]?)\b)?" % _CAP)
+# Mit Bindestrich: "Franz-Schubert-Straße", "Max-Beckmann-Platz"
+_BINDESTRICH = re.compile(r"(?<![\w-])((?:%s-){1,3}(?:Straße|Strasse|Platz|Weg|Allee|Damm|Ring|Promenade|Str\.))(?:\s+(\d{1,3}[a-z]?)\b)?" % _CAP)
 
 _STOP_FIRST = {
     "Der", "Die", "Das", "Den", "Dem", "Des", "Ein", "Eine", "Einen", "Einem", "Auf", "Vom",
@@ -125,7 +127,7 @@ def keine_strasse(name):
 
 
 def _normalize_street(name):
-    name = re.sub(r"\s+Str\.$", " Straße", name)
+    name = re.sub(r"(\s+|-)Str\.$", lambda m: m.group(1) + "Straße", name)
     name = re.sub(r"str\.$", "straße", name)
     name = name.replace("Strasse", "Straße").replace("strasse", "straße")
     return name
@@ -137,6 +139,8 @@ def find_streets(text, limit=3):
     seen = set()
     candidates = []
     for m in _COMPOUND.finditer(text or ""):
+        candidates.append((m.start(), m.group(1), m.group(2)))
+    for m in _BINDESTRICH.finditer(text or ""):
         candidates.append((m.start(), m.group(1), m.group(2)))
     for m in _TWO_WORDS.finditer(text or ""):
         first, second = m.group(1), m.group(2)

@@ -1,6 +1,6 @@
 # Frohnauer Radar
 
-Lokale Meldungen aus Berlin-Frohnau und Berlin-Hermsdorf auf einer Karte – nach dem Vorbild des Düsseldorfer Radars.
+Lokale Meldungen aus Berlin-Frohnau, Berlin-Hermsdorf und Glienicke/Nordbahn auf einer Karte – nach dem Vorbild des Düsseldorfer Radars.
 Polizei, Bezirksamt, Dorfzeitung und Baustellen werden automatisch gesammelt, kategorisiert und verortet.
 
 ## Architektur
@@ -9,7 +9,7 @@ Polizei, Bezirksamt, Dorfzeitung und Baustellen werden automatisch gesammelt, ka
 Quellen ──► Collector (Python, alle 15 Min.) ──► docs/data/*.json ──► statische Karte (GitHub Pages)
 ```
 
-- `collector/` – Python (nur Standardbibliothek). Holt Meldungen, filtert auf Bezug zu Frohnau oder Hermsdorf, ordnet Kategorien zu, verortet über Nominatim (OpenStreetMap).
+- `collector/` – Python (nur Standardbibliothek). Holt Meldungen, filtert auf Bezug zu den drei Orten, ordnet Kategorien zu, verortet über Nominatim (OpenStreetMap).
 - `docs/` – statische Seite (Leaflet + OSM). Lädt nur die JSON-Dateien, fragt nie Quellen direkt ab.
 - `.github/workflows/update.yml` – Cron alle 15 Minuten: Tests, Collector, Commit bei Änderungen, Deploy auf Pages.
 
@@ -38,12 +38,16 @@ python -m unittest discover -s collector/tests
 Alles steht in `collector/config.json` (URLs, Kategorien, Keywords). Neue Quelle: Eintrag ergänzen und, falls nötig, einen Fetcher in `collector/sources.py` registrieren.
 Die Adressen von Bezirksamt, Dorfzeitung und VIZ-Baustellen sind noch nicht im Live-Betrieb geprüft. Feuerwehr und S-Bahn sind deaktiviert, weil keine offene Schnittstelle bekannt ist.
 
-## Ortsteile
+## Orte
 
-Jede Meldung trägt ein Feld `orte` (`["frohnau"]`, `["hermsdorf"]` oder beide). Die zwei Schalter oben in der App filtern danach.
+Jede Meldung trägt ein Feld `orte` (`frohnau`, `hermsdorf`, `glienicke` oder mehrere). Die drei Schalter oben in der App filtern danach.
 
-- Suchwörter, Straßen und Ortsgrenze je Ortsteil stehen in `collector/config.json` unter `frohnau` und `hermsdorf`. `ignorieren` nennt Namen, die nicht zählen (z. B. Hermsdorfer Straße in Wittenau).
-- Eine Quelle sucht nur dann in beiden Ortsteilen, wenn sie `"orte": ["frohnau", "hermsdorf"]` hat. Ohne Angabe gilt Frohnau.
+- Suchwörter, Straßen und Ortsgrenze je Ort stehen in `collector/config.json` unter `frohnau`, `hermsdorf` und `glienicke`. `ignorieren` nennt Namen, die nicht zählen (z. B. Hermsdorfer Straße in Wittenau).
+- Eine Quelle sucht nur in den Orten, die sie unter `"orte"` nennt. Ohne Angabe gilt Frohnau.
+- Glienicke/Nordbahn liegt in Brandenburg und hat eigene Quellen: Gemeinde (Verkehrsmeldungen, Aktuelles, Veranstaltungen), Polizei Brandenburg, Freiwillige Feuerwehr, Landkreis Oberhavel, NINA für Oberhavel und die Dorfzeitung (Schlagwort). Aus Berlin suchen Polizei, Bezirksamt, RAZ und VIZ mit.
+- Gesucht wird nach „Glienicke/Nordbahn“, nicht nach „Glienicke“ allein, sonst kämen Glienicker Brücke, Groß Glienicke und andere dazu.
+- Meldet `polizei_bb` dauerhaft einen Fehler, zeigt die Polizeiseite dem Collector eine Sicherheitsabfrage. Diese wird nicht umgangen.
+- Baustellen auf Landesstraßen und der B96 gibt es nur auf der Karte des Landesbetriebs Straßenwesen (Link im Service-Tab), nicht als offene Daten.
 - VIZ-Baustellen werden nach ihrem Punkt zugeordnet. Bis 300 m an der Ortsgrenze zählen sie für beide.
 - Ortsgrenzen: vereinfachte Postleitzahlgebiete 13465 und 13467 (github.com/funkeinteraktiv/Berlin-Geodaten, Public Domain).
 
@@ -56,7 +60,15 @@ Jede Meldung trägt ein Feld `orte` (`["frohnau"]`, `["hermsdorf"]` oder beide).
 ## Apotheken und Ladesäulen
 
 - Frohnau: von Hand gepflegt in `docs/data/orte.json`.
-- Hermsdorf: Die Quelle `osm_orte` fragt einmal pro Woche OpenStreetMap ab (Overpass) und schreibt `docs/data/orte_osm.json`.
+- Hermsdorf und Glienicke: Die Quelle `osm_orte` fragt einmal pro Woche OpenStreetMap ab (Overpass) und schreibt `docs/data/orte_osm.json`.
+
+## Regelmäßig aktualisieren
+
+GitHub lässt geplante Läufe häufig aus. Ein externer Zeitgeber (z. B. cron-job.org) startet den Workflow zuverlässig:
+
+- Adresse: `https://api.github.com/repos/chrnitz/frohnau-radar/actions/workflows/update.yml/dispatches`, Methode `POST`, Inhalt `{"ref":"main"}`
+- Kopfzeilen: `Accept: application/vnd.github+json` und `Authorization: Bearer <Token>`
+- Token: Fine-grained, nur dieses Repository, nur „Actions: Read and write“, mit Ablaufdatum. Der Token gehört niemals in dieses Repository.
 
 ## Rechtliches
 

@@ -10,7 +10,7 @@ const CATS = [
   { id: "verwaltung", label: "Verwaltung", icon: "🏛", color: "#c9b458" },
   { id: "oeffentlich", label: "Öffentl. Leben", icon: "🌳", color: "#4cb86a" },
 ];
-/* Ortsteile: Schalter oben. center = Sammelpunkt für Meldungen ohne genauen Ort, bounds = Kartenausschnitt, stop = VBB-Haltestelle. */
+/* Orte: Schalter oben. bus = Ort ohne Bahnhof, stop ist dann eine Bushaltestelle. center = Sammelpunkt für Meldungen ohne genauen Ort, bounds = Kartenausschnitt, stop = VBB-Haltestelle. */
 const ORTE = {
   frohnau: { name: "Frohnau", plz: "13465", center: [52.633, 13.290], bounds: [[52.622, 13.272], [52.646, 13.310]], stop: "900092201",
     nord: "Richtung Oranienburg", links: [
@@ -22,6 +22,10 @@ const ORTE = {
       ["Abfahrtstafel Berlin-Hermsdorf (DB)", "https://www.bahnhof.de/berlin-hermsdorf/abfahrt"],
       ["S Hermsdorf bei der BVG", "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-hermsdorf"],
       ["Bahnhof Hermsdorf und aktuelle Störungen (S-Bahn Berlin)", "https://sbahn.berlin/en/plan-a-journey/rail-stations/hermsdorf/"]] },
+  glienicke: { name: "Glienicke", plz: "16548", center: [52.6325, 13.325], bounds: [[52.6235, 13.303], [52.642, 13.360]], stop: "900200034",
+    bus: "Glienicke, Kirche", notdienst: "16548-Glienicke", links: [
+      ["Fahrplanänderungen der Oberhavel Verkehrsgesellschaft (OVG)", "https://www.ovg-online.de/fahrplan-tickets/fahrplanaenderungen/"],
+      ["Störungen und Notfälle bei der OVG", "https://www.ovg-online.de/service/kundenportal/notfaelle/"]] },
 };
 const CLUSTER_PX = 38;
 const REFRESH_MS = 5 * 60 * 1000;
@@ -134,7 +138,7 @@ async function load() {
   renderAll();
 }
 
-/* Frohnau steht fest in orte.json, Hermsdorf holt der Collector aus OpenStreetMap (orte_osm.json).
+/* Frohnau steht fest in orte.json, Hermsdorf und Glienicke holt der Collector aus OpenStreetMap (orte_osm.json).
    Was in beiden steht (weniger als etwa 12 m auseinander), wird nur einmal gezeigt. */
 function festeOrteZusammen(fest, osm) {
   const out = {};
@@ -172,12 +176,12 @@ function renderOrtButtons() {
   for (const id of Object.keys(ORTE)) $("ort-" + id).setAttribute("aria-pressed", String(state.orte.includes(id)));
 }
 
-/* Beide gedrückt = alles, einer = nur dieser Ortsteil. Der letzte aktive bleibt an, sonst wäre die Seite leer. */
+/* Alle gedrückt = alles, sonst nur die eingeschalteten Orte. Der Speichername trägt eine 2, damit Glienicke bei allen einmal eingeschaltet startet. Der letzte aktive bleibt an, sonst wäre die Seite leer. */
 function toggleOrt(id) {
   const an = state.orte.includes(id);
   if (an && state.orte.length === 1) return;
   state.orte = Object.keys(ORTE).filter((o) => (o === id ? !an : state.orte.includes(o)));
-  try { localStorage.setItem("frohnau-radar-orte", state.orte.join(",")); } catch (e) { /* Speicher gesperrt: gilt nur bis zum Neuladen */ }
+  try { localStorage.setItem("frohnau-radar-orte-2", state.orte.join(",")); } catch (e) { /* Speicher gesperrt: gilt nur bis zum Neuladen */ }
   state.idFilter = null; state.onlyApprox = null; state.selected = null;
   renderAll();
   zeigeOrte();
@@ -262,9 +266,11 @@ function initMap() {
 function esc2(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 
 /* Feste Orte (Apotheken, Ladesäulen) als eigene Ebenen, unabhängig von den Meldungen. */
+/* Ortsangabe in der Notdienstsuche von aponet.de */
+const notdienstOrt = (id) => { const o = ORTE[id] || ORTE.frohnau; return o.notdienst || o.plz + "-Berlin"; };
 function ortePopup(kind, a) {
   const hier = orteVon(a);
-  const notdienst = "https://www.aponet.de/notdienstsuche/" + (ORTE[hier[0]] || ORTE.frohnau).plz + "-Berlin";
+  const notdienst = "https://www.aponet.de/notdienstsuche/" + notdienstOrt(hier[0]);
   const link = (u, t) => (/^https?:/.test(u || "") ? '<br><a href="' + esc2(u) + '" target="_blank" rel="noopener">' + t + "</a>" : "");
   if (kind === "apo") {
     const tel = a.tel ? '<br>Tel. <a href="tel:' + esc2(a.tel.replace(/\s/g, "")) + '">' + esc2(a.tel) + "</a>" : "";
@@ -443,7 +449,7 @@ function setView(v) {
   if (v === "karte" && map) setTimeout(() => { map.invalidateSize(); if (state.neuAusrichten && !state.selected) zeigeOrte(); }, 50);
 }
 
-/* ---------------------------------------------------------------- S-Bahn Frohnau und Hermsdorf
+/* ---------------------------------------------------------------- S-Bahn und Bus
    Live-Abfahrten direkt aus dem Browser über die öffentliche VBB-Schnittstelle (transport.rest, ohne Schlüssel).
    Die Haltestellen-IDs stehen oben in ORTE; gezeigt werden die eingeschalteten Ortsteile. Fällt die Schnittstelle aus, steht hier ein Hinweis mit Links. */
 const SBAHN_PATH = "/departures?duration=90&results=40&subway=false&tram=false&ferry=false&express=false&regional=false&language=de";
@@ -471,8 +477,9 @@ function depRow(d) {
 
 /* Service-Links: nur Direktlinks, die geprüft wurden. Termine und Störungen liegen bei den jeweiligen Stellen
    (adressgenau oder ohne offene Schnittstelle), deshalb hier keine eigenen Daten. */
+const BERLIN = ["frohnau", "hermsdorf"];
 const SERVICE_BLOCKS = [
-  { title: "🗑 Müll & Sperrmüll", hint: "Die Abfuhrtermine hängen an deiner Adresse und stehen nur im Kalender der Berliner Stadtreinigung. Sperrmüll nur über die offizielle BSR-Seite buchen: Die BSR warnt vor unseriösen Anbietern, die sich als BSR ausgeben.", links: [
+  { title: "🗑 Müll & Sperrmüll", ort: BERLIN, hint: "Die Abfuhrtermine hängen an deiner Adresse und stehen nur im Kalender der Berliner Stadtreinigung. Sperrmüll nur über die offizielle BSR-Seite buchen: Die BSR warnt vor unseriösen Anbietern, die sich als BSR ausgeben.", links: [
     ["Abfuhrkalender – wann wird meine Tonne geleert?", "https://www.bsr.de/abfuhrkalender", "Adressgenau für Restmüll, Biogut und Wertstoffe"],
     ["Sperrmüll-Abholung buchen", "https://www.bsr.de/sperrmuell-buchen", "Nur über bsr.de oder Telefon 030 7592-4900"],
     ["BSR-Kieztage – Sperrmüll im Kiez abgeben", "https://www.bsr.de/meinkieztag", "Termine nach Bezirk, Reinickendorf auswählen"],
@@ -480,17 +487,33 @@ const SERVICE_BLOCKS = [
     ["Feiertagsregelung: Weihnachten und Neujahr", "https://www.bsr.de/presse/weihnachten-neujahr-2026-bsr-verschiebt-muellabfuhrtermine", "Geänderte Abfuhrtermine zum Jahreswechsel"],
     ["Ordnungsamt Reinickendorf – Aktuelles", "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/ordnungsamt/aktuelles/", "u. a. Hinweise zu BSR-Kieztagen im Bezirk"],
   ]},
+  { title: "🗑 Müll & Sperrmüll in Glienicke", ort: "glienicke", hint: "Zuständig ist die AWU Oberhavel, nicht die Berliner Stadtreinigung.", links: [
+    ["Abfuhrkalender", "https://www.awu-oberhavel.de/fuer-haushalte/zusatzinfos/abfallkalender", "AWU Oberhavel"],
+    ["Tourenplan", "https://www.awu-oberhavel.de/fuer-haushalte/zusatzinfos/tourenplan", "Welche Straße gehört zu welcher Tour?"],
+    ["Sperrmüll anmelden", "https://www.awu-oberhavel.de/fuer-haushalte/entsorgung/sperrmuell-anmeldung", "AWU Oberhavel"],
+  ]},
   { title: "⚡ Störungen & Warnungen", hint: "Bei Gefahr für Leib und Leben: 112. Einen Stromausfall bitte nicht über 110 oder 112 melden, sondern beim Netzbetreiber.", links: [
     ["Apotheken-Notdienst heute (Frohnau 13465)", "https://www.aponet.de/notdienstsuche/13465-Berlin", "Der Notdienst wechselt täglich, meist ist eine Apotheke in anderen Ortsteilen dran. Karte: Schalter 💊 Apotheken", "frohnau"],
     ["Apotheken-Notdienst heute (Hermsdorf 13467)", "https://www.aponet.de/notdienstsuche/13467-Berlin", "Gleiche Suche, von Hermsdorf aus sortiert", "hermsdorf"],
-    ["BVG: aktuelle Störungen und Umleitungen", "https://www.bvg.de/de/verbindungen/stoerungsmeldungen", "Bus 125 und 220, Baustellen und Umleitungen"],
-    ["S-Bahn Berlin: Störungen und Bauarbeiten", "https://sbahn.berlin/fahren/fahrplan/fahrplanaenderungen/", "Linien S1 und S85 ab S Frohnau"],
-    ["Stromausfall – Störungsmanagement Stromnetz Berlin", "https://www.stromnetz.berlin/fur-berlin/leichte-sprache/stoerungsmanagement-ls/", "Telefon 0800 211 25 25, kostenlos, rund um die Uhr"],
-    ["Defekte Straßenlaterne melden", "https://www.stromnetz.berlin/en/lighting/operation-lighting-systems/", "Störungsnummer öffentliche Beleuchtung 0800 110 2010"],
-    ["Wasser: Störung oder Rohrbruch melden", "https://www.bwb.de/de/kundenservice.php", "Berliner Wasserbetriebe, Entstörungsdienst 0800 292 75 87"],
-    ["Warnung der Bevölkerung (NINA, KATWARN)", "https://www.berlin.de/katastrophenschutz/warnung-und-information/warnung-und-information-der-bevoelkerung/warnung-und-information-der-bevoelkerung-in-gefahrenlagen-1273411.php", "Amtliche Warn-Apps für Berlin"],
+    ["Apotheken-Notdienst heute (Glienicke 16548)", "https://www.aponet.de/notdienstsuche/16548-Glienicke", "Gleiche Suche, von Glienicke aus sortiert", "glienicke"],
+    ["Stromausfall in Glienicke – E.DIS Netz", "https://www.e-dis-netz.de/", "Störungsnummer 03361 7332333, rund um die Uhr", "glienicke"],
+    ["Baustellen auf Landesstraßen und der B96", "https://webv3-biber.vmz.services/", "Karte des Landesbetriebs Straßenwesen Brandenburg", "glienicke"],
+    ["Schäden melden: Maerker Glienicke/Nordbahn", "https://maerker.brandenburg.de/bb/glienicke-nordbahn", "Schlaglöcher, Müll, defekte Laternen", "glienicke"],
+    ["Notdienste und wichtige Nummern der Gemeinde", "https://www.glienicke.eu/mein-glienicke/was-erledige-ich-wo-/wichtige-telefonnummern-und-notdienste/", "u. a. Wasser, Gas, Bereitschaftsdienste", "glienicke"],
+    ["BVG: aktuelle Störungen und Umleitungen", "https://www.bvg.de/de/verbindungen/stoerungsmeldungen", "Bus 125 und 220, Baustellen und Umleitungen", BERLIN],
+    ["S-Bahn Berlin: Störungen und Bauarbeiten", "https://sbahn.berlin/fahren/fahrplan/fahrplanaenderungen/", "Linien S1 und S85 ab S Frohnau", BERLIN],
+    ["Stromausfall – Störungsmanagement Stromnetz Berlin", "https://www.stromnetz.berlin/fur-berlin/leichte-sprache/stoerungsmanagement-ls/", "Telefon 0800 211 25 25, kostenlos, rund um die Uhr", BERLIN],
+    ["Defekte Straßenlaterne melden", "https://www.stromnetz.berlin/en/lighting/operation-lighting-systems/", "Störungsnummer öffentliche Beleuchtung 0800 110 2010", BERLIN],
+    ["Wasser: Störung oder Rohrbruch melden", "https://www.bwb.de/de/kundenservice.php", "Berliner Wasserbetriebe, Entstörungsdienst 0800 292 75 87", BERLIN],
+    ["Warnung der Bevölkerung (NINA, KATWARN)", "https://www.berlin.de/katastrophenschutz/warnung-und-information/warnung-und-information-der-bevoelkerung/warnung-und-information-der-bevoelkerung-in-gefahrenlagen-1273411.php", "Amtliche Warn-Apps für Berlin", BERLIN],
   ]},
-  { title: "🏛 Bürger & Politik", links: [
+  { title: "🏛 Rathaus Glienicke/Nordbahn", ort: "glienicke", links: [
+    ["Öffnungszeiten des Rathauses", "https://www.glienicke.eu/mein-glienicke/oeffnungszeiten/", "Hauptstraße 19"],
+    ["Bürgerservice", "https://www.glienicke.eu/rathaus-politik/buergerservice/", "Dienstleistungen, Formulare, Termine"],
+    ["Ratsinformationssystem", "https://www.ratsinfo-online.de/glienicke-bi/", "Sitzungen und Beschlüsse der Gemeindevertretung"],
+    ["Veranstaltungskalender", "https://www.glienicke.eu/freizeit-kultur/veranstaltungskalender/", "Kultur, Sport, Vereine"],
+  ]},
+  { title: "🏛 Bürger & Politik", ort: BERLIN, links: [
     ["Bürgeramt Rathaus Reinickendorf", "https://service.berlin.de/standort/122304/", "Termin nötig, Telefon 115"],
     ["Bezirksverordnetenversammlung (BVV)", "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/bezirksverordnetenversammlung/", "Sitzungen, Livestream, Beschlüsse"],
     ["Bürgerinformationssystem der BVV", "https://service.berlin.de/buegerinformationssystem-bvv/", "Tagesordnungen und Drucksachen"],
@@ -501,13 +524,16 @@ const SERVICE_BLOCKS = [
   ]},
 ];
 
+/* Ohne Ortsangabe gilt ein Eintrag überall, sonst nur bei einem eingeschalteten dieser Orte. */
+const hatOrt = (o) => !o || [].concat(o).some((x) => state.orte.includes(x));
+
 function linkList(links) {
-  return h("ul", { class: "links" }, links.filter((l) => !l[3] || state.orte.includes(l[3])).map(([t, u, s]) => h("li", null,
+  return h("ul", { class: "links" }, links.filter((l) => hatOrt(l[3])).map(([t, u, s]) => h("li", null,
     h("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, h("span", null, t, h("small", { style: "display:block;color:var(--faint);font-size:12px" }, s))))));
 }
 
 function serviceBlocks() {
-  return SERVICE_BLOCKS.filter((b) => !b.ort || state.orte.includes(b.ort)).flatMap((b) => [
+  return SERVICE_BLOCKS.filter((b) => hatOrt(b.ort)).flatMap((b) => [
     h("div", { class: "sec", style: "margin-top:26px" }, b.title),
     linkList(b.links),
     ...(b.hint ? [h("p", { class: "hint" }, b.hint)] : []),
@@ -517,7 +543,7 @@ function serviceBlocks() {
 /* Abfahrten eines Bahnhofs. erg: { list } oder { fehler } */
 function bahnhofBlock(id, erg) {
   const ort = ORTE[id];
-  const out = [h("div", { class: "sec" }, "🚆 Nächste S-Bahn ab S " + ort.name)];
+  const out = [h("div", { class: "sec" }, ort.bus ? "🚌 Nächste Busse ab " + ort.bus : "🚆 Nächste S-Bahn ab S " + ort.name)];
   if (erg.fehler) {
     out.push(h("div", { class: "empty" }, "Die Abfahrten konnten gerade nicht geladen werden. Bitte später erneut versuchen.",
       h("div", { class: "hint", style: "margin-top:8px" }, "Technische Angabe: " + erg.fehler)));
@@ -530,7 +556,8 @@ function bahnhofBlock(id, erg) {
     const south = trains.filter((d) => !north.includes(d));
     const group = (title, items) => items.length ? [h("div", { class: "info", style: "margin:14px 0 2px" }, title), ...items.slice(0, 5).map(depRow)] : [];
     out.push(...group(ort.nord, north), ...group("Richtung Wannsee / Berlin-Mitte", south));
-    if (buses.length) out.push(h("div", { class: "sec", style: "margin-top:22px" }, "🚌 Bus ab S " + ort.name), ...buses.slice(0, 6).map(depRow));
+    if (ort.bus) out.push(...buses.slice(0, 10).map(depRow));
+    else if (buses.length) out.push(h("div", { class: "sec", style: "margin-top:22px" }, "🚌 Bus ab S " + ort.name), ...buses.slice(0, 6).map(depRow));
     const notes = [];
     deps.forEach((d) => (d.remarks || []).forEach((r) => {
       const t = r && r.type === "warning" ? String(r.summary || r.text || "").trim() : "";
@@ -593,9 +620,9 @@ function init() {
     if (saved !== null && [...$("days").options].some((o) => o.value === saved)) { $("days").value = saved; state.days = parseInt(saved, 10); }
   } catch (e) { /* Speicher gesperrt: Standardwert bleibt */ }
   try {
-    const orte = (localStorage.getItem("frohnau-radar-orte") || "").split(",").filter((o) => ORTE[o]);
+    const orte = (localStorage.getItem("frohnau-radar-orte-2") || "").split(",").filter((o) => ORTE[o]);
     if (orte.length) state.orte = orte;
-  } catch (e) { /* Speicher gesperrt: beide Ortsteile */ }
+  } catch (e) { /* Speicher gesperrt: alle Orte */ }
   for (const id of Object.keys(ORTE)) $("ort-" + id).addEventListener("click", () => toggleOrt(id));
   $("apo").addEventListener("click", () => { state.zeigeApo = !state.zeigeApo; renderOrte(); });
   $("lade").addEventListener("click", () => { state.zeigeLade = !state.zeigeLade; renderOrte(); });

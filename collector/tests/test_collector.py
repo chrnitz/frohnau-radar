@@ -881,6 +881,262 @@ class OsmOrteTests(unittest.TestCase):
             self.assertEqual(len(collect.load_json(os.path.join(tmp, "orte_osm.json"), {})["laden"]), 1)
 
 
+class GlienickeTests(unittest.TestCase):
+    PB = "https://polizei.brandenburg.de/pressemeldungen"
+
+    def _ctx(self, pages, seen=None, now=NOW):
+        self.abgerufen = []
+
+        def http_text(u):
+            self.abgerufen.append(u)
+            if u not in pages:
+                raise sources.netutil.FetchError("HTTP 404 (%s)" % u)
+            return pages[u]
+        return sources.Context(json.loads(json.dumps(CONFIG)), seen if seen is not None else {}, http_text=http_text, http_json=http_text, now=now)
+
+    def _src(self, sid):
+        return json.loads(json.dumps(next(s for s in CONFIG["sources"] if s["id"] == sid)))
+
+    # ---- Konfiguration und Zuordnung
+    def test_quellen(self):
+        ids = {s["id"] for s in CONFIG["sources"] if "glienicke" in (s.get("orte") or [])}
+        self.assertEqual(ids, {"polizei", "bezirksamt", "raz", "viz", "viz_tic", "osm_orte", "glienicke_verkehr", "glienicke_aktuelles",
+                               "glienicke_termine", "polizei_bb", "feuerwehr_glienicke", "oberhavel_presse", "dorfzeitung_glienicke", "nina_ohv"})
+        reihenfolge = [s["id"] for s in CONFIG["sources"]]  # doppelt eingestellte Meldungen gehören zur Verkehrsquelle
+        self.assertLess(reihenfolge.index("glienicke_verkehr"), reihenfolge.index("glienicke_aktuelles"))
+        self.assertTrue(all(s["kind"] in sources.FETCHERS for s in CONFIG["sources"] if s.get("enabled")))
+
+    def test_andere_glienickes_zaehlen_nicht(self):
+        ctx, alle = self._ctx({}), {"orte": ["frohnau", "hermsdorf", "glienicke"]}
+        for text, soll in [
+            ("Unfall in Glienicke/Nordbahn", ["glienicke"]), ("16548 Glienicke", ["glienicke"]), ("Die Gemeinde Glienicke lädt ein", ["glienicke"]),
+            ("Buslinie zwischen Frohnau und Glienicke/Nordbahn", ["frohnau", "glienicke"]),
+            ("Sperrung der Glienicker Brücke", []), ("Konzert im Schloss Glienicke", []), ("Brand in Groß Glienicke", []),
+            ("Unfall Glienicker Straße in Köpenick", []), ("Baden im Glienicker See", []), ("Volkspark Klein-Glienicke", []),
+        ]:
+            self.assertEqual(ctx.match(text, alle), soll, text)
+
+    def test_grenze(self):
+        import geo
+        orte = ["frohnau", "hermsdorf", "glienicke"]
+        for lat, lng in [(52.635527, 13.313995), (52.63061, 13.31289), (52.639267, 13.317357), (52.63017, 13.330454), (52.633298, 13.344846),
+                         (52.631653, 13.338698), (52.630008, 13.325798), (52.639006, 13.322688)]:  # alle Bushaltestellen im Ort
+            self.assertEqual(geo._abstand_m(lat, lng, CONFIG["glienicke"]["grenze"]), 0.0)
+        for lat, lng, soll in [(52.633, 13.290, ["frohnau"]), (52.618169, 13.306804, ["hermsdorf"]), (52.6315, 13.3400, ["glienicke"]), (52.59, 13.285, [])]:
+            self.assertEqual(geo.orte_am_punkt(lat, lng, CONFIG, orte), soll)
+        b = CONFIG["glienicke"]["bbox"]
+        self.assertTrue(all(geo.in_bbox(p[0], p[1], b) for p in CONFIG["glienicke"]["grenze"]))
+
+    def test_verortung_nur_im_ort(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            urls, antwort = [], {"lat": "52.6335", "lon": "13.3290"}
+
+            def fetch(u):
+                urls.append(u)
+                return [antwort]
+            g = Geocoder(os.path.join(tmp, "g.json"), "t", CONFIG["frohnau"]["bbox"], delay=0, fetch_json=fetch)
+            p = collect.locate("Einbruch in der Beethovenstraße.", g, ["glienicke"], CONFIG)
+            self.assertEqual((p["ort"], p["lat"]), ("Beethovenstraße", 52.6335))
+            self.assertIn("Glienicke%2FNordbahn", urls[0])
+            self.assertNotIn("Berlin", urls[0])
+            antwort.update(lat="52.6215", lon="13.3050")  # gleichnamige Straße in Hermsdorf
+            self.assertIsNone(collect.locate("Einbruch in der Lindenstraße.", g, ["glienicke"], CONFIG))
+
+    def test_strassen_mit_bindestrich_und_ohne_endung(self):
+        self.assertEqual(textutil.find_streets("In der Franz-Schubert-Straße 5 und Salvador-Allende-Str. am Max-Beckmann-Platz"),
+                         [("Franz-Schubert-Straße", "5"), ("Salvador-Allende-Straße", None), ("Max-Beckmann-Platz", None)])
+        self.assertEqual(textutil.find_streets("Der E-Auto-Platz und die B96-Straße"), [])
+        with tempfile.TemporaryDirectory() as tmp:
+            g = Geocoder(os.path.join(tmp, "g.json"), "t", CONFIG["frohnau"]["bbox"], delay=0, fetch_json=lambda u: [{"lat": "52.6335", "lon": "13.3290"}])
+            self.assertEqual(collect.locate("Havarie Am Sandkrug", g, ["glienicke"], CONFIG)["ort"], "Am Sandkrug")
+            self.assertIsNone(collect.locate("Havarie Am Sandkrug", g, ["hermsdorf"], CONFIG))
+
+    # ---- Gemeinde
+    @staticmethod
+    def _nolis(*eintraege):
+        teile = []
+        for nr, datum, rubrik, titel in eintraege:
+            u = "https://www.glienicke.eu/portal/meldungen/meldung-%s-22451.html?rubrik=904000018" % nr
+            teile.append('<div><p>%s</p><p>%s</p><h4><a href="%s">%s</a></h4><p><a href="javascript:void(0);"><img alt="Bild"><span>Bildtitel</span></a></p>'
+                         '<p>© Gemeinde</p><p>Anreißer %s. <a href="%s"><span>weiterlesen</span></a></p></div>' % (datum, rubrik, u, titel, nr, u))
+        return ('<nav><a href="/mein-glienicke/aktuelles/">Aktuelles</a></nav><main><p>Seite 1 von 3</p>%s<p>Seite 1 von 3</p>'
+                '<a href="/portal/meldungen/uebersicht-0-22451.html?p0=2">2</a></main>' % "".join(teile))
+
+    def test_nolis_liste(self):
+        liste = sources.parse_nolis_liste(self._nolis((904013246, "10.11.2026", "Aktuelles", "Kanalreinigung &amp; Inspektion"), (904013245, "09.11.2026", "Verkehrsmeldungen", "Piratenspielplatz")), "https://www.glienicke.eu/")
+        self.assertEqual([(e["id"], e["datum"], e["titel"], e["text"]) for e in liste], [
+            ("904013246", "2026-11-10", "Kanalreinigung & Inspektion", "Anreißer 904013246."), ("904013245", "2026-11-09", "Piratenspielplatz", "Anreißer 904013245.")])
+        self.assertEqual(liste[0]["url"], "https://www.glienicke.eu/portal/meldungen/meldung-904013246-22451.html")
+
+    def test_nolis_volltext_anreisser_und_nachholen(self):
+        src = self._src("glienicke_verkehr")
+        u1, u2 = ("https://www.glienicke.eu/portal/meldungen/meldung-%d-22451.html" % n for n in (904013246, 904013116))
+        seite1 = self._nolis((904013246, "10.12.2026", "Aktuelles", "Vollsperrung der Moskauer Straße"), (904013116, "09.12.2026", "Verkehrsmeldungen", "Gehweg gesperrt"))
+        detail = ("<h1>Gemeinde Glienicke/Nordbahn</h1><h2>Vollsperrung der Moskauer Straße</h2><p>Die Straße wird vom 3. bis 20. Januar 2027 wegen Tiefbauarbeiten gesperrt.</p>"
+                  "<p>Meldung vom 10.12.2026</p><p>Letzte Aktualisierung: 11.12.2026</p><p>Kontakt</p>")
+        pages, seen = {src["listing_url"]: seite1, u1: detail}, {}
+        items, stats = sources.fetch_nolis(src, self._ctx(pages, seen))
+        self.assertEqual([i["text"] for i in items], ["Die Straße wird vom 3. bis 20. Januar 2027 wegen Tiefbauarbeiten gesperrt.", "Anreißer 904013116."])
+        self.assertEqual((stats["offen"], stats["relevant"]), (1, 2))
+        for _ in range(2):  # die nicht lesbare Seite wird insgesamt dreimal versucht
+            self.assertEqual([i["url"] for i in sources.fetch_nolis(src, self._ctx(pages, seen))[0]], [u2])
+        self.assertEqual(sources.fetch_nolis(src, self._ctx(pages, seen))[0], [])
+        # dieselbe Meldung in der Rubrik "Aktuelles" erscheint nicht noch einmal
+        akt = self._src("glienicke_aktuelles")
+        self.assertEqual(sources.fetch_nolis(akt, self._ctx({akt["listing_url"]: seite1}, seen))[0], [])
+        item = collect.build_item(src, items[0], Geocoder("/x", "t", CONFIG["frohnau"]["bbox"], enabled=False), CONFIG, "2026-12-27T12:00:00Z")
+        self.assertEqual((item["kategorie"], item["laeuft_bis"], item["orte"]), ("verkehr", "2027-01-20", ["glienicke"]))
+
+    def test_nolis_liest_alle_seiten_bis_alles_geladen_ist(self):
+        src = dict(self._src("glienicke_aktuelles"), max_pages=5)
+        l = src["listing_url"]
+        pages = {l: self._nolis((904000101, "20.12.2026", "Aktuelles", "Eins")), l + "&p0=2": self._nolis((904000102, "10.12.2026", "Aktuelles", "Zwei")),
+                 l + "&p0=3": self._nolis((904000103, "01.02.2025", "Aktuelles", "Uralt"))}
+        d = "<h2>%s</h2><p>Text %s</p><p>Meldung vom 20.12.2026</p>"
+        pages.update({"https://www.glienicke.eu/portal/meldungen/meldung-904000101-22451.html": d % ("Eins", 1), "https://www.glienicke.eu/portal/meldungen/meldung-904000102-22451.html": d % ("Zwei", 2)})
+        seen = {}
+        ctx = self._ctx(pages, seen)
+        ctx.max_new = 1
+        self.assertEqual([i["text"] for i in sources.fetch_nolis(src, ctx)[0]], ["Text 1", "Anreißer 904000102."])
+        self.assertEqual([i["text"] for i in sources.fetch_nolis(src, self._ctx(pages, seen))[0]], ["Text 2"])
+        self.assertEqual(sources.fetch_nolis(src, self._ctx(pages, seen))[0], [])
+        self.assertEqual(self.abgerufen, [l])  # danach genügt die erste Seite
+
+    def test_nolis_umbau_ist_ein_fehler(self):
+        src = self._src("glienicke_aktuelles")
+        with self.assertRaises(sources.netutil.FetchError):
+            sources.fetch_nolis(src, self._ctx({src["listing_url"]: "<h1>Wartung</h1>"}))
+
+    def test_termine(self):
+        def karte(nr, titel, datum, rest=""):
+            u = "https://www.glienicke.eu/regional/veranstaltungen/x-%d-22451.html?naviID=1" % nr
+            return ('<h5><a href="%s"><img alt="Detailinformationen"></a><a href="/veranstaltungen/veranstaltung/x-%d-22451.ical"><img alt="iCalendar"></a><button><img alt="aufklappen"></button>'
+                    '<div><button>%s</button></div><div>%s</div></h5><div>%s</div>' % (u, nr, titel, datum, rest))
+        html = (karte(904005987, "Ausstellung Alhambra", "bis Mi., 03.03.2027") + karte(904005965, "Silvester-Teamlauf", "Do., 31.12.2026, 10:30 - 13:00 Uhr", "<p>Sportplatz</p>")
+                + karte(904006012, "Sitzung des Seniorenbeirates", "Mo., 11.01.2027, 16:00 Uhr", "<p>Märkische Allee 72</p><p>16548 Glienicke/Nordbahn</p>") + karte(904000001, "Vorbei", "Mo., 01.12.2026, 16:00 Uhr"))
+        src = dict(self._src("glienicke_termine"), listing_urls=["u"])
+        items, stats = sources.fetch_nolis_termine(src, self._ctx({"u": html}))
+        self.assertEqual([(i["titel"], i["termine"], i["termin_zeit"]) for i in items], [
+            ("Ausstellung Alhambra", ["2027-03-03"], None), ("Silvester-Teamlauf", ["2026-12-31"], "10:30–13:00"), ("Sitzung des Seniorenbeirates", ["2027-01-11"], "16:00")])
+        self.assertIn("läuft bis 03.03.2027", items[0]["text"])
+        self.assertIn("Märkische Allee 72", items[2]["text"])
+
+    # ---- Polizei Brandenburg
+    @staticmethod
+    def _polizei(*eintraege):
+        return "<main><h2>1 bis 10 von 164457 Meldungen</h2><ul>%s</ul></main>" % "".join(
+            '<li><a href="/pressemeldung/{s}/{n}" title="Der Link öffnet die gesamte Meldung"><span>Der Link öffnet die gesamte Meldung</span></a>'
+            '<h4>{d}, <a href="/pressemeldung/{s}/{n}">{t}</a></h4><p><span>(<strong><span>{o}</span></strong> - {k})<span><a href="/pressemeldung/{s}/{n}"></a></span></span></p></li>'
+            .format(s="m-", n=n, d="29.12.2026", t=t, o=o, k=k) for n, t, o, k in eintraege)
+
+    @staticmethod
+    def _meldung(titel, ort, text):
+        return ("<header><h1>Polizei</h1></header><article><h1>%s</h1><h2></h2><div><p>%s</p><p>( Oberhavel )</p></div><dl><dt>Kategorie</dt><dd><a href='/x'>Brände</a></dd><dt>Datum:</dt><dd>11.12.2026</dd></dl>"
+                "<p><span>%s</span></p><div><h4>Verantwortlich:</h4><p>Karl-Gustav-Str. 1</p></div></article><h4>Das könnte Sie auch interessieren</h4>" % (titel, ort, text))
+
+    def test_polizei_liste_und_meldung(self):
+        l = sources.parse_polizei_bb_liste(self._polizei((5718129, "Schmiererei", "Bernau bei Berlin", "Barnim"), (5718120, "PKW vs. Fahrrad", "Frankfurt (Oder)", "Frankfurt (Oder)"),
+                                                         (5718110, "Brand", "Glienicke/Nordbahn", "Oberhavel")), self.PB)
+        self.assertEqual([(e["id"], e["titel"], e["datum"], e["ort"], e["kreis"]) for e in l], [
+            (5718129, "Schmiererei", "2026-12-29", "Bernau bei Berlin", "Barnim"), (5718120, "PKW vs. Fahrrad", "2026-12-29", "Frankfurt (Oder)", "Frankfurt (Oder)"),
+            (5718110, "Brand", "2026-12-29", "Glienicke/Nordbahn", "Oberhavel")])
+        m = sources.parse_polizei_bb_meldung(self._meldung("Pkw in Brand gesetzt", "Glienicke/Nordbahn", "Ein Renault an der Oranienburger Chaussee brannte."))
+        self.assertEqual((m["titel"], m["datum"], m["text"]), ("Pkw in Brand gesetzt", "2026-12-11", "Ein Renault an der Oranienburger Chaussee brannte."))
+        self.assertIn("Glienicke/Nordbahn", m["ort"])
+
+    def test_polizei_auswahl_marke_und_nachholen(self):
+        src = dict(self._src("polizei_bb"), start_urls=["https://polizei.brandenburg.de/pressemeldung/alt/100"])
+        u = "https://polizei.brandenburg.de/pressemeldung/m-/%d"
+        pages = {self.PB: self._polizei((509, "Schmiererei", "Bernau", "Barnim"), (508, "Einbruch", "Mühlenbecker Land", "Oberhavel")),
+                 self.PB + "/2": self._polizei((507, "Unfall", "Oranienburg", "Oberhavel"), (506, "Brand", "Glienicke/Nordbahn", "Oberhavel")),
+                 u % 508: self._meldung("Einbruch", "Mühlenbecker Land", "Täter drangen in ein Haus in Glienicke/Nordbahn ein."),
+                 u % 507: self._meldung("Unfall", "Oranienburg", "In Oranienburg krachte es."),
+                 "https://polizei.brandenburg.de/pressemeldung/alt/100": self._meldung("Alt", "Glienicke/Nordbahn", "Älterer Fall.")}
+        seen = {}
+        items, stats = sources.fetch_polizei_bb(src, self._ctx(pages, seen))
+        self.assertEqual({i["titel"] for i in items}, {"Einbruch", "Alt"})  # 506 ist noch nicht abrufbar
+        self.assertNotIn(u % 509, self.abgerufen)
+        self.assertEqual((stats["offen"], seen["stand:polizei_bb"]["letzte"]), (1, 509))
+        pages[u % 506] = self._meldung("Brand", "Glienicke/Nordbahn", "Ein Auto brannte.")
+        items, _ = sources.fetch_polizei_bb(src, self._ctx(pages, seen))
+        self.assertEqual([i["titel"] for i in items], ["Brand"])
+        self.assertEqual(self.abgerufen, [self.PB, u % 506])  # nur erste Seite, nichts doppelt
+        self.assertEqual(sources.fetch_polizei_bb(src, self._ctx(pages, seen))[0], [])
+
+    def test_polizei_schutzabfrage_ist_ein_fehler(self):
+        seen = {"stand:polizei_bb": {"letzte": 5, "t": "x", "kw": "x"}}
+        with self.assertRaisesRegex(sources.netutil.FetchError, "Schutzabfrage"):
+            sources.fetch_polizei_bb(self._src("polizei_bb"), self._ctx({self.PB: "<title>Captcha</title><h1>Bitte bestätigen</h1>"}, seen))
+        self.assertEqual(seen["stand:polizei_bb"]["letzte"], 5)
+
+    # ---- Feuerwehr, Landkreis, Dorfzeitung, Warnungen
+    def test_feuerwehr(self):
+        def e(nr, zeit, titel, text):
+            return ('<div><div>2026</div><div>%s Uhr<a href="/einsaetze/ansicht/%d/x"><h3>%s</h3></a><p>%s</p></div><div><a href="/einsaetze/ansicht/%d/x"><img alt="Vorschaubild"></a></div></div>' % (zeit, nr, titel, text, nr))
+        html = ('<ul><li>---<a href="/einsaetze/ansicht/3/x.html">27.12.2026 Nr.:144/2026 H:Öl-Land</a>---</li></ul><h1>Alle Einsätze</h1><h2>2026</h2><span>145 Einsätze</span>'
+                + e(4, "29.12.2026 um 07:34", "Nr.:145/2026 H:Türnotöffnung", "Am 29.12.2026 gegen 07:34 Uhr wurden alle alarmiert ...") + e(3, "27.12.2026 um 09:46", "Nr.:144/2026 H:Öl-Land", "Am 27.12.2026 ...")
+                + e(2, "21.09.2026 um 07:23", "Nr.:108/2026 H:Person auf Schiene", "x") + e(1, "17.11.2026 um 22:26", "Nr.:126/2026 B:Gebäude Groß", "") + e(0, "01.01.2025 um 10:00", "Nr.:1/2025 B:BMA", "alt"))
+        src = self._src("feuerwehr_glienicke")
+        items, stats = sources.fetch_feuerwehr(src, self._ctx({src["listing_url"]: html}))
+        self.assertEqual([(i["titel"], i["datum"]) for i in items], [("Feuerwehr Glienicke: Türnotöffnung", "2026-12-29"), ("Feuerwehr Glienicke: Ölspur", "2026-12-27"), ("Feuerwehr Glienicke: Alarm Gebäudebrand", "2026-11-17")])
+        self.assertEqual(items[0]["text"], "Am 29.12.2026 gegen 07:34 Uhr wurden alle alarmiert ...")
+        self.assertIn("22:26", items[2]["text"])
+        self.assertEqual(stats["gefunden"], 5)
+
+    def test_landkreis_navigation_zaehlt_nicht(self):
+        src = self._src("oberhavel_presse")
+        base = "https://www.oberhavel.de/Quicknavigation/Presse/Pressemitteilungen/"
+
+        def karte(fid, tag, titel):
+            u = "/Quicknavigation/Presse/Pressemitteilungen/%s.php?object=tx,2244.1.1&amp;ModID=7&amp;FID=2244.%s.1&amp;NavID=2244.87" % (fid, fid)
+            return ('<article><a href="{u}"><img alt="Bild"><span>© Landkreis Oberhavel</span></a><div><span>\uf073</span> <span>Datum:</span> {d}</div><p><a href="{u}">{t}</a></p>'
+                    '<a href="#nr">Textanriss überspringen</a><p><a href="{u}">Kurzer Anriss. Mehr</a></p></article>').format(u=u, d=tag, t=titel)
+        seite = ('<nav><a href="/x">Glienicke/Nordbahn</a></nav><div><span>\uf073</span> Datum: 03.12.2026</div><h1>T</h1><p>%s</p><a href="#start">\uf062 nach oben</a><a>zurück</a><nav>Glienicke/Nordbahn</nav>')
+        voll = lambda f: base + "%s.php?object=tx,2244.1.1&ModID=7&FID=2244.%s.1&NavID=2244.87" % (f, f)
+        pages = {src["listing_url"]: karte("1", "03.12.2026", "Busverkehr") + karte("2", "01.12.2026", "Schule"), voll("1"): seite % "Kürzungen im Kreis.", voll("2"): seite % "Neubau in Glienicke/Nordbahn."}
+        seen = {}
+        items, stats = sources.fetch_oberhavel(src, self._ctx(pages, seen))
+        self.assertEqual([(i["titel"], i["datum"], i["text"].split("\n")[-1]) for i in items], [("Schule", "2026-12-01", "Neubau in Glienicke/Nordbahn.")])
+        self.assertEqual((stats["gefunden"], stats["geladen"]), (2, 2))
+        self.assertEqual(sources.fetch_oberhavel(src, self._ctx(pages, seen))[1]["geladen"], 0)
+
+    def test_dorfzeitung_nur_mit_schlagwort(self):
+        src = self._src("dorfzeitung_glienicke")
+        it = '<item><title>%s</title><link>https://d.test/%s</link><pubDate>Wed, 02 Dec 2026 09:00:00 +0000</pubDate>%s<description>Karten auch in Glienicke/Nordbahn.</description></item>'
+        feed = '<rss version="2.0"><channel>%s%s</channel></rss>' % (it % ("Bau", 1, "<category>B96</category><category>Glienicke/Nordbahn</category>"), it % ("Konzert", 2, "<category>Frohnau</category>"))
+        items, _ = sources.fetch_wordpress(src, self._ctx({src["feed_url"]: feed}))
+        self.assertEqual([(i["titel"], i["orte"]) for i in items], [("Bau", ["glienicke"])])
+
+    def test_gleiche_warnung_nur_einmal(self):
+        w = [{"id": "dwd.1", "sent": "2026-12-27T10:00:00+01:00", "i18nTitle": {"de": "Sturmböen"}, "payload": {"data": {"msgType": "Alert"}}}]
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = json.loads(json.dumps(CONFIG))
+            cfg["sources"] = [s for s in cfg["sources"] if s["id"] in ("nina", "nina_ohv")]
+            fabrik = lambda c, seen: sources.Context(c, seen, http_json=lambda u: w, now=NOW)
+            for _ in range(2):
+                collect.run(cfg, tmp, os.path.join(tmp, "s"), geocode=False, ctx_factory=fabrik, now=NOW)
+                m = collect.load_json(os.path.join(tmp, "meldungen.json"), {})["meldungen"]
+                self.assertEqual([x["orte"] for x in m], [["frohnau", "glienicke", "hermsdorf"]])
+
+    def test_kartensuche_wird_nachgeholt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = json.loads(json.dumps(CONFIG))
+            cfg["sources"] = [s for s in cfg["sources"] if s["id"] == "polizei_bb"]
+            u = cfg["sources"][0]["start_urls"][0]
+            pages = {self.PB: self._polizei((1, "X", "Bernau", "Barnim")), u: self._meldung("Einbruch", "Glienicke/Nordbahn", "Tatort: Beethovenstraße.")}
+
+            def lauf(n, now):
+                g = Geocoder(os.path.join(tmp, "g.json"), "t", CONFIG["frohnau"]["bbox"], max_calls=n, delay=0, fetch_json=lambda q: [{"lat": "52.6335", "lon": "13.3290"}])
+                collect.run(cfg, tmp, os.path.join(tmp, "s"), ctx_factory=lambda c, seen: self._ctx(pages, seen), geocoder=g, now=now)
+                return collect.load_json(os.path.join(tmp, "meldungen.json"), {})["meldungen"][0]
+            self.assertTrue(lauf(0, NOW)["ort_offen"])
+            m = lauf(5, NOW)
+            self.assertEqual((m["ort"], m["lat"], "ort_offen" in m), ("Beethovenstraße", 52.6335, False))
+
+    def test_telefon(self):
+        self.assertEqual(sources._osm_tel("+49 33056 12345"), "033056 12345")
+
+
 class EndToEndTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
@@ -965,7 +1221,7 @@ class EndToEndTests(unittest.TestCase):
         self.assertEqual(sorted(m["termine"][0] for m in kal), ["2027-01-08", "2027-01-15", "2027-01-22"])
         self.fetched.clear()
         result = self.run_collect()  # gleiche Zeit: Quelle ist frisch, wird übersprungen, Bestand bleibt
-        self.assertFalse([u for u in self.fetched if "kalender" in u])
+        self.assertFalse([u for u in self.fetched if "land/kalender" in u])
         again = collect.load_json(os.path.join(self.out, "meldungen.json"), {})
         self.assertEqual(len([m for m in again["meldungen"] if m["quelle"] == "kalender"]), 3)
         self.assertEqual({s["id"]: s for s in result["status"]}["kalender"]["status"], "ok")
@@ -979,10 +1235,10 @@ class EndToEndTests(unittest.TestCase):
                 src["rev"] = "2"
         self.fetched.clear()
         collect.run(cfg, self.out, self.state, ctx_factory=self.ctx_factory, geocoder=self.geocoder, now=NOW)
-        self.assertTrue([u for u in self.fetched if "kalender" in u])  # trotz frischem Stand neu gelesen
+        self.assertTrue([u for u in self.fetched if "land/kalender" in u])  # trotz frischem Stand neu gelesen
         self.fetched.clear()
         collect.run(cfg, self.out, self.state, ctx_factory=self.ctx_factory, geocoder=self.geocoder, now=NOW)
-        self.assertFalse([u for u in self.fetched if "kalender" in u])  # danach wieder gedrosselt
+        self.assertFalse([u for u in self.fetched if "land/kalender" in u])  # danach wieder gedrosselt
 
     def test_deaktivierte_quelle_zeigt_aus_auch_wenn_frisch(self):
         import copy

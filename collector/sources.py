@@ -307,6 +307,7 @@ def parse_feed(xml_text):
             "url": (item.findtext("link") or "").strip(),
             "datum": _to_utc_iso(item.findtext("pubDate")),
             "text": html_to_text(html_body),
+            "schlagworte": [(c.text or "").strip() for c in item.findall("category")],
         })
     for entry in root.iter(ATOM_NS + "entry"):
         link = entry.find(ATOM_NS + "link")
@@ -381,7 +382,10 @@ def fetch_wordpress(source, ctx):
                 if known.get("relevant"):
                     stats["relevant"] += 1  # schon früher übernommen: zählt für die Anzeige mit
                 continue
-            orte = ctx.match(e["titel"] + "\n" + e["text"], source)
+            if source.get("schlagwort"):  # nur Artikel, die die Redaktion selbst dem Ort zugeordnet hat
+                orte = ctx.source_orte(source) if source["schlagwort"] in e.get("schlagworte", []) else []
+            else:
+                orte = ctx.match(e["titel"] + "\n" + e["text"], source)
             if source.get("require_keyword") and not orte:
                 ctx.seen[e["url"]] = {"relevant": False, "t": ctx.now_iso(), "kw": ctx.kw_for(source)}
                 continue
@@ -563,6 +567,8 @@ def fetch_nina(source, ctx):
             last_error = exc
             continue
         items = parse_nina(data, ctx.now_iso())
+        for it in items:
+            it["ort"] = source.get("ort_name") or it["ort"]
         return items, {"gefunden": len(data) if isinstance(data, list) else 0, "relevant": len(items), "quelle": url}
     raise last_error or netutil.FetchError("keine Daten-Adresse konfiguriert")
 
@@ -1387,8 +1393,8 @@ def osm_zeiten(value):
 
 def _osm_tel(value):
     value = (value or "").split(";")[0].strip()
-    m = re.match(r"^\+49[\s-]*\(?0?\)?\s*30[\s/-]*(.+)$", value)
-    return "030 " + re.sub(r"[\s/-]", "", m.group(1)) if m else value
+    m = re.match(r"^\+49[\s-]*\(?0?\)?[\s-]*(30|33056)[\s/-]*(.+)$", value)  # Berlin, Glienicke/Nordbahn
+    return "0%s %s" % (m.group(1), re.sub(r"[\s/-]", "", m.group(2))) if m else value
 
 
 def _osm_leistung(tags):
@@ -1476,7 +1482,365 @@ def fetch_osm_orte(source, ctx):
     raise netutil.FetchError(" · ".join(errors)[:280])
 
 
+# --------------------------------------------------------------------------- Glienicke/Nordbahn: Listen mit Links
+_GENERISCH_RE = re.compile(r"^(?:weiterlesen|weiter|mehr(?: erfahren)?|vorschaubild|pressemeldung|details|bild|der link öffnet.*|textanriss.*|©.*)?[\s»›….]*$",
+                           re.IGNORECASE | re.DOTALL)
+_DATUMSZEILE_RE = re.compile(r"^\W*(?:Datum:\s*)?(\d{1,2}\.\d{1,2}\.\d{4})$")
+
+
+def link_eintraege(html_src, href_re, ohne_titel=False):
+    """Zerlegt eine Übersichtsseite an ihren Links, unabhängig vom genauen HTML-Aufbau.
+
+    href_re: Muster mit einer Gruppe für die Kennung der Meldung. Aufeinanderfolgende Links mit derselben Kennung
+    (Bild, Überschrift, 'weiterlesen') bilden einen Eintrag.
+    ohne_titel=True: auch Einträge, deren Links nur Symbole sind (Titel steht dann im Text).
+    -> [{'id','href','titel','vor','text'}]; vor = Text davor, text = Text ab der Überschrift bis zum nächsten Eintrag"""
+    def anker(m):
+        h = re.search(r"\bhref\s*=\s*(?:\"([^\"]*)\"|'([^']*)')", m.group(0), re.IGNORECASE)
+        return "\n\x01%s\x02" % ((h.group(1) or h.group(2) or "") if h else "").replace("<", "").replace(">", "")
+    roh = re.sub(r"<!--.*?-->|<(script|style|noscript)\b.*?</\1\s*>", " ", html_src or "", flags=re.IGNORECASE | re.DOTALL)
+    roh = re.sub(r"<a\b[^>]*>", anker, roh, flags=re.IGNORECASE)
+    ganz = html_to_text(re.sub(r"</a\s*>", "\x03\n", roh, flags=re.IGNORECASE))
+    pattern = re.compile(href_re)
+    laeufe = []
+    for m in re.finditer(r"\x01([^\x02]*)\x02([^\x01\x03]*)\x03?", ganz):
+        t = pattern.search(m.group(1))
+        if not t:
+            continue
+        link = {"start": m.start(), "ende": m.end(), "href": m.group(1).strip(), "text": re.sub(r"\s+", " ", m.group(2)).strip()}
+        if laeufe and laeufe[-1]["id"] == t.group(1):
+            laeufe[-1]["links"].append(link)
+        else:
+            laeufe.append({"id": t.group(1), "links": [link]})
+
+    def sauber(s):
+        s = re.sub(r"\x01javascript:[^\x02]*\x02[^\x01\x03]*\x03", "", s)  # Bildvergrößerung u. Ä.
+        s = re.sub(r"\x01[^\x02]*\x02|\x03", "", s)
+        return "\n".join(z.strip() for z in s.split("\n") if z.strip())
+    out = []
+    for i, lauf in enumerate(laeufe):
+        titel = next((x for x in lauf["links"] if not _GENERISCH_RE.match(x["text"])), None)
+        if not titel and ohne_titel:
+            titel = lauf["links"][0]
+        if not titel:
+            continue
+        ende = laeufe[i + 1]["links"][0]["start"] if i + 1 < len(laeufe) else len(ganz)
+        davor = laeufe[i - 1]["links"][-1]["ende"] if i else 0
+        out.append({"id": lauf["id"], "href": titel["href"], "titel": titel["text"],
+                    "vor": sauber(ganz[davor:titel["start"]]), "text": sauber(ganz[titel["ende"]:ende])})
+    return out
+
+
+def _letzte_datumszeile(text):
+    tage = [m.group(1) for m in (_DATUMSZEILE_RE.match(z) for z in text.split("\n")) if m]
+    return dmy_to_iso(tage[-1]) if tage else None
+
+
+def parse_nolis_liste(html_src, base_url):
+    """Meldungsübersicht einer Gemeinde im NOLIS-Portal: Datum, Rubrik, Überschrift, Anreißer."""
+    out = []
+    for e in link_eintraege(html_src, r"/portal/meldungen/[^?#\"]*?-(\d{6,})-\d+\.html"):
+        zeilen = []
+        for z in e["text"].split("\n"):
+            if _DATUMSZEILE_RE.match(z) or re.match(r"^(?:Seite \d+ von|Einträge \d+)", z):
+                break  # hier beginnt der nächste Eintrag bzw. die Blätterleiste
+            if not _GENERISCH_RE.match(z) and "©" not in z:
+                zeilen.append(z)
+        if e["id"] not in [x["id"] for x in out]:
+            out.append({"id": e["id"], "titel": e["titel"], "datum": _letzte_datumszeile(e["vor"]),
+                        "url": urljoin(base_url, e["href"]).split("?")[0].split("#")[0], "text": "\n".join(zeilen)[:1500]})
+    return out
+
+
+def parse_nolis_meldung(html_src, titel):
+    """Text einer einzelnen Meldung oder None. Der Text endet mit der Zeile 'Meldung vom TT.MM.JJJJ'."""
+    zeilen = html_to_text(html_src).split("\n")
+    ende = next((i for i, z in enumerate(zeilen) if re.match(r"^Meldung vom \d{1,2}\.\d{1,2}\.\d{4}", z)), None)
+    if ende is None:
+        return None
+    anfang = max((i for i in range(ende) if textutil.fold(zeilen[i]) == textutil.fold(titel)), default=None)
+    if anfang is None:
+        return None
+    return "\n".join(z for z in zeilen[anfang + 1:ende] if "©" not in z)[:3500] or None
+
+
+def fetch_nolis(source, ctx):
+    """Gemeindeportal: neue Meldungen mit vollem Text; ist die Einzelseite nicht lesbar, bleibt es beim Anreißer."""
+    grenze = (ctx.now - timedelta(days=ctx.config.get("retention_days", 120))).strftime("%Y-%m-%d")
+    merker = "vollstaendig:%s" % source["id"]
+    schon_voll = (ctx.seen.get(merker) or {}).get("kw") == ctx.kw_for(source)  # sonst alle Seiten bis zum Ende lesen
+    liste, seiten = [], 0
+    for page_no in range(1, int(source.get("max_pages", 8)) + 1):
+        url = source["listing_url"] + ("" if page_no == 1 else "&p0=%d" % page_no)
+        try:
+            auf_seite = parse_nolis_liste(ctx.http_text(url), url)
+        except netutil.FetchError:
+            if page_no == 1:
+                raise
+            break
+        seiten += 1
+        neu = [e for e in auf_seite if e["url"] not in [x["url"] for x in liste]]
+        liste += neu
+        # Weiter hinten steht nur Älteres: aufhören, sobald alles bekannt oder zu alt ist
+        if not neu or all((e["datum"] or "9") < grenze for e in neu) or (schon_voll and all(ctx.is_known(e["url"], source) for e in neu)):
+            break
+    if not liste:
+        raise netutil.FetchError("keine Meldungen auf der Übersichtsseite erkannt")
+    stats = {"seiten": seiten, "gefunden": len(liste), "geladen": 0, "relevant": 0}
+    items, offen = [], 0
+    for e in liste:
+        if (e["datum"] or "9") < grenze:
+            continue
+        stats["relevant"] += 1
+        if ctx.is_known(e["url"], source):
+            continue
+        versuche = (ctx.seen.get(e["url"]) or {}).get("versuche", 0) + 1
+        body = None
+        if ctx.fetched_articles < ctx.max_new:
+            ctx.fetched_articles += 1
+            stats["geladen"] += 1
+            try:
+                body = parse_nolis_meldung(ctx.http_text(e["url"]), e["titel"])
+            except netutil.FetchError:
+                pass
+            # Ohne Volltext bleibt die Meldung bis zum dritten Versuch offen (abweichende Kennung)
+            ctx.seen[e["url"]] = {"relevant": True, "t": ctx.now_iso(), "versuche": versuche,
+                                  "kw": ctx.kw_for(source) if body or versuche >= 3 else "offen"}
+        if not ctx.is_known(e["url"], source):
+            offen += 1
+        items.append({"uid": e["url"], "titel": e["titel"], "text": body or e["text"] or e["titel"], "url": e["url"],
+                      "datum": e["datum"] or ctx.now.strftime("%Y-%m-%d")})
+    stats["offen"] = offen
+    if offen:
+        ctx.seen.pop(merker, None)
+    else:
+        ctx.seen[merker] = {"relevant": False, "t": ctx.now_iso(), "kw": ctx.kw_for(source)}
+    return items, stats
+
+
+def parse_nolis_termine(html_src, base_url):
+    """Veranstaltungskalender im NOLIS-Portal: je Eintrag Symbol-Links, Titel, 'Do., 31.12.2026, 10:30 - 13:00 Uhr'."""
+    out = []
+    for e in link_eintraege(html_src, r"/veranstaltungen/[^?#\"]*?-(\d{6,})-\d+\.html", ohne_titel=True):
+        zeilen = [z for z in e["text"].split("\n") if not re.match(r"^(?:iCalendar|Detailinformationen|aufklappen|zuklappen)$", z, re.IGNORECASE)]
+        d = next((i for i, z in enumerate(zeilen) if DATE_DMY.search(z)), None)
+        if d is None:
+            continue
+        titel = next((z for z in zeilen[:d] if len(z) > 3), "") or (e["titel"] if not _GENERISCH_RE.match(e["titel"]) else "")
+        tage = [dmy_to_iso(".".join(t)) for t in DATE_DMY.findall(zeilen[d])]
+        zeit = re.search(r"(\d{1,2}:\d{2})(?:\s*[-–]\s*(\d{1,2}:\d{2}))?\s*Uhr", zeilen[d])
+        ort = re.search(r"([^\n,:]+ \d+[a-z]?),?\s*\n?16548", "\n".join(zeilen[d + 1:]))
+        if titel and tage[-1]:
+            out.append({"id": e["id"], "titel": titel, "url": urljoin(base_url, e["href"]).split("?")[0], "tag": tage[0] or tage[-1], "ende": tage[-1],
+                        "laeuft": bool(re.search(r"\bbis\b", zeilen[d])), "zeit": "–".join(x for x in zeit.groups() if x) if zeit else None,
+                        "ort": ort.group(1).strip() if ort else ""})
+    return out
+
+
+def fetch_nolis_termine(source, ctx):
+    heute, events, errors = ctx.now.strftime("%Y-%m-%d"), [], []
+    for url in source["listing_urls"]:
+        try:
+            events += parse_nolis_termine(ctx.http_text(url), url)
+        except netutil.FetchError as exc:
+            errors.append(exc)
+    if errors and not events:
+        raise errors[0]
+    if not events:
+        raise netutil.FetchError("keine Veranstaltungen auf der Seite erkannt")
+    items = {}
+    for e in events:
+        if e["ende"] < heute:
+            continue
+        bis = "läuft bis %s" % ".".join(reversed(e["ende"].split("-"))) if e["laeuft"] else ""
+        items["%s:%s" % (e["id"], e["tag"])] = {
+            "uid": "termin:%s:%s" % (e["id"], e["tag"]), "titel": e["titel"], "url": e["url"], "datum": ctx.now_iso(),
+            "text": " · ".join(x for x in (e["ort"], e["zeit"] and e["zeit"] + " Uhr", bis, "Veranstaltungskalender der Gemeinde") if x),
+            "termine": [max(heute, e["tag"]) if not e["laeuft"] else e["ende"]], "termin_zeit": e["zeit"]}
+    return list(items.values()), {"gefunden": len(events), "relevant": len(items)}
+
+
+# --------------------------------------------------------------------------- Polizei Brandenburg
+def parse_polizei_bb_liste(html_src, base_url):
+    """-> [{'id','url','titel','datum','ort','kreis'}]; je Eintrag 'TT.MM.JJJJ, Titel' und darunter '(Ort - Landkreis)'."""
+    out = []
+    for e in link_eintraege(html_src, r"/pressemeldung/[^/?#]+/(\d+)"):
+        tage = DATE_DMY.findall(e["vor"])
+        klammer = re.search(r"\(\s*(.+?)\s+-\s+(.+?)\s*\)\s*(?:\n|$)", re.sub(r"\s*\n\s*(?=-\s)", " ", e["text"].replace("(\n", "(")) + "\n", re.DOTALL)
+        out.append({"id": int(e["id"]), "url": urljoin(base_url, e["href"]).split("?")[0].split("#")[0], "titel": e["titel"],
+                    "datum": dmy_to_iso(".".join(tage[-1])) if tage else None,
+                    "ort": re.sub(r"\s+", " ", klammer.group(1)) if klammer else "", "kreis": re.sub(r"\s+", " ", klammer.group(2)) if klammer else ""})
+    return out
+
+
+def parse_polizei_bb_meldung(html_src):
+    """-> {'titel','ort','datum','text'} oder None, wenn die Seite keine Meldung ist (z. B. eine Schutzabfrage)."""
+    for m in re.finditer(r"<h1\b[^>]*>(.*?)</h1>", html_src or "", re.IGNORECASE | re.DOTALL):
+        titel = re.sub(r"\s+", " ", html_to_text(m.group(1))).strip()
+        rest = html_to_text(html_src[m.end():])
+        d = re.search(r"Datum:?\s*(\d{1,2}\.\d{1,2}\.\d{4})", rest)
+        if not titel or not d or re.search(r"<h1\b", html_src[m.end():html_src.find(d.group(1), m.end())], re.IGNORECASE):
+            continue  # Kopfzeile der Seite: die Überschrift der Meldung kommt erst noch
+        text = re.split(r"\n(?:Verantwortlich:?|Das könnte Sie auch interessieren)", rest[d.end():])[0].strip()
+        kopf = re.split(r"\n?Kategorie", rest[:d.start()])[0]
+        return {"titel": titel, "ort": re.sub(r"\s+", " ", kopf).strip(), "datum": dmy_to_iso(d.group(1)), "text": text[:3500]}
+    return None
+
+
+def fetch_polizei_bb(source, ctx):
+    """Landesweite Liste ohne nutzbaren Ortsfilter: gelesen wird bis zur zuletzt gesehenen Meldungsnummer.
+    Einzeln geladen werden nur Meldungen aus dem Ort selbst und aus dem Landkreis (manche stehen unter dem Nachbarort)."""
+    merker = "stand:%s" % source["id"]
+    stand = ctx.seen.get(merker) or {}
+    letzte, offen = int(stand.get("letzte", 0)), dict(stand.get("offen") or {})
+    if stand.get("kw") != ctx.kw_for(source):  # erster Lauf: bekannte ältere Meldungen aus der Konfiguration nachholen
+        offen.update({u: 0 for u in source.get("start_urls", [])})
+    gefunden, seiten, luecke = [], 0, True
+    for page_no in range(1, int(source.get("max_pages", 25)) + 1):
+        url = source["listing_url"] + ("" if page_no == 1 else "/%d" % page_no)
+        try:
+            auf_seite = parse_polizei_bb_liste(ctx.http_text(url), url)
+        except netutil.FetchError:
+            if page_no == 1:
+                raise
+            break
+        if not auf_seite:
+            if page_no == 1:
+                raise netutil.FetchError("keine Meldungen erkannt – die Polizeiseite zeigt vermutlich eine Schutzabfrage oder wurde umgebaut")
+            break
+        seiten += 1
+        gefunden += [e for e in auf_seite if e["id"] > letzte and e["id"] not in [x["id"] for x in gefunden]]
+        if all(e["id"] <= letzte for e in auf_seite):
+            luecke = False
+            break
+    ort, kreis = source["ort"].lower(), source["kreis"].lower()
+    for e in gefunden:
+        if ort in e["ort"].lower() or kreis in e["kreis"].lower():
+            offen.setdefault(e["url"], 0)
+    stats = {"seiten": seiten, "gefunden": len(gefunden), "geladen": 0, "relevant": 0, "luecke": bool(luecke and letzte)}
+    items = []
+    for url in list(offen):
+        if ctx.fetched_articles >= ctx.max_new:
+            break
+        ctx.fetched_articles += 1
+        stats["geladen"] += 1
+        try:
+            art = parse_polizei_bb_meldung(ctx.http_text(url))
+        except netutil.FetchError:
+            art = None
+        if not art:  # höchstens fünf Versuche, danach wird die Meldung aufgegeben
+            offen[url] += 1
+            if offen[url] >= 5:
+                del offen[url]
+            continue
+        del offen[url]
+        orte = [o for o in ctx.source_orte(source) if ort in art["ort"].lower()] or ctx.match(art["titel"] + "\n" + art["text"], source)
+        if orte:
+            items.append({"uid": url, "titel": art["titel"], "text": art["text"], "url": url,
+                          "datum": art["datum"] or ctx.now.strftime("%Y-%m-%d"), "orte": orte})
+    stats["relevant"], stats["offen"] = len(items), len(offen)
+    ctx.seen[merker] = {"relevant": True, "t": ctx.now_iso(), "kw": ctx.kw_for(source),
+                        "letzte": max([letzte] + [e["id"] for e in gefunden]), "offen": offen}
+    return items, stats
+
+
+# --------------------------------------------------------------------------- Freiwillige Feuerwehr: Einsatzliste
+_STICHWORTE = [
+    (r"vu.*klemm", "Verkehrsunfall, Person eingeklemmt"), (r"vu.*ohne", "Verkehrsunfall ohne Verletzte"), (r"\bvu\b", "Verkehrsunfall mit Verletzten"),
+    (r"t(?:ü|ue)rnot", "Türnotöffnung"), (r"\böl", "Ölspur"), (r"\bbma\b", "Brandmeldeanlage ausgelöst"), (r"\bgas\b", "Gasgeruch oder Gasaustritt"),
+    (r"^b:?\s*geb", "Alarm Gebäudebrand"), (r"^b:?\s*klein", "Kleinbrand"), (r"^b:?\s*wald", "Waldbrand"), (r"gefahrgut", "Gefahrgut"),
+    (r"^h:?\s*(?:klein|hilfeleistung)", "Hilfeleistung"),
+]
+
+
+def parse_feuerwehr(html_src, base_url):
+    """Einsatzliste: 'TT.MM.JJJJ um HH:MM Uhr', Überschrift 'Nr.:145/2026 H:Türnotöffnung', kurzer Text."""
+    out = []
+    for e in link_eintraege(html_src, r"/einsaetze/ansicht/(\d+)"):
+        zeiten = re.findall(r"(\d{1,2}\.\d{1,2}\.\d{4}) um (\d{1,2}:\d{2}) Uhr", e["vor"])
+        if not zeiten or e["id"] in [x["id"] for x in out]:
+            continue  # Laufband am Seitenanfang: ohne Uhrzeit
+        m = re.match(r"^\D*(\d+)/\d{4}\s*-?\s*(.*)$", e["titel"])
+        stichwort = (m.group(2) if m else e["titel"]).strip()
+        text = re.split(r"\n(?:20\d\d\n|\d{1,2}\.\d{1,2}\.\d{4} um )", "\n" + e["text"] + "\n")[0]
+        text = " ".join(z for z in text.split("\n") if z and not _GENERISCH_RE.match(z) and not re.match(r"^20\d\d$|^\d+ Einsätze$", z))
+        name = next((n for p, n in _STICHWORTE if re.search(p, stichwort, re.IGNORECASE)), stichwort)
+        out.append({"id": e["id"], "url": urljoin(base_url, e["href"]), "datum": dmy_to_iso(zeiten[-1][0]), "uhrzeit": zeiten[-1][1],
+                    "nr": m.group(1) if m else "", "stichwort": stichwort, "titel": name, "text": text[:600]})
+    return out
+
+
+def fetch_feuerwehr(source, ctx):
+    einsaetze = parse_feuerwehr(ctx.http_text(source["listing_url"]), source["listing_url"])
+    if not einsaetze:
+        raise netutil.FetchError("keine Einsätze auf der Seite erkannt")
+    grenze = (ctx.now - timedelta(days=ctx.config.get("retention_days", 120))).strftime("%Y-%m-%d")
+    items = []
+    for e in einsaetze:
+        # Personen im Gleis: aus Rücksicht auf Betroffene nicht übernehmen
+        if (e["datum"] or "") < grenze or re.search(r"schiene|suizid", e["stichwort"], re.IGNORECASE):
+            continue
+        items.append({"uid": "einsatz-%s" % e["id"], "titel": "Feuerwehr %s: %s" % (source["ort_name"], e["titel"]), "url": e["url"],
+                      "text": e["text"] or "Alarmierung um %s Uhr, Stichwort „%s“." % (e["uhrzeit"], e["stichwort"]), "datum": e["datum"]})
+    return items, {"gefunden": len(einsaetze), "relevant": len(items)}
+
+
+# --------------------------------------------------------------------------- Landkreis Oberhavel
+def parse_oberhavel_meldung(html_src):
+    """Nur der Artikel selbst: Die Navigation der Seite nennt alle Gemeinden und darf nicht mitgelesen werden."""
+    zeilen = html_to_text(html_src).split("\n")
+    start = next((i for i, z in enumerate(zeilen) if re.match(r"^\W*Datum:\s*\d{1,2}\.\d{1,2}\.\d{4}", z)), None)
+    if start is None:
+        start = next((i + 1 for i, z in enumerate(zeilen[:-1]) if re.match(r"^\W*Datum:$", z)), None)
+    if start is None:
+        return None
+    ende = next((i for i in range(start + 1, len(zeilen)) if re.match(r"^\W*(?:nach oben|zurück\s*$)", zeilen[i], re.IGNORECASE)), None)
+    if ende is None:
+        return None
+    return {"datum": dmy_to_iso(zeilen[start]), "text": "\n".join(z for z in zeilen[start + 1:ende] if "©" not in z)}
+
+
+def fetch_oberhavel(source, ctx):
+    eintraege = link_eintraege(ctx.http_text(source["listing_url"]), r"/Pressemitteilungen/[^?]+\.php\?[^\"]*FID=([\d.]+)")
+    urls = {}
+    for e in eintraege:
+        urls.setdefault(e["id"], (urljoin(source["listing_url"], e["href"]), e["titel"], _letzte_datumszeile(e["vor"])))
+    if not urls:
+        raise netutil.FetchError("keine Pressemitteilungen auf der Übersichtsseite erkannt")
+    stats = {"gefunden": len(urls), "geladen": 0, "relevant": 0, "nicht_lesbar": 0}
+    items = []
+    for fid, (url, titel, tag) in urls.items():
+        key = "oberhavel:%s:%s" % (fid, tag or "")  # wiederkehrende Meldungen behalten ihre Nummer, wechseln aber das Datum
+        if ctx.is_known(key, source):
+            stats["relevant"] += 1 if ctx.seen[key].get("relevant") else 0
+            continue
+        if ctx.fetched_articles >= ctx.max_new:
+            break
+        ctx.fetched_articles += 1
+        stats["geladen"] += 1
+        try:
+            art = parse_oberhavel_meldung(ctx.http_text(url))
+        except netutil.FetchError:
+            continue
+        if not art:
+            stats["nicht_lesbar"] += 1
+        orte = ctx.match(titel + "\n" + art["text"], source) if art else []
+        ctx.seen[key] = {"relevant": bool(orte), "t": ctx.now_iso(), "kw": ctx.kw_for(source)}
+        if orte:
+            stats["relevant"] += 1
+            items.append({"uid": key, "titel": titel, "text": art["text"][:3500], "url": url,
+                          "datum": tag or art["datum"] or ctx.now.strftime("%Y-%m-%d"), "orte": orte})
+    if stats["geladen"] and stats["nicht_lesbar"] == stats["geladen"] and stats["geladen"] >= 5:
+        raise netutil.FetchError("Pressemitteilungen nicht lesbar, Seitenaufbau geändert?")
+    return items, stats
+
+
 FETCHERS = {
+    "nolis": fetch_nolis,
+    "nolis_termine": fetch_nolis_termine,
+    "polizei_bb": fetch_polizei_bb,
+    "feuerwehr_liste": fetch_feuerwehr,
+    "oberhavel_presse": fetch_oberhavel,
     "osm_orte": fetch_osm_orte,
     "nina": fetch_nina,
     "berlin_de_listing": fetch_berlin_de,

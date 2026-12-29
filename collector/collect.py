@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -17,13 +18,14 @@ from datetime import datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
+import geo  # noqa: E402
 import sources  # noqa: E402
 import textutil  # noqa: E402
 from geo import Geocoder  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
-SEEN_LIMIT = 3000
-REPLACE_KINDS = ("viz_baustellen", "nina", "kalender", "veranstaltungsseite", "ekbo_wochen", "churchdesk_events", "jahresprogramm", "schulkalender", "vbb_stoerungen", "strassenbau_liste")  # Meldungen werden bei Erfolg komplett ersetzt
+SEEN_LIMIT = 5000
+REPLACE_KINDS = ("viz_baustellen", "nina", "kalender", "veranstaltungsseite", "ekbo_wochen", "churchdesk_events", "jahresprogramm", "schulkalender", "vbb_stoerungen", "strassenbau_liste", "nolis_termine")  # Meldungen werden bei Erfolg komplett ersetzt
 STATUS_REFRESH_HOURS = 6
 
 
@@ -118,6 +120,8 @@ def build_item(source, raw, geocoder, cfg, now_iso):
                 item["lat"], item["lng"] = place["lat"], place["lng"]
                 item["ort"] = place["ort"]
                 item["genauigkeit"] = "adresse"
+        if item["lat"] is None and getattr(geocoder, "calls", 0) >= getattr(geocoder, "max_calls", 1e9):
+            item["ort_offen"] = True  # Kontingent der Kartensuche war erschöpft: nächster Lauf versucht es erneut
         if item["lat"] is None and not item["ort"]:
             item["ort"] = " / ".join(cfg[o].get("name", o) for o in orte)
     return item
@@ -125,7 +129,7 @@ def build_item(source, raw, geocoder, cfg, now_iso):
 
 def bauende_im_text(source, category, titel, text, datum):
     """Bis wann läuft die Baustelle laut Artikel? Nur bei Verkehrsmeldungen aus Zeitungen und Pressemitteilungen."""
-    if category != "verkehr" or source.get("kind") not in ("wordpress", "berlin_de_listing"):
+    if category != "verkehr" or source.get("kind") not in ("wordpress", "berlin_de_listing", "nolis"):
         return None
     return textutil.find_bauende(titel, text, datum)
 
@@ -135,10 +139,10 @@ def zusammenlegen(meldungen):
     mit den Ortsteilen beider Fundstellen."""
     nach_url, out = {}, []
     for m in sorted(meldungen, key=lambda x: x["id"]):
-        erste = nach_url.get(m["url"]) if m.get("_artikel") else None
+        erste = nach_url.get(m["_artikel"]) if m.get("_artikel") else None
         if erste is None:
             if m.get("_artikel"):
-                nach_url[m["url"]] = m
+                nach_url[m["_artikel"]] = m
             out.append(m)
             continue
         erste["orte"] = sorted(set(erste["orte"]) | set(m["orte"]))
@@ -168,12 +172,18 @@ def locate(text, geocoder, orte=("frohnau",), cfg=None):
         for name, (lat, lng) in ((cfg or {}).get(o, {}).get("landmarken") or {}).items():
             if name.lower() in text.lower():
                 return {"lat": lat, "lng": lng, "ort": name}
-    for street, number in textutil.find_streets(text):
+    # Straßennamen ohne typische Endung ("Am Sandkrug") stehen je Ort in der Konfiguration
+    besondere = [(n, None) for o in orte for n in (cfg or {}).get(o, {}).get("strassen", []) if re.search(r"\b%s\b" % re.escape(n), text)]
+    for street, number in textutil.find_streets(text) + besondere:
         labels = (["%s %s" % (street, number)] if number else []) + [street]
         for label in labels:
             for o in orte:
                 if o == "frohnau":
                     res = geocoder.lookup("%s, Frohnau, Berlin" % label)
+                elif cfg[o].get("geo_name"):  # außerhalb Berlins; Straßen gleichen Namens in den Nachbarorten zählen nicht
+                    res = geocoder.lookup("%s, %s" % (label, cfg[o]["geo_name"]), bbox=cfg[o]["bbox"])
+                    if res and o not in geo.orte_am_punkt(res["lat"], res["lng"], cfg, [o]):
+                        res = None
                 else:
                     res = geocoder.lookup("%s, %s, Berlin" % (label, cfg[o]["name"]), bbox=cfg[o]["bbox"])
                 if res:
@@ -250,7 +260,7 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
                 if not raw.get("titel"):
                     continue
                 item = build_item(source, raw, geocoder, config, now_iso)
-                if source["kind"] in ("kalender", "veranstaltungsseite", "ekbo_wochen", "churchdesk_events", "jahresprogramm", "schulkalender", "vbb_stoerungen") and item["id"] in existing:
+                if source["kind"] in ("kalender", "veranstaltungsseite", "ekbo_wochen", "churchdesk_events", "jahresprogramm", "schulkalender", "vbb_stoerungen", "nolis_termine") and item["id"] in existing:
                     item["datum"] = existing[item["id"]]["datum"]  # Zeitpunkt der ersten Sichtung behalten
                 new_items[item["id"]] = item
         except Exception as exc:  # eine kaputte Quelle darf den Lauf nicht stoppen
@@ -288,6 +298,12 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
                 item["lat"], item["lng"] = (place["lat"], place["lng"]) if place else (None, None)
                 item["ort"] = place["ort"] if place else " / ".join(config[o].get("name", o) for o in item.get("orte") or ["frohnau"])
                 item["genauigkeit"] = "adresse" if place else "ortsteil"
+            if item.get("ort_offen") and geocoder.calls < geocoder.max_calls:
+                place = locate(item["titel"] + "\n" + item.get("text", ""), geocoder, item.get("orte") or ["frohnau"], config)
+                if place:
+                    item.update({"lat": place["lat"], "lng": place["lng"], "ort": place["ort"], "genauigkeit": "adresse"})
+                if place or geocoder.calls < geocoder.max_calls:
+                    del item["ort_offen"]
             if "laeuft_bis" not in item:  # Bestand: aus Titel und gespeichertem Auszug nachrüsten
                 bauende = bauende_im_text(src, item["kategorie"], item["titel"], item.get("text", ""), item["datum"])
                 if bauende:
@@ -305,7 +321,9 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
                    if v["quelle"] in replace_sources or v["datum"][:10] >= cutoff})
     for item in merged.values():
         if (by_id.get(item["quelle"]) or {}).get("kind") in ("wordpress", "berlin_de_listing"):
-            item["_artikel"] = True
+            item["_artikel"] = item["url"]
+        elif (by_id.get(item["quelle"]) or {}).get("kind") == "nina":  # dieselbe Warnung für Berlin und Oberhavel
+            item["_artikel"] = "nina|%s|%s" % (item["titel"], item["datum"])
     meldungen = sorted(zusammenlegen(merged.values()), key=lambda m: m["datum"], reverse=True)
 
     # Zustand bereinigen und speichern
