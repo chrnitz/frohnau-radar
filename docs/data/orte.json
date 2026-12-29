@@ -1,0 +1,9 @@
+{
+ "quelle": "OpenStreetMap-Mitwirkende (ODbL), Stand der Daten Juli 2026",
+ "apotheken": [
+  {"name": "Elch-Apotheke", "adresse": "Ludolfingerplatz 2", "lat": 52.6331147, "lng": 13.2887685, "zeiten": "Mo–Fr 8:30–19:00, Sa 8:30–14:00", "tel": "030 40632891", "web": "https://www.elch-apotheke-frohnau.de/"},
+  {"name": "Park-Apotheke", "adresse": "Zeltinger Platz 7", "lat": 52.6339256, "lng": 13.2896726, "zeiten": "Mo–Fr 8:30–18:30, Sa 8:30–14:00", "tel": "030 4011058", "web": "http://www.park-apotheke-frohnau.de/"},
+  {"name": "Ludolfinger-Apotheke", "adresse": "", "lat": 52.6325774, "lng": 13.2869838, "zeiten": "Mo–Fr 8:30–19:00, Sa 8:30–14:00", "tel": "030 4011033", "web": "https://www.ludolfinger-apotheke.de"}
+ ],
+ "notdienst_url": "https://www.aponet.de/notdienstsuche/13465-Berlin"
+}

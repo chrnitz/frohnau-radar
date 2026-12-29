@@ -16,7 +16,7 @@ const CLUSTER_PX = 38;
 const REFRESH_MS = 5 * 60 * 1000;
 
 const state = { data: null, status: null, links: null, lauf: null, cat: "all", days: 30, q: "", selected: null, view: "karte", onlyApprox: false, idFilter: null, termine: false };
-let map = null, layer = null;
+let map = null, layer = null, orteLayer = null;
 
 const $ = (id) => document.getElementById(id);
 const catOf = (id) => CATS.find((c) => c.id === id) || CATS[CATS.length - 1];
@@ -93,12 +93,13 @@ async function getJson(path) {
   return res.json();
 }
 async function load() {
-  const [d, s, l, r] = await Promise.allSettled([
-    getJson("data/meldungen.json"), getJson("data/status.json"), getJson("data/links.json"), getJson("data/lauf.json"),
+  const [d, s, l, r, o] = await Promise.allSettled([
+    getJson("data/meldungen.json"), getJson("data/status.json"), getJson("data/links.json"), getJson("data/lauf.json"), getJson("data/orte.json"),
   ]);
   state.data = d.status === "fulfilled" ? d.value : { meldungen: [] };
   state.status = s.status === "fulfilled" ? s.value : { quellen: [] };
   if (l.status === "fulfilled") state.links = l.value;
+  state.orte = o.status === "fulfilled" ? o.value : null;
   state.lauf = r.status === "fulfilled" ? r.value.letzter_lauf : null;
   renderAll();
 }
@@ -183,8 +184,32 @@ function initMap() {
   }).addTo(map);
   map.fitBounds(BOUNDS);
   layer = L.layerGroup().addTo(map);
+  orteLayer = L.layerGroup();
   map.on("click", () => selectItem(null));
   map.on("zoomend", () => renderMap());
+}
+
+function esc2(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+/* Feste Orte (Apotheken) als eigene Ebene, unabhängig von den Meldungen. */
+function renderOrte() {
+  if (!map || !orteLayer) return;
+  orteLayer.clearLayers();
+  const on = !!state.zeigeApo;
+  const b = $("apo");
+  if (b) b.setAttribute("aria-pressed", on ? "true" : "false");
+  if (!on || !state.orte) { map.removeLayer(orteLayer); return; }
+  for (const a of state.orte.apotheken || []) {
+    const tel = a.tel ? '<br>Tel. <a href="tel:' + esc2(a.tel.replace(/\s/g, "")) + '">' + esc2(a.tel) + "</a>" : "";
+    const web = /^https?:/.test(a.web || "") ? '<br><a href="' + esc2(a.web) + '" target="_blank" rel="noopener">Webseite</a>' : "";
+    const html = "<b>" + esc2(a.name) + "</b>" + (a.adresse ? "<br>" + esc2(a.adresse) + ", Frohnau" : "") +
+      "<br>" + esc2(a.zeiten) + tel + web +
+      '<br><a href="' + esc2(state.orte.notdienst_url) + '" target="_blank" rel="noopener">Heutiger Notdienst (aponet)</a>';
+    L.marker([a.lat, a.lng], { zIndexOffset: -100, icon: L.divIcon({ className: "", iconSize: [26, 26], iconAnchor: [13, 13],
+      html: '<div class="pin apo" style="width:26px;height:26px">💊</div>' }) })
+      .bindPopup(html).addTo(orteLayer);
+  }
+  orteLayer.addTo(map);
 }
 
 function pinIcon(m, selected) {
@@ -209,6 +234,7 @@ function clusterItems(items) {
 
 function renderMap() {
   if (!map) return;
+  renderOrte();
   layer.clearLayers();
   const items = visible();
   const located = items.filter((x) => x.lat != null);
@@ -367,6 +393,7 @@ const SERVICE_BLOCKS = [
     ["Ordnungsamt Reinickendorf – Aktuelles", "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/ordnungsamt/aktuelles/", "u. a. Hinweise zu BSR-Kieztagen im Bezirk"],
   ]},
   { title: "⚡ Störungen & Warnungen", hint: "Bei Gefahr für Leib und Leben: 112. Einen Stromausfall bitte nicht über 110 oder 112 melden, sondern beim Netzbetreiber.", links: [
+    ["Apotheken-Notdienst heute (Frohnau 13465)", "https://www.aponet.de/notdienstsuche/13465-Berlin", "Der Notdienst wechselt täglich, meist ist eine Apotheke in anderen Ortsteilen dran. Karte: Schalter 💊 Apotheken"],
     ["BVG: aktuelle Störungen und Umleitungen", "https://www.bvg.de/de/verbindungen/stoerungsmeldungen", "Bus 125 und 220, Baustellen und Umleitungen"],
     ["S-Bahn Berlin: Störungen und Bauarbeiten", "https://sbahn.berlin/fahren/fahrplan/fahrplanaenderungen/", "Linien S1 und S85 ab S Frohnau"],
     ["Stromausfall – Störungsmanagement Stromnetz Berlin", "https://www.stromnetz.berlin/fur-berlin/leichte-sprache/stoerungsmanagement-ls/", "Telefon 0800 211 25 25, kostenlos, rund um die Uhr"],
@@ -476,6 +503,7 @@ function init() {
     const saved = localStorage.getItem("frohnau-radar-tage");
     if (saved !== null && [...$("days").options].some((o) => o.value === saved)) { $("days").value = saved; state.days = parseInt(saved, 10); }
   } catch (e) { /* Speicher gesperrt: Standardwert bleibt */ }
+  $("apo").addEventListener("click", () => { state.zeigeApo = !state.zeigeApo; renderOrte(); });
   $("termine").addEventListener("click", () => { state.termine = !state.termine; state.idFilter = null; selectItem(null); renderAll(); });
   $("days").addEventListener("change", (e) => {
     state.days = parseInt(e.target.value, 10);
