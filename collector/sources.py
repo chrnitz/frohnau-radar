@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urlencode, urljoin, urlparse
 
 import geo
 import netutil
@@ -38,6 +38,7 @@ class Context:
         self.kw_hash = hashlib.sha1(("v2|" + "|".join(sorted(self.keywords))).encode("utf-8")).hexdigest()[:8]
         self.bbox = config["frohnau"]["bbox"]
         self.now = now or datetime.now(timezone.utc)
+        self.feste_orte = None                # Apotheken und Ladesäulen, falls in diesem Lauf geholt
         self.http_text = http_text or (lambda url: netutil.get_text(url, self.ua))
         self.http_json = http_json or (lambda url: netutil.get_json(url, self.ua))
 
@@ -1367,7 +1368,116 @@ def fetch_vbb_stoerungen(source, ctx):
     raise netutil.FetchError(" · ".join(errors)[:280])
 
 
+# --------------------------------------------------------------------------- Feste Orte aus OpenStreetMap (Apotheken, Ladesäulen)
+_OSM_TAGE = [("Mo", "Mo"), ("Tu", "Di"), ("We", "Mi"), ("Th", "Do"), ("Fr", "Fr"), ("Sa", "Sa"), ("Su", "So")]
+
+
+def osm_zeiten(value):
+    """'Mo-Fr 08:30-18:30; Sa 08:30-14:00; PH off' -> 'Mo–Fr 8:30–18:30, Sa 8:30–14:00'"""
+    value = (value or "").strip()
+    if value == "24/7":
+        return "rund um die Uhr"
+    teile = [t.strip() for t in value.split(";")]
+    text = ", ".join(t for t in teile if t and not re.match(r"^(?:PH|SH)\b", t))
+    for en, de in _OSM_TAGE:
+        text = re.sub(r"\b%s\b" % en, de, text)
+    text = re.sub(r"\b0(\d:\d\d)", r"\1", text)
+    return re.sub(r"\s*-\s*", "–", text).replace(" off", " geschlossen")
+
+
+def _osm_tel(value):
+    value = (value or "").split(";")[0].strip()
+    m = re.match(r"^\+49[\s-]*\(?0?\)?\s*30[\s/-]*(.+)$", value)
+    return "030 " + re.sub(r"[\s/-]", "", m.group(1)) if m else value
+
+
+def _osm_leistung(tags):
+    teile = []
+    for key, name in (("type2_combo", "CCS"), ("chademo", "CHAdeMO"), ("type2", "Typ 2"), ("type2_cable", "Typ 2 mit Kabel")):
+        if tags.get("socket:%s" % key) in (None, "no", "0"):
+            continue
+        watt = re.search(r"(\d+(?:[.,]\d+)?)\s*(kW|W)?", tags.get("socket:%s:output" % key) or "", re.IGNORECASE)
+        if watt:
+            zahl = float(watt.group(1).replace(",", "."))
+            if (watt.group(2) or "").lower() == "w":
+                zahl /= 1000
+            teile.append("%s kW (%s)" % (("%.1f" % zahl).rstrip("0").rstrip(".").replace(".", ","), name))
+        else:
+            teile.append(name)
+    return ", ".join(teile)
+
+
+def _osm_web(tags):
+    web = tags.get("website") or tags.get("contact:website") or tags.get("operator:website") or ""
+    return web if re.match(r"^https?://", web) else ("https://" + web if web else "")
+
+
+def parse_osm_orte(data, config, orte):
+    """Overpass-Antwort -> {'apotheken': [...], 'laden': [...]} im Format von docs/data/orte.json"""
+    if not isinstance(data, dict) or not isinstance(data.get("elements"), list):
+        raise netutil.FetchError("OpenStreetMap: unerwartetes Datenformat")
+    if data.get("remark"):  # Overpass meldet Abbrüche mit Status 200 und unvollständigen Daten
+        raise netutil.FetchError("OpenStreetMap: %s" % str(data["remark"])[:150])
+    out = {"apotheken": [], "laden": []}
+    for e in data["elements"]:
+        tags, mitte = e.get("tags") or {}, e.get("center") or e
+        lat, lng = mitte.get("lat"), mitte.get("lon")
+        if lat is None or lng is None:
+            continue
+        hier = [o for o in orte if geo._abstand_m(lat, lng, config[o]["grenze"]) <= 40]  # 40 m: Grenze ist vereinfacht
+        if not hier:
+            continue
+        lat, lng = round(lat, 7), round(lng, 7)
+        adresse = " ".join(x for x in (tags.get("addr:street"), tags.get("addr:housenumber")) if x)
+        if tags.get("amenity") == "pharmacy" and tags.get("name"):
+            out["apotheken"].append({
+                "name": tags["name"], "adresse": adresse, "orte": hier, "lat": lat, "lng": lng,
+                "zeiten": osm_zeiten(tags.get("opening_hours")), "tel": _osm_tel(tags.get("phone") or tags.get("contact:phone")),
+                "web": _osm_web(tags)})
+        elif tags.get("amenity") == "charging_station" and tags.get("access") not in ("private", "no"):
+            anbieter = tags.get("operator") or tags.get("brand") or tags.get("network") or "Anbieter unbekannt"
+            if "ubitricity" in anbieter.lower():
+                anbieter = "ubitricity"
+            punkte = re.match(r"\d+", tags.get("capacity") or "")
+            out["laden"].append({
+                "anbieter": anbieter, "adresse": adresse, "orte": hier, "lat": lat, "lng": lng,
+                "punkte": int(punkte.group(0)) if punkte else None, "leistung": _osm_leistung(tags),
+                "zeiten": osm_zeiten(tags.get("opening_hours")),
+                "preis": tags.get("charge") or "Preis je kWh beim Anbieter bzw. in der App",
+                "web": _osm_web(tags) or ("https://www.ubitricity.com/" if anbieter == "ubitricity" else "")})
+    for liste in out.values():
+        liste.sort(key=lambda a: (a.get("name") or a["anbieter"], a["lat"], a["lng"]))
+    return out
+
+
+def fetch_osm_orte(source, ctx):
+    orte = ctx.source_orte(source)
+    abfragen = []
+    for o in orte:
+        b = ctx.config[o]["bbox"]
+        for art in ("pharmacy", "charging_station"):
+            abfragen.append('nwr["amenity"="%s"](%s,%s,%s,%s);' % (art, b["south"], b["west"], b["north"], b["east"]))
+    query = "[out:json][timeout:15];(%s);out center tags;" % "".join(abfragen)
+    errors = []
+    for base in source["api_urls"]:
+        try:
+            data = ctx.http_json(base + "?" + urlencode({"data": query}))
+            gefunden = parse_osm_orte(data, ctx.config, orte)
+        except netutil.FetchError as exc:
+            errors.append("%s: %s" % (urlparse(base).netloc, str(exc).split(" (http")[0]))
+            continue
+        n = len(gefunden["apotheken"]) + len(gefunden["laden"])
+        if not n:
+            errors.append("%s: keine Orte gefunden" % urlparse(base).netloc)
+            continue
+        ctx.feste_orte = gefunden  # wird vom Hauptlauf nach docs/data/orte_osm.json geschrieben
+        return [], {"gefunden": len(data["elements"]), "relevant": n, "apotheken": len(gefunden["apotheken"]),
+                    "ladesaeulen": len(gefunden["laden"]), "dienst": urlparse(base).netloc}
+    raise netutil.FetchError(" · ".join(errors)[:280])
+
+
 FETCHERS = {
+    "osm_orte": fetch_osm_orte,
     "nina": fetch_nina,
     "berlin_de_listing": fetch_berlin_de,
     "strassenbau_liste": fetch_strassenbau,

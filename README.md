@@ -53,6 +53,11 @@ Jede Meldung trägt ein Feld `orte` (`["frohnau"]`, `["hermsdorf"]` oder beide).
 - Die Jahreslisten des Bezirksamts werden seitenweise gelesen (`page_param`, `max_pages`), beim ersten Mal bis 200 Tage zurück.
 - Die Übersicht des Straßenbauamts zeigt auch fertige Vorhaben. Übernommen wird nur, was laut Plan noch nicht beendet ist.
 
+## Apotheken und Ladesäulen
+
+- Frohnau: von Hand gepflegt in `docs/data/orte.json`.
+- Hermsdorf: Die Quelle `osm_orte` fragt einmal pro Woche OpenStreetMap ab (Overpass) und schreibt `docs/data/orte_osm.json`.
+
 ## Rechtliches
 
 Inhalte gehören den jeweiligen Herausgebern; das Radar verlinkt nur. Nutzungsbedingungen der Quellen beachten, Nominatim-Limit (1 Anfrage/Sek.) wird eingehalten. Polizeimeldungen werden nur verkürzt wiedergegeben. Keine Gewähr. Im Notfall: 110 / 112.

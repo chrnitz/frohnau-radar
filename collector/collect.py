@@ -317,6 +317,9 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
         json.dump(seen, fh, ensure_ascii=False, indent=0, sort_keys=True)
     geocoder.save()
 
+    if getattr(ctx, "feste_orte", None):
+        write_if_changed(os.path.join(out_dir, "orte_osm.json"),
+                         dict(ctx.feste_orte, generiert=now_iso, quelle="OpenStreetMap-Mitwirkende (ODbL)"))
     changed_data = write_if_changed(
         os.path.join(out_dir, "meldungen.json"),
         {"generiert": now_iso, "anzahl": len(meldungen), "meldungen": meldungen},

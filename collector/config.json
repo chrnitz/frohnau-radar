@@ -568,6 +568,20 @@
       "note": "Liest den öffentlichen Schulkalender (Einbettung auf der Terminseite) und zeigt nur Termine mit öffentlichem Interesse (Stichwörter: Tag der offenen Tür, Fest, Konzert, Aufführung u. a.). Interne Termine (Konferenzen, Abitur, Klassenfahrten, Ferien) werden ausgelassen. Termine an anderen Orten fallen weg."
     },
     {
+      "id": "osm_orte",
+      "orte": ["hermsdorf"],
+      "name": "OpenStreetMap – Apotheken und Ladesäulen Hermsdorf",
+      "kind": "osm_orte",
+      "enabled": true,
+      "url": "https://www.openstreetmap.org/",
+      "api_urls": [
+        "https://overpass.private.coffee/api/interpreter",
+        "https://overpass-api.de/api/interpreter"
+      ],
+      "min_interval_minutes": 10080,
+      "note": "Füllt die Schalter Apotheken und Laden für Hermsdorf, Abruf einmal pro Woche. Öffnungszeiten und Ladesäulen stammen von Freiwilligen und können fehlen oder veraltet sein. Die Orte in Frohnau stehen fest in docs/data/orte.json."
+    },
+    {
       "id": "feuerwehr",
       "name": "Berliner Feuerwehr",
       "kind": "none",

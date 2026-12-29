@@ -123,6 +123,10 @@
   },
   {
    "anbieter": "ubitricity",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ],
    "lat": 52.6271353,
    "lng": 13.3148722,
    "punkte": 1,
@@ -133,6 +137,10 @@
   },
   {
    "anbieter": "ubitricity",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ],
    "lat": 52.6272509,
    "lng": 13.3145089,
    "punkte": 1,
@@ -143,6 +151,10 @@
   },
   {
    "anbieter": "ubitricity",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ],
    "lat": 52.6273985,
    "lng": 13.3140839,
    "punkte": 1,
@@ -153,6 +165,10 @@
   },
   {
    "anbieter": "ubitricity",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ],
    "lat": 52.6276561,
    "lng": 13.3128228,
    "punkte": 1,

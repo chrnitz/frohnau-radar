@@ -12,12 +12,12 @@ const CATS = [
 ];
 /* Ortsteile: Schalter oben. center = Sammelpunkt für Meldungen ohne genauen Ort, bounds = Kartenausschnitt, stop = VBB-Haltestelle. */
 const ORTE = {
-  frohnau: { name: "Frohnau", center: [52.633, 13.290], bounds: [[52.622, 13.272], [52.646, 13.310]], stop: "900092201",
+  frohnau: { name: "Frohnau", plz: "13465", center: [52.633, 13.290], bounds: [[52.622, 13.272], [52.646, 13.310]], stop: "900092201",
     nord: "Richtung Oranienburg", links: [
       ["Abfahrtstafel Berlin-Frohnau (DB)", "https://www.bahnhof.de/berlin-frohnau/abfahrt"],
       ["S Frohnau bei der BVG", "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau"],
       ["Bahnhof Frohnau und aktuelle Störungen (S-Bahn Berlin)", "https://sbahn.berlin/en/plan-a-journey/rail-stations/frohnau/"]] },
-  hermsdorf: { name: "Hermsdorf", center: [52.616, 13.312], bounds: [[52.605, 13.290], [52.626, 13.328]], stop: "900093201",
+  hermsdorf: { name: "Hermsdorf", plz: "13467", center: [52.616, 13.312], bounds: [[52.605, 13.290], [52.626, 13.328]], stop: "900093201",
     nord: "Richtung Frohnau / Oranienburg", links: [
       ["Abfahrtstafel Berlin-Hermsdorf (DB)", "https://www.bahnhof.de/berlin-hermsdorf/abfahrt"],
       ["S Hermsdorf bei der BVG", "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-hermsdorf"],
@@ -123,16 +123,29 @@ async function getJson(path) {
   return res.json();
 }
 async function load() {
-  const [d, s, l, r, o] = await Promise.allSettled([
-    getJson("data/meldungen.json"), getJson("data/status.json"), getJson("data/links.json"), getJson("data/lauf.json"), getJson("data/orte.json"),
+  const [d, s, l, r, o, osm] = await Promise.allSettled([
+    getJson("data/meldungen.json"), getJson("data/status.json"), getJson("data/links.json"), getJson("data/lauf.json"), getJson("data/orte.json"), getJson("data/orte_osm.json"),
   ]);
   state.data = d.status === "fulfilled" ? d.value : { meldungen: [] };
   state.status = s.status === "fulfilled" ? s.value : { quellen: [] };
   if (l.status === "fulfilled") state.links = l.value;
-  state.festeOrte = o.status === "fulfilled" ? o.value : null;
+  state.festeOrte = festeOrteZusammen(o.status === "fulfilled" ? o.value : {}, osm.status === "fulfilled" ? osm.value : {});
   state.lauf = r.status === "fulfilled" ? r.value.letzter_lauf : null;
   renderAll();
 }
+
+/* Frohnau steht fest in orte.json, Hermsdorf holt der Collector aus OpenStreetMap (orte_osm.json).
+   Was in beiden steht (weniger als etwa 12 m auseinander), wird nur einmal gezeigt. */
+function festeOrteZusammen(fest, osm) {
+  const out = {};
+  for (const key of ["apotheken", "laden"]) {
+    const a = fest[key] || [];
+    const nah = (x, y) => Math.abs(x.lat - y.lat) < 0.00011 && Math.abs(x.lng - y.lng) < 0.00018;
+    out[key] = [...a, ...(osm[key] || []).filter((x) => !a.some((y) => nah(x, y)))];
+  }
+  return out;
+}
+const festeOrteHier = (key) => ((state.festeOrte || {})[key] || []).filter(imOrt);
 
 function base() {
   const cutoff = state.days ? Date.now() - state.days * 864e5 : 0;
@@ -250,14 +263,16 @@ function esc2(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, (c) => (
 
 /* Feste Orte (Apotheken, Ladesäulen) als eigene Ebenen, unabhängig von den Meldungen. */
 function ortePopup(kind, a) {
-  const o = state.festeOrte || {};
+  const hier = orteVon(a);
+  const notdienst = "https://www.aponet.de/notdienstsuche/" + (ORTE[hier[0]] || ORTE.frohnau).plz + "-Berlin";
   const link = (u, t) => (/^https?:/.test(u || "") ? '<br><a href="' + esc2(u) + '" target="_blank" rel="noopener">' + t + "</a>" : "");
   if (kind === "apo") {
     const tel = a.tel ? '<br>Tel. <a href="tel:' + esc2(a.tel.replace(/\s/g, "")) + '">' + esc2(a.tel) + "</a>" : "";
-    return "<b>" + esc2(a.name) + "</b>" + (a.adresse ? "<br>" + esc2(a.adresse) + ", Frohnau" : "") + "<br>" + esc2(a.zeiten) + tel +
-      link(a.web, "Webseite") + link(o.notdienst_url, "Heutiger Notdienst (aponet)");
+    return "<b>" + esc2(a.name) + "</b>" + (a.adresse ? "<br>" + esc2(a.adresse) + ", " + esc2(ortsnamen(hier)) : "") + "<br>" + esc2(a.zeiten || "Öffnungszeiten nicht hinterlegt") + tel +
+      link(a.web, "Webseite") + link(notdienst, "Heutiger Notdienst (aponet)");
   }
-  return "<b>Ladesäule · " + esc2(a.anbieter) + "</b><br>" + (a.punkte || 1) + " Ladepunkt" + ((a.punkte || 1) > 1 ? "e" : "") +
+  return "<b>Ladesäule · " + esc2(a.anbieter) + "</b>" + (a.adresse ? "<br>" + esc2(a.adresse) : "") + "<br>" +
+    (a.punkte === null ? "Zahl der Ladepunkte nicht hinterlegt" : (a.punkte || 1) + " Ladepunkt" + ((a.punkte || 1) > 1 ? "e" : "")) +
     (a.leistung ? ", " + esc2(a.leistung) : "") + (a.zeiten ? "<br>" + esc2(a.zeiten) : "") + (a.hinweis ? "<br>" + esc2(a.hinweis) : "") +
     "<br>Preis: " + esc2(a.preis || "beim Anbieter erfragen") + link(a.web, "Anbieter");
 }
@@ -268,12 +283,13 @@ function renderOrte() {
   for (const [kind, key, icon, flag] of defs) {
     const lg = orteLayer[kind];
     lg.clearLayers();
-    const hatOrte = state.orte.includes("frohnau"); // Apotheken und Ladesäulen sind bisher nur für Frohnau erfasst
+    const hier = festeOrteHier(key);
+    const hatOrte = hier.length > 0;
     const on = !!state[flag] && hatOrte;
     const b = $(kind);
     if (b) { b.setAttribute("aria-pressed", on ? "true" : "false"); b.disabled = !hatOrte; }
-    if (!on || !state.festeOrte) { map.removeLayer(lg); continue; }
-    for (const a of state.festeOrte[key] || []) {
+    if (!on) { map.removeLayer(lg); continue; }
+    for (const a of hier) {
       L.marker([a.lat, a.lng], { zIndexOffset: -100, icon: L.divIcon({ className: "", iconSize: [26, 26], iconAnchor: [13, 13],
         html: '<div class="pin ' + kind + '" style="width:26px;height:26px">' + icon + "</div>" }) })
         .bindPopup(ortePopup(kind, a)).addTo(lg);
@@ -465,7 +481,8 @@ const SERVICE_BLOCKS = [
     ["Ordnungsamt Reinickendorf – Aktuelles", "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/ordnungsamt/aktuelles/", "u. a. Hinweise zu BSR-Kieztagen im Bezirk"],
   ]},
   { title: "⚡ Störungen & Warnungen", hint: "Bei Gefahr für Leib und Leben: 112. Einen Stromausfall bitte nicht über 110 oder 112 melden, sondern beim Netzbetreiber.", links: [
-    ["Apotheken-Notdienst heute (Frohnau 13465)", "https://www.aponet.de/notdienstsuche/13465-Berlin", "Der Notdienst wechselt täglich, meist ist eine Apotheke in anderen Ortsteilen dran. Karte: Schalter 💊 Apotheken"],
+    ["Apotheken-Notdienst heute (Frohnau 13465)", "https://www.aponet.de/notdienstsuche/13465-Berlin", "Der Notdienst wechselt täglich, meist ist eine Apotheke in anderen Ortsteilen dran. Karte: Schalter 💊 Apotheken", "frohnau"],
+    ["Apotheken-Notdienst heute (Hermsdorf 13467)", "https://www.aponet.de/notdienstsuche/13467-Berlin", "Gleiche Suche, von Hermsdorf aus sortiert", "hermsdorf"],
     ["BVG: aktuelle Störungen und Umleitungen", "https://www.bvg.de/de/verbindungen/stoerungsmeldungen", "Bus 125 und 220, Baustellen und Umleitungen"],
     ["S-Bahn Berlin: Störungen und Bauarbeiten", "https://sbahn.berlin/fahren/fahrplan/fahrplanaenderungen/", "Linien S1 und S85 ab S Frohnau"],
     ["Stromausfall – Störungsmanagement Stromnetz Berlin", "https://www.stromnetz.berlin/fur-berlin/leichte-sprache/stoerungsmanagement-ls/", "Telefon 0800 211 25 25, kostenlos, rund um die Uhr"],
@@ -485,7 +502,7 @@ const SERVICE_BLOCKS = [
 ];
 
 function linkList(links) {
-  return h("ul", { class: "links" }, links.map(([t, u, s]) => h("li", null,
+  return h("ul", { class: "links" }, links.filter((l) => !l[3] || state.orte.includes(l[3])).map(([t, u, s]) => h("li", null,
     h("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, h("span", null, t, h("small", { style: "display:block;color:var(--faint);font-size:12px" }, s))))));
 }
 

@@ -712,7 +712,7 @@ class HermsdorfTests(unittest.TestCase):
 
     def test_gewuenschte_quellen(self):
         beide = {s["id"] for s in CONFIG["sources"] if "hermsdorf" in (s.get("orte") or [])}
-        self.assertEqual(beide, {"polizei", "bezirksamt", "bezirksamt_jahr", "strassenbau", "ordnungsamt", "forsten", "raz", "viz", "viz_tic", "nina", "dorfzeitung_hermsdorf"})
+        self.assertEqual(beide, {"polizei", "bezirksamt", "bezirksamt_jahr", "strassenbau", "ordnungsamt", "forsten", "raz", "viz", "viz_tic", "nina", "dorfzeitung_hermsdorf", "osm_orte"})
 
     def test_viz_nach_ortsgrenze(self):
         def f(i, lat, lng):
@@ -837,6 +837,48 @@ class KeineStrasseTests(unittest.TestCase):
     def test_gesperrter_steg_ist_verkehr(self):
         t = "Fürst-Bismarck-Steg über das Tegeler Fließ ab sofort gesperrt"
         self.assertEqual(textutil.classify(t, title=t), "verkehr")
+
+
+class OsmOrteTests(unittest.TestCase):
+    DATEN = {"elements": [
+        {"type": "node", "id": 1, "lat": 52.6170, "lon": 13.3080, "tags": {
+            "amenity": "pharmacy", "name": "Testapotheke", "addr:street": "Teststraße", "addr:housenumber": "5",
+            "opening_hours": "Mo-Fr 08:30-18:30; Sa 08:30-14:00; PH off", "phone": "+49 30 123 45 67", "website": "https://a.test/"}},
+        {"type": "way", "id": 2, "center": {"lat": 52.6160, "lon": 13.3100}, "tags": {
+            "amenity": "charging_station", "operator": "ubitricity Gesellschaft mbH", "capacity": "1", "socket:type2": "1",
+            "socket:type2:output": "3.7 kW", "opening_hours": "24/7"}},
+        {"type": "node", "id": 3, "lat": 52.6165, "lon": 13.3105, "tags": {"amenity": "charging_station", "access": "private"}},
+        {"type": "node", "id": 4, "lat": 52.6020, "lon": 13.3370, "tags": {"amenity": "pharmacy", "name": "Anderswo"}}]}
+
+    def _run(self, antworten):
+        def http_json(url):
+            a = antworten[url.split("?")[0]]
+            if isinstance(a, Exception):
+                raise a
+            return a
+        ctx = sources.Context(json.loads(json.dumps(CONFIG)), {}, http_json=http_json, now=NOW)
+        src = {"orte": ["hermsdorf"], "api_urls": ["https://a.test/i", "https://b.test/i"]}
+        return sources.fetch_osm_orte(src, ctx), ctx.feste_orte
+
+    def test_apotheke_und_ladesaeule(self):
+        (items, stats), orte = self._run({"https://a.test/i": sources.netutil.FetchError("HTTP 504"), "https://b.test/i": self.DATEN})
+        self.assertEqual((items, stats["relevant"], stats["dienst"]), ([], 2, "b.test"))
+        a, l = orte["apotheken"][0], orte["laden"][0]
+        self.assertEqual((a["adresse"], a["zeiten"], a["tel"], a["orte"]), ("Teststraße 5", "Mo–Fr 8:30–18:30, Sa 8:30–14:00", "030 1234567", ["hermsdorf"]))
+        self.assertEqual((l["anbieter"], l["punkte"], l["leistung"], l["zeiten"]), ("ubitricity", 1, "3,7 kW (Typ 2)", "rund um die Uhr"))
+
+    def test_abbruch_und_leere_antwort_sind_fehler(self):
+        with self.assertRaises(sources.netutil.FetchError):
+            self._run({"https://a.test/i": dict(self.DATEN, remark="runtime error: timeout"), "https://b.test/i": {"elements": []}})
+
+    def test_datei_wird_geschrieben(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = json.loads(json.dumps(CONFIG))
+            cfg["sources"] = [s for s in cfg["sources"] if s["id"] == "osm_orte"]
+            fabrik = lambda c, seen: sources.Context(c, seen, http_json=lambda u: self.DATEN, now=NOW)
+            r = collect.run(cfg, tmp, os.path.join(tmp, "s"), geocode=False, ctx_factory=fabrik, now=NOW)
+            self.assertEqual(r["status"][0]["status"], "ok")
+            self.assertEqual(len(collect.load_json(os.path.join(tmp, "orte_osm.json"), {})["laden"]), 1)
 
 
 class EndToEndTests(unittest.TestCase):
