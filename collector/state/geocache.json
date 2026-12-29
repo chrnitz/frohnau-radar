@@ -22,6 +22,15 @@
 "lng": 13.2929,
 "t": 1798389900
 },
+"donnersmarckplatz, frohnau, berlin": {
+"lat": 52.62974,
+"lng": 13.279666,
+"t": 1798525888
+},
+"drewitzer straße, frohnau, berlin": {
+"miss": true,
+"t": 1798525888
+},
 "edelhofdamm 54, frohnau, berlin": {
 "lat": 52.635742,
 "lng": 13.302808,

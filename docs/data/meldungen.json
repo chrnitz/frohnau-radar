@@ -1,6 +1,6 @@
 {
- "generiert": "2026-12-29T06:27:39Z",
- "anzahl": 130,
+ "generiert": "2026-12-29T06:29:50Z",
+ "anzahl": 131,
  "meldungen": [
   {
    "id": "viz_tic:3a7811e4724b",
@@ -9,14 +9,30 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-29T06:27:39Z",
+   "datum": "2026-12-29T06:29:50Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:27:39Z",
+   "abgerufen": "2026-12-29T06:29:50Z",
    "gueltig_bis": "2027-02-28T23:59:00Z"
+  },
+  {
+   "id": "sbahn:21a2ff27b0d2",
+   "quelle": "sbahn",
+   "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
+   "titel": "Umleitung",
+   "text": "S-Bahnhof Frohnau · Linien 125 · Bus 125: Umleitung aufgrund von Bauarbeiten zwischen Drewitzer Straße und Donnersmarckplatz via Zeltinger Platz/S Frohnau. [KARTE/MAP]",
+   "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
+   "datum": "2026-12-29T06:29:50Z",
+   "kategorie": "verkehr",
+   "ort": "Donnersmarckplatz",
+   "lat": 52.62974,
+   "lng": 13.279666,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T06:29:50Z",
+   "gueltig_bis": "2027-01-31T22:59:00Z"
   },
   {
    "id": "sbahn:8272a34dda43",
@@ -31,7 +47,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T06:27:39Z",
+   "abgerufen": "2026-12-29T06:29:50Z",
    "gueltig_bis": "2026-12-29T09:00:00Z"
   },
   {
@@ -2211,7 +2227,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T06:27:39Z",
+   "abgerufen": "2026-12-29T06:29:50Z",
    "gueltig_bis": "2027-02-28T17:00:00Z"
   }
  ]
