@@ -207,7 +207,7 @@ def parse_feed(xml_text):
 def parse_wp_listing(html_src, base_url):
     """Fallback: Artikel-Links aus einer WordPress-Kategorie-Seite."""
     results = []
-    for m in re.finditer(r"<h[23][^>]*>\s*<a[^>]+href=\"([^\"]+)\"[^>]*>(.*?)</a>", html_src or "", re.IGNORECASE | re.DOTALL):
+    for m in re.finditer(r"<h[2-4][^>]*>\s*<a[^>]+href=\"([^\"]+)\"[^>]*>(.*?)</a>", html_src or "", re.IGNORECASE | re.DOTALL):
         url = urljoin(base_url, m.group(1))
         title = html_to_text(m.group(2)).replace("\n", " ").strip()
         if title and url not in [r["url"] for r in results]:
@@ -222,14 +222,31 @@ def _meta_date(page):
     return _to_utc_iso(m.group(1)) if m else None
 
 
+def _wp_body(page):
+    """Artikeltext: bevorzugt der Inhaltsbereich (Avada: post-content), sonst <article>, sonst die ganze Seite."""
+    i = page.find('class="post-content')
+    if i >= 0:
+        start = page.rfind("<", 0, i)
+        depth, end = 0, min(len(page), start + 60000)
+        for m in re.finditer(r"<(/?)div\b", page[start:end], re.IGNORECASE):
+            depth += -1 if m.group(1) else 1
+            if depth == 0:
+                end = start + m.end()
+                break
+        return html_to_text(page[start:end])
+    m = re.search(r"<article\b.*?</article>", page, re.IGNORECASE | re.DOTALL)
+    return html_to_text(m.group(0) if m else page)
+
+
 def fetch_wordpress(source, ctx):
     stats = {"gefunden": 0, "geladen": 0, "relevant": 0, "quelle": "feed"}
     items = []
     entries = None
-    try:
-        entries = parse_feed(ctx.http_text(source["feed_url"]))
-    except (netutil.FetchError, ET.ParseError):
-        entries = None
+    if source.get("feed_url"):
+        try:
+            entries = parse_feed(ctx.http_text(source["feed_url"]))
+        except (netutil.FetchError, ET.ParseError):
+            entries = None
     if entries is not None:
         # Der Feed liefert meist nur 10 Einträge: weitere Seiten (?paged=2 ...) für den Zeitraum der letzten Monate
         for page_no in range(2, int(source.get("feed_pages", 1)) + 1):
@@ -256,10 +273,22 @@ def fetch_wordpress(source, ctx):
             items.append({"uid": e["url"], "titel": e["titel"], "text": e["text"], "url": e["url"],
                           "datum": e["datum"] or ctx.now_iso()})
         return items, stats
-    # Fallback HTML
+    # Fallback HTML (auch für Such- und Kategorieseiten ohne Feed): ein oder mehrere Listenseiten
     stats["quelle"] = "html"
-    listing = parse_wp_listing(ctx.http_text(source["listing_url"]), source["listing_url"])
+    listing = []
+    errors = []
+    list_urls = source.get("listing_urls") or [source["listing_url"]]
+    for lurl in list_urls:
+        try:
+            for e in parse_wp_listing(ctx.http_text(lurl), lurl):
+                if e["url"] not in [x["url"] for x in listing]:
+                    listing.append(e)
+        except netutil.FetchError as exc:
+            errors.append(exc)
+    if errors and len(errors) == len(list_urls):
+        raise errors[0]
     stats["gefunden"] = len(listing)
+    min_mentions = int(source.get("min_mentions", 1))
     for e in listing[: source.get("max_links", 15)]:
         known = ctx.seen.get(e["url"])
         if known and (known.get("relevant") or known.get("kw") == ctx.kw_hash):
@@ -274,11 +303,13 @@ def fetch_wordpress(source, ctx):
             page = ctx.http_text(e["url"])
         except netutil.FetchError:
             continue
-        m = re.search(r"<article\b.*?</article>", page, re.IGNORECASE | re.DOTALL)
-        body = html_to_text(m.group(0) if m else page)
-        if source.get("require_keyword") and not mentions_frohnau(e["titel"] + "\n" + body, ctx.keywords):
-            ctx.seen[e["url"]] = {"relevant": False, "t": ctx.now_iso(), "kw": ctx.kw_hash}
-            continue
+        body = _wp_body(page)
+        if source.get("require_keyword"):
+            ok = mentions_frohnau(e["titel"], ctx.keywords) or (
+                mentions_frohnau(body, ctx.keywords) and len(re.findall("frohnau", body, re.IGNORECASE)) >= min_mentions)
+            if not ok:
+                ctx.seen[e["url"]] = {"relevant": False, "t": ctx.now_iso(), "kw": ctx.kw_hash}
+                continue
         ctx.seen[e["url"]] = {"relevant": True, "t": ctx.now_iso(), "kw": ctx.kw_hash}
         stats["relevant"] += 1
         items.append({"uid": e["url"], "titel": e["titel"], "text": body, "url": e["url"],

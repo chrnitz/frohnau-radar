@@ -258,6 +258,24 @@
       "note": "Das Forstamt Tegel hat keine eigene Meldungsseite und keinen Feed; seine Meldungen (Sturmschäden, Waldsperrungen) erscheinen hier. Nur Meldungen mit Frohnau-Bezug. Listenadresse ungeprüft."
     },
     {
+      "id": "entwicklungsstadt_suche",
+      "name": "Entwicklungsstadt Berlin – Suche „Frohnau“",
+      "kind": "wordpress",
+      "enabled": true,
+      "url": "https://www.entwicklungsstadt.de/?s=Frohnau",
+      "listing_urls": [
+        "https://www.entwicklungsstadt.de/?s=Frohnau",
+        "https://www.entwicklungsstadt.de/page/2/?s=Frohnau",
+        "https://www.entwicklungsstadt.de/page/3/?s=Frohnau"
+      ],
+      "max_links": 30,
+      "require_keyword": true,
+      "min_mentions": 3,
+      "fallback_category": "wohnen",
+      "min_interval_minutes": 360,
+      "note": "Liest die Suchergebnisse zu „Frohnau“ (3 Seiten, ca. 25 Beiträge) und lädt jeden Beitrag einmal. Übernommen wird, wenn Frohnau oder eine Frohnauer Straße im Titel steht oder Frohnau im Text mindestens 3-mal vorkommt; beiläufige Erwähnungen fallen weg."
+    },
+    {
       "id": "entwicklungsstadt",
       "name": "Entwicklungsstadt Berlin – Stadtentwicklung und Bauprojekte",
       "kind": "wordpress",

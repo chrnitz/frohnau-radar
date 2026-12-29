@@ -517,6 +517,48 @@ class SchulkalenderTests(unittest.TestCase):
         self.assertTrue(item2["ort"].startswith("Zeltinger"))
 
 
+class WordpressSucheTests(unittest.TestCase):
+    SRC = {"id": "entwicklungsstadt_suche", "kind": "wordpress", "listing_urls": ["https://x.test/?s=Frohnau", "https://x.test/page/2/?s=Frohnau"],
+           "require_keyword": True, "min_mentions": 3, "max_links": 30}
+    A = "https://www.entwicklungsstadt.de/"
+
+    def _ctx(self):
+        pages = {
+            "https://x.test/?s=Frohnau": fixture("entwicklungsstadt_suche.html"),
+            self.A + "fuchssteinerweg-in-frohnau-naechste-baustelle-dauert-bis-ende-2027/": fixture("entwicklungsstadt_a1.html"),
+            self.A + "fluechtlingsunterkunft-auf-stralau-anwohner-fordern-gemischtes-wohnen/": fixture("entwicklungsstadt_a2.html"),
+            self.A + "komplette-liste-das-kostet-die-miete-in-berlins-ortsteilen/": fixture("entwicklungsstadt_a3.html"),
+            self.A + "letzter-bauabschnitt-reinickendorf-erneuert-zeltinger-strasse/": fixture("entwicklungsstadt_a4.html"),
+        }
+
+        def http_text(url):
+            if url in pages:
+                return pages[url]
+            raise sources.netutil.FetchError("HTTP 404 (%s)" % url)
+        return sources.Context(json.loads(json.dumps(CONFIG)), {}, http_text=http_text, now=NOW)
+
+    def test_suche_ohne_feed(self):
+        ctx = self._ctx()
+        items, stats = sources.fetch_wordpress(self.SRC, ctx)
+        self.assertEqual(stats["quelle"], "html")
+        self.assertEqual(stats["gefunden"], 4)  # Seite 2 fehlt (404), Seite 1 reicht
+        titles = [i["titel"] for i in items]
+        self.assertEqual(titles, ["Fuchssteinerweg in Frohnau: Nächste Baustelle dauert bis Ende 2027",
+                                  "Letzter Bauabschnitt: Reinickendorf erneuert Zeltinger Straße"])  # Frohnau nur im Titel/Straße oder oft im Text
+        self.assertEqual(items[0]["datum"], "2026-10-23T09:47:42Z")
+        self.assertIn("bis Ende 2027 saniert", items[0]["text"])
+        self.assertNotIn("Impressum", items[0]["text"])  # nur der Inhaltsbereich
+        # beim nächsten Lauf werden bekannte Artikel nicht erneut geladen
+        again, stats2 = sources.fetch_wordpress(self.SRC, ctx)
+        self.assertEqual(again, [])
+        self.assertEqual(stats2["relevant"], 2)
+
+    def test_alle_listenseiten_fehlen(self):
+        ctx = sources.Context(json.loads(json.dumps(CONFIG)), {}, http_text=lambda url: (_ for _ in ()).throw(sources.netutil.FetchError("HTTP 500")), now=NOW)
+        with self.assertRaises(sources.netutil.FetchError):
+            sources.fetch_wordpress(self.SRC, ctx)
+
+
 class VeranstaltungsseiteTests(unittest.TestCase):
     SRC = {"listing_urls": ["https://www.centre-bagatelle.de/veranstaltungen"], "ort_name": "Centre Bagatelle",
            "link_pattern": r"centre-bagatelle\.de/[a-z0-9_-]+/[^/?#]+/?$", "exclude_prefixes": ["veranstaltungen"], "site_words": ["Centre Bagatelle", "Kulturhaus"]}
