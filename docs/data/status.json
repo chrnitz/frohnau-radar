@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-29T15:55:26Z",
+ "letzter_lauf": "2026-12-29T16:07:21Z",
  "quellen": [
   {
    "id": "polizei",
@@ -14,9 +14,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:55:26Z",
+   "zuletzt_ok": "2026-12-29T16:07:21Z",
    "dauer_s": 0.7,
-   "letzter_lauf": "2026-12-29T15:55:26Z",
+   "letzter_lauf": "2026-12-29T16:07:21Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -35,9 +35,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:55:26Z",
-   "dauer_s": 0.7,
-   "letzter_lauf": "2026-12-29T15:55:26Z",
+   "zuletzt_ok": "2026-12-29T16:07:21Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-29T16:07:21Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -52,13 +52,13 @@
    "seiten": 8,
    "gefunden": 400,
    "geladen": 80,
-   "relevant": 27,
+   "relevant": 42,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:55:26Z",
-   "dauer_s": 65.9,
-   "letzter_lauf": "2026-12-29T15:55:26Z",
+   "zuletzt_ok": "2026-12-29T16:07:21Z",
+   "dauer_s": 66.6,
+   "letzter_lauf": "2026-12-29T16:07:21Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -76,9 +76,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:55:26Z",
-   "dauer_s": 7.1,
-   "letzter_lauf": "2026-12-29T15:55:26Z",
+   "zuletzt_ok": "2026-12-29T16:07:21Z",
+   "dauer_s": 6.2,
+   "letzter_lauf": "2026-12-29T16:07:21Z",
    "orte": [
     "frohnau"
    ]
@@ -95,9 +95,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:55:26Z",
-   "dauer_s": 6.5,
-   "letzter_lauf": "2026-12-29T15:55:26Z",
+   "zuletzt_ok": "2026-12-29T16:07:21Z",
+   "dauer_s": 6.3,
+   "letzter_lauf": "2026-12-29T16:07:21Z",
    "orte": [
     "hermsdorf"
    ]
@@ -114,9 +114,9 @@
    "laut_plan_beendet": 3,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:55:26Z",
+   "zuletzt_ok": "2026-12-29T16:07:21Z",
    "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-29T15:55:26Z",
+   "letzter_lauf": "2026-12-29T16:07:21Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -135,9 +135,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:55:26Z",
-   "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-29T15:55:26Z",
+   "zuletzt_ok": "2026-12-29T16:07:21Z",
+   "dauer_s": 1.6,
+   "letzter_lauf": "2026-12-29T16:07:21Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -207,9 +207,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:55:26Z",
+   "zuletzt_ok": "2026-12-29T16:07:21Z",
    "dauer_s": 1.2,
-   "letzter_lauf": "2026-12-29T15:55:26Z",
+   "letzter_lauf": "2026-12-29T16:07:21Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -246,9 +246,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:55:26Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-29T15:55:26Z",
+   "zuletzt_ok": "2026-12-29T16:07:21Z",
+   "dauer_s": 1.2,
+   "letzter_lauf": "2026-12-29T16:07:21Z",
    "orte": [
     "frohnau"
    ]
@@ -265,9 +265,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:55:26Z",
-   "dauer_s": 2.4,
-   "letzter_lauf": "2026-12-29T15:55:26Z",
+   "zuletzt_ok": "2026-12-29T16:07:21Z",
+   "dauer_s": 2.5,
+   "letzter_lauf": "2026-12-29T16:07:21Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -285,9 +285,9 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:55:26Z",
-   "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-29T15:55:26Z",
+   "zuletzt_ok": "2026-12-29T16:07:21Z",
+   "dauer_s": 1.1,
+   "letzter_lauf": "2026-12-29T16:07:21Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -299,15 +299,15 @@
    "url": "https://viz.berlin.de/verkehr-in-berlin/baustellen-sperrungen-und-sonstige-storungen/",
    "hinweis": "Rohdaten der Landesmeldestelle, mehr Meldungen als die Verkehrsredaktion. Datumsformat dd.mm.yyyy wird ggf. nicht gelesen.",
    "rev": null,
-   "gefunden": 314,
+   "gefunden": 313,
    "relevant": 1,
    "quelle": "https://api.viz.berlin.de/tic3/baustellen_sperrungen_tic.json",
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:55:26Z",
-   "dauer_s": 1.2,
-   "letzter_lauf": "2026-12-29T15:55:26Z",
+   "zuletzt_ok": "2026-12-29T16:07:21Z",
+   "dauer_s": 1.3,
+   "letzter_lauf": "2026-12-29T16:07:21Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -324,9 +324,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/110000000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:55:26Z",
-   "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-29T15:55:26Z",
+   "zuletzt_ok": "2026-12-29T16:07:21Z",
+   "dauer_s": 0.5,
+   "letzter_lauf": "2026-12-29T16:07:21Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -486,9 +486,9 @@
    "dienst": "v6.vbb.transport.rest",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:55:26Z",
-   "dauer_s": 4.3,
-   "letzter_lauf": "2026-12-29T15:55:26Z",
+   "zuletzt_ok": "2026-12-29T16:07:21Z",
+   "dauer_s": 4.8,
+   "letzter_lauf": "2026-12-29T16:07:21Z",
    "orte": [
     "frohnau"
    ]

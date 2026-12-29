@@ -1,6 +1,6 @@
 {
- "generiert": "2026-12-29T15:55:26Z",
- "anzahl": 189,
+ "generiert": "2026-12-29T16:07:21Z",
+ "anzahl": 204,
  "meldungen": [
   {
    "id": "viz_tic:3a7811e4724b",
@@ -9,13 +9,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-29T15:55:26Z",
+   "datum": "2026-12-29T16:07:21Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:55:26Z",
+   "abgerufen": "2026-12-29T16:07:21Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -35,7 +35,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T15:55:26Z",
+   "abgerufen": "2026-12-29T16:07:21Z",
    "orte": [
     "frohnau"
    ]
@@ -53,7 +53,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T15:55:26Z",
+   "abgerufen": "2026-12-29T16:07:21Z",
    "orte": [
     "frohnau"
    ]
@@ -62,7 +62,7 @@
    "id": "sbahn:a18cd1bc4a5f",
    "quelle": "sbahn",
    "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
-   "titel": "3 Abfahrten fallen aus (125)",
+   "titel": "2 Abfahrten fallen aus (125)",
    "text": "S-Bahnhof Frohnau · in den nächsten Stunden, Stand der Echtzeitdaten des VBB",
    "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
    "datum": "2026-12-29T15:24:30Z",
@@ -71,7 +71,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T15:55:26Z",
+   "abgerufen": "2026-12-29T16:07:21Z",
    "orte": [
     "frohnau"
    ]
@@ -1837,7 +1837,7 @@
    "text": "Im März 2026 wurde der Fürst-Bismarck-Steg aus Sicherheitsgründen in der Breite eingeschränkt, damit sich weniger Personen gleichzeitig auf dem Steg befinden. Wegen starker Fäulnisschäden an den Holzlängsträgern ist die Brücke nun voll gesperrt.",
    "url": "https://die-dorfzeitung.de/fuerst-bismarck-steg-ueber-das-tegeler-fliess-ab-sofort-gesperrt/",
    "datum": "2026-12-02T17:00:00Z",
-   "kategorie": "oeffentlich",
+   "kategorie": "verkehr",
    "ort": "Mühlenfeldstraße",
    "lat": 52.607789,
    "lng": 13.292368,
@@ -2284,10 +2284,10 @@
    "url": "https://die-dorfzeitung.de/baeckerei-laufer-feiert-115-jahre-mit-jubilaeumsfest-in-hermsdorf/",
    "datum": "2026-11-12T11:00:00Z",
    "kategorie": "oeffentlich",
-   "ort": "Laufer",
-   "lat": 52.617146,
-   "lng": 13.316011,
-   "genauigkeit": "adresse",
+   "ort": "Hermsdorf",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
    "abgerufen": "2026-12-29T15:50:32Z",
    "orte": [
     "hermsdorf"
@@ -2481,10 +2481,10 @@
    "url": "https://die-dorfzeitung.de/70-herbstwaldlauf-startet-am-29-november-im-tegeler-forst/",
    "datum": "2026-10-31T16:00:00Z",
    "kategorie": "oeffentlich",
-   "ort": "Läufer",
-   "lat": 52.617146,
-   "lng": 13.316011,
-   "genauigkeit": "adresse",
+   "ort": "Hermsdorf",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
    "abgerufen": "2026-12-29T15:50:32Z",
    "orte": [
     "hermsdorf"
@@ -2838,10 +2838,10 @@
    "url": "https://die-dorfzeitung.de/sparkassen-stiftung-foerdert-verein-kinderhilfe-in-hermsdorf/",
    "datum": "2026-10-08T17:12:34Z",
    "kategorie": "oeffentlich",
-   "ort": "Spielplatz",
-   "lat": 52.623166,
-   "lng": 13.319138,
-   "genauigkeit": "adresse",
+   "ort": "Hermsdorf",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
    "abgerufen": "2026-12-29T15:50:32Z",
    "orte": [
     "hermsdorf"
@@ -2948,7 +2948,7 @@
    "text": "Die Telekom baut im Reinickendorfer Ortsteil Hermsdorf ein Glasfasernetz für 5.000 Haushalte und Unternehmen. Die Arbeiten beginnen im Frühjahr 2027. Das neue Glasfasernetz bringt höhere Geschwindigkeiten bis 2000 Megabit pro Sekunde und ist besonders verlässlich.",
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1719361.php",
    "datum": "2026-09-29",
-   "kategorie": "politik",
+   "kategorie": "verwaltung",
    "ort": "Hermsdorf",
    "lat": null,
    "lng": null,
@@ -3119,7 +3119,7 @@
    "text": "Bestände des Staudenknötcherichs am Hermsdorfer See © BA Rdf Vom 23. bis 25. September 2026 werden am Hermsdorfer See Bestände des invasiven Staudenknöterichs entfernt. Die Arbeiten finden am Wanderweg auf Höhe der Pforzheimer Straße statt.",
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1716242.php",
    "datum": "2026-09-18",
-   "kategorie": "verkehr",
+   "kategorie": "verwaltung",
    "ort": "Hermsdorf",
    "lat": null,
    "lng": null,
@@ -3277,7 +3277,7 @@
    "text": "Der historische Rechteckbrunnen auf dem Ludolfingerplatz in Frohnau wird nach umfassender Sanierung wieder in Betrieb genommen. Die seit 2019 stillgelegte Anlage wurde für rund 200.000 Euro instand gesetzt und technisch erneuert. Die offizielle Wiedereröffnung findet am Freitag, dem 11.",
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1712537.php",
    "datum": "2026-09-10",
-   "kategorie": "politik",
+   "kategorie": "verwaltung",
    "ort": "Ludolfingerplatz",
    "lat": 52.63245,
    "lng": 13.287998,
@@ -3402,6 +3402,25 @@
    ]
   },
   {
+   "id": "bezirksamt_jahr:151afee79ab7",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Fahrbahnsanierung der Burgfrauenstraße zwischen Hohefeldstraße und Zeltinger Platz",
+   "text": "Das Straßen- und Grünflächenamt des Bezirksamtes Reinickendorf wird die Fahrbahn der Burgfrauenstraße zwischen der Hohefeldstraße und dem Zeltinger Platz instand setzen. Die Arbeiten sind für die 37.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1708475.php",
+   "datum": "2026-08-31",
+   "kategorie": "verkehr",
+   "ort": "Burgfrauenstraße",
+   "lat": 52.628624,
+   "lng": 13.295531,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T16:07:21Z",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ]
+  },
+  {
    "id": "dorfzeitung_hermsdorf:9342044a6d61",
    "quelle": "dorfzeitung_hermsdorf",
    "quelle_name": "Die Dorfzeitung – Hermsdorf",
@@ -3422,6 +3441,27 @@
     "2026-09-05",
     "2026-09-15",
     "2026-09-26"
+   ]
+  },
+  {
+   "id": "bezirksamt_jahr:cfa7f4ab377b",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Stammtisch gegen Einsamkeit: Bezirksbürgermeisterin gibt beim „Erzählsalon“ im Centre Bagatelle persönliche Erinnerungen wieder",
+   "text": "Geschichte aus erster Hand, persönliche Erinnerungen und Begegnungen über Generationen hinweg: Am Donnerstag, 3. September 2026, nimmt Bezirksbürgermeisterin Emine Demirbüken-Wegner (CDU) am „Erzählsalon – Erinnerungen teilen, Gemeinschaft stärken“ im Centre Bagatelle in Frohnau teil.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1707935.php",
+   "datum": "2026-08-28",
+   "kategorie": "politik",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T16:07:21Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2026-09-03"
    ]
   },
   {
@@ -3465,6 +3505,71 @@
    ]
   },
   {
+   "id": "bezirksamt_jahr:f6d06d3e81c9",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Edelhofdamm bleibt Fahrradstraße und wird dauerhaft für den Kraftfahrzeugverkehr freigegeben",
+   "text": "Mit dem Abschluss der Bauarbeiten an der Zeltinger Straße endet die vorübergehende Nutzung des Edelhofdamms als Umfahrungsstrecke. Unabhängig davon wird die bereits vorgesehene Öffnung des Edelhofdamms für den allgemeinen Kraftfahrzeugverkehr dauerhaft umgesetzt.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1707047.php",
+   "datum": "2026-08-26",
+   "kategorie": "verkehr",
+   "ort": "Edelhofdamm",
+   "lat": 52.635454,
+   "lng": 13.299051,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T16:07:21Z",
+   "orte": [
+    "frohnau"
+   ]
+  },
+  {
+   "id": "bezirksamt_jahr:9a46e73efdd3",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Symbol für Vielfalt und Miteinander: Finale der 20 Quasselbänke an Humboldt-Bibliothek und Friedhof mit muslimischen Grabstellen",
+   "text": "Im Rahmen der bezirklichen Strategie gegen Einsamkeit wurden in allen elf Ortsteilen Reinickendorfs von Tegel, Konradshöhe, Heiligensee, Frohnau, Hermsdorf, Waidmannslust, Lübars, Wittenau, Reinickendorf, Borsigwalde bis hin zum Märkischen Viertel – Orte der Begegnung und des Miteinanders geschaffen.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1705143.php",
+   "datum": "2026-08-20",
+   "kategorie": "oeffentlich",
+   "ort": "Frohnau / Hermsdorf",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T16:07:21Z",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ],
+   "termine": [
+    "2026-09-10"
+   ]
+  },
+  {
+   "id": "bezirksamt_jahr:48455ac31dc8",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Verleihung des Förderpreises Junge Kunst 2026 in der Rathaus-Galerie Reinickendorf",
+   "text": "Am Dienstag, 22. September 2026 um 18.30 Uhr verleihen die kommunalen Galerien des Bezirks Reinickendorf und der Kunstverein Centre Bagatelle bereits zum 8. Mal gemeinsam einen Förderpreis für junge Berliner Künstlerinnen und Künstler.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1704695.php",
+   "datum": "2026-08-19",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T16:07:21Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2026-09-22",
+    "2026-09-23",
+    "2026-10-20",
+    "2027-01-08",
+    "2027-01-15"
+   ]
+  },
+  {
    "id": "dorfzeitung_hermsdorf:8896e631f671",
    "quelle": "dorfzeitung_hermsdorf",
    "quelle_name": "Die Dorfzeitung – Hermsdorf",
@@ -3505,6 +3610,106 @@
    ]
   },
   {
+   "id": "bezirksamt_jahr:ad827dd48a4f",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Informationsveranstaltung zum ehemaligen Waldhotel in Frohnau - Eigentümer und Bezirksamt informieren am 28.08.2026",
+   "text": "Der Eigentümer des ehemaligen Waldhotels in Frohnau und das Bezirksamt Reinickendorf möchten auf einer öffentlichen Informationsveranstaltung über die Einzelheiten der geplanten Nutzung als Gemeinschaftsunterkunft für wohnungslose Familien und wohnungslose pflegebedürftige Menschen informieren.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1703164.php",
+   "datum": "2026-08-14",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T16:07:21Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2026-08-28"
+   ]
+  },
+  {
+   "id": "bezirksamt_jahr:c04a68a5830f",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "„More Than Beauty“ - Artist Talk Charlie Stein, Ivonne Thein, Julija Goyd und Judith Miriam Escherlor",
+   "text": "© Nadira Husain Am Dienstag, dem 1. September 2026, findet um 18.30 Uhr in der GalerieETAGE im Museum Reinickendorf ein Artist Talk zur Ausstellung „MORE THAN BEAUTY“ statt. Die beteiligten Künstlerinnen stellen ihre Werke vor und sprechen über deren Entstehung sowie die inhaltlichen Hintergründe.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1702609.php",
+   "datum": "2026-08-13",
+   "kategorie": "oeffentlich",
+   "ort": "Hermsdorf",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T16:07:21Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "termine": [
+    "2026-09-01",
+    "2026-10-04"
+   ]
+  },
+  {
+   "id": "bezirksamt_jahr:cfbd5f316dcb",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Saisonende in der Saatgutbibliothek Reinickendorf: Gefragte Samen zurückgeben",
+   "text": "© Stadtbibliothek Reinickendorf Die Gartensaison und damit auch die diesjährige Saatgutbibliothek gehen zu Ende. Bis Samstag, 26. September 2026, können geerntete, getrocknete und verpackte Samen in der Humboldt-Bibliothek oder der Stadtteilbibliothek Frohnau zurückgegeben werden.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1702628.php",
+   "datum": "2026-08-13",
+   "kategorie": "oeffentlich",
+   "ort": "Stadtteilbibliothek Frohnau",
+   "lat": 52.63544,
+   "lng": 13.295141,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T16:07:21Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2026-09-26"
+   ]
+  },
+  {
+   "id": "bezirksamt_jahr:f8aa00ce7fae",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Gemeinsam erinnern, gemeinsam Verantwortung tragen: Reinickendorf und Glienicke gedenken der Maueropfer",
+   "text": "Gedenkkreuz am Edelhofdamm / Oranienburger Chaussee © BA Reinickendorf Reinickendorf und die Gemeinde Glienicke/Nordbahn haben heute, am 65. Jahrestag des Baus der Berliner Mauer, gemeinsam der Opfer der SED-Diktatur und der deutschen Teilung gedacht.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1702935.php",
+   "datum": "2026-08-13",
+   "kategorie": "oeffentlich",
+   "ort": "Edelhofdamm",
+   "lat": 52.635454,
+   "lng": 13.299051,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T16:07:21Z",
+   "orte": [
+    "frohnau"
+   ]
+  },
+  {
+   "id": "bezirksamt_jahr:099e8209479c",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Kasinoturm Frohnau: Uhren laufen wieder rund! Bezirksamt setzt sich für Erhalt und Zugänglichkeit des Frohnauer Wahrzeichens ein",
+   "text": "Der Kasinoturm ist das Wahrzeichen Frohnaus und entsprechend auch auf dem Wappen des Ortsteils abgebildet. Umso größer war der Ärger vieler Frohnauerinnen und Frohnauer über die defekten Uhren am Turm. Nun gibt es gute Nachrichten: Die Uhren funktionieren wieder und zeigen ab sofort die richtige Zeit an.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1701860.php",
+   "datum": "2026-08-11",
+   "kategorie": "verwaltung",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T16:07:21Z",
+   "orte": [
+    "frohnau"
+   ]
+  },
+  {
    "id": "entwicklungsstadt_suche:6d748ca3da3e",
    "quelle": "entwicklungsstadt_suche",
    "quelle_name": "Entwicklungsstadt Berlin – Suche „Frohnau“",
@@ -3524,6 +3729,90 @@
    ],
    "orte": [
     "frohnau"
+   ]
+  },
+  {
+   "id": "bezirksamt_jahr:00117e1491fd",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Instandsetzung der Zeltinger Straße: Verkehrsumleitung im zweiten Bauabschnitt zwischen Markgrafenstraße und Zerndorfer Weg",
+   "text": "Das Bezirksamt Reinickendorf setzt die Zeltinger Straße im Abschnitt zwischen der Markgrafenstraße und dem Zerndorfer Weg instand. Aufgrund erheblicher Straßenschäden werden die Asphaltdeck- und die Asphaltbinderschicht erneuert. Ziel der Maßnahme ist es, die Verkehrssicherheit dauerhaft zu gewährleisten.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1700673.php",
+   "datum": "2026-08-07",
+   "kategorie": "verkehr",
+   "ort": "Zeltinger Straße",
+   "lat": 52.636987,
+   "lng": 13.294783,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T16:07:21Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2026-08-10",
+    "2026-08-25"
+   ]
+  },
+  {
+   "id": "bezirksamt_jahr:ebbfdc588f9f",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Bezirksbürgermeisterin eröffnet den neuen Standort „Junge Die Bäckerei“ an der Roedernallee",
+   "text": "Mit der Eröffnung eines neuen Bäckerei-Cafés an der Roedernallee wächst das Filialnetz von „Junge Die Bäckerei“ in Reinickendorf weiter. Bezirksbürgermeisterin Emine Demirbüken-Wegner eröffnete den neuen Standort gemeinsam mit Vertreterinnen und Vertretern des Unternehmens offiziell und begrüßte die Investition in den …",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1700592.php",
+   "datum": "2026-08-07",
+   "kategorie": "politik",
+   "ort": "Ludolfingerplatz",
+   "lat": 52.63245,
+   "lng": 13.287998,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T16:07:21Z",
+   "orte": [
+    "frohnau"
+   ]
+  },
+  {
+   "id": "bezirksamt_jahr:b568d7dbd0f4",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Kranzniederlegung zum Gedenken an die Opfer der Berliner Mauer",
+   "text": "Anlässlich des 65. Jahrestages des Berliner Mauerbaus erinnern das Bezirksamt und die Bezirksverordnetenversammlung Reinickendorf sowie die Gemeinde Glienicke/Nordbahn am Donnerstag, den 13.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1700040.php",
+   "datum": "2026-08-05",
+   "kategorie": "oeffentlich",
+   "ort": "Edelhofdamm",
+   "lat": 52.635454,
+   "lng": 13.299051,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T16:07:21Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2026-08-13"
+   ]
+  },
+  {
+   "id": "bezirksamt_jahr:84b3cfb60c68",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Vorübergehende Schließung des Bürgeramtes Reinickendorf-Ost",
+   "text": "Der Standort des Bürgeramts Reinickendorf-Ost wird aufgrund der Vorbereitungen und Durchführung der Wahlen zum Abgeordnetenhaus von Berlin und zu den Bezirksverordnetenversammlungen am 20. September 2026 in der Zeit vom 6. August bis einschließlich 25. September 2026 durch das Bezirkswahlamt genutzt.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1699866.php",
+   "datum": "2026-08-04",
+   "kategorie": "verwaltung",
+   "ort": "Hermsdorf",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T16:07:21Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "termine": [
+    "2026-08-06",
+    "2026-09-20",
+    "2026-09-25"
    ]
   },
   {
@@ -3558,10 +3847,10 @@
    "url": "https://die-dorfzeitung.de/37-ferienspiele-des-vfb-hermsdorf-starten-am-3-august/",
    "datum": "2026-07-26T08:00:00Z",
    "kategorie": "oeffentlich",
-   "ort": "Sportplatz",
-   "lat": 52.622734,
-   "lng": 13.292083,
-   "genauigkeit": "adresse",
+   "ort": "Hermsdorf",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
    "abgerufen": "2026-12-29T15:50:32Z",
    "orte": [
     "hermsdorf"
@@ -3611,6 +3900,27 @@
    ],
    "orte": [
     "frohnau"
+   ]
+  },
+  {
+   "id": "bezirksamt_jahr:f0df18b65354",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Instandsetzung der Zeltinger Straße: Zweiter Bauabschnitt zwischen Markgrafenstraße und Zerndorfer Weg",
+   "text": "Das Bezirksamt Reinickendorf setzt die Zeltinger Straße im Abschnitt zwischen der Markgrafenstraße und dem Zerndorfer Weg instand. Aufgrund erheblicher Straßenschäden werden die Asphaltdeck- und die Asphaltbinderschicht erneuert. Ziel der Maßnahme ist es, die Verkehrssicherheit dauerhaft zu gewährleisten.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1692778.php",
+   "datum": "2026-07-13",
+   "kategorie": "verkehr",
+   "ort": "Zeltinger Straße",
+   "lat": 52.636987,
+   "lng": 13.294783,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T16:07:21Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2026-08-03"
    ]
   },
   {
@@ -3776,7 +4086,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:55:26Z",
+   "abgerufen": "2026-12-29T16:07:21Z",
    "orte": [
     "frohnau",
     "hermsdorf"

@@ -120,6 +120,14 @@
 "lng": 13.307207,
 "t": 1798559533
 },
+"humboldtstraße, frohnau, berlin": {
+"miss": true,
+"t": 1798560507
+},
+"humboldtstraße, hermsdorf, berlin": {
+"miss": true,
+"t": 1798560507
+},
 "indoor-spielplatz, hermsdorf, berlin": {
 "miss": true,
 "t": 1798559520
@@ -194,6 +202,10 @@
 "pforzheimer straße, hermsdorf, berlin": {
 "miss": true,
 "t": 1798559792
+},
+"roedernallee, frohnau, berlin": {
+"miss": true,
+"t": 1798560508
 },
 "s-bahnhof frohnau, berlin": {
 "miss": true,
