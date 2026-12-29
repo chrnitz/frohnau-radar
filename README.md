@@ -1,6 +1,6 @@
 # Frohnauer Radar
 
-Lokale Meldungen aus Berlin-Frohnau auf einer Karte – nach dem Vorbild des Düsseldorfer Radars.
+Lokale Meldungen aus Berlin-Frohnau und Berlin-Hermsdorf auf einer Karte – nach dem Vorbild des Düsseldorfer Radars.
 Polizei, Bezirksamt, Dorfzeitung und Baustellen werden automatisch gesammelt, kategorisiert und verortet.
 
 ## Architektur
@@ -9,7 +9,7 @@ Polizei, Bezirksamt, Dorfzeitung und Baustellen werden automatisch gesammelt, ka
 Quellen ──► Collector (Python, alle 15 Min.) ──► docs/data/*.json ──► statische Karte (GitHub Pages)
 ```
 
-- `collector/` – Python (nur Standardbibliothek). Holt Meldungen, filtert auf Frohnau-Bezug, ordnet Kategorien zu, verortet über Nominatim (OpenStreetMap).
+- `collector/` – Python (nur Standardbibliothek). Holt Meldungen, filtert auf Bezug zu Frohnau oder Hermsdorf, ordnet Kategorien zu, verortet über Nominatim (OpenStreetMap).
 - `docs/` – statische Seite (Leaflet + OSM). Lädt nur die JSON-Dateien, fragt nie Quellen direkt ab.
 - `.github/workflows/update.yml` – Cron alle 15 Minuten: Tests, Collector, Commit bei Änderungen, Deploy auf Pages.
 
@@ -37,6 +37,15 @@ python -m unittest discover -s collector/tests
 
 Alles steht in `collector/config.json` (URLs, Kategorien, Keywords). Neue Quelle: Eintrag ergänzen und, falls nötig, einen Fetcher in `collector/sources.py` registrieren.
 Die Adressen von Bezirksamt, Dorfzeitung und VIZ-Baustellen sind noch nicht im Live-Betrieb geprüft. Feuerwehr und S-Bahn sind deaktiviert, weil keine offene Schnittstelle bekannt ist.
+
+## Ortsteile
+
+Jede Meldung trägt ein Feld `orte` (`["frohnau"]`, `["hermsdorf"]` oder beide). Die zwei Schalter oben in der App filtern danach.
+
+- Suchwörter, Straßen und Ortsgrenze je Ortsteil stehen in `collector/config.json` unter `frohnau` und `hermsdorf`. `ignorieren` nennt Namen, die nicht zählen (z. B. Hermsdorfer Straße in Wittenau).
+- Eine Quelle sucht nur dann in beiden Ortsteilen, wenn sie `"orte": ["frohnau", "hermsdorf"]` hat. Ohne Angabe gilt Frohnau.
+- VIZ-Baustellen werden nach ihrem Punkt zugeordnet. Bis 300 m an der Ortsgrenze zählen sie für beide.
+- Ortsgrenzen: vereinfachte Postleitzahlgebiete 13465 und 13467 (github.com/funkeinteraktiv/Berlin-Geodaten, Public Domain).
 
 ## Rechtliches
 

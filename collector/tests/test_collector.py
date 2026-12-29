@@ -689,6 +689,73 @@ class TermineEinbauTests(unittest.TestCase):
         self.assertNotIn("termine", item)
 
 
+class HermsdorfTests(unittest.TestCase):
+    BEIDE = {"orte": ["frohnau", "hermsdorf"]}
+
+    def _ctx(self, pages=None, seen=None):
+        return sources.Context(json.loads(json.dumps(CONFIG)), seen if seen is not None else {},
+                               http_text=lambda u: pages[u], http_json=lambda u: pages[u], now=NOW)
+
+    def test_zuordnung_im_text(self):
+        ctx = self._ctx()
+        for text, soll in [
+            ("Unfall in Hermsdorf", ["hermsdorf"]), ("Einbruch in Frohnau", ["frohnau"]),
+            ("Neue Wege in Frohnau und Hermsdorf", ["frohnau", "hermsdorf"]),
+            ("Bauarbeiten im Falkentaler Steig", ["hermsdorf"]), ("Sperrung Veltheimstr. 5", ["hermsdorf"]),
+            ("13467 Berlin", ["hermsdorf"]), ("Sanierung Hermsdorfer Damm", ["hermsdorf"]),
+            ("Sperrung der Frohnauer Straße", ["frohnau", "hermsdorf"]),
+            ("Brand in der Hermsdorfer Straße in Wittenau", []), ("Stau am Hermsdorfer Kreuz", []),
+            ("A111, Anschlussstelle Hermsdorfer Damm", []), ("Tegel, Berliner Straße", []),
+        ]:
+            self.assertEqual(ctx.match(text, self.BEIDE), soll, text)
+        self.assertEqual(ctx.match("Unfall in Hermsdorf", {}), [])  # Quelle nur für Frohnau
+
+    def test_gewuenschte_quellen(self):
+        beide = {s["id"] for s in CONFIG["sources"] if "hermsdorf" in (s.get("orte") or [])}
+        self.assertEqual(beide, {"polizei", "bezirksamt", "bezirksamt_jahr", "strassenbau", "ordnungsamt", "forsten", "raz", "viz", "viz_tic", "nina"})
+
+    def test_viz_nach_ortsgrenze(self):
+        def f(i, lat, lng):
+            return {"type": "Feature", "properties": {"id": i, "street": i}, "geometry": {"type": "Point", "coordinates": [lng, lat]}}
+        data = {"features": [f("zeltinger", 52.6336, 13.2911), f("s-hermsdorf", 52.6182, 13.3068), f("grenze", 52.62651, 13.29069),
+                             f("b96", 52.6440, 13.3140), f("tegel", 52.5900, 13.2850)]}
+        src = dict(self.BEIDE, data_urls=["u"])
+        items, stats = sources.fetch_viz(src, self._ctx({"u": data}))
+        self.assertEqual({i["uid"]: i["orte"] for i in items},
+                         {"zeltinger": ["frohnau"], "s-hermsdorf": ["hermsdorf"], "grenze": ["frohnau", "hermsdorf"], "b96": ["frohnau"]})
+        self.assertEqual(stats["relevant"], 4)
+
+    def test_alte_treffer_werden_einmal_neu_gelesen(self):
+        url = "https://x.test/1.php"
+        seite = "<h1>Radweg</h1><p>Pressemitteilung vom 01.12.2026</p><p>Der neue Radweg verbindet künftig die Ortsteile Frohnau und Hermsdorf.</p>"
+        src = dict(self.BEIDE, listing_url="l", link_pattern='href="([^"]+)"')
+        seen = {url: {"relevant": True, "kw": "alt", "t": "x"}}
+        pages = {"l": '<a href="%s">x</a>' % url, url: seite}
+        items, _ = sources.fetch_berlin_de(src, self._ctx(pages, seen))
+        self.assertEqual(items[0]["orte"], ["frohnau", "hermsdorf"])
+        self.assertEqual(sources.fetch_berlin_de(src, self._ctx(pages, seen))[0], [])
+        seen[url]["kw"] = "alt"  # reine Frohnau-Quelle: bekannte Treffer bleiben unangetastet
+        self.assertEqual(sources.fetch_berlin_de(dict(src, orte=None), self._ctx(pages, seen))[0], [])
+
+    def test_verortung_in_hermsdorf(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            urls = []
+
+            def fetch(url):
+                urls.append(url)
+                return [{"lat": "52.6150", "lon": "13.3100"}]
+            geo = Geocoder(os.path.join(tmp, "g.json"), "t", CONFIG["frohnau"]["bbox"], delay=0, fetch_json=fetch)
+            src = {"id": "p", "name": "P", "kind": "berlin_de_listing", "force_category": "polizei"}
+            raw = {"uid": "1", "titel": "Unfall", "text": "In der Heinsestraße 5.", "url": "u", "datum": "2026-12-20", "orte": ["hermsdorf"]}
+            item = collect.build_item(src, raw, geo, CONFIG, "2026-12-27T12:00:00Z")
+            self.assertEqual((item["ort"], item["lat"], item["orte"]), ("Heinsestraße 5", 52.615, ["hermsdorf"]))
+            self.assertIn("Hermsdorf", urls[0])
+            item = collect.build_item(src, dict(raw, text="Am S-Bahnhof Hermsdorf."), geo, CONFIG, "2026-12-27T12:00:00Z")
+            self.assertEqual((item["ort"], item["lat"]), ("S-Bahnhof Hermsdorf", 52.618169))
+            item = collect.build_item(src, dict(raw, text="Ohne Straße."), geo, CONFIG, "2026-12-27T12:00:00Z")
+            self.assertEqual((item["ort"], item["lat"]), ("Hermsdorf", None))
+
+
 class EndToEndTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
@@ -817,6 +884,17 @@ class EndToEndTests(unittest.TestCase):
         data = collect.load_json(path, {})
         dz = [m for m in data["meldungen"] if m["quelle"] == "dorfzeitung"]
         self.assertTrue(dz and all(m.get("termine") == ["2027-01-17"] for m in dz))
+
+    def test_bestand_ohne_ortsteil_bleibt_frohnau(self):
+        self.run_collect()
+        path = os.path.join(self.out, "meldungen.json")
+        data = collect.load_json(path, {})
+        for m in data["meldungen"]:
+            m.pop("orte")
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(data, fh)
+        self.run_collect()
+        self.assertTrue(all(m["orte"] == ["frohnau"] for m in collect.load_json(path, {})["meldungen"]))
 
     def test_second_run_is_idempotent_and_skips_known_articles(self):
         self.run_collect()

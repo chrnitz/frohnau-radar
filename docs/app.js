@@ -10,12 +10,23 @@ const CATS = [
   { id: "verwaltung", label: "Verwaltung", icon: "🏛", color: "#c9b458" },
   { id: "oeffentlich", label: "Öffentl. Leben", icon: "🌳", color: "#4cb86a" },
 ];
-const CENTER = [52.633, 13.290];
-const BOUNDS = [[52.622, 13.272], [52.646, 13.310]]; // Startausschnitt: Kern von Frohnau
+/* Ortsteile: Schalter oben. center = Sammelpunkt für Meldungen ohne genauen Ort, bounds = Kartenausschnitt, stop = VBB-Haltestelle. */
+const ORTE = {
+  frohnau: { name: "Frohnau", center: [52.633, 13.290], bounds: [[52.622, 13.272], [52.646, 13.310]], stop: "900092201",
+    nord: "Richtung Oranienburg", links: [
+      ["Abfahrtstafel Berlin-Frohnau (DB)", "https://www.bahnhof.de/berlin-frohnau/abfahrt"],
+      ["S Frohnau bei der BVG", "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau"],
+      ["Bahnhof Frohnau und aktuelle Störungen (S-Bahn Berlin)", "https://sbahn.berlin/en/plan-a-journey/rail-stations/frohnau/"]] },
+  hermsdorf: { name: "Hermsdorf", center: [52.616, 13.312], bounds: [[52.605, 13.290], [52.626, 13.328]], stop: "900093201",
+    nord: "Richtung Frohnau / Oranienburg", links: [
+      ["Abfahrtstafel Berlin-Hermsdorf (DB)", "https://www.bahnhof.de/berlin-hermsdorf/abfahrt"],
+      ["S Hermsdorf bei der BVG", "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-hermsdorf"],
+      ["Bahnhof Hermsdorf und aktuelle Störungen (S-Bahn Berlin)", "https://sbahn.berlin/en/plan-a-journey/rail-stations/hermsdorf/"]] },
+};
 const CLUSTER_PX = 38;
 const REFRESH_MS = 5 * 60 * 1000;
 
-const state = { data: null, status: null, links: null, lauf: null, cat: "all", days: 30, q: "", selected: null, view: "karte", onlyApprox: false, idFilter: null, termine: false };
+const state = { data: null, status: null, links: null, lauf: null, cat: "all", days: 30, q: "", selected: null, view: "karte", onlyApprox: null, idFilter: null, termine: false, orte: Object.keys(ORTE) };
 let map = null, layer = null, orteLayer = null;
 
 const $ = (id) => document.getElementById(id);
@@ -36,6 +47,18 @@ function h(tag, props, ...kids) {
     el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
   }
   return el;
+}
+/* Ortsteile einer Meldung; ältere Daten ohne Angabe stammen alle aus Frohnau. */
+const orteVon = (m) => (m.orte && m.orte.length ? m.orte : ["frohnau"]);
+const ortsnamen = (ids) => ids.map((o) => (ORTE[o] || { name: o }).name).join(" / ");
+const imOrt = (m) => orteVon(m).some((o) => state.orte.includes(o));
+const ortMeldungen = () => (state.data.meldungen || []).filter(imOrt);
+/* Sammelpunkt einer Meldung ohne genauen Ort: der erste eingeschaltete Ortsteil, zu dem sie gehört. */
+const sammelOrt = (m) => orteVon(m).find((o) => state.orte.includes(o));
+function ortZeile(m) {
+  const namen = ortsnamen(orteVon(m));
+  if (m.lat == null) return "📍 Ort ungefähr (" + namen + ")";
+  return "📍 " + (m.ort ? m.ort + (orteVon(m).every((o) => m.ort.includes(ORTE[o] ? ORTE[o].name : o)) ? "" : " · " + namen) : namen);
 }
 const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? u : "#");
 
@@ -99,7 +122,7 @@ async function load() {
   state.data = d.status === "fulfilled" ? d.value : { meldungen: [] };
   state.status = s.status === "fulfilled" ? s.value : { quellen: [] };
   if (l.status === "fulfilled") state.links = l.value;
-  state.orte = o.status === "fulfilled" ? o.value : null;
+  state.festeOrte = o.status === "fulfilled" ? o.value : null;
   state.lauf = r.status === "fulfilled" ? r.value.letzter_lauf : null;
   renderAll();
 }
@@ -107,31 +130,56 @@ async function load() {
 function base() {
   const cutoff = state.days ? Date.now() - state.days * 864e5 : 0;
   const q = state.q.trim().toLowerCase();
-  return (state.data.meldungen || []).filter((m) => {
+  return ortMeldungen().filter((m) => {
     const hatTermin = !!nextTermin(m);
     if (state.termine && !terminInZeitraum(m)) return false;
     if (hatTermin) { if (!terminInZeitraum(m)) return false; }
     else if (cutoff && m.quelle !== "viz") { const d = parseDatum(m.datum); if (d && d.getTime() < cutoff) return false; }
     if (q && !(m.titel + " " + (m.text || "") + " " + (m.ort || "")).toLowerCase().includes(q)) return false;
     if (state.idFilter && !state.idFilter.has(m.id)) return false;
-    return !state.onlyApprox || m.lat == null;
+    return !state.onlyApprox || (m.lat == null && sammelOrt(m) === state.onlyApprox);
   });
 }
 const visible = () => base().filter((m) => state.cat === "all" || m.kategorie === state.cat);
 
 /* ---------------------------------------------------------------- Rendern */
 function renderAll() {
-  renderStand(); renderTermineButton(); renderChips(); renderList(); renderMap(); renderDetail(); renderSources();
+  renderOrtButtons(); renderStand(); renderTermineButton(); renderChips(); renderList(); renderMap(); renderDetail(); renderSources();
+}
+
+function renderOrtButtons() {
+  for (const id of Object.keys(ORTE)) $("ort-" + id).setAttribute("aria-pressed", String(state.orte.includes(id)));
+}
+
+/* Beide gedrückt = alles, einer = nur dieser Ortsteil. Der letzte aktive bleibt an, sonst wäre die Seite leer. */
+function toggleOrt(id) {
+  const an = state.orte.includes(id);
+  if (an && state.orte.length === 1) return;
+  state.orte = Object.keys(ORTE).filter((o) => (o === id ? !an : state.orte.includes(o)));
+  try { localStorage.setItem("frohnau-radar-orte", state.orte.join(",")); } catch (e) { /* Speicher gesperrt: gilt nur bis zum Neuladen */ }
+  state.idFilter = null; state.onlyApprox = null; state.selected = null;
+  renderAll();
+  zeigeOrte();
+  if (state.view === "sbahn") { $("sbahn").replaceChildren(h("div", { class: "empty" }, "Lade Abfahrten …")); loadSbahn(); }
+}
+
+/* Karte auf die eingeschalteten Ortsteile ausrichten (geht nur, wenn die Karte gerade sichtbar ist). */
+function zeigeOrte() {
+  if (!map) return;
+  if (!$("map").offsetWidth) { state.neuAusrichten = true; return; }
+  state.neuAusrichten = false;
+  map.invalidateSize();
+  map.fitBounds(state.orte.flatMap((o) => ORTE[o].bounds));
 }
 
 function renderStand() {
-  const n = (state.data.meldungen || []).length;
+  const n = ortMeldungen().length;
   const t = state.lauf || (state.status && state.status.letzter_lauf);
   $("stand").textContent = t ? "geprüft " + ago(t) + " · " + n + " Meldungen" : n + " Meldungen";
 }
 
 function renderTermineButton() {
-  const n = (state.data.meldungen || []).filter(terminInZeitraum).length;
+  const n = ortMeldungen().filter(terminInZeitraum).length;
   const b = $("termine");
   b.setAttribute("aria-pressed", String(state.termine));
   b.textContent = "📅 Termine" + (n ? " (" + n + ")" : "");
@@ -155,14 +203,14 @@ function renderList() {
   box.replaceChildren();
   if (state.onlyApprox || state.idFilter) {
     box.append(h("div", { class: "banner" },
-      h("span", null, state.idFilter ? "Meldungen an diesem Ort" : "Nur Meldungen ohne genauen Ort"),
-      h("button", { onclick: () => { state.onlyApprox = false; state.idFilter = null; renderAll(); } }, "Alle zeigen")));
+      h("span", null, state.idFilter ? "Meldungen an diesem Ort" : "Nur Meldungen ohne genauen Ort (" + ortsnamen([state.onlyApprox]) + ")"),
+      h("button", { onclick: () => { state.onlyApprox = null; state.idFilter = null; renderAll(); } }, "Alle zeigen")));
   }
   if (!items.length) {
-    const total = (state.data.meldungen || []).length;
+    const total = ortMeldungen().length;
     box.append(h("div", { class: "empty" }, total
       ? (state.termine ? "Keine kommenden Termine gefunden." : "Keine Meldungen für diese Filter.")
-      : "Noch keine Meldungen. Der Collector läuft regelmäßig; sobald er Treffer mit Frohnau-Bezug findet, erscheinen sie hier."));
+      : "Noch keine Meldungen. Der Collector läuft regelmäßig; sobald er Treffer für " + ortsnamen(state.orte) + " findet, erscheinen sie hier."));
     return;
   }
   for (const m of items) {
@@ -172,7 +220,7 @@ function renderList() {
       terminLine(m) ? h("div", { class: "termin" }, terminLine(m)) : null,
       h("h3", null, m.titel),
       m.text ? h("p", null, m.text.length > 150 ? m.text.slice(0, 150).trimEnd() + " …" : m.text) : null,
-      h("div", { class: "ort" }, m.lat != null ? "📍 " + (m.ort || "Frohnau") : "📍 Ort ungefähr (Ortsteil Frohnau)")));
+      h("div", { class: "ort" }, ortZeile(m))));
   }
 }
 
@@ -182,7 +230,7 @@ function initMap() {
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende',
   }).addTo(map);
-  map.fitBounds(BOUNDS);
+  map.fitBounds(state.orte.flatMap((o) => ORTE[o].bounds));
   layer = L.layerGroup().addTo(map);
   orteLayer = { apo: L.layerGroup(), lade: L.layerGroup() };
   map.on("click", () => selectItem(null));
@@ -193,7 +241,7 @@ function esc2(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, (c) => (
 
 /* Feste Orte (Apotheken, Ladesäulen) als eigene Ebenen, unabhängig von den Meldungen. */
 function ortePopup(kind, a) {
-  const o = state.orte || {};
+  const o = state.festeOrte || {};
   const link = (u, t) => (/^https?:/.test(u || "") ? '<br><a href="' + esc2(u) + '" target="_blank" rel="noopener">' + t + "</a>" : "");
   if (kind === "apo") {
     const tel = a.tel ? '<br>Tel. <a href="tel:' + esc2(a.tel.replace(/\s/g, "")) + '">' + esc2(a.tel) + "</a>" : "";
@@ -211,11 +259,12 @@ function renderOrte() {
   for (const [kind, key, icon, flag] of defs) {
     const lg = orteLayer[kind];
     lg.clearLayers();
-    const on = !!state[flag];
+    const hatOrte = state.orte.includes("frohnau"); // Apotheken und Ladesäulen sind bisher nur für Frohnau erfasst
+    const on = !!state[flag] && hatOrte;
     const b = $(kind);
-    if (b) b.setAttribute("aria-pressed", on ? "true" : "false");
-    if (!on || !state.orte) { map.removeLayer(lg); continue; }
-    for (const a of state.orte[key] || []) {
+    if (b) { b.setAttribute("aria-pressed", on ? "true" : "false"); b.disabled = !hatOrte; }
+    if (!on || !state.festeOrte) { map.removeLayer(lg); continue; }
+    for (const a of state.festeOrte[key] || []) {
       L.marker([a.lat, a.lng], { zIndexOffset: -100, icon: L.divIcon({ className: "", iconSize: [26, 26], iconAnchor: [13, 13],
         html: '<div class="pin ' + kind + '" style="width:26px;height:26px">' + icon + "</div>" }) })
         .bindPopup(ortePopup(kind, a)).addTo(lg);
@@ -264,11 +313,12 @@ function renderMap() {
     }
     addCluster(g.items, 0);
   }
-  const vague = items.filter((x) => x.lat == null);
-  if (vague.length) {
-    L.marker(CENTER, { zIndexOffset: -500, icon: L.divIcon({ className: "", iconSize: [34, 34], iconAnchor: [17, 17],
+  for (const ort of state.orte) {
+    const vague = items.filter((x) => x.lat == null && sammelOrt(x) === ort);
+    if (!vague.length) continue;
+    L.marker(ORTE[ort].center, { zIndexOffset: -500, icon: L.divIcon({ className: "", iconSize: [34, 34], iconAnchor: [17, 17],
       html: '<div class="pin vague" style="width:34px;height:34px">' + vague.length + "</div>" }), keyboard: false })
-      .on("click", (e) => { L.DomEvent.stopPropagation(e); state.onlyApprox = true; setView("liste"); renderAll(); })
+      .on("click", (e) => { L.DomEvent.stopPropagation(e); state.onlyApprox = ort; setView("liste"); renderAll(); })
       .addTo(layer);
   }
 }
@@ -297,7 +347,7 @@ function addCluster(list, offset) {
 
 function renderDetail() {
   const box = $("detail");
-  const m = (state.data.meldungen || []).find((x) => x.id === state.selected);
+  const m = ortMeldungen().find((x) => x.id === state.selected);
   if (!m) { box.hidden = true; return; }
   const c = catOf(m.kategorie);
   box.style.setProperty("--c", c.color);
@@ -308,7 +358,7 @@ function renderDetail() {
     h("h2", null, m.titel),
     m.text ? h("p", null, m.text) : null,
     h("div", { class: "facts" },
-      h("span", null, m.lat != null ? "📍 " + (m.ort || "Frohnau") : "📍 Ort nur ungefähr (Ortsteil Frohnau)"),
+      h("span", null, ortZeile(m)),
       h("span", null, "Quelle: " + m.quelle_name),
       m.gueltig_bis ? h("span", null, "gültig bis " + fmtDate(m.gueltig_bis)) : null),
     h("a", { class: "go", href: safeUrl(m.url), target: "_blank", rel: "noopener noreferrer" }, "Zur Quelle ↗"));
@@ -325,7 +375,7 @@ function renderSources() {
     const st = s.status || "unbekannt";
     box.append(h("div", { class: "src" },
       h("div", { class: "row" }, h("a", { href: safeUrl(s.url), target: "_blank", rel: "noopener noreferrer" }, s.name), h("span", { class: "badge " + st }, label[st] || "offen")),
-      st === "ok" ? h("div", { class: "info" }, (s.gefunden ?? 0) + " gefunden · " + (s.relevant ?? 0) + " mit Frohnau-Bezug · zuletzt ok " + ago(s.zuletzt_ok)) : null,
+      st === "ok" ? h("div", { class: "info" }, (s.gefunden ?? 0) + " gefunden · " + (s.relevant ?? 0) + " mit Bezug zu " + ortsnamen(s.orte || ["frohnau"]) + " · zuletzt ok " + ago(s.zuletzt_ok)) : null,
       s.fehler ? h("div", { class: "err" }, s.fehler) : null,
       st !== "ok" && s.zuletzt_ok ? h("div", { class: "info" }, "zuletzt ok " + ago(s.zuletzt_ok)) : null,
       s.hinweis ? h("div", { class: "info" }, s.hinweis) : null));
@@ -364,16 +414,16 @@ function setView(v) {
   if (tab === "sbahn") loadSbahn();
   document.querySelectorAll(".tabbar button").forEach((b) => b.classList.toggle("on", b.dataset.view === v));
   document.querySelectorAll(".ptabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
-  if (v === "karte" && map) setTimeout(() => map.invalidateSize(), 50);
+  if (v === "karte" && map) setTimeout(() => { map.invalidateSize(); if (state.neuAusrichten && !state.selected) zeigeOrte(); }, 50);
 }
 
-/* ---------------------------------------------------------------- S-Bahn Frohnau
+/* ---------------------------------------------------------------- S-Bahn Frohnau und Hermsdorf
    Live-Abfahrten direkt aus dem Browser über die öffentliche VBB-Schnittstelle (transport.rest, ohne Schlüssel).
-   S Frohnau hat die VBB-Haltestellen-ID 900092201. Fällt die Schnittstelle aus, steht hier ein Hinweis mit Links. */
-const SBAHN_PATH = "/stops/900092201/departures?duration=90&results=40&subway=false&tram=false&ferry=false&express=false&regional=false&language=de";
+   Die Haltestellen-IDs stehen oben in ORTE; gezeigt werden die eingeschalteten Ortsteile. Fällt die Schnittstelle aus, steht hier ein Hinweis mit Links. */
+const SBAHN_PATH = "/departures?duration=90&results=40&subway=false&tram=false&ferry=false&express=false&regional=false&language=de";
 // Der öffentliche VBB-Dienst fällt gelegentlich aus; dann wird der BVG-Dienst (gleiche Haltestellennummer) versucht.
-const SBAHN_APIS = ["https://v6.vbb.transport.rest", "https://v6.bvg.transport.rest"].map((u) => u + SBAHN_PATH);
-const sbahnState = { at: 0, timer: null, busy: false };
+const SBAHN_APIS = ["https://v6.vbb.transport.rest", "https://v6.bvg.transport.rest"];
+const sbahnState = { timer: null, lauf: 0 };
 
 function fmtClock(iso) {
   const d = new Date(iso);
@@ -419,7 +469,7 @@ const SERVICE_BLOCKS = [
     ["Bürgerinformationssystem der BVV", "https://service.berlin.de/buegerinformationssystem-bvv/", "Tagesordnungen und Drucksachen"],
     ["Beschlüsse des Bezirksamtes", "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/bezirksamt/beschluesse-des-bezirksamtes/", "Bezirksamt Reinickendorf"],
   ]},
-  { title: "🎭 Kultur in Frohnau", links: [
+  { title: "🎭 Kultur in Frohnau", ort: "frohnau", links: [
     ["Kulturhaus Centre Bagatelle – Veranstaltungen", "https://www.centre-bagatelle.de/veranstaltungen/", "Konzerte, Ausstellungen, Diskurse"],
   ]},
 ];
@@ -430,79 +480,79 @@ function linkList(links) {
 }
 
 function serviceBlocks() {
-  return SERVICE_BLOCKS.flatMap((b) => [
+  return SERVICE_BLOCKS.filter((b) => !b.ort || state.orte.includes(b.ort)).flatMap((b) => [
     h("div", { class: "sec", style: "margin-top:26px" }, b.title),
     linkList(b.links),
     ...(b.hint ? [h("p", { class: "hint" }, b.hint)] : []),
   ]);
 }
 
-function renderSbahn(list, err, detail) {
-  const box = $("sbahn");
-  box.replaceChildren(h("div", { class: "sec" }, "🚆 Nächste S-Bahn ab S Frohnau"));
-  if (err) {
-    box.append(h("div", { class: "empty" }, "Die Abfahrten konnten gerade nicht geladen werden. Bitte später erneut versuchen.",
-      detail ? h("div", { class: "hint", style: "margin-top:8px" }, "Technische Angabe: " + detail) : null));
+/* Abfahrten eines Bahnhofs. erg: { list } oder { fehler } */
+function bahnhofBlock(id, erg) {
+  const ort = ORTE[id];
+  const out = [h("div", { class: "sec" }, "🚆 Nächste S-Bahn ab S " + ort.name)];
+  if (erg.fehler) {
+    out.push(h("div", { class: "empty" }, "Die Abfahrten konnten gerade nicht geladen werden. Bitte später erneut versuchen.",
+      h("div", { class: "hint", style: "margin-top:8px" }, "Technische Angabe: " + erg.fehler)));
   } else {
     const now = Date.now() - 60000;
-    const deps = list.filter((d) => new Date(d.when || d.plannedWhen).getTime() >= now);
+    const deps = erg.list.filter((d) => new Date(d.when || d.plannedWhen).getTime() >= now);
     const buses = deps.filter((d) => d.line && d.line.product === "bus");
     const trains = deps.filter((d) => !buses.includes(d));
-    const north = trains.filter((d) => /oranienburg|hennigsdorf|borgsdorf|birkenwerder|hohen neuendorf|schildow|mühlenbeck/i.test(d.direction || ""));
+    const north = trains.filter((d) => /frohnau|oranienburg|hennigsdorf|borgsdorf|birkenwerder|hohen neuendorf|schildow|mühlenbeck/i.test(d.direction || ""));
     const south = trains.filter((d) => !north.includes(d));
     const group = (title, items) => items.length ? [h("div", { class: "info", style: "margin:14px 0 2px" }, title), ...items.slice(0, 5).map(depRow)] : [];
-    box.append(...group("Richtung Oranienburg", north), ...group("Richtung Wannsee / Berlin-Mitte", south));
-    if (buses.length) box.append(h("div", { class: "sec", style: "margin-top:22px" }, "🚌 Bus ab S Frohnau"), ...buses.slice(0, 6).map(depRow));
+    out.push(...group(ort.nord, north), ...group("Richtung Wannsee / Berlin-Mitte", south));
+    if (buses.length) out.push(h("div", { class: "sec", style: "margin-top:22px" }, "🚌 Bus ab S " + ort.name), ...buses.slice(0, 6).map(depRow));
     const notes = [];
     deps.forEach((d) => (d.remarks || []).forEach((r) => {
       const t = r && r.type === "warning" ? String(r.summary || r.text || "").trim() : "";
       if (t && !notes.includes(t)) notes.push(t);
     }));
-    if (notes.length) box.append(h("div", { class: "sec", style: "margin-top:22px" }, "⚠ Hinweise zu Störungen"), ...notes.slice(0, 3).map((t) => h("p", { class: "hint" }, t.length > 220 ? t.slice(0, 217) + "…" : t)));
-    if (!deps.length) box.append(h("div", { class: "empty" }, "Keine Abfahrten in der nächsten Zeit gefunden."));
-    box.append(h("div", { class: "info", style: "margin-top:12px" }, "Stand " + fmtClock(new Date().toISOString()) + " Uhr · aktualisiert sich alle 30 Sekunden"));
+    if (notes.length) out.push(h("div", { class: "sec", style: "margin-top:22px" }, "⚠ Hinweise zu Störungen"), ...notes.slice(0, 3).map((t) => h("p", { class: "hint" }, t.length > 220 ? t.slice(0, 217) + "…" : t)));
+    if (!deps.length) out.push(h("div", { class: "empty" }, "Keine Abfahrten in der nächsten Zeit gefunden."));
   }
-  box.append(
+  out.push(h("ul", { class: "links", style: "margin-top:12px" }, ort.links.map(([t, u]) => h("li", null, h("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, t)))));
+  return h("section", { class: "bahnhof" }, out);
+}
+
+function renderSbahn(orte, ergebnisse) {
+  $("sbahn").replaceChildren(
+    ...orte.map((id, i) => bahnhofBlock(id, ergebnisse[i])),
+    h("div", { class: "info" }, "Stand " + fmtClock(new Date().toISOString()) + " Uhr · aktualisiert sich alle 30 Sekunden"),
     h("p", { class: "hint" }, "Fahrplan- und Echtzeitdaten des VBB über die Community-Schnittstelle v6.vbb.transport.rest. Beim Öffnen dieser Ansicht fragt dein Browser diesen Dienst direkt ab. Ohne Gewähr; verbindlich sind Anzeigen am Bahnhof und die offiziellen Auskünfte."),
-    h("ul", { class: "links" },
-      h("li", null, h("a", { href: "https://www.bahnhof.de/berlin-frohnau/abfahrt", target: "_blank", rel: "noopener noreferrer" }, "Abfahrtstafel Berlin-Frohnau (DB)")),
-      h("li", null, h("a", { href: "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau", target: "_blank", rel: "noopener noreferrer" }, "S Frohnau bei der BVG")),
-      h("li", null, h("a", { href: "https://sbahn.berlin/en/plan-a-journey/rail-stations/frohnau/", target: "_blank", rel: "noopener noreferrer" }, "Bahnhof Frohnau und aktuelle Störungen (S-Bahn Berlin)"))),
     ...serviceBlocks());
+}
+
+/* Holt die Abfahrten eines Bahnhofs, notfalls über den Ausweichdienst. Wirft nie. */
+async function holeAbfahrten(id) {
+  const problems = [];
+  for (const api of SBAHN_APIS) {
+    const ctrl = new AbortController();
+    const to = setTimeout(() => ctrl.abort(), 10000);
+    try {
+      const res = await fetch(api + "/stops/" + ORTE[id].stop + SBAHN_PATH, { signal: ctrl.signal, cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const j = await res.json();
+      const list = Array.isArray(j) ? j : j.departures;
+      if (!Array.isArray(list)) throw new Error("unerwartetes Format");
+      return { list };
+    } catch (e) {
+      problems.push(api.split("/")[2] + ": " + (e.name === "AbortError" ? "Zeitüberschreitung" : (e.message === "Failed to fetch" ? "keine Verbindung oder blockiert" : e.message)));
+    } finally { clearTimeout(to); }
+  }
+  console.error("S-Bahn " + id + ":", problems);
+  return { fehler: problems.join(" · ") };
 }
 
 async function loadSbahn() {
   clearTimeout(sbahnState.timer);
   if (state.view !== "sbahn") return;
-  if (!sbahnState.busy) {
-    sbahnState.busy = true;
-    try {
-      const problems = [];
-      let list = null;
-      for (const api of SBAHN_APIS) {
-        const host = api.split("/")[2];
-        try {
-          const ctrl = new AbortController();
-          const to = setTimeout(() => ctrl.abort(), 10000);
-          const res = await fetch(api, { signal: ctrl.signal, cache: "no-store" });
-          clearTimeout(to);
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          const j = await res.json();
-          const l = Array.isArray(j) ? j : j.departures;
-          if (!Array.isArray(l)) throw new Error("unerwartetes Format");
-          list = l;
-          break;
-        } catch (e) {
-          problems.push(host + ": " + (e.name === "AbortError" ? "Zeitüberschreitung" : (e.message === "Failed to fetch" ? "keine Verbindung oder blockiert" : e.message)));
-        }
-      }
-      if (list) renderSbahn(list, false);
-      else { console.error("S-Bahn:", problems); renderSbahn([], true, problems.join(" · ")); }
-    } catch (e) {
-      console.error("S-Bahn:", e);
-      renderSbahn([], true, String(e.message || e));
-    } finally { sbahnState.busy = false; }
-  }
+  const lauf = ++sbahnState.lauf; // wird inzwischen umgeschaltet, verfällt das ältere Ergebnis
+  const orte = [...state.orte];
+  const ergebnisse = await Promise.all(orte.map(holeAbfahrten));
+  if (lauf !== sbahnState.lauf) return;
+  renderSbahn(orte, ergebnisse);
   sbahnState.timer = setTimeout(loadSbahn, 30000);
 }
 
@@ -515,6 +565,11 @@ function init() {
     const saved = localStorage.getItem("frohnau-radar-tage");
     if (saved !== null && [...$("days").options].some((o) => o.value === saved)) { $("days").value = saved; state.days = parseInt(saved, 10); }
   } catch (e) { /* Speicher gesperrt: Standardwert bleibt */ }
+  try {
+    const orte = (localStorage.getItem("frohnau-radar-orte") || "").split(",").filter((o) => ORTE[o]);
+    if (orte.length) state.orte = orte;
+  } catch (e) { /* Speicher gesperrt: beide Ortsteile */ }
+  for (const id of Object.keys(ORTE)) $("ort-" + id).addEventListener("click", () => toggleOrt(id));
   $("apo").addEventListener("click", () => { state.zeigeApo = !state.zeigeApo; renderOrte(); });
   $("lade").addEventListener("click", () => { state.zeigeLade = !state.zeigeLade; renderOrte(); });
   $("termine").addEventListener("click", () => { state.termine = !state.termine; state.idFilter = null; selectItem(null); renderAll(); });
@@ -525,6 +580,7 @@ function init() {
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") selectItem(null); });
   state.data = { meldungen: [] };
+  renderOrtButtons();
   initMap();
   setView("karte");
   load().catch((e) => { $("stand").textContent = "Daten nicht erreichbar"; console.error(e); });

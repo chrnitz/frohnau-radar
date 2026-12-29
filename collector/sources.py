@@ -10,6 +10,7 @@ from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlparse
 
+import geo
 import netutil
 import textutil
 from textutil import html_to_text, mentions_frohnau, snippet
@@ -39,6 +40,36 @@ class Context:
         self.now = now or datetime.now(timezone.utc)
         self.http_text = http_text or (lambda url: netutil.get_text(url, self.ua))
         self.http_json = http_json or (lambda url: netutil.get_json(url, self.ua))
+
+    def source_orte(self, source):
+        return source.get("orte") or ["frohnau"]
+
+    def match(self, text, source):
+        """Welche Ortsteile der Quelle nennt der Text? -> Liste, leer = kein Bezug"""
+        if self.source_orte(source) == ["frohnau"]:
+            return ["frohnau"] if mentions_frohnau(text, self.keywords) else []
+        return [o for o in self.source_orte(source) if textutil.ort_erwaehnt(text, self.config[o])]
+
+    def kw_for(self, source):
+        """Stand der Schlüsselwörter dieser Quelle. Reine Frohnau-Quellen behalten ihren alten Stand."""
+        orte = self.source_orte(source)
+        if orte == ["frohnau"]:
+            return self.kw_hash
+        teile = [self.kw_hash]
+        for o in orte:
+            c = self.config[o]
+            teile += [o] + sorted(list(c["keywords"]) + c.get("street_keywords", []) + ["-" + x for x in c.get("ignorieren", [])])
+        return hashlib.sha1("|".join(teile).encode("utf-8")).hexdigest()[:8]
+
+    def is_known(self, url, source):
+        """Schon geprüft? Bei Quellen für mehrere Ortsteile werden auch übernommene Artikel nach einer
+        Änderung der Schlüsselwörter einmal neu gelesen, damit die Zuordnung zum Ortsteil stimmt."""
+        known = self.seen.get(url)
+        if not known:
+            return False
+        if known.get("kw") == self.kw_for(source):
+            return True
+        return bool(known.get("relevant")) and self.source_orte(source) == ["frohnau"]
 
     def now_iso(self):
         return self.now.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -124,7 +155,7 @@ def fetch_berlin_de(source, ctx):
     items = []
     for url in urls[: source.get("max_links", 40)]:
         known = ctx.seen.get(url)
-        if known and (known.get("relevant") or known.get("kw") == ctx.kw_hash):
+        if ctx.is_known(url, source):
             if known.get("relevant"):
                 stats["relevant"] += 1  # schon früher übernommen: zählt für die Anzeige mit
             continue
@@ -139,10 +170,11 @@ def fetch_berlin_de(source, ctx):
         art = parse_berlin_article(page)
         if not art:
             stats["nicht_lesbar"] += 1
-            ctx.seen[url] = {"relevant": False, "t": ctx.now_iso(), "kw": ctx.kw_hash}
+            ctx.seen[url] = {"relevant": False, "t": ctx.now_iso(), "kw": ctx.kw_for(source)}
             continue
-        relevant = mentions_frohnau(art["title"] + "\n" + art["body"], ctx.keywords)
-        ctx.seen[url] = {"relevant": relevant, "t": ctx.now_iso(), "kw": ctx.kw_hash}
+        orte = ctx.match(art["title"] + "\n" + art["body"], source)
+        relevant = bool(orte)
+        ctx.seen[url] = {"relevant": relevant, "t": ctx.now_iso(), "kw": ctx.kw_for(source)}
         if not relevant:
             continue
         stats["relevant"] += 1
@@ -153,6 +185,7 @@ def fetch_berlin_de(source, ctx):
             "url": url,
             "datum": art["date"] or ctx.now.strftime("%Y-%m-%d"),
             "bezirk": art["district"],
+            "orte": orte,
         })
     return items, stats
 
@@ -261,17 +294,18 @@ def fetch_wordpress(source, ctx):
         stats["gefunden"] = len(entries)
         for e in entries[: source.get("max_links", 15)]:
             known = ctx.seen.get(e["url"])
-            if known and (known.get("relevant") or known.get("kw") == ctx.kw_hash):
+            if ctx.is_known(e["url"], source):
                 if known.get("relevant"):
                     stats["relevant"] += 1  # schon früher übernommen: zählt für die Anzeige mit
                 continue
-            if source.get("require_keyword") and not mentions_frohnau(e["titel"] + "\n" + e["text"], ctx.keywords):
-                ctx.seen[e["url"]] = {"relevant": False, "t": ctx.now_iso(), "kw": ctx.kw_hash}
+            orte = ctx.match(e["titel"] + "\n" + e["text"], source)
+            if source.get("require_keyword") and not orte:
+                ctx.seen[e["url"]] = {"relevant": False, "t": ctx.now_iso(), "kw": ctx.kw_for(source)}
                 continue
-            ctx.seen[e["url"]] = {"relevant": True, "t": ctx.now_iso(), "kw": ctx.kw_hash}
+            ctx.seen[e["url"]] = {"relevant": True, "t": ctx.now_iso(), "kw": ctx.kw_for(source)}
             stats["relevant"] += 1
             items.append({"uid": e["url"], "titel": e["titel"], "text": e["text"], "url": e["url"],
-                          "datum": e["datum"] or ctx.now_iso()})
+                          "datum": e["datum"] or ctx.now_iso(), "orte": orte})
         return items, stats
     # Fallback HTML (auch für Such- und Kategorieseiten ohne Feed): ein oder mehrere Listenseiten
     stats["quelle"] = "html"
@@ -291,7 +325,7 @@ def fetch_wordpress(source, ctx):
     min_mentions = int(source.get("min_mentions", 1))
     for e in listing[: source.get("max_links", 15)]:
         known = ctx.seen.get(e["url"])
-        if known and (known.get("relevant") or known.get("kw") == ctx.kw_hash):
+        if ctx.is_known(e["url"], source):
             if known.get("relevant"):
                 stats["relevant"] += 1
             continue
@@ -304,16 +338,18 @@ def fetch_wordpress(source, ctx):
         except netutil.FetchError:
             continue
         body = _wp_body(page)
+        orte = ctx.match(e["titel"] + "\n" + body, source)
         if source.get("require_keyword"):
-            ok = mentions_frohnau(e["titel"], ctx.keywords) or (
-                mentions_frohnau(body, ctx.keywords) and len(re.findall("frohnau", body, re.IGNORECASE)) >= min_mentions)
-            if not ok:
-                ctx.seen[e["url"]] = {"relevant": False, "t": ctx.now_iso(), "kw": ctx.kw_hash}
+            im_titel = ctx.match(e["titel"], source)
+            orte = [o for o in orte if o in im_titel or min_mentions <= 1
+                    or len(re.findall(ctx.config[o].get("name", o), body, re.IGNORECASE)) >= min_mentions]
+            if not orte:
+                ctx.seen[e["url"]] = {"relevant": False, "t": ctx.now_iso(), "kw": ctx.kw_for(source)}
                 continue
-        ctx.seen[e["url"]] = {"relevant": True, "t": ctx.now_iso(), "kw": ctx.kw_hash}
+        ctx.seen[e["url"]] = {"relevant": True, "t": ctx.now_iso(), "kw": ctx.kw_for(source)}
         stats["relevant"] += 1
         items.append({"uid": e["url"], "titel": e["titel"], "text": body, "url": e["url"],
-                      "datum": _meta_date(page) or ctx.now_iso()})
+                      "datum": _meta_date(page) or ctx.now_iso(), "orte": orte})
     return items, stats
 
 
@@ -383,7 +419,17 @@ def fetch_viz(source, ctx):
         except netutil.FetchError as exc:
             last_error = exc
             continue
-        items, total = parse_viz(data, ctx.bbox, ctx.now_iso())
+        orte = ctx.source_orte(source)
+        boxen = [ctx.config[o]["bbox"] for o in orte]
+        rahmen = {k: (min if k in ("south", "west") else max)(b[k] for b in boxen) for k in ("south", "north", "west", "east")}
+        # Rahmen etwas größer als die Suchbereiche: über die Zuordnung entscheidet die Ortsgrenze samt Puffer
+        rahmen = {k: v + (-0.005 if k in ("south", "west") else 0.005) for k, v in rahmen.items()}
+        roh, total = parse_viz(data, rahmen, ctx.now_iso())
+        items = []
+        for it in roh:
+            it["orte"] = geo.orte_am_punkt(it["lat"], it["lng"], ctx.config, orte)
+            if it["orte"]:
+                items.append(it)
         feats = data.get("features", []) if isinstance(data, dict) else []
         keys = sorted((feats[0].get("properties") or {}).keys()) if feats and isinstance(feats[0], dict) else []
         return items, {"gefunden": total, "relevant": len(items), "quelle": url, "felder": ", ".join(keys)[:200]}

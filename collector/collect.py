@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Frohnauer Radar – Collector.
 
-Ruft die konfigurierten Quellen ab, filtert auf Frohnau, ordnet Kategorie und Ort zu
+Ruft die konfigurierten Quellen ab, filtert auf Frohnau und (je Quelle) Hermsdorf, ordnet Kategorie und Ort zu
 und schreibt docs/data/meldungen.json und docs/data/status.json.
 
 Aufruf:  python collector/collect.py [--no-geocode] [--only polizei]
@@ -89,6 +89,8 @@ def build_item(source, raw, geocoder, cfg, now_iso):
         "genauigkeit": "adresse" if raw.get("lat") is not None else "ortsteil",
         "abgerufen": now_iso,
     }
+    orte = raw.get("orte") or source.get("orte") or ["frohnau"]
+    item["orte"] = orte
     if raw.get("gueltig_bis"):
         item["gueltig_bis"] = raw["gueltig_bis"]
     if "termine" in raw:  # schon von der Quelle geliefert (Veranstaltungskalender)
@@ -102,7 +104,7 @@ def build_item(source, raw, geocoder, cfg, now_iso):
     if raw.get("termin_zeit"):
         item["termin_zeit"] = raw["termin_zeit"]
     if item["lat"] is None:
-        place = locate(raw["titel"] + "\n" + raw["text"], geocoder)
+        place = locate(raw["titel"] + "\n" + raw["text"], geocoder, orte, cfg)
         if place:
             item["lat"], item["lng"] = place["lat"], place["lng"]
             item["ort"] = place["ort"]
@@ -114,7 +116,7 @@ def build_item(source, raw, geocoder, cfg, now_iso):
                 item["ort"] = place["ort"]
                 item["genauigkeit"] = "adresse"
         if item["lat"] is None and not item["ort"]:
-            item["ort"] = "Frohnau"
+            item["ort"] = " / ".join(cfg[o].get("name", o) for o in orte)
     return item
 
 
@@ -125,21 +127,27 @@ def wants_termine(source, category):
     return category not in ("polizei", "feuerwehr")
 
 
-def locate(text, geocoder):
-    """Sucht Straßen/Orte im Text und geocodiert den ersten Treffer in Frohnau."""
-    for name in textutil.find_landmarks(text)[:1]:
-        res = geocoder.lookup("%s, Berlin" % name)
-        if res:
-            return {"lat": res["lat"], "lng": res["lng"], "ort": name}
-    for street, number in textutil.find_streets(text):
-        queries = []
-        if number:
-            queries.append(("%s %s" % (street, number), "%s, Frohnau, Berlin" % ("%s %s" % (street, number))))
-        queries.append((street, "%s, Frohnau, Berlin" % street))
-        for label, query in queries:
-            res = geocoder.lookup(query)
+def locate(text, geocoder, orte=("frohnau",), cfg=None):
+    """Sucht Straßen/Orte im Text und geocodiert den ersten Treffer in den genannten Ortsteilen."""
+    if "frohnau" in orte:
+        for name in textutil.find_landmarks(text)[:1]:
+            res = geocoder.lookup("%s, Berlin" % name)
             if res:
-                return {"lat": res["lat"], "lng": res["lng"], "ort": label}
+                return {"lat": res["lat"], "lng": res["lng"], "ort": name}
+    for o in orte:  # feste Punkte aus der Konfiguration, z. B. S-Bahnhof Hermsdorf
+        for name, (lat, lng) in ((cfg or {}).get(o, {}).get("landmarken") or {}).items():
+            if name.lower() in text.lower():
+                return {"lat": lat, "lng": lng, "ort": name}
+    for street, number in textutil.find_streets(text):
+        labels = (["%s %s" % (street, number)] if number else []) + [street]
+        for label in labels:
+            for o in orte:
+                if o == "frohnau":
+                    res = geocoder.lookup("%s, Frohnau, Berlin" % label)
+                else:
+                    res = geocoder.lookup("%s, %s, Berlin" % (label, cfg[o]["name"]), bbox=cfg[o]["bbox"])
+                if res:
+                    return {"lat": res["lat"], "lng": res["lng"], "ort": label}
     return None
 
 
@@ -228,6 +236,8 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
     # Zusammenführen
     merged = {}
     by_id = {src["id"]: src for src in config["sources"]}
+    for entry in status_list:
+        entry["orte"] = by_id[entry["id"]].get("orte") or ["frohnau"]
     cutoff = (now - timedelta(days=config.get("retention_days", 120))).strftime("%Y-%m-%d")
     for mid, item in existing.items():
         if item["quelle"] in replace_sources and item["quelle"] not in kept_sources:
@@ -249,6 +259,7 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
                     item["termine"] = []
                 if not item["termine"]:
                     del item["termine"]
+        item.setdefault("orte", ["frohnau"])  # Bestand aus der Zeit vor Hermsdorf
         merged[mid] = item
     merged.update({k: v for k, v in new_items.items()
                    if v["quelle"] in replace_sources or v["datum"][:10] >= cutoff})

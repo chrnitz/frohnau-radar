@@ -162,3 +162,11 @@ body[data-view="liste"] .mapwrap,body[data-view="quellen"] .mapwrap,body[data-vi
 
 .pin.apo{background:#fff;border:2px solid #2e9e5b;font-size:14px;box-shadow:0 1px 5px rgba(0,0,0,.5)}
 .pin.lade{background:#fff;border:2px solid #1f7ae0;font-size:14px;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+
+
+/* Ortsteile: beide gedrückt = alles */
+.orte{display:flex;gap:8px}
+.orte button{flex:1;max-width:220px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg3);color:var(--dim);font-weight:600;cursor:pointer}
+.orte button[aria-pressed="true"]{color:var(--text);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 28%,var(--bg3))}
+.tbtn:disabled{opacity:.4;cursor:default}
+.bahnhof + .bahnhof{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}

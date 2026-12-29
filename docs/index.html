@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0f14">
 <title>Frohnauer Radar</title>
-<meta name="description" content="Lokale Meldungen aus Berlin-Frohnau: Polizei, Verkehr, Baustellen, Verwaltung und mehr – automatisch aus öffentlichen Quellen, auf der Karte verortet.">
+<meta name="description" content="Lokale Meldungen aus Berlin-Frohnau und Hermsdorf: Polizei, Verkehr, Baustellen, Verwaltung und mehr – automatisch aus öffentlichen Quellen, auf der Karte verortet.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body data-view="karte">
 <header class="top">
@@ -15,13 +15,17 @@
     <div class="radar" aria-hidden="true"></div>
     <div>
       <h1>Frohnauer Radar</h1>
-      <p class="sub">Berlin-Frohnau · Meldungen aus öffentlichen Quellen</p>
+      <p class="sub">Frohnau und Hermsdorf · Meldungen aus öffentlichen Quellen</p>
     </div>
   </div>
   <div class="stand" id="stand" aria-live="polite">Lade Daten …</div>
 </header>
 
 <section class="filters" aria-label="Filter">
+  <div class="orte" role="group" aria-label="Ortsteile">
+    <button id="ort-frohnau" type="button" aria-pressed="true">Frohnau</button>
+    <button id="ort-hermsdorf" type="button" aria-pressed="true">Hermsdorf</button>
+  </div>
   <div class="chips" id="chips" role="group" aria-label="Kategorien"></div>
   <div class="controls">
     <input id="search" type="search" placeholder="Suchen …" aria-label="Meldungen durchsuchen" autocomplete="off">
@@ -67,6 +71,6 @@
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="app.js?v=19"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>

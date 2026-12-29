@@ -82,6 +82,16 @@ def mentions_frohnau(text, keywords=("Frohnau", "13465")):
     return False
 
 
+def ort_erwaehnt(text, ort):
+    """Nennt der Text diesen Ortsteil? ort: Abschnitt aus config.json (keywords, street_keywords, ignorieren).
+    'ignorieren' sind Namen, die den Ort enthalten, aber woanders liegen (z. B. Hermsdorfer Straße in Wittenau)."""
+    if ort.get("ignorieren"):
+        text = fold(text)
+        for name in ort["ignorieren"]:
+            text = text.replace(fold(name), " ")
+    return mentions_frohnau(text, list(ort["keywords"]) + list(ort.get("street_keywords", [])))
+
+
 # ---------------------------------------------------------------- Straßen
 _SUFFIX = r"(?:stra(?:ß|ss)e|str\.|weg|allee|platz|damm|chaussee|ring|pfad|steig|gasse|ufer|zeile|promenade|korso)"
 _CAP = r"[A-ZÄÖÜ][a-zäöüß]{2,}"

@@ -1,9 +1,16 @@
 {
   "user_agent": "frohnau-radar/1.0 (+https://github.com/chrnitz/frohnau-radar)",
   "retention_days": 200,
-  "max_new_articles_per_run": 40,
-  "max_geocode_calls_per_run": 20,
+  "max_new_articles_per_run": 80,
+  "max_geocode_calls_per_run": 60,
+  "orte": [
+    "frohnau",
+    "hermsdorf"
+  ],
   "frohnau": {
+    "name": "Frohnau",
+    "grenze": [[52.62875, 13.31069], [52.62804, 13.31055], [52.62602, 13.28907], [52.62659, 13.28826], [52.62642, 13.28442], [52.62501, 13.27701], [52.62508, 13.27492], [52.62612, 13.27283], [52.62636, 13.26663], [52.6273, 13.26367], [52.63478, 13.26448], [52.63919, 13.26165], [52.64091, 13.26158], [52.63996, 13.26886], [52.64155, 13.28327], [52.65313, 13.28455], [52.6532, 13.28139], [52.66132, 13.28219], [52.66001, 13.29317], [52.66024, 13.30651], [52.65809, 13.30954], [52.65408, 13.29984], [52.64421, 13.30772], [52.64448, 13.3086], [52.64198, 13.30853], [52.64077, 13.30772], [52.64017, 13.30564], [52.63811, 13.30644], [52.63791, 13.30523], [52.63279, 13.30927], [52.63057, 13.30981], [52.62757, 13.30207], [52.62875, 13.31069]],
+    "bbox_reicht": true,
     "center": [
       52.633,
       13.29
@@ -123,9 +130,95 @@
       "Zerndorfer"
     ]
   },
+  "hermsdorf": {
+    "name": "Hermsdorf",
+    "center": [
+      52.617,
+      13.309
+    ],
+    "bbox": {
+      "south": 52.6,
+      "north": 52.63,
+      "west": 13.28,
+      "east": 13.338
+    },
+    "grenze": [[52.62875, 13.31069], [52.62582, 13.32834], [52.62285, 13.33622], [52.62238, 13.33366], [52.62053, 13.33238], [52.61942, 13.32935], [52.61662, 13.33002], [52.615, 13.32901], [52.61251, 13.31817], [52.61275, 13.31668], [52.61116, 13.31466], [52.6109, 13.31257], [52.60834, 13.30981], [52.608, 13.30658], [52.60483, 13.30261], [52.60631, 13.30186], [52.60672, 13.30011], [52.60601, 13.29978], [52.60517, 13.29452], [52.60463, 13.29358], [52.60392, 13.29412], [52.60328, 13.29095], [52.60244, 13.29196], [52.6019, 13.28907], [52.60099, 13.28859], [52.60382, 13.28792], [52.60473, 13.29001], [52.61012, 13.28172], [52.61645, 13.29324], [52.62279, 13.2859], [52.62423, 13.28866], [52.62659, 13.28826], [52.62602, 13.28907], [52.62713, 13.30193], [52.62804, 13.31055], [52.62875, 13.31069]],
+    "keywords": [
+      "Hermsdorf",
+      "13467",
+      "Dominikus-Krankenhaus",
+      "Klinik Dominikus"
+    ],
+    "street_keywords": [
+      "Almutstr",
+      "Am Buchenberg",
+      "Am Dominikusteich",
+      "Am Lehnshof",
+      "Am Seeschloß",
+      "Am Waldidyll",
+      "Amandastr",
+      "An den Fließtalhöfen",
+      "Arnheidstr",
+      "Backnanger Str",
+      "Boumannstr",
+      "Drewitzer Str",
+      "Ehrenpfortensteig",
+      "Elkesteig",
+      "Elsenbruchstr",
+      "Falkentaler Steig",
+      "Fellbacher Platz",
+      "Fellbacher Str",
+      "Fließtalstr",
+      "Forlenweg",
+      "Frankendorfer Steig",
+      "Friedrichsthaler Weg",
+      "Frohnauer Str",
+      "Gisbertasteig",
+      "Heidenheimer Str",
+      "Heinsestr",
+      "Hohefeldstr",
+      "Ilse-Kassel-Platz",
+      "Junostr",
+      "Klaushager Weg",
+      "Klosterheider Weg",
+      "Loerkesteig",
+      "Max-Beckmann-Platz",
+      "Odilostr",
+      "Oggenhauser Str",
+      "Olafstr",
+      "Oswinsteig",
+      "Roswithastr",
+      "Rundlingsteig",
+      "Schramberger Str",
+      "Seebadstr",
+      "Silvesterweg",
+      "Solquellstr",
+      "Veltheimstr",
+      "Wachsmuthstr",
+      "Wickhofstr",
+      "Zühler Weg"
+    ],
+    "ignorieren": [
+      "Hermsdorfer Str",
+      "Hermsdorfer Kreuz",
+      "Kreuz Hermsdorf",
+      "Anschlussstelle Hermsdorfer Damm"
+    ],
+    "landmarken": {
+      "S-Bahnhof Hermsdorf": [
+        52.618169,
+        13.306804
+      ],
+      "Bahnhof Hermsdorf": [
+        52.618169,
+        13.306804
+      ]
+    }
+  },
   "sources": [
     {
       "id": "polizei",
+      "orte": ["frohnau", "hermsdorf"],
       "name": "Polizei Berlin – Pressemeldungen",
       "kind": "berlin_de_listing",
       "enabled": true,
@@ -134,10 +227,11 @@
       "link_pattern": "href=\"([^\"]*polizeimeldungen/\\d{4}/pressemitteilung\\.\\d+\\.php)\"",
       "max_links": 40,
       "force_category": "polizei",
-      "note": "Listenseite wird abgerufen, jede neue Meldung geladen und nur behalten, wenn 'Frohnau' oder 13465 im Text vorkommt."
+      "note": "Listenseite wird abgerufen, jede neue Meldung geladen und nur behalten, wenn Frohnau, Hermsdorf, eine der Postleitzahlen oder eine bekannte Straße im Text vorkommt."
     },
     {
       "id": "bezirksamt",
+      "orte": ["frohnau", "hermsdorf"],
       "name": "Bezirksamt Reinickendorf – Pressemitteilungen",
       "kind": "berlin_de_listing",
       "enabled": true,
@@ -150,6 +244,7 @@
     },
     {
       "id": "bezirksamt_jahr",
+      "orte": ["frohnau", "hermsdorf"],
       "name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
       "kind": "berlin_de_listing",
       "enabled": true,
@@ -158,7 +253,7 @@
       "link_pattern": "href=\"([^\"]*ba-reinickendorf/aktuelles/pressemitteilungen/\\d{4}/pressemitteilung\\.\\d+\\.php)\"",
       "max_links": 150,
       "fallback_category": "verwaltung",
-      "note": "Liest die Jahresliste des laufenden Jahres, bei Bedarf auch des Vorjahres, damit der ganze Zeitraum der letzten 90 Tage erfasst wird. Nur Meldungen mit Frohnau-Bezug (unscharf: Straßen, Orte, Schreibvarianten). Noch nicht im Live-Betrieb geprüft."
+      "note": "Liest die Jahresliste des laufenden Jahres, bei Bedarf auch des Vorjahres, damit der ganze Zeitraum der letzten 90 Tage erfasst wird. Nur Meldungen mit Bezug zu Frohnau oder Hermsdorf (unscharf: Straßen, Orte, Schreibvarianten). Noch nicht im Live-Betrieb geprüft."
     },
     {
       "id": "dorfzeitung",
@@ -176,6 +271,7 @@
     },
     {
       "id": "strassenbau",
+      "orte": ["frohnau", "hermsdorf"],
       "name": "Bezirksamt Reinickendorf – Straßen- und Grünflächenamt (Straßenbau)",
       "kind": "berlin_de_listing",
       "enabled": true,
@@ -184,10 +280,11 @@
       "link_pattern": "href=\"([^\"]*strassen-und-gruenflaechenamt/strassenbau/artikel\\.\\d+\\.php)\"",
       "max_links": 40,
       "fallback_category": "verkehr",
-      "note": "Baumaßnahmen des Straßenbaus (z. B. Senheimer Straße, Fürstendamm). Nur Seiten mit Frohnau-Bezug. Adresse der Listenseite noch nicht im Live-Betrieb geprüft."
+      "note": "Baumaßnahmen des Straßenbaus (z. B. Senheimer Straße, Fürstendamm). Nur Seiten mit Bezug zu Frohnau oder Hermsdorf. Adresse der Listenseite noch nicht im Live-Betrieb geprüft."
     },
     {
       "id": "ordnungsamt",
+      "orte": ["frohnau", "hermsdorf"],
       "name": "Bezirksamt Reinickendorf – Ordnungsamt (Aktuelles, u. a. BSR-Kieztage)",
       "kind": "berlin_de_listing",
       "enabled": true,
@@ -196,7 +293,7 @@
       "link_pattern": "href=\"([^\"]*ordnungsamt/aktuelles/artikel\\.\\d+\\.php)\"",
       "max_links": 30,
       "fallback_category": "verwaltung",
-      "note": "Meldungen des Ordnungsamts (Sperrmüll-Kieztage, Verkehrs- und Ordnungsthemen). Nur Meldungen mit Frohnau-Bezug. Listenadresse noch nicht im Live-Betrieb geprüft."
+      "note": "Meldungen des Ordnungsamts (Sperrmüll-Kieztage, Verkehrs- und Ordnungsthemen). Nur Meldungen mit Bezug zu Frohnau oder Hermsdorf. Listenadresse noch nicht im Live-Betrieb geprüft."
     },
     {
       "id": "kalender",
@@ -247,6 +344,7 @@
     },
     {
       "id": "forsten",
+      "orte": ["frohnau", "hermsdorf"],
       "name": "Senatsverwaltung – Pressemitteilungen (u. a. Berliner Forsten, Forstamt Tegel)",
       "kind": "berlin_de_listing",
       "enabled": true,
@@ -255,7 +353,7 @@
       "link_pattern": "href=\"([^\"]*sen/uvk/presse/pressemitteilungen/\\d{4}/pressemitteilung\\.\\d+\\.php)\"",
       "max_links": 30,
       "fallback_category": "oeffentlich",
-      "note": "Das Forstamt Tegel hat keine eigene Meldungsseite und keinen Feed; seine Meldungen (Sturmschäden, Waldsperrungen) erscheinen hier. Nur Meldungen mit Frohnau-Bezug. Listenadresse ungeprüft."
+      "note": "Das Forstamt Tegel hat keine eigene Meldungsseite und keinen Feed; seine Meldungen (Sturmschäden, Waldsperrungen) erscheinen hier. Nur Meldungen mit Bezug zu Frohnau oder Hermsdorf. Listenadresse ungeprüft."
     },
     {
       "id": "entwicklungsstadt_suche",
@@ -290,6 +388,7 @@
     },
     {
       "id": "raz",
+      "orte": ["frohnau", "hermsdorf"],
       "name": "Reinickendorfer Allgemeine Zeitung",
       "kind": "wordpress",
       "enabled": true,
@@ -299,10 +398,11 @@
       "max_links": 30,
       "require_keyword": true,
       "fallback_category": "oeffentlich",
-      "note": "Lokalzeitung für Reinickendorf, nur Beiträge mit Frohnau-Bezug. Ob die Webseite einen Feed anbietet, ist ungeprüft; die Zeitung erscheint 14-täglich als PDF."
+      "note": "Lokalzeitung für Reinickendorf, nur Beiträge mit Bezug zu Frohnau oder Hermsdorf. Ob die Webseite einen Feed anbietet, ist ungeprüft; die Zeitung erscheint 14-täglich als PDF."
     },
     {
       "id": "viz",
+      "orte": ["frohnau", "hermsdorf"],
       "name": "VIZ Berlin – Baustellen (Verkehrsredaktion)",
       "kind": "viz_baustellen",
       "enabled": true,
@@ -315,6 +415,7 @@
     },
     {
       "id": "viz_tic",
+      "orte": ["frohnau", "hermsdorf"],
       "name": "VIZ Berlin – Baustellen (Landesmeldestelle)",
       "kind": "viz_baustellen",
       "enabled": true,
@@ -327,6 +428,7 @@
     },
     {
       "id": "nina",
+      "orte": ["frohnau", "hermsdorf"],
       "name": "Amtliche Warnmeldungen Berlin (NINA/DWD)",
       "kind": "nina",
       "enabled": true,
@@ -336,7 +438,7 @@
         "https://nina.api.proxy.bund.dev/api31/dashboard/110000000000.json"
       ],
       "force_category": "oeffentlich",
-      "note": "Aktive Warnungen des Bundes (NINA: Unwetter des DWD, Katastrophenschutz, Polizei) für das Land Berlin. Gelten für ganz Berlin, nicht nur Frohnau. Region 110000000000 und Datenformat noch nicht im Live-Betrieb geprüft."
+      "note": "Aktive Warnungen des Bundes (NINA: Unwetter des DWD, Katastrophenschutz, Polizei) für das Land Berlin. Gelten für ganz Berlin und erscheinen deshalb bei beiden Ortsteilen. Region 110000000000 und Datenformat noch nicht im Live-Betrieb geprüft."
     },
     {
       "id": "frohnauer_sc",
