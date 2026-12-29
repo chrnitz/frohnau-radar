@@ -712,7 +712,7 @@ class HermsdorfTests(unittest.TestCase):
 
     def test_gewuenschte_quellen(self):
         beide = {s["id"] for s in CONFIG["sources"] if "hermsdorf" in (s.get("orte") or [])}
-        self.assertEqual(beide, {"polizei", "bezirksamt", "bezirksamt_jahr", "strassenbau", "ordnungsamt", "forsten", "raz", "viz", "viz_tic", "nina"})
+        self.assertEqual(beide, {"polizei", "bezirksamt", "bezirksamt_jahr", "strassenbau", "ordnungsamt", "forsten", "raz", "viz", "viz_tic", "nina", "dorfzeitung_hermsdorf"})
 
     def test_viz_nach_ortsgrenze(self):
         def f(i, lat, lng):
@@ -754,6 +754,77 @@ class HermsdorfTests(unittest.TestCase):
             self.assertEqual((item["ort"], item["lat"]), ("S-Bahnhof Hermsdorf", 52.618169))
             item = collect.build_item(src, dict(raw, text="Ohne Straße."), geo, CONFIG, "2026-12-27T12:00:00Z")
             self.assertEqual((item["ort"], item["lat"]), ("Hermsdorf", None))
+
+
+class BaustellenTests(unittest.TestCase):
+    BEIDE = {"orte": ["frohnau", "hermsdorf"]}
+
+    def _ctx(self, pages, seen=None, max_new=None):
+        cfg = json.loads(json.dumps(CONFIG))
+        if max_new:
+            cfg["max_new_articles_per_run"] = max_new
+        self.geladen = []
+
+        def http_text(url):
+            self.geladen.append(url)
+            if url not in pages:
+                raise sources.netutil.FetchError("HTTP 404")
+            return pages[url]
+        return sources.Context(cfg, seen if seen is not None else {}, http_text=http_text, now=NOW)
+
+    def test_zeitpunkte(self):
+        for text, beginn, soll in [
+            ("4.Quartal 2025", False, "2025-12-31"), ("3.Quartal 2024", True, "2024-07-01"), ("Ende 4.Quartal 2027", False, "2027-12-31"),
+            ("Ende 2026", False, "2026-12-31"), ("2031", False, "2031-12-31"), ("25. August 2026", False, "2026-08-25"),
+            ("Anfang 2.Quartal 2026", True, "2026-04-01"), ("ab 1. bzw. 2.Quartal 2025", True, "2025-04-01"), ("Mai 2027", False, "2027-05-31"),
+        ]:
+            self.assertEqual(textutil.parse_zeitpunkt(text, beginn).isoformat(), soll, text)
+        self.assertIsNone(textutil.parse_zeitpunkt("offen"))
+
+    def test_bauende_im_artikel(self):
+        f = textutil.find_bauende
+        self.assertEqual(f("X: Nächste Baustelle dauert bis Ende 2027", "", "2026-10-23"), "2027-12-31")
+        self.assertEqual(f("Weg", "Die Bauarbeiten sollen bis zum vierten Quartal 2027 dauern.", "2026-10-23"), "2027-12-31")
+        self.assertEqual(f("Straße gesperrt", "Die Sperrung gilt bis voraussichtlich 15. März 2027.", "2026-12-01"), "2027-03-15")
+        self.assertEqual(f("Straße wird erneuert", "Die Arbeiten beginnen ab dem 26. Oktober 2026, und dauern etwa acht Wochen.", "2026-10-19"), "2026-12-21")
+        self.assertIsNone(f("Straße nach Bauarbeiten wieder frei", "Bauarbeiten bis Ende 2027.", "2026-10-18"))
+        self.assertIsNone(f("Sanierung", "Rund 13 Monate haben die Sanierungsarbeiten gedauert.", "2026-10-18"))
+        self.assertIsNone(f("Klima", "Berlin will bis 2045 klimaneutral werden.", "2026-10-18"))
+
+    def test_strassenbau_uebersicht(self):
+        src = dict(self.BEIDE, listing_url="https://b.test/x/strassenbau/artikel.9.php")
+        items, stats = sources.fetch_strassenbau(src, self._ctx({src["listing_url"]: fixture("strassenbau_uebersicht.html")}))
+        self.assertEqual((stats["gefunden"], stats["vor_ort"], stats["laut_plan_beendet"], stats["relevant"]), (3, 2, 1, 1))
+        it = items[0]
+        self.assertEqual((it["titel"], it["orte"], it["datum"], it["laeuft_bis"], it["url"]),
+                         ("Instandsetzung der Teststraße", ["frohnau", "hermsdorf"], "2026-08-10", "2027-12-31", "https://b.test/x/strassenbau/artikel.3.php"))
+        with self.assertRaises(sources.netutil.FetchError):
+            sources.fetch_strassenbau(src, self._ctx({src["listing_url"]: "<p>leer</p>"}))
+
+    def test_jahresliste_wird_durchgeblaettert(self):
+        def liste(eintraege):
+            return "".join('<li>%s 10:00 Uhr <a href="/p/%d.php">x</a></li>' % e for e in eintraege)
+        art = "<h1>Weg</h1><p>Pressemitteilung vom 01.12.2026</p><p>Es geht um einen Weg im schönen Ortsteil Hermsdorf in Berlin.</p>"
+        basis = "https://b.test/2026/"
+        pages = {basis: liste([("20.12.2026", 1), ("01.12.2026", 2)]), basis + "?s=2": liste([("20.11.2026", 3), ("19.10.2026", 4)]),
+                 basis + "?s=3": liste([("01.06.2026", 5), ("01.02.2026", 6)]), basis + "?s=4": liste([("01.01.2026", 7)])}
+        pages.update({"https://b.test/p/%d.php" % n: art for n in range(1, 8)})
+        src = dict(self.BEIDE, id="j", listing_url="https://b.test/{year}/", link_pattern='href="(/p/\\d+\\.php)"', page_param="s", max_links=99)
+        seen = {}
+        items, stats = sources.fetch_berlin_de(src, self._ctx(pages, seen, max_new=3))
+        self.assertEqual((len(items), stats["seiten"]), (3, 3))  # Seite 3 reicht über den Aufbewahrungszeitraum hinaus
+        items, stats = sources.fetch_berlin_de(src, self._ctx(pages, seen, max_new=30))
+        self.assertEqual((len(items), stats["seiten"]), (3, 3))  # Rest wird im nächsten Lauf nachgeholt
+        items, stats = sources.fetch_berlin_de(src, self._ctx(pages, seen))
+        self.assertEqual((len(items), stats["seiten"]), (0, 1))  # danach genügt die erste Seite
+
+    def test_gleicher_artikel_erscheint_einmal(self):
+        a = {"id": "dorfzeitung:1", "url": "u", "orte": ["frohnau"], "_artikel": True}
+        b = {"id": "dorfzeitung_hermsdorf:1", "url": "u", "orte": ["hermsdorf"], "laeuft_bis": "2027-01-01", "_artikel": True}
+        c, d = {"id": "viz:1", "url": "v", "orte": ["frohnau"]}, {"id": "viz:2", "url": "v", "orte": ["frohnau"]}
+        out = collect.zusammenlegen([a, b, c, d])
+        self.assertEqual(len(out), 3)
+        self.assertEqual((out[0]["orte"], out[0]["laeuft_bis"]), (["frohnau", "hermsdorf"], "2027-01-01"))
 
 
 class EndToEndTests(unittest.TestCase):

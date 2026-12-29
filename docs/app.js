@@ -107,6 +107,13 @@ function terminInZeitraum(m) {
   const diff = Math.round((new Date(t + "T12:00:00") - new Date(todayIso() + "T12:00:00")) / 864e5);
   return diff <= state.days;
 }
+/* Laufende Baustelle: hat begonnen und das (geplante) Ende steht noch bevor. Sie bleibt in jedem Zeitraum sichtbar. */
+const bauEnde = (m) => (m.kategorie === "verkehr" && m.quelle !== "sbahn" ? m.laeuft_bis || m.gueltig_bis || null : null);
+function laeuft(m) {
+  const ende = parseDatum(bauEnde(m)), beginn = parseDatum(m.datum);
+  return !!ende && ende.getTime() >= Date.now() - 432e5 && !!beginn && beginn.getTime() <= Date.now();
+}
+const bauZeile = (m) => (laeuft(m) ? "🚧 läuft voraussichtlich bis " + fmtDate(bauEnde(m).slice(0, 10)) : null);
 const terminLine = (m) => { const t = nextTermin(m); return t ? fmtTermin(t, m.termin_zeit) : null; };
 
 /* ---------------------------------------------------------------- Daten */
@@ -133,7 +140,8 @@ function base() {
   return ortMeldungen().filter((m) => {
     const hatTermin = !!nextTermin(m);
     if (state.termine && !terminInZeitraum(m)) return false;
-    if (hatTermin) { if (!terminInZeitraum(m)) return false; }
+    if (laeuft(m)) { /* unabhängig vom Zeitraum zeigen */ }
+    else if (hatTermin) { if (!terminInZeitraum(m)) return false; }
     else if (cutoff && m.quelle !== "viz") { const d = parseDatum(m.datum); if (d && d.getTime() < cutoff) return false; }
     if (q && !(m.titel + " " + (m.text || "") + " " + (m.ort || "")).toLowerCase().includes(q)) return false;
     if (state.idFilter && !state.idFilter.has(m.id)) return false;
@@ -218,6 +226,7 @@ function renderList() {
     box.append(h("button", { class: "card", style: "--c:" + c.color, "aria-current": String(state.selected === m.id), onclick: () => selectItem(m.id, { fly: true, toMap: true }) },
       h("div", { class: "meta" }, h("span", { class: "cat" }, c.icon + " " + c.label), h("span", null, rel(m.datum))),
       terminLine(m) ? h("div", { class: "termin" }, terminLine(m)) : null,
+      bauZeile(m) ? h("div", { class: "termin" }, bauZeile(m)) : null,
       h("h3", null, m.titel),
       m.text ? h("p", null, m.text.length > 150 ? m.text.slice(0, 150).trimEnd() + " …" : m.text) : null,
       h("div", { class: "ort" }, ortZeile(m))));
@@ -355,12 +364,13 @@ function renderDetail() {
     h("button", { class: "close", "aria-label": "Schließen", onclick: () => selectItem(null) }, "×"),
     h("div", { class: "meta" }, h("span", { class: "cat" }, c.icon + " " + c.label), " · " + rel(m.datum)),
     terminLine(m) ? h("div", { class: "termin" }, terminLine(m)) : null,
+    bauZeile(m) ? h("div", { class: "termin" }, bauZeile(m)) : null,
     h("h2", null, m.titel),
     m.text ? h("p", null, m.text) : null,
     h("div", { class: "facts" },
       h("span", null, ortZeile(m)),
       h("span", null, "Quelle: " + m.quelle_name),
-      m.gueltig_bis ? h("span", null, "gültig bis " + fmtDate(m.gueltig_bis)) : null),
+      m.gueltig_bis && !laeuft(m) ? h("span", null, "gültig bis " + fmtDate(m.gueltig_bis)) : null),
     h("a", { class: "go", href: safeUrl(m.url), target: "_blank", rel: "noopener noreferrer" }, "Zur Quelle ↗"));
   box.hidden = false;
 }

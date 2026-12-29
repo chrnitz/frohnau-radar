@@ -181,6 +181,92 @@ def classify(text, fallback="oeffentlich", force=None, title=""):
     return best or fallback
 
 
+# ------------------------------------------------------------------ Bauzeiten
+_ZAHLWORT = {"ein": 1, "eine": 1, "einen": 1, "zwei": 2, "drei": 3, "vier": 4, "fünf": 5, "sechs": 6, "sieben": 7,
+             "acht": 8, "neun": 9, "zehn": 10, "elf": 11, "zwölf": 12}
+_QUARTAL = {"ersten": 1, "zweiten": 2, "dritten": 3, "vierten": 4}
+_JAHRESZEIT = {"frühjahr": 5, "frühling": 5, "sommer": 8, "herbst": 11}
+_BAU_RE = re.compile(r"bau|sperr|arbeiten|fahrbahn|erneuer|sanier|instandsetz|umleitung", re.IGNORECASE)
+_ZEITPUNKT_RE = re.compile(
+    r"(?:(?P<tag>\d{1,2})\.\s*(?:(?P<tmon>%(m)s)\b\.?|(?P<tnum>\d{1,2})\.)\s*(?P<tjahr>20\d\d)?"
+    r"|(?:(?P<teil>anfang|mitte|ende)\s+(?:des\s+)?)?(?:(?P<q>[1-4]|ersten|zweiten|dritten|vierten)\.?\s*quartals?|(?P<mon>%(m)s)\b|(?P<zeit>frühjahr|frühling|sommer|herbst))\s+(?P<jahr>20\d\d)"
+    r"|(?:(?P<teil2>anfang|mitte|ende)\s+)?(?P<nurjahr>20\d\d))(?!\d)" % {"m": "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember"},
+    re.IGNORECASE)
+_BIS_WANN_RE = re.compile(r"\bbis\s+(?:(?:voraussichtlich|etwa|ca\.|circa|zum|zur|in\s+den|einschließlich|spätestens)\s+)*$", re.IGNORECASE)
+_DAUER_RE = re.compile(r"\b(?:dauer\w*|für)\s+(?:\w+\s+){0,2}?(?P<n>\d{1,2}|%s)\s+(?P<e>Wochen?|Monate?n?)\b" % "|".join(_ZAHLWORT), re.IGNORECASE)
+
+
+def _monatsende(year, month):
+    return date(year + month // 12, month % 12 + 1, 1) - timedelta(days=1)
+
+
+def _zeitpunkt(m, ref=None, beginn=False):
+    """Treffer von _ZEITPUNKT_RE -> Datum. Ungenaue Angaben: letzter Tag des Zeitraums, mit beginn=True der erste."""
+    try:
+        if m.group("tag"):
+            month = _MONATE[m.group("tmon").lower()] if m.group("tmon") else int(m.group("tnum"))
+            return _mk_date(int(m.group("tag")), month, int(m.group("tjahr")) if m.group("tjahr") else None, ref or date.today())
+        teil = (m.group("teil") or m.group("teil2") or "").lower()
+        if m.group("nurjahr"):
+            year, first, last = int(m.group("nurjahr")), 1, 12
+        else:
+            year = int(m.group("jahr"))
+            if m.group("q"):
+                q = _QUARTAL.get(m.group("q").lower()) or int(m.group("q"))
+                first, last = 3 * q - 2, 3 * q
+            elif m.group("mon"):
+                first = last = _MONATE[m.group("mon").lower()]
+            else:
+                last = _JAHRESZEIT[m.group("zeit").lower()]
+                first = last - 2
+        if beginn:
+            return date(year, first, 1)
+        spanne = last - first
+        if teil == "anfang":
+            last = first + spanne // 3
+        elif teil == "mitte":
+            last = first + spanne // 2 + (1 if spanne > 6 else 0)
+        return _monatsende(year, last)
+    except (ValueError, KeyError):
+        return None
+
+
+def parse_zeitpunkt(text, beginn=False):
+    """'4.Quartal 2025' / 'Ende 2026' / '25. August 2026' -> Datum oder None"""
+    m = _ZEITPUNKT_RE.search(text or "")
+    return _zeitpunkt(m, beginn=beginn) if m else None
+
+
+def find_bauende(title, text, ref):
+    """Sucht im Artikel, bis wann gebaut oder gesperrt wird. -> ISO-Datum oder None.
+
+    Zählt nur in Sätzen, die vom Bauen handeln. 'dauert etwa acht Wochen' wird ab dem ersten
+    genannten Termin gerechnet, sonst ab der Veröffentlichung."""
+    try:
+        ref_d = datetime.strptime(str(ref)[:10], "%Y-%m-%d").date()
+    except ValueError:
+        return None
+    if re.search(r"abgeschlossen|wieder frei|beendet|fertiggestellt", title or "", re.IGNORECASE):
+        return None
+    ganz = "%s.\n%s" % (title or "", text or "")
+    enden = []
+    # Satzende nur vor Großbuchstaben nach einem Wort, damit '26. Oktober' und '4. Quartal' ganz bleiben
+    for satz in re.split(r"(?<=[a-zäöüß)“\"][.!?])\s+(?=[A-ZÄÖÜ„])|(?<=\d{4}\.)\s+(?=[A-ZÄÖÜ„])|\n", ganz):
+        if not _BAU_RE.search(satz):
+            continue
+        for m in _ZEITPUNKT_RE.finditer(satz):
+            if _BIS_WANN_RE.search(satz[:m.start()]):
+                enden.append(_zeitpunkt(m, ref_d))
+        m = _DAUER_RE.search(satz)
+        if m and not re.search(r"\b(?:haben|hatten|hat)\b.*gedauert", satz):
+            n = _ZAHLWORT.get(m.group("n").lower()) or int(m.group("n"))
+            start = (find_event_dates(ganz, ref_d) or [ref_d.isoformat()])[0]
+            tage = n * 7 if m.group("e").lower().startswith("w") else n * 30
+            enden.append(datetime.strptime(start, "%Y-%m-%d").date() + timedelta(days=tage))
+    enden = [d for d in enden if d and ref_d <= d <= ref_d + timedelta(days=6 * 366)]
+    return max(enden).isoformat() if enden else None
+
+
 # ------------------------------------------------------------------ Termine im Text
 _MONATE = {
     "januar": 1, "jan": 1, "februar": 2, "feb": 2, "märz": 3, "maerz": 3, "mär": 3, "mrz": 3,

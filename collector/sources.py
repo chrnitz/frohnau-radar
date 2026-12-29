@@ -138,20 +138,43 @@ def fetch_berlin_de(source, ctx):
         candidates = [listing_url.format(year=ctx.now.year - back) for back in (0, 1)]
     else:
         candidates = [listing_url]
-    errors = []
+    # Die Listen zeigen 50 Meldungen je Seite. Geblättert wird bis zum Ende des Aufbewahrungszeitraums.
+    # War einmal alles geprüft (Merker), genügt es, bis zur ersten Seite ohne Neues zu lesen.
+    page_param = source.get("page_param")
+    merker = "vollstaendig:%s" % source.get("id", listing_url)
+    schon_voll = (ctx.seen.get(merker) or {}).get("kw") == ctx.kw_for(source)
+    grenze = (ctx.now - timedelta(days=ctx.config.get("retention_days", 120))).strftime("%Y-%m-%d")
+    errors, seiten, komplett, fertig = [], 0, True, False
     for cand in candidates:
-        try:
-            html_src = ctx.http_text(cand)
-        except netutil.FetchError as exc:
-            errors.append(exc)
-            continue
-        for m in pattern.finditer(html_src):
-            u = urljoin(cand, m.group(1))
-            if u not in urls:
-                urls.append(u)
+        if fertig:
+            break
+        for page_no in range(1, (int(source.get("max_pages", 8)) if page_param else 1) + 1):
+            page_url = cand if page_no == 1 else "%s?%s=%d" % (cand, page_param, page_no)
+            try:
+                html_src = ctx.http_text(page_url)
+            except netutil.FetchError as exc:
+                komplett = False
+                if page_no == 1:
+                    errors.append(exc)
+                break
+            seiten += 1
+            auf_seite = []
+            for m in pattern.finditer(html_src):
+                u = urljoin(cand, m.group(1))
+                if u not in urls and u not in auf_seite:
+                    auf_seite.append(u)
+            urls.extend(auf_seite)
+            if not page_param:
+                continue
+            if not auf_seite:
+                break
+            tage = ["%s-%s-%s" % (j, mo, t) for t, mo, j in re.findall(r"\b(\d{2})\.(\d{2})\.(\d{4})\s+\d{2}:\d{2}", html_src)]
+            if (tage and min(tage) < grenze) or (schon_voll and all(ctx.is_known(u, source) for u in auf_seite)):
+                fertig = True
+                break
     if errors and len(errors) == len(candidates):
         raise errors[0]
-    stats = {"gefunden": len(urls), "geladen": 0, "relevant": 0, "nicht_lesbar": 0}
+    stats = {"seiten": seiten, "gefunden": len(urls), "geladen": 0, "relevant": 0, "nicht_lesbar": 0}
     items = []
     for url in urls[: source.get("max_links", 40)]:
         known = ctx.seen.get(url)
@@ -160,12 +183,14 @@ def fetch_berlin_de(source, ctx):
                 stats["relevant"] += 1  # schon früher übernommen: zählt für die Anzeige mit
             continue
         if ctx.fetched_articles >= ctx.max_new:
+            komplett = False
             break
         ctx.fetched_articles += 1
         stats["geladen"] += 1
         try:
             page = ctx.http_text(url)
         except netutil.FetchError:
+            komplett = False
             continue  # nicht als gesehen markieren, nächster Lauf versucht es erneut
         art = parse_berlin_article(page)
         if not art:
@@ -187,7 +212,64 @@ def fetch_berlin_de(source, ctx):
             "bezirk": art["district"],
             "orte": orte,
         })
+    if page_param and komplett:
+        ctx.seen[merker] = {"relevant": False, "t": ctx.now_iso(), "kw": ctx.kw_for(source)}
     return items, stats
+
+
+# --------------------------------------------------------------------------- Straßenbauamt: Übersicht der Bauvorhaben
+def parse_strassenbau(html_src, base_url):
+    """Liest die Übersicht 'Straßenbaumaßnahmen im Bezirk'. Aufbau je Vorhaben: Bezeichnung, 'Ortsteil X',
+    'Baubeginn: ...', 'Bauende: ...', Link. -> [{'titel','ortsteil','beginn','ende','url'}] (Zeiten als Text)"""
+    marked = re.sub(r"<a\b[^>]*href=\"([^\"]*/artikel\.\d+\.php)\"[^>]*>", lambda m: "\n@@%s\n" % m.group(1), html_src or "", flags=re.IGNORECASE)
+    marked = re.sub(r"(Baubeginn:|Bauende:)", r"\n\1", marked)
+    out, cur, titel, aktiv = [], None, [], False
+    for line in html_to_text(marked).split("\n"):
+        if re.search(r"\b(?:Fax|Ansprechpartner)\b", line):  # Ende der Tabellenüberschrift
+            aktiv, titel = True, []
+        elif re.match(r"^Kontakt$", line):
+            aktiv = False
+        elif not aktiv:
+            continue
+        elif line.startswith("Ortsteil "):
+            cur = {"titel": " ".join(titel), "ortsteil": line[9:].strip(), "beginn": "", "ende": "", "url": base_url}
+            out.append(cur)
+            titel = []
+        elif cur is None or cur.get("zu"):
+            if not re.match(r"^weitere Information", line, re.IGNORECASE):
+                titel.append(line)
+        elif line.startswith("Baubeginn:"):
+            cur["beginn"] = line[10:].strip()
+        elif line.startswith("Bauende:"):
+            cur["ende"] = line[8:].strip()
+        elif line.startswith("@@"):
+            cur["url"], cur["zu"] = urljoin(base_url, line[2:]), True
+    return [{k: v for k, v in e.items() if k != "zu"} for e in out if e["titel"]]
+
+
+def fetch_strassenbau(source, ctx):
+    eintraege = parse_strassenbau(ctx.http_text(source["listing_url"]), source["listing_url"])
+    if not eintraege:
+        raise netutil.FetchError("Übersicht enthält keine lesbaren Bauvorhaben (Seitenaufbau geändert?)")
+    heute, items, beendet, eigene = ctx.now.date(), [], 0, 0
+    for e in eintraege:
+        orte = [o for o in ctx.source_orte(source) if ctx.config[o].get("name", o) in e["ortsteil"]]
+        if not orte:
+            continue
+        eigene += 1
+        ende = textutil.parse_zeitpunkt(e["ende"])
+        if ende and ende < heute:  # Die Seite führt fertige Vorhaben weiter auf
+            beendet += 1
+            continue
+        beginn = textutil.parse_zeitpunkt(e["beginn"], beginn=True)
+        titel = re.split(r"\s+(?:von|zwischen|im Abschnitt|aktuell)\s+", e["titel"])[0]
+        zeit = " · ".join(x for x in ("Baubeginn: " + e["beginn"] if e["beginn"] else "", "Bauende: " + e["ende"] if e["ende"] else "") if x)
+        items.append({
+            "uid": "strassenbau:" + e["url"] + ":" + titel, "titel": titel, "text": e["titel"] + ". " + zeit, "url": e["url"],
+            "datum": beginn.isoformat() if beginn else ctx.now_iso(), "laeuft_bis": ende.isoformat() if ende else None,
+            "termine": [], "orte": orte,
+        })
+    return items, {"gefunden": len(eintraege), "relevant": len(items), "vor_ort": eigene, "laut_plan_beendet": beendet}
 
 
 # --------------------------------------------------------------------------- WordPress (Dorfzeitung)
@@ -1288,6 +1370,7 @@ def fetch_vbb_stoerungen(source, ctx):
 FETCHERS = {
     "nina": fetch_nina,
     "berlin_de_listing": fetch_berlin_de,
+    "strassenbau_liste": fetch_strassenbau,
     "wordpress": fetch_wordpress,
     "viz_baustellen": fetch_viz,
     "kalender": fetch_kalender,

@@ -23,7 +23,7 @@ from geo import Geocoder  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 SEEN_LIMIT = 3000
-REPLACE_KINDS = ("viz_baustellen", "nina", "kalender", "veranstaltungsseite", "ekbo_wochen", "churchdesk_events", "jahresprogramm", "schulkalender", "vbb_stoerungen")  # Meldungen werden bei Erfolg komplett ersetzt
+REPLACE_KINDS = ("viz_baustellen", "nina", "kalender", "veranstaltungsseite", "ekbo_wochen", "churchdesk_events", "jahresprogramm", "schulkalender", "vbb_stoerungen", "strassenbau_liste")  # Meldungen werden bei Erfolg komplett ersetzt
 STATUS_REFRESH_HOURS = 6
 
 
@@ -93,6 +93,9 @@ def build_item(source, raw, geocoder, cfg, now_iso):
     item["orte"] = orte
     if raw.get("gueltig_bis"):
         item["gueltig_bis"] = raw["gueltig_bis"]
+    bauende = raw.get("laeuft_bis") or bauende_im_text(source, category, raw["titel"], raw["text"], raw["datum"])
+    if bauende:
+        item["laeuft_bis"] = bauende
     if "termine" in raw:  # schon von der Quelle geliefert (Veranstaltungskalender)
         termine = raw["termine"]
     elif wants_termine(source, category):
@@ -118,6 +121,33 @@ def build_item(source, raw, geocoder, cfg, now_iso):
         if item["lat"] is None and not item["ort"]:
             item["ort"] = " / ".join(cfg[o].get("name", o) for o in orte)
     return item
+
+
+def bauende_im_text(source, category, titel, text, datum):
+    """Bis wann läuft die Baustelle laut Artikel? Nur bei Verkehrsmeldungen aus Zeitungen und Pressemitteilungen."""
+    if category != "verkehr" or source.get("kind") not in ("wordpress", "berlin_de_listing"):
+        return None
+    return textutil.find_bauende(titel, text, datum)
+
+
+def zusammenlegen(meldungen):
+    """Derselbe Artikel aus zwei Quellen (z. B. Dorfzeitung Frohnau und Hermsdorf) wird einmal gezeigt,
+    mit den Ortsteilen beider Fundstellen."""
+    nach_url, out = {}, []
+    for m in sorted(meldungen, key=lambda x: x["id"]):
+        erste = nach_url.get(m["url"]) if m.get("_artikel") else None
+        if erste is None:
+            if m.get("_artikel"):
+                nach_url[m["url"]] = m
+            out.append(m)
+            continue
+        erste["orte"] = sorted(set(erste["orte"]) | set(m["orte"]))
+        for k in ("laeuft_bis", "termine"):
+            if m.get(k) and not erste.get(k):
+                erste[k] = m[k]
+    for m in out:
+        m.pop("_artikel", None)
+    return out
 
 
 def wants_termine(source, category):
@@ -242,7 +272,8 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
     for mid, item in existing.items():
         if item["quelle"] in replace_sources and item["quelle"] not in kept_sources:
             continue
-        if item["datum"][:10] < cutoff:
+        laeuft_noch = (item.get("laeuft_bis") or item.get("gueltig_bis") or "")[:10] >= now_iso[:10]
+        if item["datum"][:10] < cutoff and not laeuft_noch:  # laufende Baustellen bleiben, auch wenn die Meldung alt ist
             continue
         src = by_id.get(item["quelle"])
         if src is not None:  # Kategorie mit der aktuellen Logik neu bestimmen
@@ -252,6 +283,10 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
                 force=src.get("force_category"),
                 title=item["titel"],
             )
+            if "laeuft_bis" not in item:  # Bestand: aus Titel und gespeichertem Auszug nachrüsten
+                bauende = bauende_im_text(src, item["kategorie"], item["titel"], item.get("text", ""), item["datum"])
+                if bauende:
+                    item["laeuft_bis"] = bauende
             if "termine" not in item:  # Bestand ohne Terminfeld einmalig nachrüsten (aus dem gespeicherten Auszug)
                 if wants_termine(src, item["kategorie"]):
                     item["termine"] = textutil.find_event_dates(item["titel"] + "\n" + item.get("text", ""), item["datum"]) or []
@@ -263,7 +298,10 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
         merged[mid] = item
     merged.update({k: v for k, v in new_items.items()
                    if v["quelle"] in replace_sources or v["datum"][:10] >= cutoff})
-    meldungen = sorted(merged.values(), key=lambda m: m["datum"], reverse=True)
+    for item in merged.values():
+        if (by_id.get(item["quelle"]) or {}).get("kind") in ("wordpress", "berlin_de_listing"):
+            item["_artikel"] = True
+    meldungen = sorted(zusammenlegen(merged.values()), key=lambda m: m["datum"], reverse=True)
 
     # Zustand bereinigen und speichern
     if len(seen) > SEEN_LIMIT:

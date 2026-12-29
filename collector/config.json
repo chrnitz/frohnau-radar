@@ -251,9 +251,11 @@
       "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/",
       "listing_url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/{year}/",
       "link_pattern": "href=\"([^\"]*ba-reinickendorf/aktuelles/pressemitteilungen/\\d{4}/pressemitteilung\\.\\d+\\.php)\"",
-      "max_links": 150,
+      "page_param": "page_at_1_0",
+      "max_pages": 8,
+      "max_links": 450,
       "fallback_category": "verwaltung",
-      "note": "Liest die Jahresliste des laufenden Jahres, bei Bedarf auch des Vorjahres, damit der ganze Zeitraum der letzten 90 Tage erfasst wird. Nur Meldungen mit Bezug zu Frohnau oder Hermsdorf (unscharf: Straßen, Orte, Schreibvarianten). Noch nicht im Live-Betrieb geprüft."
+      "note": "Blättert durch die Jahreslisten (50 Meldungen je Seite), bis die letzten 200 Tage erfasst sind. Nur Meldungen mit Bezug zu Frohnau oder Hermsdorf (unscharf: Straßen, Orte, Schreibvarianten). Noch nicht im Live-Betrieb geprüft."
     },
     {
       "id": "dorfzeitung",
@@ -270,17 +272,30 @@
       "feed_pages": 4
     },
     {
+      "id": "dorfzeitung_hermsdorf",
+      "orte": ["hermsdorf"],
+      "name": "Die Dorfzeitung – Hermsdorf",
+      "kind": "wordpress",
+      "enabled": true,
+      "url": "https://die-dorfzeitung.de/category/hermsdorf/",
+      "feed_url": "https://die-dorfzeitung.de/category/hermsdorf/feed/",
+      "listing_url": "https://die-dorfzeitung.de/category/hermsdorf/",
+      "max_links": 40,
+      "feed_pages": 4,
+      "require_keyword": false,
+      "fallback_category": "oeffentlich",
+      "note": "Alle Artikel der Kategorie Hermsdorf, bis zu vier Feed-Seiten. Artikel, die auch in der Kategorie Frohnau stehen, erscheinen einmal und zählen für beide Ortsteile."
+    },
+    {
       "id": "strassenbau",
       "orte": ["frohnau", "hermsdorf"],
       "name": "Bezirksamt Reinickendorf – Straßen- und Grünflächenamt (Straßenbau)",
-      "kind": "berlin_de_listing",
+      "kind": "strassenbau_liste",
       "enabled": true,
-      "url": "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/strassenbau/",
-      "listing_url": "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/strassenbau/",
-      "link_pattern": "href=\"([^\"]*strassen-und-gruenflaechenamt/strassenbau/artikel\\.\\d+\\.php)\"",
-      "max_links": 40,
-      "fallback_category": "verkehr",
-      "note": "Baumaßnahmen des Straßenbaus (z. B. Senheimer Straße, Fürstendamm). Nur Seiten mit Bezug zu Frohnau oder Hermsdorf. Adresse der Listenseite noch nicht im Live-Betrieb geprüft."
+      "url": "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/strassenbau/artikel.129276.php",
+      "listing_url": "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/strassenbau/artikel.129276.php",
+      "force_category": "verkehr",
+      "note": "Liest die Übersicht der Bauvorhaben des Straßen- und Grünflächenamts. Gezeigt werden Vorhaben in Frohnau und Hermsdorf, deren geplantes Bauende noch nicht vorbei ist; fertige bleiben auf der Amtsseite oft stehen und werden hier ausgelassen."
     },
     {
       "id": "ordnungsamt",

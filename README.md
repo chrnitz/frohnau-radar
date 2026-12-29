@@ -47,6 +47,12 @@ Jede Meldung trägt ein Feld `orte` (`["frohnau"]`, `["hermsdorf"]` oder beide).
 - VIZ-Baustellen werden nach ihrem Punkt zugeordnet. Bis 300 m an der Ortsgrenze zählen sie für beide.
 - Ortsgrenzen: vereinfachte Postleitzahlgebiete 13465 und 13467 (github.com/funkeinteraktiv/Berlin-Geodaten, Public Domain).
 
+## Baustellen
+
+- Laufende Baustellen bleiben in jedem Zeitraum sichtbar. Das Ende kommt von VIZ, vom Straßenbauamt oder aus dem Artikeltext („bis Ende 2027“, „dauert etwa acht Wochen“) und steht im Feld `laeuft_bis` bzw. `gueltig_bis`.
+- Die Jahreslisten des Bezirksamts werden seitenweise gelesen (`page_param`, `max_pages`), beim ersten Mal bis 200 Tage zurück.
+- Die Übersicht des Straßenbauamts zeigt auch fertige Vorhaben. Übernommen wird nur, was laut Plan noch nicht beendet ist.
+
 ## Rechtliches
 
 Inhalte gehören den jeweiligen Herausgebern; das Radar verlinkt nur. Nutzungsbedingungen der Quellen beachten, Nominatim-Limit (1 Anfrage/Sek.) wird eingehalten. Polizeimeldungen werden nur verkürzt wiedergegeben. Keine Gewähr. Im Notfall: 110 / 112.
