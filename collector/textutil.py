@@ -40,6 +40,8 @@ def html_to_text(src):
     parser.feed(src or "")
     parser.close()
     text = "".join(parser.parts).replace("\xa0", " ")
+    # Manche Seiten enthalten Windows-Zeichen (z. B. Anführungszeichen) an unsichtbaren Stellen: umwandeln statt Kästchen zeigen
+    text = re.sub(r"[\x80-\x9f]", lambda m: m.group(0).encode("latin-1").decode("cp1252", "ignore"), text)
     lines = [re.sub(r"[ \t\r\f\v]+", " ", line).strip() for line in text.split("\n")]
     return "\n".join(line for line in lines if line)
 

@@ -1648,16 +1648,19 @@ def fetch_nolis_termine(source, ctx):
         raise errors[0]
     if not events:
         raise netutil.FetchError("keine Veranstaltungen auf der Seite erkannt")
-    items = {}
+    items, ausgeblendet = {}, 0
     for e in events:
         if e["ende"] < heute:
+            continue
+        if source.get("ausschliessen") and re.search(source["ausschliessen"], e["titel"], re.IGNORECASE):
+            ausgeblendet += 1
             continue
         bis = "läuft bis %s" % ".".join(reversed(e["ende"].split("-"))) if e["laeuft"] else ""
         items["%s:%s" % (e["id"], e["tag"])] = {
             "uid": "termin:%s:%s" % (e["id"], e["tag"]), "titel": e["titel"], "url": e["url"], "datum": ctx.now_iso(),
             "text": " · ".join(x for x in (e["ort"], e["zeit"] and e["zeit"] + " Uhr", bis, "Veranstaltungskalender der Gemeinde") if x),
             "termine": [max(heute, e["tag"]) if not e["laeuft"] else e["ende"]], "termin_zeit": e["zeit"]}
-    return list(items.values()), {"gefunden": len(events), "relevant": len(items)}
+    return list(items.values()), {"gefunden": len(events), "relevant": len(items), "ausgeblendet": ausgeblendet}
 
 
 # --------------------------------------------------------------------------- Polizei Brandenburg

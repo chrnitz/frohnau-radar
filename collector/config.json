@@ -638,6 +638,8 @@
     },
     {
       "id": "glienicke_termine",
+      "rev": "ohne-sitzungen",
+      "ausschliessen": "\\bSitzung(en)?\\b",
       "orte": [
         "glienicke"
       ],
@@ -650,7 +652,7 @@
         "https://www.glienicke.eu/freizeit-kultur/veranstaltungskalender?p0=2&naviID=904000453&brotID=904000453&typ=1&site=163&id=-1&owner=22451&webcode_id=0&navi_typ=1"
       ],
       "min_interval_minutes": 180,
-      "note": "Die nächsten rund 30 Veranstaltungen und Sitzungen, Abruf alle drei Stunden."
+      "note": "Veranstaltungen aus den nächsten rund 30 Kalendereinträgen, Abruf alle drei Stunden. Sitzungen von Ausschüssen, Beiräten und Gemeindevertretung werden ausgelassen; sie stehen im Ratsinformationssystem (Link im Service-Tab)."
     },
     {
       "id": "polizei_bb",

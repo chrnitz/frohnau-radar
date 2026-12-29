@@ -1014,12 +1014,20 @@ class GlienickeTests(unittest.TestCase):
                     '<div><button>%s</button></div><div>%s</div></h5><div>%s</div>' % (u, nr, titel, datum, rest))
         html = (karte(904005987, "Ausstellung Alhambra", "bis Mi., 03.03.2027") + karte(904005965, "Silvester-Teamlauf", "Do., 31.12.2026, 10:30 - 13:00 Uhr", "<p>Sportplatz</p>")
                 + karte(904006012, "Sitzung des Seniorenbeirates", "Mo., 11.01.2027, 16:00 Uhr", "<p>Märkische Allee 72</p><p>16548 Glienicke/Nordbahn</p>") + karte(904000001, "Vorbei", "Mo., 01.12.2026, 16:00 Uhr"))
-        src = dict(self._src("glienicke_termine"), listing_urls=["u"])
+        src = dict(self._src("glienicke_termine"), listing_urls=["u"], ausschliessen=None)
         items, stats = sources.fetch_nolis_termine(src, self._ctx({"u": html}))
         self.assertEqual([(i["titel"], i["termine"], i["termin_zeit"]) for i in items], [
             ("Ausstellung Alhambra", ["2027-03-03"], None), ("Silvester-Teamlauf", ["2026-12-31"], "10:30–13:00"), ("Sitzung des Seniorenbeirates", ["2027-01-11"], "16:00")])
         self.assertIn("läuft bis 03.03.2027", items[0]["text"])
         self.assertIn("Märkische Allee 72", items[2]["text"])
+
+    def test_sitzungen_werden_ausgelassen(self):
+        titel = ["Sitzung des Klimabeirates", "17. Sitzung des Ausschusses", "eventuelle Fortsetzung der 26. Sitzung der Gemeindevertretung",
+                 "Fasching im Seniorenclub", "Große Prunksitzung", "Schul- und Hortcampus\x93"]
+        html = "".join('<a href="/regional/veranstaltungen/x-90400%04d-22451.html"><img></a><button>%s</button><div>Do., 14.01.2027, 19:00 Uhr</div>' % (i, t) for i, t in enumerate(titel))
+        items, stats = sources.fetch_nolis_termine(dict(self._src("glienicke_termine"), listing_urls=["u"]), self._ctx({"u": html}))
+        self.assertEqual([i["titel"] for i in items], ["Fasching im Seniorenclub", "Große Prunksitzung", "Schul- und Hortcampus“"])
+        self.assertEqual(stats["ausgeblendet"], 3)
 
     # ---- Polizei Brandenburg
     @staticmethod
