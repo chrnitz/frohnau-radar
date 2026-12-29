@@ -1,5 +1,5 @@
 {
- "generiert": "2026-12-29T20:24:38Z",
+ "generiert": "2026-12-29T20:27:43Z",
  "anzahl": 397,
  "meldungen": [
   {
@@ -9,13 +9,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-29T20:24:38Z",
+   "datum": "2026-12-29T20:27:43Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:24:38Z",
+   "abgerufen": "2026-12-29T20:27:43Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -694,7 +694,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:24:38Z",
+   "abgerufen": "2026-12-29T20:27:43Z",
    "orte": [
     "frohnau"
    ]
@@ -730,7 +730,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:24:38Z",
+   "abgerufen": "2026-12-29T20:27:43Z",
    "orte": [
     "frohnau"
    ]
@@ -748,7 +748,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:24:38Z",
+   "abgerufen": "2026-12-29T20:27:43Z",
    "orte": [
     "frohnau"
    ]
@@ -766,7 +766,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:24:38Z",
+   "abgerufen": "2026-12-29T20:27:43Z",
    "orte": [
     "frohnau"
    ]
@@ -2228,7 +2228,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:24:38Z",
+   "abgerufen": "2026-12-29T20:27:43Z",
    "orte": [
     "hermsdorf"
    ]
@@ -2390,7 +2390,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:24:38Z",
+   "abgerufen": "2026-12-29T20:27:43Z",
    "orte": [
     "hermsdorf"
    ],
@@ -2468,7 +2468,7 @@
    "lat": 52.63544,
    "lng": 13.295141,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:24:38Z",
+   "abgerufen": "2026-12-29T20:27:43Z",
    "orte": [
     "frohnau"
    ],
@@ -3053,7 +3053,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:24:38Z",
+   "abgerufen": "2026-12-29T20:27:43Z",
    "orte": [
     "hermsdorf"
    ],
@@ -5219,7 +5219,7 @@
    "text": "Die Gemeinde Glienicke/Nordbahn macht auf das laufende Beteiligungsverfahren des Landkreises Oberhavel zum Mobilitätskonzept „oberhavel MOBIL 2040“ aufmerksam. Dort geht es darum, wie sich die Menschen in Oberhavel zukünftig im Landkreis bewegen wollen.",
    "url": "https://www.glienicke.eu/portal/meldungen/mobilitaetskonzept-beteiligungsverfahren-laeuft-904013216-22451.html",
    "datum": "2026-09-23",
-   "kategorie": "verkehr",
+   "kategorie": "oeffentlich",
    "ort": "Glienicke/Nordbahn",
    "lat": null,
    "lng": null,
@@ -5689,7 +5689,7 @@
    "text": "Leichte Sprache Warum viele Bäume bereits ihr Laub verlieren Wer zurzeit durch das Gemeindegebiet spaziert, bemerkt es auf den ersten Blick: Trotz spätsommerlicher Temperaturen färben sich viele Blätter braun, erste Bäume werfen bereits ihr Laub ab.",
    "url": "https://www.glienicke.eu/portal/meldungen/herbst-im-spaetsommer--904013211-22451.html",
    "datum": "2026-09-08",
-   "kategorie": "politik",
+   "kategorie": "oeffentlich",
    "ort": "Moskauer Straße",
    "lat": 52.628489,
    "lng": 13.324851,
@@ -5782,7 +5782,7 @@
    "text": "Leichte Sprache Im Rahmen der Vorbereitungen für das bevorstehende Herbstfest hat der Bereich Baumschutz die Weide am Dorfteich genauer untersucht und Schäden festgestellt. Betroffen sind zwei zwei starke Äste , die in Richtung Dorfteich wachsen. Die beiden sogenannten Starkäste weisen Längsrisse auf.",
    "url": "https://www.glienicke.eu/portal/meldungen/sicherheit-geht-vor-weide-am-dorfteich-muss-eingekuerzt-werden-904013210-22451.html",
    "datum": "2026-09-01",
-   "kategorie": "oeffentlich",
+   "kategorie": "verwaltung",
    "ort": "Glienicke/Nordbahn",
    "lat": null,
    "lng": null,
@@ -5855,7 +5855,7 @@
    "text": "Leichte Sprache Autobahn GmbH bestätigt Zuständigkeit und startet die Planung für die Verbindung von Glienicke/Nordbahn über Berlin-Frohnau nach Hohen Neuendorf Für Radfahrende zwischen Glienicke/Nordbahn und Hohen Neuendorf gibt es einen wichtigen Schritt nach vorn: Die Planung für den seit Jahren geforderten Radweg …",
    "url": "https://www.glienicke.eu/portal/meldungen/endlich-bewegung-beim-radweg-an-der-b96-904013209-22451.html",
    "datum": "2026-08-31",
-   "kategorie": "verkehr",
+   "kategorie": "verwaltung",
    "ort": "Glienicke/Nordbahn",
    "lat": null,
    "lng": null,
@@ -5901,7 +5901,7 @@
    "lat": 52.633984,
    "lng": 13.291996,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:24:38Z",
+   "abgerufen": "2026-12-29T20:27:43Z",
    "orte": [
     "frohnau"
    ],
@@ -5938,7 +5938,7 @@
    "text": "Leichte Sprache Glienicker Herbstfest am 4. und 5. September Am 4. und 5. September wird in Glienicke/Nordbahn wieder Herbstfest gefeiert. Besucherinnen und Besucher erwartet an beiden Tagen ein abwechslungsreiches Programm für die ganze Familie.",
    "url": "https://www.glienicke.eu/portal/meldungen/abwechslungsreiches-programm-fuer-die-ganze-familie-904013204-22451.html",
    "datum": "2026-08-28",
-   "kategorie": "oeffentlich",
+   "kategorie": "verwaltung",
    "ort": "Hauptstraße",
    "lat": 52.630641,
    "lng": 13.313554,
@@ -6160,7 +6160,7 @@
    "lat": 52.625545,
    "lng": 13.326691,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:24:38Z",
+   "abgerufen": "2026-12-29T20:27:43Z",
    "orte": [
     "glienicke",
     "hermsdorf"
@@ -6332,7 +6332,7 @@
    "text": "Leichte Sprache Mit einem SEPA-Lastschriftmandat erledigt sich die Zahlung ganz automatisch – pünktlich und ohne Stress Sehr geehrte Glienickerinnen und Glienicker, da für die Hunde- und Grundsteuer sowie die Vorauszahlung der Gewerbesteuer und die Zweitwohnungssteuer unterjährig keine neuen Bescheide verschickt …",
    "url": "https://www.glienicke.eu/portal/meldungen/steuern-faellig-zahlungstermin-am-15-august-2026-904013196-22451.html",
    "datum": "2026-08-11",
-   "kategorie": "oeffentlich",
+   "kategorie": "verwaltung",
    "ort": "Glienicke/Nordbahn",
    "lat": null,
    "lng": null,
@@ -6505,7 +6505,7 @@
    "text": "Die Gemeindeverwaltung Glienicke/Nordbahn informiert über den aktuellen Sachstand zu den Abrissarbeiten auf dem Grundstück Hattwichstraße 1. Der Gemeinde liegen Hinweise vor, die Fragen hinsichtlich des Umgangs mit den asbesthaltigen Baustoffen aufgeworfen haben.",
    "url": "https://www.glienicke.eu/portal/meldungen/gemeindeverwaltung-informiert-ueber-behoerdliche-pruefung-von-abrissarbeiten-in-der-hattwichstrasse1-904013192-22451.html",
    "datum": "2026-08-06",
-   "kategorie": "verwaltung",
+   "kategorie": "oeffentlich",
    "ort": "Hattwichstraße",
    "lat": 52.634377,
    "lng": 13.3133,
@@ -6834,7 +6834,7 @@
    "text": "Leichte Sprache Glienicke/Nordbahn legt bei den Online-Diensten nach Dank zahlreicher neuer digitaler Funktionen wächst das Online-Angebot der Gemeinde auf inzwischen über 50 Dienste an. So lassen sich noch mehr Behördengänge ganz einfach von zu Hause oder unterwegs erledigen.",
    "url": "https://www.glienicke.eu/portal/meldungen/amtserledigungen-vom-sofa-aus-904013185-22451.html",
    "datum": "2026-07-22",
-   "kategorie": "politik",
+   "kategorie": "verwaltung",
    "ort": "Glienicke/Nordbahn",
    "lat": null,
    "lng": null,
@@ -6949,7 +6949,7 @@
    "text": "Leichte Sprache Gewässerschau 2026 Auch in diesem Jahr führt der Wasser- und Bodenverband \"Schnelle Havel\" wieder Schauen an Gewässern zweiter Ordnung durch. In der Zeit vom 03. August 2026 bis zum 26. Februar 2027 finden die planmäßigen Unterhaltungsarbeiten an den Gewässern II. Ordnung statt.",
    "url": "https://www.glienicke.eu/portal/meldungen/blick-ins-gewaesser-904013181-22451.html",
    "datum": "2026-07-15",
-   "kategorie": "wohnen",
+   "kategorie": "verwaltung",
    "ort": "Glienicke/Nordbahn",
    "lat": null,
    "lng": null,
@@ -7190,7 +7190,7 @@
    "text": "Aktuelle Stellenausschreibungen Frischer Wind für die Verwaltung: Glienicke/Nordbahn wächst, gestaltet die Zukunft und setzt auf moderne, bürgernahe Strukturen. Damit wir unsere Gemeinde auch weiterhin lebenswert, digital und klimafreundlich voranbringen können, suchen wir motivierte Köpfe mit Tatkraft und Herz.",
    "url": "https://www.glienicke.eu/portal/meldungen/gemeinsam-fuer-glienicke-verstaerken-sie-unser-team--904013177-22451.html",
    "datum": "2026-07-07",
-   "kategorie": "oeffentlich",
+   "kategorie": "verwaltung",
    "ort": "Glienicke/Nordbahn",
    "lat": null,
    "lng": null,
@@ -7562,7 +7562,7 @@
    "text": "Leichte Sprache Der bestehende Erbbaupachtvertrag für das Grundstück in der Gartenstraße 11 endet Ende 2030. Bürgermeister Arno Steguweit hat deshalb Gespräche mit der Oberhavel Holding geführt, um Möglichkeiten für eine Verlängerung des Vertrages zu prüfen. Die Gemeindevertretung Glienicke/Nordbahn hatte am 31.",
    "url": "https://www.glienicke.eu/portal/meldungen/zukunft-der-gartenstrasse-11-im-blick-904013168-22451.html",
    "datum": "2026-06-24",
-   "kategorie": "oeffentlich",
+   "kategorie": "wohnen",
    "ort": "Gartenstraße 11",
    "lat": 52.631637,
    "lng": 13.31656,
@@ -7588,7 +7588,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:24:38Z",
+   "abgerufen": "2026-12-29T20:27:43Z",
    "orte": [
     "glienicke"
    ]
@@ -7656,7 +7656,7 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Bürgermeisterinnen und Bürgermeister aus Oberhavel zeigen die „Rote Karte“",
-   "text": "Kommunen am Limit Mit einer gemeinsamen Fotoaktion haben 14 Bürgermeisterinnen, Bürgermeister und der Amtsdirektor aus Oberhavel ein deutliches Zeichen gesetzt: Die Kommunen arbeiten zunehmend an der Grenze ihrer finanziellen Leistungsfähigkeit.",
+   "text": "Leichte Sprache Kommunen am Limit Mit einer gemeinsamen Fotoaktion haben 14 Bürgermeisterinnen, Bürgermeister und der Amtsdirektor aus Oberhavel ein deutliches Zeichen gesetzt: Die Kommunen arbeiten zunehmend an der Grenze ihrer finanziellen Leistungsfähigkeit.",
    "url": "https://www.glienicke.eu/portal/meldungen/buergermeisterinnen-und-buergermeister-aus-oberhavel-zeigen-die-rote-karte--904013165-22451.html",
    "datum": "2026-06-19",
    "kategorie": "politik",
@@ -7664,7 +7664,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:24:38Z",
+   "abgerufen": "2026-12-29T20:27:43Z",
    "orte": [
     "glienicke"
    ]
@@ -7695,7 +7695,7 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Für Freiheit und Demokratie: Glienicke gedenkt der Opfer des Volksaufstandes",
-   "text": "Gemeinsames Erinnern in Tegel an den 17. Juni 1953 Mit einer feierlichen Kranzniederlegung am Mahnmal an der Berliner Straße in Berlin-Tegel haben das Bezirksamt Reinickendorf, die Bezirksverordnetenversammlung Reinickendorf, die Gemeinde Glienicke/Nordbahn und der Landkreis Oberhavel am Mittwoch, dem 17.",
+   "text": "Leichte Sprache Gemeinsames Erinnern in Tegel an den 17. Juni 1953 Mit einer feierlichen Kranzniederlegung am Mahnmal an der Berliner Straße in Berlin-Tegel haben das Bezirksamt Reinickendorf, die Bezirksverordnetenversammlung Reinickendorf, die Gemeinde Glienicke/Nordbahn und der Landkreis Oberhavel am Mittwoch, dem …",
    "url": "https://www.glienicke.eu/portal/meldungen/fuer-freiheit-und-demokratie-glienicke-gedenkt-der-opfer-des-volksaufstandes-904013164-22451.html",
    "datum": "2026-06-17",
    "kategorie": "politik",
@@ -7703,7 +7703,7 @@
    "lat": 52.62826,
    "lng": 13.331726,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:24:38Z",
+   "abgerufen": "2026-12-29T20:27:43Z",
    "orte": [
     "glienicke"
    ],
@@ -7773,7 +7773,7 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Verwaltungsgericht weist Klage zur Schildower Straße als unzulässig ab",
-   "text": "Berufung wird nicht zugelassen. Die Gemeinde Glienicke/Nordbahn nimmt die Entscheidung des Verwaltungsgerichts Berlin zur Kenntnis, die Klage mehrerer Anwohnerinnen und Anwohner gegen die Verkehrssituation im Bereich der Schildower Straße als unzulässig abzuweisen.",
+   "text": "Leichte Sprache Berufung wird nicht zugelassen. Die Gemeinde Glienicke/Nordbahn nimmt die Entscheidung des Verwaltungsgerichts Berlin zur Kenntnis, die Klage mehrerer Anwohnerinnen und Anwohner gegen die Verkehrssituation im Bereich der Schildower Straße als unzulässig abzuweisen.",
    "url": "https://www.glienicke.eu/portal/meldungen/verwaltungsgericht-weist-klage-zur-schildower-strasse-als-unzulaessig-ab-904013162-22451.html",
    "datum": "2026-06-12",
    "kategorie": "verwaltung",
@@ -7781,7 +7781,7 @@
    "lat": 52.625545,
    "lng": 13.326691,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:24:38Z",
+   "abgerufen": "2026-12-29T20:27:43Z",
    "orte": [
     "glienicke"
    ]
@@ -7799,7 +7799,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:24:38Z",
+   "abgerufen": "2026-12-29T20:27:43Z",
    "orte": [
     "frohnau",
     "hermsdorf"
