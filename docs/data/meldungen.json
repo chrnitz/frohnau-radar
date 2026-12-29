@@ -1,5 +1,5 @@
 {
- "generiert": "2026-12-29T16:10:17Z",
+ "generiert": "2026-12-29T16:18:09Z",
  "anzahl": 212,
  "meldungen": [
   {
@@ -9,13 +9,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-29T16:10:17Z",
+   "datum": "2026-12-29T16:18:09Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T16:10:17Z",
+   "abgerufen": "2026-12-29T16:18:09Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -35,7 +35,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T16:10:17Z",
+   "abgerufen": "2026-12-29T16:18:09Z",
    "orte": [
     "frohnau"
    ]
@@ -53,7 +53,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T16:10:17Z",
+   "abgerufen": "2026-12-29T16:18:09Z",
    "orte": [
     "frohnau"
    ]
@@ -62,7 +62,7 @@
    "id": "sbahn:a18cd1bc4a5f",
    "quelle": "sbahn",
    "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
-   "titel": "2 Abfahrten fallen aus (125)",
+   "titel": "3 Abfahrten fallen aus (125)",
    "text": "S-Bahnhof Frohnau · in den nächsten Stunden, Stand der Echtzeitdaten des VBB",
    "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
    "datum": "2026-12-29T15:24:30Z",
@@ -71,7 +71,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T16:10:17Z",
+   "abgerufen": "2026-12-29T16:18:09Z",
    "orte": [
     "frohnau"
    ]
@@ -4082,7 +4082,7 @@
    "text": "Der Grabstein der früheren Frohnauer Pfarrerin Dr. Margarete Stirm (1930-2004) bekommt einen würdigen Platz auf dem evangelischen Martin-Luther-Kirchhof in Berlin-Tegel.",
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1685522.php",
    "datum": "2026-06-24",
-   "kategorie": "oeffentlich",
+   "kategorie": "verwaltung",
    "ort": "Hainbuchenstraße 64",
    "lat": 52.63471,
    "lng": 13.271695,
@@ -4100,7 +4100,7 @@
    "text": "Das neue Programmheft der Volkshochschule (VHS) Reinickendorf ist erschienen. Es liegt ab sofort an zahlreichen Auslagestellen im Bezirk und darüber hinaus aus. Interessierte können aus mehr als 900 Kursen wählen. Die Angebote des Herbstsemesters sind bereits buchbar. Das Kursprogramm umfasst bewährte und neue Themen.",
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1685229.php",
    "datum": "2026-06-24",
-   "kategorie": "politik",
+   "kategorie": "verwaltung",
    "ort": "Fuchssteiner Weg",
    "lat": 52.635076,
    "lng": 13.293863,
@@ -4242,7 +4242,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T16:10:17Z",
+   "abgerufen": "2026-12-29T16:18:09Z",
    "orte": [
     "frohnau",
     "hermsdorf"
