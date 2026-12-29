@@ -1,6 +1,18 @@
 {
  "apotheken": [
   {
+   "name": "Apotheke im Sonnengarten",
+   "adresse": "Märkische Allee 76",
+   "orte": [
+    "glienicke"
+   ],
+   "lat": 52.6311445,
+   "lng": 13.323361,
+   "zeiten": "Mo–Fr 8:00–19:00, Sa 8:00–14:00, So,PH geschlossen",
+   "tel": "033056 42996",
+   "web": "http://www.apotheke-im-sonnengarten.de/"
+  },
+  {
    "name": "Hirsch-Apotheke",
    "adresse": "Heinsestraße 47",
    "orte": [
@@ -23,6 +35,18 @@
    "zeiten": "Mo–Fr 8:00–19:00, Sa 8:30–14:00, So,PH geschlossen",
    "tel": "030 40508240",
    "web": "http://www.leuchtturmapotheke.de"
+  },
+  {
+   "name": "Neue Roland Apotheke",
+   "adresse": "",
+   "orte": [
+    "glienicke"
+   ],
+   "lat": 52.6332706,
+   "lng": 13.3096229,
+   "zeiten": "Mo–Fr 8:30–18:30, Sa 8:30–14:00",
+   "tel": "033056 94500",
+   "web": "https://www.neue-roland-apotheke.de/"
   },
   {
    "name": "Waldsee-Apotheke",
@@ -67,10 +91,39 @@
    "web": ""
   },
   {
+   "anbieter": "EWE Go",
+   "adresse": "",
+   "orte": [
+    "glienicke"
+   ],
+   "lat": 52.6352604,
+   "lng": 13.3078859,
+   "punkte": 2,
+   "leistung": "",
+   "zeiten": "",
+   "preis": "Preis je kWh beim Anbieter bzw. in der App",
+   "web": "https://www.ewe-go.de/"
+  },
+  {
+   "anbieter": "e.dis",
+   "adresse": "",
+   "orte": [
+    "glienicke"
+   ],
+   "lat": 52.6312327,
+   "lng": 13.3182004,
+   "punkte": 2,
+   "leistung": "",
+   "zeiten": "",
+   "preis": "Preis je kWh beim Anbieter bzw. in der App",
+   "web": ""
+  },
+  {
    "anbieter": "ubitricity",
    "adresse": "",
    "orte": [
-    "hermsdorf"
+    "hermsdorf",
+    "glienicke"
    ],
    "lat": 52.6271353,
    "lng": 13.3148722,
@@ -84,7 +137,8 @@
    "anbieter": "ubitricity",
    "adresse": "",
    "orte": [
-    "hermsdorf"
+    "hermsdorf",
+    "glienicke"
    ],
    "lat": 52.6272509,
    "lng": 13.3145089,
@@ -98,7 +152,8 @@
    "anbieter": "ubitricity",
    "adresse": "",
    "orte": [
-    "hermsdorf"
+    "hermsdorf",
+    "glienicke"
    ],
    "lat": 52.6273985,
    "lng": 13.3140839,
@@ -112,7 +167,8 @@
    "anbieter": "ubitricity",
    "adresse": "",
    "orte": [
-    "hermsdorf"
+    "hermsdorf",
+    "glienicke"
    ],
    "lat": 52.6276561,
    "lng": 13.3128228,
@@ -123,6 +179,6 @@
    "web": "https://www.ubitricity.com/"
   }
  ],
- "generiert": "2026-12-29T16:18:09Z",
+ "generiert": "2026-12-29T20:10:50Z",
  "quelle": "OpenStreetMap-Mitwirkende (ODbL)"
 }
