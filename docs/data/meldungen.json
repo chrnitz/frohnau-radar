@@ -1,7 +1,27 @@
 {
- "generiert": "2026-12-29T20:10:50Z",
- "anzahl": 396,
+ "generiert": "2026-12-29T20:15:09Z",
+ "anzahl": 397,
  "meldungen": [
+  {
+   "id": "viz_tic:3a7811e4724b",
+   "quelle": "viz_tic",
+   "quelle_name": "VIZ Berlin – Baustellen (Landesmeldestelle)",
+   "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
+   "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
+   "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
+   "datum": "2026-12-29T20:15:09Z",
+   "kategorie": "verkehr",
+   "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
+   "lat": 52.62724,
+   "lng": 13.2891,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T20:15:09Z",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ],
+   "gueltig_bis": "2027-02-28T23:59:00Z"
+  },
   {
    "id": "glienicke_termine:019c3e71cb2a",
    "quelle": "glienicke_termine",
@@ -674,30 +694,10 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "frohnau"
    ]
-  },
-  {
-   "id": "viz_tic:3a7811e4724b",
-   "quelle": "viz_tic",
-   "quelle_name": "VIZ Berlin – Baustellen (Landesmeldestelle)",
-   "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
-   "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
-   "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-29T20:10:50Z",
-   "kategorie": "verkehr",
-   "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
-   "lat": 52.62724,
-   "lng": 13.2891,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
-   "orte": [
-    "frohnau",
-    "hermsdorf"
-   ],
-   "gueltig_bis": "2027-02-28T23:59:00Z"
   },
   {
    "id": "ekg_frohnau_news:33810e5e3237",
@@ -730,7 +730,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "frohnau"
    ]
@@ -748,7 +748,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "frohnau"
    ]
@@ -766,7 +766,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "frohnau"
    ]
@@ -2181,15 +2181,15 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Weihnachtsbaum-Abholung",
-   "text": "Die Sammlung der Weihnachtsbäume durch die AWU findet in Glienicke/Nordbahn am Montag, 18. Januar, statt.",
+   "text": "Die Sammlung der Weihnachtsbäume durch die AWU findet in Glienicke/Nordbahn am Montag, 18. Januar, statt. Die Gemeinde bittet alle Bürgerinnen und Bürger, den abgeschmückten Baum erst am Vorabend beziehungsweise am Abholtag bis 6 Uhr am Straßenrand vor dem Grundstück abzustellen.",
    "url": "https://www.glienicke.eu/portal/meldungen/weihnachtsbaum-abholung-904013275-22451.html",
    "datum": "2026-12-28",
-   "kategorie": "verwaltung",
+   "kategorie": "wohnen",
    "ort": "Glienicke/Nordbahn",
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ],
@@ -2228,7 +2228,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "hermsdorf"
    ]
@@ -2390,7 +2390,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "hermsdorf"
    ],
@@ -2439,15 +2439,15 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Trinkwasserpreise steigen ab 1. Januar 2027",
-   "text": "Wasser Nord Zum 1. Januar 2027 passt die Wasser Nord den Verbrauchspreis für Trinkwasser an. Der Preis steigt von bisher 1,86 Euro auf 2,18 Euro brutto je Kubikmeter, also je 1.000 Liter. Die Grundpreise bleiben unverändert.",
+   "text": "Leichte Sprache Wasser Nord Zum 1. Januar 2027 passt die Wasser Nord den Verbrauchspreis für Trinkwasser an. Der Preis steigt von bisher 1,86 Euro auf 2,18 Euro brutto je Kubikmeter, also je 1.000 Liter. Die Grundpreise bleiben unverändert.",
    "url": "https://www.glienicke.eu/portal/meldungen/trinkwasserpreise-steigen-ab-1-januar-2027-904013272-22451.html",
    "datum": "2026-12-16",
-   "kategorie": "verwaltung",
+   "kategorie": "politik",
    "ort": "Glienicke/Nordbahn",
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ],
@@ -2468,7 +2468,7 @@
    "lat": 52.63544,
    "lng": 13.295141,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "frohnau"
    ],
@@ -2481,7 +2481,7 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Rückkehr zur eigenständigen Bauverwaltung",
-   "text": "Glienicke/Nordbahn und Mühlenbecker Land beenden Pilotprojekt des interkommunalen Bauamtes Die Gemeindevertretungen der Gemeinden Glienicke/Nordbahn und Mühlenbecker Land haben beschlossen, die Zusammenarbeit im interkommunalen Bauamt nicht über die vereinbarte Erprobungsphase hinaus fortzuführen",
+   "text": "Leichte Sprache Glienicke/Nordbahn und Mühlenbecker Land beenden Pilotprojekt des interkommunalen Bauamtes Die Gemeindevertretungen der Gemeinden Glienicke/Nordbahn und Mühlenbecker Land haben beschlossen, die Zusammenarbeit im interkommunalen Bauamt nicht über die vereinbarte Erprobungsphase hinaus fortzuführen Damit …",
    "url": "https://www.glienicke.eu/portal/meldungen/rueckkehr-zur-eigenstaendigen-bauverwaltung-904013271-22451.html",
    "datum": "2026-12-15",
    "kategorie": "verwaltung",
@@ -2489,7 +2489,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -2499,7 +2499,7 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Die Bratwurst beim Feuerwehrfest bleibt steuerfrei",
-   "text": "Umsatzsteuer NeuOb Vereinsfest oder Feuerwehrfest – die Ehrenamtlichen in Glienicke/Nordbahn können aufatmen: Ab dem 1. Januar 2027 treten zwar neue bundesweite Regeln zur Umsatzbesteuerung der öffentlichen Hand in Kraft, doch das Land Brandenburg stellt klar: Für den Verkauf von Bratwurst, Kuchen und Getränken auf …",
+   "text": "Leichte Sprache Umsatzsteuer Ob Vereinsfest oder Feuerwehrfest – die Ehrenamtlichen in Glienicke/Nordbahn können aufatmen: Ab dem 1. Januar 2027 treten zwar neue bundesweite Regeln zur Umsatzbesteuerung der öffentlichen Hand in Kraft, doch das Land Brandenburg stellt klar: Für den Verkauf von Bratwurst, Kuchen und …",
    "url": "https://www.glienicke.eu/portal/meldungen/die-bratwurst-beim-feuerwehrfest-bleibt-steuerfrei-904013270-22451.html",
    "datum": "2026-12-15",
    "kategorie": "feuerwehr",
@@ -2507,7 +2507,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -2625,15 +2625,15 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Winterdienst in der Gemeinde: Wer ist wofür zuständig?",
-   "text": "Schnee und Eis sorgen derzeit für gefährliche Glätte und erhöhte Rutschgefahr. Dabei sind nicht nur die Gemeinde, sondern auch die Grundstückseigentümerinnen und -eigentümer zum Winterdienst verpflichtet.",
+   "text": "Leichte Sprache Schnee und Eis sorgen derzeit für gefährliche Glätte und erhöhte Rutschgefahr. Dabei sind nicht nur die Gemeinde, sondern auch die Grundstückseigentümerinnen und -eigentümer zum Winterdienst verpflichtet.",
    "url": "https://www.glienicke.eu/portal/meldungen/winterdienst-in-der-gemeinde-wer-ist-wofuer-zustaendig--904013269-22451.html",
    "datum": "2026-12-11",
    "kategorie": "oeffentlich",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "ort": "Hauptstraße",
+   "lat": 52.630641,
+   "lng": 13.313554,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -2697,7 +2697,7 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Große Wünsche an den Weihnachtsmann von der Klasse 3b",
-   "text": "Lebendiger Adventskalender Im Rahmen des Lebendigen Adventskalenders besucht der Weihnachtsmann am 15. Dezember Glienicke/Nordbahn, um kleine Geschenke zu verteilen und mit den Kindern ins Gespräch zu kommen.",
+   "text": "Leichte Sprache Lebendiger Adventskalender Im Rahmen des Lebendigen Adventskalenders besucht der Weihnachtsmann am 15. Dezember Glienicke/Nordbahn, um kleine Geschenke zu verteilen und mit den Kindern ins Gespräch zu kommen.",
    "url": "https://www.glienicke.eu/portal/meldungen/grosse-wuensche-an-den-weihnachtsmann-von-der-klasse-3b-904013268-22451.html",
    "datum": "2026-12-09",
    "kategorie": "verwaltung",
@@ -2705,7 +2705,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ],
@@ -2736,7 +2736,7 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Öffnungszeiten der Verwaltung an Weihnachten und zum Jahreswechsel",
-   "text": "Weihnachtsferien 2026/2027 Zum Jahresende stehen in unserer Verwaltung die regulären Jahresabschlussarbeiten an. Wir informieren daher frühzeitig über die Öffnungszeiten und Einschränkungen während der Weihnachtsferien und zum Jahreswechsel.",
+   "text": "Leichte Sprache Weihnachtsferien 2026/2027 Zum Jahresende stehen in unserer Verwaltung die regulären Jahresabschlussarbeiten an. Wir informieren daher frühzeitig über die Öffnungszeiten und Einschränkungen während der Weihnachtsferien und zum Jahreswechsel.",
    "url": "https://www.glienicke.eu/portal/meldungen/oeffnungszeiten-der-verwaltung-an-weihnachten-und-zum-jahreswechsel-904013265-22451.html",
    "datum": "2026-12-07",
    "kategorie": "verwaltung",
@@ -2744,9 +2744,17 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
+   ],
+   "termine": [
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30"
    ]
   },
   {
@@ -2754,7 +2762,7 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Kein Zahlungsverkehr im Rathaus zum Jahreswechsel",
-   "text": "Towfiqu Barbhuiya / Unsplash Aufgrund anstehender Jahresabschlussarbeiten ist die Kasse der Gemeindeverwaltung Glienicke/Nordbahn zum Jahreswechsel vorübergehend geschlossen. Vom 28. Dezember 2026 bis einschließlich 5. Januar 2027 können vor Ort weder Bar- noch Kartenzahlungen entgegengenommen werden.",
+   "text": "Leichte Sprache Aufgrund anstehender Jahresabschlussarbeiten ist die Kasse der Gemeindeverwaltung Glienicke/Nordbahn zum Jahreswechsel vorübergehend geschlossen. Vom 28. Dezember 2026 bis einschließlich 5. Januar 2027 können vor Ort weder Bar- noch Kartenzahlungen entgegengenommen werden.",
    "url": "https://www.glienicke.eu/portal/meldungen/kein-zahlungsverkehr-im-rathaus-zum-jahreswechsel-904013264-22451.html",
    "datum": "2026-12-07",
    "kategorie": "verkehr",
@@ -2762,13 +2770,15 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ],
    "termine": [
+    "2026-12-23",
     "2026-12-28",
-    "2027-01-05"
+    "2027-01-05",
+    "2027-01-06"
    ]
   },
   {
@@ -2884,15 +2894,15 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Neue Gebühren und Tourenpläne/Abfallkalender ist online",
-   "text": "Abfallentsorgung in Oberhavel: Das ändert sich 2027 Zum 1. Januar 2027 steigen die Abfallgebühren im Landkreis Oberhavel leicht an. Grund dafür sind gestiegene Betriebs- und Entsorgungskosten. Gleichzeitig steht der neue Abfallkalender für das kommende Jahr bereits online und in Kürze auch gedruckt bereit.",
+   "text": "Leichte Sprache Abfallentsorgung in Oberhavel: Das ändert sich 2027 Zum 1. Januar 2027 steigen die Abfallgebühren im Landkreis Oberhavel leicht an. Grund dafür sind gestiegene Betriebs- und Entsorgungskosten.",
    "url": "https://www.glienicke.eu/portal/meldungen/neue-gebuehren-und-tourenplaene-abfallkalender-ist-online-904013261-22451.html",
    "datum": "2026-12-03",
-   "kategorie": "verwaltung",
+   "kategorie": "wohnen",
    "ort": "Glienicke/Nordbahn",
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ],
@@ -2905,7 +2915,7 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Kommunen tauschen sich zu aktuellen Zukunftsthemen aus",
-   "text": "Kommunale Arbeitsgemeinschaft Oberhavel Von moderner Verwaltungspraxis bis zum Baurecht: Zum vierten und letzten Mal in diesem Jahr kamen die Spitzen der Oberhaveler Kommunen zusammen.",
+   "text": "Leichte Sprache Kommunale Arbeitsgemeinschaft Oberhavel Von moderner Verwaltungspraxis bis zum Baurecht: Zum vierten und letzten Mal in diesem Jahr kamen die Spitzen der Oberhaveler Kommunen zusammen.",
    "url": "https://www.glienicke.eu/portal/meldungen/kommunen-tauschen-sich-zu-aktuellen-zukunftsthemen-aus-904013263-22451.html",
    "datum": "2026-12-03",
    "kategorie": "verwaltung",
@@ -2913,7 +2923,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -2923,7 +2933,7 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Kosten zwingen zu Fahrplan-Kürzungen im Busverkehr",
-   "text": "Kreistag Oberhavel verabschiedet Nahverkehrsplan 2027 bis 2031 Wegen stark gestiegener Personal- und Kraftstoffkosten sowie einer angespannten Haushaltslage passt der Landkreis Oberhavel das Busangebot ab 2027 an.",
+   "text": "Leichte Sprache Kreistag Oberhavel verabschiedet Nahverkehrsplan 2027 bis 2031 Wegen stark gestiegener Personal- und Kraftstoffkosten sowie einer angespannten Haushaltslage passt der Landkreis Oberhavel das Busangebot ab 2027 an.",
    "url": "https://www.glienicke.eu/portal/meldungen/kosten-zwingen-zu-fahrplan-kuerzungen-im-busverkehr-904013262-22451.html",
    "datum": "2026-12-03",
    "kategorie": "verkehr",
@@ -2931,7 +2941,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -3075,7 +3085,7 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "\"Glienicker Kurier\" - Ausgabe Dezember 2026 und Januar 2027",
-   "text": "Die Doppel-Ausgabe für Dezember 2026 und Januar 2027 des \"Glienicker Kurier\" ist erschienen.",
+   "text": "Die Doppel-Ausgabe für Dezember 2026 und Januar 2027 des \"Glienicker Kurier\" ist erschienen. Wir haben mit Ingo Klimmek über sein Zeit als Vorsitzender des Glienicker Gewerbevereins gesprochen, blicken auf ein ereignisreiches Jahr 2026 zurück und stellen die Ergebnisse der Gremiensitzungen der vergangenen Wochen vor.",
    "url": "https://www.glienicke.eu/portal/meldungen/glienicker-kurier-ausgabe-dezember-2026-und-januar-2027-904013260-22451.html",
    "datum": "2026-12-02",
    "kategorie": "verwaltung",
@@ -3083,7 +3093,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -3111,7 +3121,7 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Ariane Fäscher wird Geschäftsführerin der Wasser Nord Verwaltungs GmbH",
-   "text": "Die Gesellschafter der Wasser Nord GmbH & Co. KG – die Gemeinden Birkenwerder, Hohen Neuendorf, Glienicke/Nordbahn und Mühlenbecker Land – haben Ariane Fäscher einstimmig zur Geschäftsführerin bestellt.",
+   "text": "Leichte Sprache Die Gesellschafter der Wasser Nord GmbH & Co. KG – die Gemeinden Birkenwerder, Hohen Neuendorf, Glienicke/Nordbahn und Mühlenbecker Land – haben Ariane Fäscher einstimmig zur Geschäftsführerin bestellt. Der Beschluss fiel bei der Gesellschafterversammlung am Unternehmenssitz. Zum 1.",
    "url": "https://www.glienicke.eu/portal/meldungen/ariane-faescher-wird-geschaeftsfuehrerin-der-wasser-nord-verwaltungs-gmbh-904013259-22451.html",
    "datum": "2026-12-01",
    "kategorie": "verwaltung",
@@ -3119,9 +3129,12 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
+   ],
+   "termine": [
+    "2027-04-01"
    ]
   },
   {
@@ -3129,7 +3142,7 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Schuleingangsuntersuchung: Jetzt online Termin buchen",
-   "text": "Ein erster Schritt auf dem Weg zum Schulstart Etwa 2.200 Kinder in Oberhavel werden im Sommer 2027 eingeschult. Wichtig auf dem Weg dorthin sind die Schuleingangsuntersuchungen. Sie finden ab Januar 2027 im Gesundheitsamt des Landkreises in Oranienburg und Gransee statt.",
+   "text": "Leichte Sprache Ein erster Schritt auf dem Weg zum Schulstart Etwa 2.200 Kinder in Oberhavel werden im Sommer 2027 eingeschult. Wichtig auf dem Weg dorthin sind die Schuleingangsuntersuchungen. Sie finden ab Januar 2027 im Gesundheitsamt des Landkreises in Oranienburg und Gransee statt.",
    "url": "https://www.glienicke.eu/portal/meldungen/schuleingangsuntersuchung-jetzt-online-termin-buchen-904013258-22451.html",
    "datum": "2026-12-01",
    "kategorie": "oeffentlich",
@@ -3137,7 +3150,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -3183,15 +3196,15 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Update zur „Chaussee Residenz Glienicke“",
-   "text": "Neuer Partner führt die Bauarbeiten fort Die „Chaussee Residenz Glienicke“ in der Oranienburger Chaussee 44 ist ein wichtiges Zukunftsprojekt für die Gemeinde Glienicke/Nordbahn. Nun gehen die Arbeiten dort weiter.",
+   "text": "Leichte Sprache Neuer Partner führt die Bauarbeiten fort Die „Chaussee Residenz Glienicke“ in der Oranienburger Chaussee 44 ist ein wichtiges Zukunftsprojekt für die Gemeinde Glienicke/Nordbahn. Nun gehen die Arbeiten dort weiter.",
    "url": "https://www.glienicke.eu/portal/meldungen/update-zur-chaussee-residenz-glienicke--904013256-22451.html",
    "datum": "2026-11-30",
-   "kategorie": "oeffentlich",
+   "kategorie": "verkehr",
    "ort": "Oranienburger Chaussee 44",
    "lat": 52.628987,
    "lng": 13.310465,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -3348,17 +3361,20 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Lebendiger Adventskalender 2026",
-   "text": "Aktion feiert zehnjähriges Jubiläum Jeden Tag eine halbe Stunde Gemütlichkeit, Innehalten und Beisammensein im Advent – dieses Versprechen halten die Akteure unseres Lebendigen Adventskalenders in Glienicke seit zehn Jahren. Täglich um 17 Uhr offerieren sie ab dem 1.",
+   "text": "Leichte Sprache Aktion feiert zehnjähriges Jubiläum Jeden Tag eine halbe Stunde Gemütlichkeit, Innehalten und Beisammensein im Advent – dieses Versprechen halten die Akteure unseres Lebendigen Adventskalenders in Glienicke seit zehn Jahren. Täglich um 17 Uhr offerieren sie ab dem 1.",
    "url": "https://www.glienicke.eu/portal/meldungen/lebendiger-adventskalender-2026-904013255-22451.html",
    "datum": "2026-11-25",
    "kategorie": "oeffentlich",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "ort": "Hattwichstraße",
+   "lat": 52.634377,
+   "lng": 13.3133,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
+   ],
+   "termine": [
+    "2026-11-29"
    ]
   },
   {
@@ -3366,7 +3382,7 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Urteil zur Schildower Straße ist rechtskräftig",
-   "text": "Oberverwaltungsgericht lehnt Berufungsantrag ab Das Oberverwaltungsgericht Berlin-Brandenburg hat am 11. November 2026 den Antrag der Klägerinnen und Kläger auf Zulassung der Berufung gegen das Urteil des Verwaltungsgerichts Berlin vom 12. Juni 2026 abgelehnt.",
+   "text": "Leichte Sprache Oberverwaltungsgericht lehnt Berufungsantrag ab Das Oberverwaltungsgericht Berlin-Brandenburg hat am 11. November 2026 den Antrag der Klägerinnen und Kläger auf Zulassung der Berufung gegen das Urteil des Verwaltungsgerichts Berlin vom 12. Juni 2026 abgelehnt.",
    "url": "https://www.glienicke.eu/portal/meldungen/urteil-zur-schildower-strasse-ist-rechtskraeftig-904013254-22451.html",
    "datum": "2026-11-25",
    "kategorie": "verwaltung",
@@ -3374,7 +3390,7 @@
    "lat": 52.625545,
    "lng": 13.326691,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -3477,15 +3493,15 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Information zur kurzzeitigen Evakuierung der Grundschule",
-   "text": "Am heutigen Vormittag wurde die Grundschule aufgrund einer Bombendrohung vorsorglich evakuiert. Die Kinder und Lehrkräfte wurden sicher in die Turnhalle geführt.",
+   "text": "Am heutigen Vormittag wurde die Grundschule aufgrund einer Bombendrohung vorsorglich evakuiert. Die Kinder und Lehrkräfte wurden sicher in die Turnhalle geführt. Nach einer gründlichen Prüfung durch die Polizei wurde die Lage als nicht ernstzunehmend eingestuft.",
    "url": "https://www.glienicke.eu/portal/meldungen/information-zur-kurzzeitigen-evakuierung-der-grundschule-904013251-22451.html",
    "datum": "2026-11-23",
-   "kategorie": "verwaltung",
+   "kategorie": "polizei",
    "ort": "Glienicke/Nordbahn",
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -3498,12 +3514,12 @@
    "text": "Sicherheit am Dorfteich Der Bereich rund um die große Pappel am Dorfteich ist bis auf Weiteres weiträumig abgesperrt. Grund dafür sind festgestellte Schäden am Baum, die eine vorsorgliche Sicherung des Umfeldes notwendig machen.",
    "url": "https://www.glienicke.eu/portal/meldungen/massnahmen-zur-erhaltung-der-pappel-904013252-22451.html",
    "datum": "2026-11-23",
-   "kategorie": "oeffentlich",
+   "kategorie": "verkehr",
    "ort": "Glienicke/Nordbahn",
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -3521,7 +3537,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ],
@@ -3552,15 +3568,15 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Grüffelo & Co. begeistern Grundschüler",
-   "text": "Bundesweiter Vorlesetag Am 20. November war es wieder soweit: In ganz Deutschland wurden über zwei Millionen Kinder im Rahmen des Vorlesetags von Geschichten in den Bann gezogen.",
+   "text": "Leichte Sprache Bundesweiter Vorlesetag Am 20. November war es wieder soweit: In ganz Deutschland wurden über zwei Millionen Kinder im Rahmen des Vorlesetags von Geschichten in den Bann gezogen.",
    "url": "https://www.glienicke.eu/portal/meldungen/grueffelo-co-begeistern-grundschueler-904013250-22451.html",
    "datum": "2026-11-20",
-   "kategorie": "verwaltung",
+   "kategorie": "oeffentlich",
    "ort": "Glienicke/Nordbahn",
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ],
@@ -3627,7 +3643,7 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Alle weiterführenden Schulen Oberhavels auf einen Blick",
-   "text": "Broschüre des Landkreises - auch mit Informationen zum NGG und zur Käthe-Kollwitz-Gesamtschule Der Landkreis hat eine Broschüre mit den wichtigsten Fakten zu Bildungseinrichtungen ab Klasse 7 herausgegeben. Familien können sich an den Tagen der offenen Tür im Januar 2027 selbst ein Bild machen",
+   "text": "Leichte Sprache Broschüre des Landkreises - auch mit Informationen zum NGG und zur Käthe-Kollwitz-Gesamtschule Der Landkreis hat eine Broschüre mit den wichtigsten Fakten zu Bildungseinrichtungen ab Klasse 7 herausgegeben.",
    "url": "https://www.glienicke.eu/portal/meldungen/alle-weiterfuehrenden-schulen-oberhavels-auf-einen-blick-904013249-22451.html",
    "datum": "2026-11-18",
    "kategorie": "oeffentlich",
@@ -3635,7 +3651,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -3702,12 +3718,12 @@
    "text": "Aktuelle Stellenausschreibungen Frischer Wind für die Verwaltung: Glienicke/Nordbahn wächst, gestaltet die Zukunft und setzt auf moderne, bürgernahe Strukturen. Damit wir unsere Gemeinde auch weiterhin lebenswert, digital und klimafreundlich voranbringen können, suchen wir motivierte Köpfe mit Tatkraft und Herz.",
    "url": "https://www.glienicke.eu/portal/meldungen/gemeinsam-fuer-glienicke-verstaerken-sie-unser-team--904013247-22451.html",
    "datum": "2026-11-17",
-   "kategorie": "verwaltung",
+   "kategorie": "oeffentlich",
    "ort": "Glienicke/Nordbahn",
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -3869,17 +3885,24 @@
    "quelle": "glienicke_verkehr",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Verkehrsmeldungen",
    "titel": "Kanalreinigung und TV-Inspektion in mehreren Straßen",
-   "text": "Nachtarbeiten im November und Dezember 2026 Im Auftrag der Wasser Nord finden im November und Dezember Reinigungs- und Inspektionsarbeiten am öffentlichen Schmutzwasserkanalnetz statt. Die Arbeiten finden in der Nachtschicht statt, um Verkehrsbeeinträchtigungen zu vermeiden.",
+   "text": "Leichte Sprache Nachtarbeiten im November und Dezember 2026 Im Auftrag der Wasser Nord finden im November und Dezember Reinigungs- und Inspektionsarbeiten am öffentlichen Schmutzwasserkanalnetz statt. Die Arbeiten finden in der Nachtschicht statt, um Verkehrsbeeinträchtigungen zu vermeiden.",
    "url": "https://www.glienicke.eu/portal/meldungen/kanalreinigung-und-tv-inspektion-in-mehreren-strassen-904013246-22451.html",
    "datum": "2026-11-10",
    "kategorie": "verkehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "ort": "Ahornallee",
+   "lat": 52.632002,
+   "lng": 13.320722,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
+   ],
+   "laeuft_bis": "2026-11-27",
+   "termine": [
+    "2026-11-23",
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-04"
    ]
   },
   {
@@ -3926,17 +3949,21 @@
    "quelle": "glienicke_verkehr",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Verkehrsmeldungen",
    "titel": "Renovierung des Piratenspielplatzes",
-   "text": "Die Spielgeräte des Piratenspielplatzes werden erneuert.",
+   "text": "Die Spielgeräte des Piratenspielplatzes werden erneuert. Die Bauarbeiten beginnen am 11. November und dauern voraussichtlich zwei Wochen. Organisationseinheiten Ordnungsamt Hauptstraße 21 16548 Glienicke/Nordbahn Telefon: 033056 69-0 E-Mail: ordnungsamt@glienicke.eu",
    "url": "https://www.glienicke.eu/portal/meldungen/renovierung-des-piratenspielplatzes-904013245-22451.html",
    "datum": "2026-11-09",
    "kategorie": "verkehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "ort": "Hauptstraße 21",
+   "lat": 52.630057,
+   "lng": 13.319563,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
+   ],
+   "laeuft_bis": "2026-11-25",
+   "termine": [
+    "2026-11-11"
    ]
   },
   {
@@ -4019,15 +4046,15 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "In Gedenken an Michael Bittner",
-   "text": "Podiumsdiskussion zu Freiheit und Demokratie Was ist uns unsere Freiheit wert? Diese zentrale Frage steht im Mittelpunkt einer besonderen Veranstaltung, die am Mittwoch, den 25. November 2026, in der Aula des Neuen Gymnasiums Glienicke (NGG) stattfindet.",
+   "text": "Podiumsdiskussion zu Freiheit und Demokratie Was ist uns unsere Freiheit wert? Diese zentrale Frage steht im Mittelpunkt einer besonderen Veranstaltung, die am Mittwoch, den 25. November 2026, in der Aula des Neuen Gymnasiums Glienicke (NGG) stattfindet. Im Zentrum des Abends steht das Schicksal von Michael Bittner.",
    "url": "https://www.glienicke.eu/portal/meldungen/in-gedenken-an-michael-bittner-904013244-22451.html",
    "datum": "2026-11-06",
    "kategorie": "oeffentlich",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "ort": "Schönfließer Straße 16",
+   "lat": 52.635261,
+   "lng": 13.314542,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ],
@@ -4122,15 +4149,15 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "\"Glienicker Kurier\" - Ausgabe November 2026",
-   "text": "Die November-Ausgabe des \"Glienicker Kurier\" ist erschienen.",
+   "text": "Die November-Ausgabe des \"Glienicker Kurier\" ist erschienen. Themen dieser Ausgabe sind unter anderem: ein Interview mit dem Kämmerer der Gemeinde Heiko Rüchel-Machler sowie ein Bericht über den bevorstehenden Abschied von Schulleiterin Antje Burmeister, Einblicke in Kultur und Vereinsleben sowie Neuigkeiten aus den …",
    "url": "https://www.glienicke.eu/portal/meldungen/glienicker-kurier-ausgabe-november-2026-904013240-22451.html",
    "datum": "2026-10-30",
-   "kategorie": "verwaltung",
+   "kategorie": "oeffentlich",
    "ort": "Glienicke/Nordbahn",
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -4140,7 +4167,7 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Schließtage der kommunalen Kitas und des Horts für 2027",
-   "text": "Nachstehend finden Sie die Schließtage der kommunalen Kindertagesstätten und des Horts der Gemeinde Glienicke/Nordbahn für das Jahr 2027.",
+   "text": "Nachstehend finden Sie die Schließtage der kommunalen Kindertagesstätten und des Horts der Gemeinde Glienicke/Nordbahn für das Jahr 2027. 11./12.02.2027 Kita Burattino Teamfortbildung 05.03.2027 Hort Coole Kids Teamfortbildung 14.04.2027 alle Einrichtungen Personalversammlung – vorzeitige Schließung ab 13 Uhr …",
    "url": "https://www.glienicke.eu/portal/meldungen/schliesstage-der-kommunalen-kitas-und-des-horts-fuer-2027-904013239-22451.html",
    "datum": "2026-10-28",
    "kategorie": "oeffentlich",
@@ -4148,9 +4175,17 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
+   ],
+   "termine": [
+    "2027-02-12",
+    "2027-03-05",
+    "2027-04-14",
+    "2027-05-04",
+    "2027-05-05",
+    "2027-05-07"
    ]
   },
   {
@@ -4176,7 +4211,7 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Planung zur Zusammenlegung der Kitas Mischka und Bieselmäuse",
-   "text": "Vorabinformationen zum Sozialausschuss am 2. November Die Gemeinde Glienicke/Nordbahn plant, die Kapazitäten im Kita-Bereich anzupassen. Alle Betreuungsplätze bleiben garantiert.",
+   "text": "Vorabinformationen zum Sozialausschuss am 2. November Die Gemeinde Glienicke/Nordbahn plant, die Kapazitäten im Kita-Bereich anzupassen. Alle Betreuungsplätze bleiben garantiert. Betreuung und Qualität im Fokus Für die Eltern wichtig zu wissen: Kein Kitaplatz geht verloren.",
    "url": "https://www.glienicke.eu/portal/meldungen/planung-zur-zusammenlegung-der-kitas-mischka-und-bieselmaeuse-904013236-22451.html",
    "datum": "2026-10-26",
    "kategorie": "oeffentlich",
@@ -4184,7 +4219,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ],
@@ -4298,17 +4333,20 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Erinnerung an den Führerscheintausch vor Fristablauf",
-   "text": "Diese Führerscheine müssen umgetauscht werden Bis 2033 müssen Führerscheine, die vor 2013 ausgestellt wurden, in den neuen EU-Führerschein umgetauscht werden.",
+   "text": "Diese Führerscheine müssen umgetauscht werden Bis 2033 müssen Führerscheine, die vor 2013 ausgestellt wurden, in den neuen EU-Führerschein umgetauscht werden. Mit der Befristung der neuen Führerscheine sollen Fälschungen erschwert werden, da Passfoto und Personendaten regelmäßig aktualisiert werden.",
    "url": "https://www.glienicke.eu/portal/meldungen/erinnerung-an-den-fuehrerscheintausch-vor-fristablauf-904013235-22451.html",
    "datum": "2026-10-22",
-   "kategorie": "verwaltung",
+   "kategorie": "oeffentlich",
    "ort": "Glienicke/Nordbahn",
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
+   ],
+   "termine": [
+    "2027-01-19"
    ]
   },
   {
@@ -4316,7 +4354,7 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Sicherheitslücke: Landkreis Oberhavel setzt Website vorsorglich offline",
-   "text": "Eine Sicherheitslücke in der Programmiersprache PHP bedroht akut weltweit zahlreiche Websites und Onlinedienste und auch die Website des Landkreises Oberhavel ist betroffen.",
+   "text": "Leichte Sprache Eine Sicherheitslücke in der Programmiersprache PHP bedroht akut weltweit zahlreiche Websites und Onlinedienste und auch die Website des Landkreises Oberhavel ist betroffen.",
    "url": "https://www.glienicke.eu/portal/meldungen/sicherheitsluecke-landkreis-oberhavel-setzt-website-vorsorglich-offline-904013234-22451.html",
    "datum": "2026-10-22",
    "kategorie": "verwaltung",
@@ -4324,7 +4362,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -4745,15 +4783,15 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Straßenreinigung – Antworten auf die wichtigsten Fragen",
-   "text": "Gerade jetzt im Herbst sind saubere Straßen und Gehwege wichtig. In unserer Gemeinde gibt es klare Regeln, die festlegen, wer für die Reinigung der Straßen verantwortlich ist.",
+   "text": "Leichte Sprache Gerade jetzt im Herbst sind saubere Straßen und Gehwege wichtig. In unserer Gemeinde gibt es klare Regeln, die festlegen, wer für die Reinigung der Straßen verantwortlich ist. Auf welcher Grundlage muss ich die Straße reinigen?",
    "url": "https://www.glienicke.eu/portal/meldungen/strassenreinigung-antworten-auf-die-wichtigsten-fragen-904013231-22451.html",
    "datum": "2026-10-08",
-   "kategorie": "oeffentlich",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "kategorie": "verkehr",
+   "ort": "Hauptstraße 21",
+   "lat": 52.630057,
+   "lng": 13.319563,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -4781,15 +4819,15 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Postfiliale in Glienicke wieder geöffnet",
-   "text": "Neuer Betreiber „tobacco & more“ übernimmt Service in der Galerie Sonnengarten Die Postversorgung in Glienicke ist gesichert: Seit dem 5. Oktober gibt es in der Galerie Sonnengarten wieder einen Post- und DHL-Service. Neuer Betreiber ist „tobacco & more“. Die bisherige Postagentur hatte zum 30. September geschlossen.",
+   "text": "Leichte Sprache Neuer Betreiber „tobacco & more“ übernimmt Service in der Galerie Sonnengarten Die Postversorgung in Glienicke ist gesichert: Seit dem 5. Oktober gibt es in der Galerie Sonnengarten wieder einen Post- und DHL-Service. Neuer Betreiber ist „tobacco & more“. Die bisherige Postagentur hatte zum 30.",
    "url": "https://www.glienicke.eu/portal/meldungen/postfiliale-in-glienicke-wieder-geoeffnet-904013229-22451.html",
    "datum": "2026-10-07",
-   "kategorie": "verwaltung",
+   "kategorie": "politik",
    "ort": "Glienicke/Nordbahn",
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -4838,7 +4876,7 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Teil 2: Fragen an die Verwaltung – Antworten für alle",
-   "text": "§ 5-Anfragen: Transparenz geht weiter Im ersten Beitrag unserer Informationsreihe haben wir erklärt, was die sogenannten § 5-Anfragen sind und warum die Gemeinde darüber transparent informieren möchte",
+   "text": "Leichte Sprache § 5-Anfragen: Transparenz geht weiter Im ersten Beitrag unserer Informationsreihe haben wir erklärt, was die sogenannten § 5-Anfragen sind und warum die Gemeinde darüber transparent informieren möchte Im ersten Beitrag unserer Informationsreihe haben wir erklärt, was die sogenannten § 5-Anfragen sind …",
    "url": "https://www.glienicke.eu/portal/meldungen/teil-2-fragen-an-die-verwaltung-antworten-fuer-alle-904013227-22451.html",
    "datum": "2026-10-05",
    "kategorie": "verwaltung",
@@ -4846,7 +4884,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -4874,7 +4912,7 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Geh- und Radweg entlang des Kindelfließes wieder frei",
-   "text": "Bussardheck / Alte Schildower Straße Der Geh- und Radweg im Bereich Bussardheck / Alte Schildower Straße (entlang des Kindelfließes) ist ab sofort wieder für den Fuß- und Radverkehr freigegeben. Die vorübergehende Sperrung wurde aufgehoben.",
+   "text": "Leichte Sprache Bussardheck / Alte Schildower Straße Der Geh- und Radweg im Bereich Bussardheck / Alte Schildower Straße (entlang des Kindelfließes) ist ab sofort wieder für den Fuß- und Radverkehr freigegeben. Die vorübergehende Sperrung wurde aufgehoben.",
    "url": "https://www.glienicke.eu/portal/meldungen/geh-und-radweg-entlang-des-kindelfliesses-wieder-frei-904013226-22451.html",
    "datum": "2026-10-02",
    "kategorie": "verkehr",
@@ -4882,7 +4920,7 @@
    "lat": 52.625545,
    "lng": 13.326691,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -4892,7 +4930,7 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Der Herbst ist da: Gartenabfälle umweltgerecht entsorgen",
-   "text": "Recyclinghöfe in Gransee und Germendorf nehmen Laub und Strauchschnitt an / Alternativen sind Kompost und Biotonne",
+   "text": "Recyclinghöfe in Gransee und Germendorf nehmen Laub und Strauchschnitt an / Alternativen sind Kompost und Biotonne Gartenabfälle, wie Laub, Rasen- und Strauchschnitt, können in Germendorf und Gransee bis zu einem Gewicht von 40 Kilogramm für ein Pauschalgebühr von 2,40 Euro entsorgt werden.",
    "url": "https://www.glienicke.eu/portal/meldungen/der-herbst-ist-da-gartenabfaelle-umweltgerecht-entsorgen-904013225-22451.html",
    "datum": "2026-10-02",
    "kategorie": "verwaltung",
@@ -4900,7 +4938,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -4910,15 +4948,15 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Kreismusikschule passt Gebühren an",
-   "text": "Kreistag beschließt neue Benutzungs- und Gebührensatzung / Gebühren steigen um zwei bis acht Euro / Orientierungsphase mit Sonderkündigungsrecht eingeführt",
+   "text": "Leichte Sprache Kreistag beschließt neue Benutzungs- und Gebührensatzung / Gebühren steigen um zwei bis acht Euro / Orientierungsphase mit Sonderkündigungsrecht eingeführt „Die Kreismusikschule bereichert unseren Landkreis musikalisch und pädagogisch, das zeigt auch die ungebrochen hohe Nachfrage.",
    "url": "https://www.glienicke.eu/portal/meldungen/kreismusikschule-passt-gebuehren-an-904013224-22451.html",
    "datum": "2026-10-02",
-   "kategorie": "verwaltung",
+   "kategorie": "oeffentlich",
    "ort": "Glienicke/Nordbahn",
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -4928,7 +4966,7 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "Hausmeister/in (m/w/d) für die Grundschule gesucht",
-   "text": "Stellenausschreibung Die Gemeinde Glienicke/Nordbahn sucht im Bereich Objektbetreuung Verstärkung. Es handelt sich um eine Hausmeisterstelle für die Grundschule, die ab November zu besetzen ist.",
+   "text": "Stellenausschreibung Die Gemeinde Glienicke/Nordbahn sucht im Bereich Objektbetreuung Verstärkung. Es handelt sich um eine Hausmeisterstelle für die Grundschule, die ab November zu besetzen ist. Sie packen gerne an, haben technisches Verstandnis und sorgen damit für einen reibungslosen Schulalltag?",
    "url": "https://www.glienicke.eu/portal/meldungen/hausmeister-in-m-w-d-fuer-die-grundschule-gesucht-904013223-22451.html",
    "datum": "2026-10-01",
    "kategorie": "oeffentlich",
@@ -4936,9 +4974,13 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
+   ],
+   "termine": [
+    "2026-10-19",
+    "2026-11-01"
    ]
   },
   {
@@ -5135,7 +5177,7 @@
    "quelle": "glienicke_aktuelles",
    "quelle_name": "Gemeinde Glienicke/Nordbahn – Aktuelles",
    "titel": "\"Glienicker Kurier\" - Ausgabe Oktober 2026",
-   "text": "Die Oktober-Ausgabe des \"Glienicker Kurier\" ist erschienen.",
+   "text": "Leichte Sprache Die Oktober-Ausgabe des \"Glienicker Kurier\" ist erschienen. Die Verteilung des Kuriers erfolgte bereits als Postwurfsendung an alle Glienicker Haushalte.",
    "url": "https://www.glienicke.eu/portal/meldungen/glienicker-kurier-ausgabe-oktober-2026-904013220-22451.html",
    "datum": "2026-09-24",
    "kategorie": "verwaltung",
@@ -5143,7 +5185,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -5182,7 +5224,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -5200,7 +5242,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -5384,7 +5426,7 @@
    "lat": 52.631838,
    "lng": 13.314167,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -5595,7 +5637,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -5649,7 +5691,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -5742,7 +5784,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -5797,7 +5839,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -5815,7 +5857,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -5841,6 +5883,27 @@
     "2026-09-05",
     "2026-09-15",
     "2026-09-26"
+   ]
+  },
+  {
+   "id": "dorfzeitung:de77b2e68d5b",
+   "quelle": "dorfzeitung",
+   "quelle_name": "Die Dorfzeitung – Frohnau",
+   "titel": "Bundespolizeiorchester spielt Benefizkonzert in der Johanneskirche Frohnau",
+   "text": "Prof. Thomas Clamor dirigiert am 19. September das Benefizkonzert des Bundespolizeiorchesters Berlin in der Johanneskirche Frohnau. Bild: © privat Ein außergewöhnliches Konzert erwartet Musikfreunde am 19. September 2026 um 19:00 Uhr in der Johanneskirche Frohnau.",
+   "url": "https://die-dorfzeitung.de/bundespolizeiorchester-spielt-benefizkonzert-in-der-johanneskirche-frohnau/",
+   "datum": "2026-08-28T06:00:00Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.633984,
+   "lng": 13.291996,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T20:15:09Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2026-09-19"
    ]
   },
   {
@@ -5877,7 +5940,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ],
@@ -6040,7 +6103,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -6076,7 +6139,7 @@
    "lat": 52.625545,
    "lng": 13.326691,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -6094,7 +6157,7 @@
    "lat": 52.625545,
    "lng": 13.326691,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke",
     "hermsdorf"
@@ -6108,7 +6171,7 @@
    "text": "Nach der Gedenkveranstaltung stellen sich die Gäste zum Gruppenfoto vor dem Mauersegment auf, darunter Brigadegeneral Busch, Dr. Ulrich Strempel, Bürgermeister Steguweit aus Glienicke/Nordbahn, Hennigsdorfs stellvertretende Bürgermeisterin Frau Simon, Reinickendorfs stellvertretender Bezirksbürgermeister Uwe …",
    "url": "https://die-dorfzeitung.de/reinickendorf-und-glienicke-gedenken-gemeinsam-der-maueropfer/",
    "datum": "2026-08-15T07:00:00Z",
-   "kategorie": "verwaltung",
+   "kategorie": "politik",
    "ort": "Edelhofdamm",
    "lat": 52.637255,
    "lng": 13.305732,
@@ -6271,7 +6334,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ],
@@ -6444,7 +6507,7 @@
    "lat": 52.634377,
    "lng": 13.3133,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -6462,7 +6525,7 @@
    "lat": 52.625545,
    "lng": 13.326691,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -6578,7 +6641,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -6614,7 +6677,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -6655,7 +6718,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -6755,7 +6818,7 @@
    "lat": 52.636479,
    "lng": 13.327541,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -6773,7 +6836,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -6827,7 +6890,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -6881,7 +6944,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -6956,7 +7019,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -7028,7 +7091,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -7118,7 +7181,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -7154,7 +7217,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -7172,7 +7235,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -7305,7 +7368,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -7395,7 +7458,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -7486,7 +7549,7 @@
    "lat": 52.631637,
    "lng": 13.31656,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -7504,7 +7567,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -7580,7 +7643,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -7619,7 +7682,7 @@
    "lat": 52.62826,
    "lng": 13.331726,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ],
@@ -7697,7 +7760,7 @@
    "lat": 52.625545,
    "lng": 13.326691,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "glienicke"
    ]
@@ -7715,7 +7778,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T20:10:50Z",
+   "abgerufen": "2026-12-29T20:15:09Z",
    "orte": [
     "frohnau",
     "hermsdorf"

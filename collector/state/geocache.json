@@ -1,4 +1,9 @@
 {
+"ahornallee, glienicke/nordbahn": {
+"lat": 52.632002,
+"lng": 13.320722,
+"t": 1798575361
+},
 "almutstraße, hermsdorf, berlin": {
 "lat": 52.614867,
 "lng": 13.317367,
@@ -45,6 +50,10 @@
 "lng": 13.2929,
 "t": 1798389900
 },
+"dienstweg, glienicke/nordbahn": {
+"miss": true,
+"t": 1798575395
+},
 "donnersmarckplatz, frohnau, berlin": {
 "lat": 52.62974,
 "lng": 13.279666,
@@ -73,6 +82,10 @@
 "lat": 52.635842,
 "lng": 13.319428,
 "t": 1798575190
+},
+"entscheidungsweg, glienicke/nordbahn": {
+"miss": true,
+"t": 1798575391
 },
 "fahrradstraße, frohnau, berlin": {
 "miss": true,
@@ -160,6 +173,11 @@
 "lng": 13.319563,
 "t": 1798575189
 },
+"hauptstraße, glienicke/nordbahn": {
+"lat": 52.630641,
+"lng": 13.313554,
+"t": 1798575394
+},
 "heidenheimer straße, hermsdorf, berlin": {
 "lat": 52.615812,
 "lng": 13.300226,
@@ -169,6 +187,10 @@
 "lat": 52.621447,
 "lng": 13.307207,
 "t": 1798559533
+},
+"hohenbrucher straße, glienicke/nordbahn": {
+"miss": true,
+"t": 1798575398
 },
 "humboldtstraße, frohnau, berlin": {
 "miss": true,
@@ -199,6 +221,14 @@
 "miss": true,
 "t": 1798409299
 },
+"kastanienallee 19, glienicke/nordbahn": {
+"miss": true,
+"t": 1798575391
+},
+"kastanienallee, glienicke/nordbahn": {
+"miss": true,
+"t": 1798575392
+},
 "kein platz, glienicke/nordbahn": {
 "miss": true,
 "t": 1798575181
@@ -211,6 +241,10 @@
 "lat": 52.638677,
 "lng": 13.298653,
 "t": 1798409834
+},
+"kreisstraße, glienicke/nordbahn": {
+"miss": true,
+"t": 1798575393
 },
 "kurhausstraße 30, hermsdorf, berlin": {
 "lat": 52.624708,
@@ -330,6 +364,11 @@
 "lng": 13.287602,
 "t": 1798480483
 },
+"schönfließer straße 16, glienicke/nordbahn": {
+"lat": 52.635261,
+"lng": 13.314542,
+"t": 1798575397
+},
 "schönfließer straße, glienicke/nordbahn": {
 "lat": 52.631386,
 "lng": 13.31043,
@@ -424,6 +463,10 @@
 "wanderweg, hermsdorf, berlin": {
 "miss": true,
 "t": 1798559791
+},
+"wartebereich platz, glienicke/nordbahn": {
+"miss": true,
+"t": 1798575396
 },
 "wildkanzelweg 28, frohnau, berlin": {
 "lat": 52.647422,
