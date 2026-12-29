@@ -40,6 +40,26 @@
   "cat": "politik"
  },
  {
+  "name": "BVV Reinickendorf – Sitzungskalender",
+  "url": "https://bvv-reinickendorf.berlin.de/pi-r/si010_r.asp",
+  "cat": "politik"
+ },
+ {
+  "name": "BVV Reinickendorf – Aktuelle Drucksachen",
+  "url": "https://bvv-reinickendorf.berlin.de/pi-r/vo036_r.asp",
+  "cat": "politik"
+ },
+ {
+  "name": "BVV Reinickendorf – Kleine Anfragen",
+  "url": "https://bvv-reinickendorf.berlin.de/pi-r/ka040_r.asp",
+  "cat": "politik"
+ },
+ {
+  "name": "BVV Reinickendorf – Textrecherche (z. B. „Frohnau“)",
+  "url": "https://bvv-reinickendorf.berlin.de/pi-r/yw040_r.asp",
+  "cat": "politik"
+ },
+ {
   "name": "Bürgerverein Gartenstadt Frohnau",
   "url": "https://www.frohnauer-buergerverein.com/neuigkeiten",
   "cat": "politik"
