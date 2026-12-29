@@ -1,6 +1,6 @@
 {
- "generiert": "2026-12-29T09:27:24Z",
- "anzahl": 129,
+ "generiert": "2026-12-29T15:28:08Z",
+ "anzahl": 136,
  "meldungen": [
   {
    "id": "viz_tic:3a7811e4724b",
@@ -9,14 +9,72 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-29T09:27:24Z",
+   "datum": "2026-12-29T15:28:08Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:28:08Z",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ],
    "gueltig_bis": "2027-02-28T23:59:00Z"
+  },
+  {
+   "id": "sbahn:53824ad4cea4",
+   "quelle": "sbahn",
+   "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
+   "titel": "125: Fällt aus",
+   "text": "S-Bahnhof Frohnau · Linien 125",
+   "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
+   "datum": "2026-12-29T15:24:30Z",
+   "kategorie": "verkehr",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T15:28:08Z",
+   "orte": [
+    "frohnau"
+   ]
+  },
+  {
+   "id": "sbahn:3eb347b9a10f",
+   "quelle": "sbahn",
+   "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
+   "titel": "Halt entfällt",
+   "text": "S-Bahnhof Frohnau · Linien 125",
+   "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
+   "datum": "2026-12-29T15:24:30Z",
+   "kategorie": "verkehr",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T15:28:08Z",
+   "orte": [
+    "frohnau"
+   ]
+  },
+  {
+   "id": "sbahn:a18cd1bc4a5f",
+   "quelle": "sbahn",
+   "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
+   "titel": "2 Abfahrten fallen aus (125)",
+   "text": "S-Bahnhof Frohnau · in den nächsten Stunden, Stand der Echtzeitdaten des VBB",
+   "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
+   "datum": "2026-12-29T15:24:30Z",
+   "kategorie": "verkehr",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T15:28:08Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ev_schule_termine:892ac8c1f6f9",
@@ -31,7 +89,10 @@
    "lat": 52.630663,
    "lng": 13.282571,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T03:29:25Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-06-18"
    ],
@@ -50,7 +111,10 @@
    "lat": 52.635742,
    "lng": 13.302808,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T03:33:59Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2026-12-26",
     "2027-01-03"
@@ -69,7 +133,10 @@
    "lat": 52.635742,
    "lng": 13.302808,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T03:33:59Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2026-12-31"
    ]
@@ -87,7 +154,10 @@
    "lat": 52.635742,
    "lng": 13.302808,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T03:33:59Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-12-28",
     "2028-01-03"
@@ -106,7 +176,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2026-12-31"
    ],
@@ -125,7 +198,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2026-12-31"
    ],
@@ -144,7 +220,10 @@
    "lat": 52.615043,
    "lng": 13.3179812,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-01-03"
    ],
@@ -163,7 +242,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-01-08"
    ],
@@ -182,7 +264,10 @@
    "lat": 52.6357449,
    "lng": 13.2962628,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-01-08"
    ],
@@ -201,7 +286,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-01-10"
    ],
@@ -220,7 +308,10 @@
    "lat": 52.6393821,
    "lng": 13.2918529,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-01-10"
    ],
@@ -239,7 +330,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-01-10"
    ],
@@ -258,7 +352,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-01-14"
    ],
@@ -277,7 +374,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-01-15"
    ],
@@ -296,7 +396,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-01-17"
    ],
@@ -315,7 +418,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-01-17"
    ],
@@ -334,7 +440,10 @@
    "lat": 52.6357449,
    "lng": 13.2962628,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-01-22"
    ],
@@ -353,7 +462,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-01-22"
    ],
@@ -372,7 +484,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-01-24"
    ],
@@ -391,7 +506,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-01-24"
    ],
@@ -410,7 +528,10 @@
    "lat": 52.6357449,
    "lng": 13.2962628,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-01-29"
    ],
@@ -429,7 +550,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-01-31"
    ],
@@ -448,7 +572,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-02-07"
    ],
@@ -467,7 +594,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-02-07"
    ],
@@ -486,7 +616,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-02-12"
    ],
@@ -505,7 +638,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-02-14"
    ],
@@ -524,7 +660,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-02-14"
    ],
@@ -543,7 +682,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-02-15"
    ],
@@ -562,7 +704,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-02-21"
    ],
@@ -581,7 +726,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-02-21"
    ],
@@ -600,7 +748,10 @@
    "lat": 52.6357449,
    "lng": 13.2962628,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-02-26"
    ],
@@ -619,7 +770,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-02-28"
    ],
@@ -638,7 +792,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-02-28"
    ],
@@ -657,7 +814,10 @@
    "lat": 52.6393821,
    "lng": 13.2918529,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-03-05"
    ],
@@ -676,7 +836,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-03-07"
    ],
@@ -695,7 +858,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-03-07"
    ],
@@ -714,7 +880,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-03-12"
    ],
@@ -733,7 +902,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-03-14"
    ],
@@ -752,7 +924,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-03-14"
    ],
@@ -771,7 +946,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-03-21"
    ],
@@ -790,7 +968,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-03-21"
    ],
@@ -809,7 +990,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-03-26"
    ],
@@ -828,7 +1012,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-03-28"
    ],
@@ -847,7 +1034,10 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-04-04"
    ],
@@ -866,7 +1056,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-01-01"
    ]
@@ -884,7 +1077,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-01-08"
    ]
@@ -902,7 +1098,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-01-13"
    ]
@@ -920,7 +1119,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-01-16"
    ]
@@ -938,7 +1140,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-01-22"
    ]
@@ -956,7 +1161,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-01-28"
    ]
@@ -974,7 +1182,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-02-07"
    ]
@@ -992,7 +1203,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-02-14"
    ]
@@ -1010,7 +1224,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-02-19"
    ]
@@ -1028,7 +1245,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-02-25"
    ]
@@ -1046,7 +1266,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-02-26"
    ]
@@ -1064,7 +1287,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-02-28"
    ]
@@ -1082,7 +1308,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-03-05"
    ]
@@ -1100,7 +1329,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-03-10"
    ]
@@ -1118,7 +1350,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-03-12"
    ]
@@ -1136,7 +1371,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-03-19"
    ]
@@ -1154,7 +1392,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-04-02"
    ]
@@ -1172,7 +1413,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-04-08"
    ]
@@ -1190,7 +1434,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-04-09"
    ]
@@ -1208,9 +1455,30 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
    "termine": [
     "2027-04-11"
+   ]
+  },
+  {
+   "id": "bezirksamt:82447931ac8d",
+   "quelle": "bezirksamt",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen",
+   "titel": "Gemeinsam statt einsam: Reinickendorf feiert Heiligabend in Gemeinschaft",
+   "text": "Gemeinschaft, Wärme und ein offenes Ohr: An Heiligabend muss in Reinickendorf niemand allein sein. Auch in diesem Jahr bot das Bezirksamt Reinickendorf gleich an zwei Standorten die Möglichkeit, den Weihnachtsabend in Gemeinschaft zu verbringen. Die Resonanz war groß: Beide Angebote waren schnell ausgebucht.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1756181.php",
+   "datum": "2026-12-25",
+   "kategorie": "verwaltung",
+   "ort": "Hermsdorf",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "hermsdorf"
    ]
   },
   {
@@ -1226,7 +1494,10 @@
    "lat": 52.636987,
    "lng": 13.294783,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T16:44:34Z"
+   "abgerufen": "2026-12-27T16:44:34Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ekg_frohnau_news:041b431c5c79",
@@ -1241,7 +1512,10 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T09:27:24Z"
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ev_schule_news:f443341227d7",
@@ -1256,7 +1530,10 @@
    "lat": 52.630663,
    "lng": 13.282571,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:11:45Z"
+   "abgerufen": "2026-12-28T20:11:45Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ekg_frohnau_news:93f673e782b4",
@@ -1271,7 +1548,10 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T09:27:24Z"
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ekg_frohnau_news:9645ace3c5e1",
@@ -1286,7 +1566,31 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T09:27:24Z"
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ]
+  },
+  {
+   "id": "bezirksamt:bea0eb331094",
+   "quelle": "bezirksamt",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen",
+   "titel": "Bezirksamt verstärkt Wohngeldstelle, um Antragsrückstände abzubauen",
+   "text": "Das Bezirksamt Reinickendorf verstärkt seine Anstrengungen, um den bestehenden Rückstau bei der Bearbeitung von Wohngeldanträgen abzubauen. Dafür werden ab dem 14. Januar 2027 acht Mitarbeitende des Bürgeramtes Reinickendorf-Ost vorübergehend den Fachbereich Wohnen unterstützen.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1753332.php",
+   "datum": "2026-12-17",
+   "kategorie": "verwaltung",
+   "ort": "Hermsdorf",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "termine": [
+    "2027-01-14"
+   ]
   },
   {
    "id": "dorfzeitung:81e91f1ea4ac",
@@ -1301,7 +1605,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T16:44:34Z"
+   "abgerufen": "2026-12-27T16:44:34Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "bezirksamt:9a7e7bc8b562",
@@ -1312,11 +1619,17 @@
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1752185.php",
    "datum": "2026-12-15",
    "kategorie": "oeffentlich",
-   "ort": "Frohnau",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-27T20:52:44Z"
+   "ort": "Stadtteilbibliothek Frohnau",
+   "lat": 52.63544,
+   "lng": 13.295141,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-03-01"
+   ]
   },
   {
    "id": "ekg_frohnau_news:7aebf7dc5384",
@@ -1331,7 +1644,10 @@
    "lat": 52.635076,
    "lng": 13.293863,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z"
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ev_schule_news:574a9a89e99a",
@@ -1346,7 +1662,10 @@
    "lat": 52.630663,
    "lng": 13.282571,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:11:45Z"
+   "abgerufen": "2026-12-28T20:11:45Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ev_schule_news:952e75123571",
@@ -1361,7 +1680,10 @@
    "lat": 52.630663,
    "lng": 13.282571,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:11:45Z"
+   "abgerufen": "2026-12-28T20:11:45Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ekg_frohnau_news:24180ad87dca",
@@ -1376,7 +1698,10 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T09:27:24Z"
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ev_schule_news:4d42047fa533",
@@ -1391,7 +1716,10 @@
    "lat": 52.630663,
    "lng": 13.282571,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:11:45Z"
+   "abgerufen": "2026-12-28T20:11:45Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ev_schule_news:d44416768dbc",
@@ -1406,7 +1734,10 @@
    "lat": 52.630663,
    "lng": 13.282571,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:11:45Z"
+   "abgerufen": "2026-12-28T20:11:45Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "dorfzeitung:7c54c2b9a658",
@@ -1421,7 +1752,10 @@
    "lat": 52.633984,
    "lng": 13.291996,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T16:44:34Z"
+   "abgerufen": "2026-12-27T16:44:34Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ev_schule_news:0fe946c60918",
@@ -1436,7 +1770,32 @@
    "lat": 52.630663,
    "lng": 13.282571,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:11:45Z"
+   "abgerufen": "2026-12-28T20:11:45Z",
+   "orte": [
+    "frohnau"
+   ]
+  },
+  {
+   "id": "bezirksamt:1968e434bc49",
+   "quelle": "bezirksamt",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen",
+   "titel": "Gemeinsam statt einsam: Reinickendorf lädt am 16. Dezember zum Aktionstag gegen Einsamkeit ein",
+   "text": "Am Mittwoch, 16. Dezember 2026, findet der offizielle Reinickendorfer Tag gegen Einsamkeit unter dem Motto „Gemeinsam statt einsam“ statt. Der Aktionstag wurde am 16. Dezember 2024 vom Bezirksamt Reinickendorf offiziell ausgerufen.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1746864.php",
+   "datum": "2026-12-02",
+   "kategorie": "verwaltung",
+   "ort": "Hermsdorf",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "termine": [
+    "2026-12-16",
+    "2026-12-24"
+   ]
   },
   {
    "id": "bezirksamt:6a69811cfafb",
@@ -1451,7 +1810,28 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T20:52:44Z"
+   "abgerufen": "2026-12-27T20:52:44Z",
+   "orte": [
+    "frohnau"
+   ]
+  },
+  {
+   "id": "bezirksamt_jahr:6a69811cfafb",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Zwei Reinickendorfer mit Berliner Ehrennadel ausgezeichnet",
+   "text": "Mit der Berliner Ehrennadel geehrt: Christa Nagel und Manfred Scholz © BA Rdf Am 30. November 2026 wurden im Festsaal des Roten Rathauses zwölf Berliner Ehrennadeln für besonderes soziales Engagement verliehen. Zwei Auszeichnungen gingen an die Reinickendorfer Ehrenamtlichen Christa Nagel und Manfred Scholz.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1746160.php",
+   "datum": "2026-12-01",
+   "kategorie": "verwaltung",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "dorfzeitung:7c4bb2469ace",
@@ -1466,7 +1846,10 @@
    "lat": 52.633616,
    "lng": 13.291115,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T16:44:34Z"
+   "abgerufen": "2026-12-27T16:44:34Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ev_schule_news:61672cc4da36",
@@ -1481,7 +1864,10 @@
    "lat": 52.630663,
    "lng": 13.282571,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:11:45Z"
+   "abgerufen": "2026-12-28T20:11:45Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "dorfzeitung:8911af369e36",
@@ -1499,6 +1885,9 @@
    "abgerufen": "2026-12-27T16:44:34Z",
    "termine": [
     "2026-12-02"
+   ],
+   "orte": [
+    "frohnau"
    ]
   },
   {
@@ -1514,7 +1903,10 @@
    "lat": 52.630663,
    "lng": 13.282571,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:11:45Z"
+   "abgerufen": "2026-12-28T20:11:45Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ev_schule_news:268f468ebb7f",
@@ -1529,7 +1921,10 @@
    "lat": 52.630663,
    "lng": 13.282571,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:11:45Z"
+   "abgerufen": "2026-12-28T20:11:45Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ev_schule_news:d4b5d139df26",
@@ -1544,7 +1939,10 @@
    "lat": 52.630663,
    "lng": 13.282571,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:11:45Z"
+   "abgerufen": "2026-12-28T20:11:45Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ev_schule_news:1f1b4b30e02e",
@@ -1559,12 +1957,15 @@
    "lat": 52.630663,
    "lng": 13.282571,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:11:45Z"
+   "abgerufen": "2026-12-28T20:11:45Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "bezirksamt_jahr:21932469af05",
    "quelle": "bezirksamt_jahr",
-   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen 2026 (Jahresliste)",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
    "titel": "Zaun schützt Rosenpflanzungen auf dem Zeltinger Platz",
    "text": "Am Zeltinger Platz ist damit begonnen worden, einen Zaun zum Schutz der dortigen Rosenpflanzungen zu errichten. Die Maßnahme erfolgt in Abstimmung mit den zuständigen Denkmalschutzbehörden und soll dazu beitragen, die Rosenbeete vor weiteren Beschädigungen zu bewahren.",
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1744917.php",
@@ -1574,7 +1975,10 @@
    "lat": 52.633616,
    "lng": 13.291115,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T20:52:44Z"
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ekg_frohnau_news:e3e29fb0534a",
@@ -1589,7 +1993,10 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T09:27:24Z"
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ev_schule_news:af77a45cd45c",
@@ -1604,12 +2011,15 @@
    "lat": 52.630663,
    "lng": 13.282571,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:11:45Z"
+   "abgerufen": "2026-12-28T20:11:45Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "bezirksamt_jahr:406dd2c1f6b1",
    "quelle": "bezirksamt_jahr",
-   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen 2026 (Jahresliste)",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
    "titel": "Reinickendorf ehrt stille Helden des Alltags",
    "text": "v.l.: Michael Grothe, Dagmar Wehle, Bezirksbürgermeister Sebastian Pieper, Sabine und Jörg Nußbäumer, Barbara Ellen Speckner, Fatma Batmanoglu, BVV-Vorsteherin Emine Demirbüken-Wegner, Regina Vollbrecht.",
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1743122.php",
@@ -1619,7 +2029,13 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-27T20:52:44Z"
+   "abgerufen": "2026-12-29T15:28:08Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-02-01"
+   ]
   },
   {
    "id": "ev_schule_news:ef8bfbf6933c",
@@ -1634,7 +2050,10 @@
    "lat": 52.630663,
    "lng": 13.282571,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:11:45Z"
+   "abgerufen": "2026-12-28T20:11:45Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "dorfzeitung:0b26988f2936",
@@ -1649,7 +2068,10 @@
    "lat": 52.633616,
    "lng": 13.291115,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T16:44:34Z"
+   "abgerufen": "2026-12-27T16:44:34Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ev_schule_news:74bbb880fd4d",
@@ -1664,7 +2086,10 @@
    "lat": 52.630663,
    "lng": 13.282571,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:11:45Z"
+   "abgerufen": "2026-12-28T20:11:45Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "dorfzeitung:574d34e4a7ae",
@@ -1679,7 +2104,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T16:44:34Z"
+   "abgerufen": "2026-12-27T16:44:34Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "dorfzeitung:5bcd627eccb3",
@@ -1694,7 +2122,10 @@
    "lat": 52.633616,
    "lng": 13.291115,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T16:44:34Z"
+   "abgerufen": "2026-12-27T16:44:34Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ekg_frohnau_news:a9f9d2bbac07",
@@ -1709,7 +2140,10 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T09:27:24Z"
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ev_schule_news:4a4f53fc02eb",
@@ -1724,7 +2158,10 @@
    "lat": 52.633616,
    "lng": 13.291115,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:11:45Z"
+   "abgerufen": "2026-12-28T20:11:45Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ev_schule_news:65ec5b45a774",
@@ -1739,7 +2176,10 @@
    "lat": 52.630663,
    "lng": 13.282571,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:11:45Z"
+   "abgerufen": "2026-12-28T20:11:45Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "dorfzeitung:d92b0143f1b9",
@@ -1757,6 +2197,9 @@
    "abgerufen": "2026-12-27T16:44:34Z",
    "termine": [
     "2026-11-12"
+   ],
+   "orte": [
+    "frohnau"
    ]
   },
   {
@@ -1772,7 +2215,10 @@
    "lat": 52.630663,
    "lng": 13.282571,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:11:45Z"
+   "abgerufen": "2026-12-28T20:11:45Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "dorfzeitung:266c3c4d4c82",
@@ -1787,7 +2233,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T16:44:34Z"
+   "abgerufen": "2026-12-27T16:44:34Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "dorfzeitung:db0b2042304a",
@@ -1805,6 +2254,9 @@
    "abgerufen": "2026-12-27T22:17:00Z",
    "termine": [
     "2026-11-02"
+   ],
+   "orte": [
+    "frohnau"
    ]
   },
   {
@@ -1823,6 +2275,9 @@
    "abgerufen": "2026-12-27T22:17:00Z",
    "termine": [
     "2026-11-04"
+   ],
+   "orte": [
+    "frohnau"
    ]
   },
   {
@@ -1838,7 +2293,10 @@
    "lat": 52.635076,
    "lng": 13.293863,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T03:29:25Z"
+   "abgerufen": "2026-12-29T03:29:25Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ev_schule_news:fcc59600a31a",
@@ -1853,7 +2311,10 @@
    "lat": 52.630663,
    "lng": 13.282571,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:11:45Z"
+   "abgerufen": "2026-12-28T20:11:45Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "dorfzeitung:c20cbb76991b",
@@ -1868,7 +2329,10 @@
    "lat": 52.639423,
    "lng": 13.29221,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T22:17:00Z"
+   "abgerufen": "2026-12-27T22:17:00Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "dorfzeitung:9c1c374387fc",
@@ -1883,7 +2347,10 @@
    "lat": 52.638677,
    "lng": 13.298653,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T22:17:00Z"
+   "abgerufen": "2026-12-27T22:17:00Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ev_schule_news:837449d89ec2",
@@ -1898,7 +2365,10 @@
    "lat": 52.630663,
    "lng": 13.282571,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:11:45Z"
+   "abgerufen": "2026-12-28T20:11:45Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "ev_schule_news:94c769103ceb",
@@ -1913,7 +2383,10 @@
    "lat": 52.631465,
    "lng": 13.283104,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:11:45Z"
+   "abgerufen": "2026-12-28T20:11:45Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "dorfzeitung:d5494dca88b1",
@@ -1928,7 +2401,10 @@
    "lat": 52.63279,
    "lng": 13.281034,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T22:17:00Z"
+   "abgerufen": "2026-12-27T22:17:00Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "dorfzeitung:dc6d407df81d",
@@ -1943,7 +2419,10 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-27T22:17:00Z"
+   "abgerufen": "2026-12-27T22:17:00Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "dorfzeitung:9b5187e0e171",
@@ -1958,7 +2437,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T22:17:00Z"
+   "abgerufen": "2026-12-27T22:17:00Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "dorfzeitung:64cf7ee9dab8",
@@ -1973,7 +2455,10 @@
    "lat": 52.637407,
    "lng": 13.274074,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T22:17:00Z"
+   "abgerufen": "2026-12-27T22:17:00Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "dorfzeitung:5a4521a066f6",
@@ -1988,7 +2473,10 @@
    "lat": 52.63245,
    "lng": 13.287998,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T22:17:00Z"
+   "abgerufen": "2026-12-27T22:17:00Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "dorfzeitung:447264c3ef01",
@@ -2003,7 +2491,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T22:17:00Z"
+   "abgerufen": "2026-12-27T22:17:00Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "dorfzeitung:f5ec9aa1249a",
@@ -2018,7 +2509,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T22:17:00Z"
+   "abgerufen": "2026-12-27T22:17:00Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "dorfzeitung:f43c6dac3cde",
@@ -2033,7 +2527,10 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-27T22:17:00Z"
+   "abgerufen": "2026-12-27T22:17:00Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "entwicklungsstadt_suche:1080af25a188",
@@ -2048,7 +2545,10 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T03:29:25Z"
+   "abgerufen": "2026-12-29T03:29:25Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "dorfzeitung:5a95eceb4c1b",
@@ -2063,7 +2563,10 @@
    "lat": 52.628624,
    "lng": 13.295531,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-27T22:17:00Z"
+   "abgerufen": "2026-12-27T22:17:00Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "entwicklungsstadt_suche:8ac08c9980e4",
@@ -2078,7 +2581,10 @@
    "lat": 52.635454,
    "lng": 13.299051,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T03:29:25Z"
+   "abgerufen": "2026-12-29T03:29:25Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "entwicklungsstadt_suche:b91d835b0ffe",
@@ -2097,6 +2603,9 @@
    "termine": [
     "2026-08-15",
     "2026-08-28"
+   ],
+   "orte": [
+    "frohnau"
    ]
   },
   {
@@ -2116,6 +2625,9 @@
    "termine": [
     "2026-08-10",
     "2026-08-25"
+   ],
+   "orte": [
+    "frohnau"
    ]
   },
   {
@@ -2135,6 +2647,9 @@
    "termine": [
     "2026-07-29",
     "2026-08-28"
+   ],
+   "orte": [
+    "frohnau"
    ]
   },
   {
@@ -2150,7 +2665,10 @@
    "lat": 52.641635,
    "lng": 13.287602,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z"
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "frohnauer_sc:d6df77aae334",
@@ -2165,7 +2683,10 @@
    "lat": 52.641635,
    "lng": 13.287602,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z"
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "frohnauer_sc:57d432b6b604",
@@ -2180,7 +2701,10 @@
    "lat": 52.641635,
    "lng": 13.287602,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z"
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ]
   },
   {
    "id": "viz:9cf73b5fce33",
@@ -2195,7 +2719,11 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T09:27:24Z",
+   "abgerufen": "2026-12-29T15:28:08Z",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ],
    "gueltig_bis": "2027-02-28T17:00:00Z"
   }
  ]
