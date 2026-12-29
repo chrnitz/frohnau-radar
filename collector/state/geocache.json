@@ -1,7 +1,16 @@
 {
+"almutstraße, hermsdorf, berlin": {
+"lat": 52.614867,
+"lng": 13.317367,
+"t": 1798559500
+},
 "aussteig, frohnau, berlin": {
 "miss": true,
 "t": 1798409299
+},
+"bahnring, frohnau, berlin": {
+"miss": true,
+"t": 1798559498
 },
 "benediktinerstraße 11, frohnau, berlin": {
 "lat": 52.631465,
@@ -20,6 +29,11 @@
 "lat": 52.628624,
 "lng": 13.295531,
 "t": 1798389902
+},
+"burgfrauenstraße, hermsdorf, berlin": {
+"lat": 52.626864,
+"lng": 13.30491,
+"t": 1798559521
 },
 "centre bagatelle, berlin": {
 "lat": 52.634748,
@@ -49,6 +63,11 @@
 "miss": true,
 "t": 1798409845
 },
+"falkentaler steig 16, hermsdorf, berlin": {
+"lat": 52.620803,
+"lng": 13.302529,
+"t": 1798559498
+},
 "fellbacher straße 25, frohnau, berlin": {
 "miss": true,
 "t": 1798389898
@@ -56,6 +75,16 @@
 "fellbacher straße, frohnau, berlin": {
 "miss": true,
 "t": 1798389899
+},
+"fichtestraße, hermsdorf, berlin": {
+"lat": 52.61231,
+"lng": 13.305751,
+"t": 1798559538
+},
+"frohnauer straße, hermsdorf, berlin": {
+"lat": 52.625713,
+"lng": 13.29147,
+"t": 1798559525
 },
 "fuchssteinerweg 20, frohnau, berlin": {
 "lat": 52.63578,
@@ -77,6 +106,20 @@
 "lng": 13.27328,
 "t": 1798409844
 },
+"heidenheimer straße, hermsdorf, berlin": {
+"lat": 52.615812,
+"lng": 13.300226,
+"t": 1798559531
+},
+"hermsdorfer damm 195, hermsdorf, berlin": {
+"lat": 52.621447,
+"lng": 13.307207,
+"t": 1798559533
+},
+"indoor-spielplatz, hermsdorf, berlin": {
+"miss": true,
+"t": 1798559520
+},
 "invalidensiedlung, berlin": {
 "lat": 52.65492,
 "lng": 13.283922,
@@ -95,6 +138,16 @@
 "lng": 13.298653,
 "t": 1798409834
 },
+"kurhausstraße 30, hermsdorf, berlin": {
+"lat": 52.624708,
+"lng": 13.294081,
+"t": 1798559540
+},
+"laufer, hermsdorf, berlin": {
+"lat": 52.617146,
+"lng": 13.316011,
+"t": 1798559524
+},
 "laurinsteig, frohnau, berlin": {
 "lat": 52.637407,
 "lng": 13.274074,
@@ -110,6 +163,11 @@
 "lng": 13.281034,
 "t": 1798409835
 },
+"läufer, hermsdorf, berlin": {
+"lat": 52.617146,
+"lng": 13.316011,
+"t": 1798559526
+},
 "mehring, frohnau, berlin": {
 "miss": true,
 "t": 1798409842
@@ -118,6 +176,11 @@
 "lat": 52.638811,
 "lng": 13.295307,
 "t": 1798409843
+},
+"mühlenfeldstraße, hermsdorf, berlin": {
+"lat": 52.607789,
+"lng": 13.292368,
+"t": 1798559523
 },
 "oranienburger chaussee, frohnau, berlin": {
 "lat": 52.644209,
@@ -128,9 +191,26 @@
 "miss": true,
 "t": 1798389893
 },
+"scharnweberstraße, hermsdorf, berlin": {
+"miss": true,
+"t": 1798559541
+},
+"schildower straße, hermsdorf, berlin": {
+"lat": 52.622407,
+"lng": 13.319244,
+"t": 1798559534
+},
+"schulstraße, hermsdorf, berlin": {
+"miss": true,
+"t": 1798559537
+},
 "schulweg, frohnau, berlin": {
 "miss": true,
 "t": 1798488730
+},
+"schulweg, hermsdorf, berlin": {
+"miss": true,
+"t": 1798559536
 },
 "schönfließer straße 13, frohnau, berlin": {
 "lat": 52.641635,
@@ -150,6 +230,10 @@
 "lng": 13.29221,
 "t": 1798409833
 },
+"seufer, hermsdorf, berlin": {
+"miss": true,
+"t": 1798559529
+},
 "sigismundkorso 13, frohnau, berlin": {
 "lat": 52.630663,
 "lng": 13.282571,
@@ -159,6 +243,11 @@
 "lat": 52.639593,
 "lng": 13.289282,
 "t": 1798409199
+},
+"spielplatz, hermsdorf, berlin": {
+"lat": 52.623166,
+"lng": 13.319138,
+"t": 1798559530
 },
 "spießweg 7, hermsdorf, berlin": {
 "miss": true,
@@ -172,6 +261,11 @@
 "miss": true,
 "t": 1798409831
 },
+"sportplatz, hermsdorf, berlin": {
+"lat": 52.622734,
+"lng": 13.292083,
+"t": 1798559535
+},
 "stadtteilbibliothek frohnau, berlin": {
 "lat": 52.63544,
 "lng": 13.295141,
@@ -181,9 +275,28 @@
 "miss": true,
 "t": 1798390737
 },
+"studienplatz, frohnau, berlin": {
+"miss": true,
+"t": 1798559501
+},
 "thüring, frohnau, berlin": {
 "miss": true,
 "t": 1798389894
+},
+"ulmenstraße, hermsdorf, berlin": {
+"lat": 52.614305,
+"lng": 13.312906,
+"t": 1798559520
+},
+"wachsmuthstraße 25, hermsdorf, berlin": {
+"lat": 52.617456,
+"lng": 13.311047,
+"t": 1798559527
+},
+"waldseeweg, hermsdorf, berlin": {
+"lat": 52.620987,
+"lng": 13.313401,
+"t": 1798559528
 },
 "wildkanzelweg 28, frohnau, berlin": {
 "lat": 52.647422,
@@ -199,6 +312,10 @@
 "lat": 52.633616,
 "lng": 13.291115,
 "t": 1798389897
+},
+"zeltinger platz, hermsdorf, berlin": {
+"miss": true,
+"t": 1798559539
 },
 "zeltinger straße 6, frohnau, berlin": {
 "lat": 52.634748,

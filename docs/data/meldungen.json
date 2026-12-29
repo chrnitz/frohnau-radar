@@ -1,6 +1,6 @@
 {
- "generiert": "2026-12-29T15:28:08Z",
- "anzahl": 136,
+ "generiert": "2026-12-29T15:50:32Z",
+ "anzahl": 179,
  "meldungen": [
   {
    "id": "viz_tic:3a7811e4724b",
@@ -9,36 +9,18 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-29T15:28:08Z",
+   "datum": "2026-12-29T15:50:32Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:28:08Z",
+   "abgerufen": "2026-12-29T15:50:32Z",
    "orte": [
     "frohnau",
     "hermsdorf"
    ],
    "gueltig_bis": "2027-02-28T23:59:00Z"
-  },
-  {
-   "id": "sbahn:53824ad4cea4",
-   "quelle": "sbahn",
-   "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
-   "titel": "125: Fällt aus",
-   "text": "S-Bahnhof Frohnau · Linien 125",
-   "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
-   "datum": "2026-12-29T15:24:30Z",
-   "kategorie": "verkehr",
-   "ort": "Frohnau",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T15:28:08Z",
-   "orte": [
-    "frohnau"
-   ]
   },
   {
    "id": "sbahn:3eb347b9a10f",
@@ -53,7 +35,25 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T15:28:08Z",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "frohnau"
+   ]
+  },
+  {
+   "id": "sbahn:53824ad4cea4",
+   "quelle": "sbahn",
+   "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
+   "titel": "125: Fällt aus",
+   "text": "S-Bahnhof Frohnau · Linien 125",
+   "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
+   "datum": "2026-12-29T15:24:30Z",
+   "kategorie": "verkehr",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T15:50:32Z",
    "orte": [
     "frohnau"
    ]
@@ -62,7 +62,7 @@
    "id": "sbahn:a18cd1bc4a5f",
    "quelle": "sbahn",
    "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
-   "titel": "2 Abfahrten fallen aus (125)",
+   "titel": "3 Abfahrten fallen aus (125)",
    "text": "S-Bahnhof Frohnau · in den nächsten Stunden, Stand der Echtzeitdaten des VBB",
    "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
    "datum": "2026-12-29T15:24:30Z",
@@ -71,7 +71,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T15:28:08Z",
+   "abgerufen": "2026-12-29T15:50:32Z",
    "orte": [
     "frohnau"
    ]
@@ -97,6 +97,28 @@
     "2027-06-18"
    ],
    "termin_zeit": "16:00 Uhr"
+  },
+  {
+   "id": "buddhistisches_haus:b7649f925abe",
+   "quelle": "buddhistisches_haus",
+   "quelle_name": "Das Buddhistische Haus – Veranstaltungen",
+   "titel": "6-tägiger Vipassanakurs mit Dr. Julia Harfensteller (deutsch)",
+   "text": "Das Buddhistische Haus, Edelhofdamm 54 · mehrtägig bis 03.01.2028",
+   "url": "https://das-buddhistische-haus.de/de/veranstaltungen/jahresprogramm-2027-uebersicht",
+   "datum": "2026-12-28T20:01:48Z",
+   "kategorie": "oeffentlich",
+   "ort": "Edelhofdamm 54",
+   "lat": 52.635742,
+   "lng": 13.302808,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-12-28",
+    "2028-01-03"
+   ]
   },
   {
    "id": "buddhistisches_haus:f618123e87f5",
@@ -142,144 +164,12 @@
    ]
   },
   {
-   "id": "buddhistisches_haus:b7649f925abe",
-   "quelle": "buddhistisches_haus",
-   "quelle_name": "Das Buddhistische Haus – Veranstaltungen",
-   "titel": "6-tägiger Vipassanakurs mit Dr. Julia Harfensteller (deutsch)",
-   "text": "Das Buddhistische Haus, Edelhofdamm 54 · mehrtägig bis 03.01.2028",
-   "url": "https://das-buddhistische-haus.de/de/veranstaltungen/jahresprogramm-2027-uebersicht",
-   "datum": "2026-12-28T20:01:48Z",
-   "kategorie": "oeffentlich",
-   "ort": "Edelhofdamm 54",
-   "lat": 52.635742,
-   "lng": 13.302808,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-12-28",
-    "2028-01-03"
-   ]
-  },
-  {
-   "id": "ekg_frohnau:ffee5a7d0163",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Ökumenischer Gottesdienst zum Jahreswechsel",
-   "text": "Johanneskirche Frohnau · Pfarrerin Dr. Elisabeth Roth, Gemeindereferentin Katrin Schmidt, Orgel: Olav Zimmermann",
-   "url": "https://www.ekg-frohnau.de/b/okumenischer-gottesdienst-zum-jahreswechsel-67231409",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2026-12-31"
-   ],
-   "termin_zeit": "18:00 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:837fefff0c87",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Feuerwerk für zwei Trompeten und Orgel - Glühweinausschank ab 21:40 - Becher mitbringen!",
-   "text": "Johanneskirche Frohnau · Orgel: Jörg Walter, Trompete: Stephan Rudolph und Nicolai Wagener · Eintritt frei - Spende erbeten",
-   "url": "https://www.ekg-frohnau.de/b/feuerwerk-fur-orgel-mit-gluhweinausschank-ab-21-45-becher-mitbringen-kopie-68434537",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2026-12-31"
-   ],
-   "termin_zeit": "22:00 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:c09b5f3c54ca",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Regionaler Gottesdienst  in der Dorfkirche Alt-Hermsdorf",
-   "text": "Dorfkirche Alt-Hermsdorf",
-   "url": "https://www.ekg-frohnau.de/b/regionaler-gottesdienst-in-der-dorfkirche-alt-hermsdorf-59342113",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Almutstraße 7",
-   "lat": 52.615043,
-   "lng": 13.3179812,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-01-03"
-   ],
-   "termin_zeit": "10:30 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:816701b84b46",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Gesellschaftsspiele für ältere Erwachsene",
-   "text": "Gemeindesaal rechter Vorraum · Roswitha Gebhard u.a.",
-   "url": "https://www.ekg-frohnau.de/b/gesellschaftsspiele-fur-altere-erwachsene-39624871",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-01-08"
-   ],
-   "termin_zeit": "15:00 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:601b54aa1002",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Taizé-Gebet",
-   "text": "Jugendhaus Taizé-Raum · Pfarrer Lorenz Opitz",
-   "url": "https://www.ekg-frohnau.de/b/taize-gebet-69567258",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Fuchssteinerweg 20-26",
-   "lat": 52.6357449,
-   "lng": 13.2962628,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-01-08"
-   ],
-   "termin_zeit": "19:30 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:71ad7661db63",
+   "id": "ekg_frohnau:06236deb3f91",
    "quelle": "ekg_frohnau",
    "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
    "titel": "Gottesdienst - auch im Livestream",
-   "text": "Gemeindesaal der Kirchengemeinde Frohnau · Prädikant Andreas Vetter, Orgel: Claudia Bartkowski",
-   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300836",
+   "text": "Gemeindesaal der Kirchengemeinde Frohnau · Pfarrerin Dr. Elisabeth Roth",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300845",
    "datum": "2026-12-28T19:27:38Z",
    "kategorie": "oeffentlich",
    "ort": "Zeltinger Platz 18",
@@ -291,425 +181,7 @@
     "frohnau"
    ],
    "termine": [
-    "2027-01-10"
-   ],
-   "termin_zeit": "09:30 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:4a5e46f81a9f",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Ökumenischer Kindergottesdienst in St. Hildegard",
-   "text": "Katholische Kirchengemeinde St. Hildegard · KiGo-Team",
-   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-37015384",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Senheimer Str. 35-37",
-   "lat": 52.6393821,
-   "lng": 13.2918529,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-01-10"
-   ],
-   "termin_zeit": "11:00 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:46e644cdae20",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Konzert Blockflötenensembe EUTERPE",
-   "text": "Gemeindesaal der Kirchengemeinde Frohnau · EUTERPE unter der Leitung von Claudia Oberle · Eintritt ist frei. Spenden werden erbeten.",
-   "url": "https://www.ekg-frohnau.de/b/konzert-blockflotenensembe-euterpe-claudia-oberle-69119806",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-01-10"
-   ],
-   "termin_zeit": "16:00 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:83e8ade56c03",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Literaturkreis",
-   "text": "Gemeindesaal linker Vorraum",
-   "url": "https://www.ekg-frohnau.de/b/literaturkreis-69468667",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-01-14"
-   ],
-   "termin_zeit": "14:30 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:9331f056dd36",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Armenien Reiseerinnerungen der letzten Gemeindereise und Vorschau Gemeindereise 2027",
-   "text": "Gemeindesaal der Kirchengemeinde Frohnau · Mitreisende, Gerald und Petra Mertens, Gerold Vorländer, Duduk-Spieler Wolfgang",
-   "url": "https://www.ekg-frohnau.de/b/armenien-reiseerinnerungen-69093731",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-01-15"
-   ],
-   "termin_zeit": "19:30 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:d7435e60f251",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Gottesdienst mit Taufen - auch im Livestream",
-   "text": "Gemeindesaal der Kirchengemeinde Frohnau · Pfarrerin Dr. Elisabeth Roth, Bläserchor, Leitung: Stephan Rudolph, Flügel: Jörg Walter",
-   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300837",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-01-17"
-   ],
-   "termin_zeit": "09:30 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:74b34143bf97",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Kindergottesdienst",
-   "text": "Gemeindesaal der Kirchengemeinde Frohnau · KiGo-Team",
-   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-37150820",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-01-17"
-   ],
-   "termin_zeit": "11:00 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:afed8b7e9f72",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Taizé-Gebet",
-   "text": "Jugendhaus Taizé-Raum · Pfarrer Lorenz Opitz",
-   "url": "https://www.ekg-frohnau.de/b/taize-gebet-69567339",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Fuchssteinerweg 20-26",
-   "lat": 52.6357449,
-   "lng": 13.2962628,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-01-22"
-   ],
-   "termin_zeit": "18:30 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:dc1f9dd17b97",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "FrohLaWi-Filmabend \"Ackerflimmern\"",
-   "text": "Gemeindesaal der Kirchengemeinde Frohnau",
-   "url": "https://www.ekg-frohnau.de/b/frohlawi-filmabend-ackerflimmern-69378341",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-01-22"
-   ],
-   "termin_zeit": "20:00 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:833dc670c23f",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Gottesdienst mit Abendmahl - auch im Livestream",
-   "text": "Gemeindesaal der Kirchengemeinde Frohnau · Pfarrer Lorenz Opitz, Elternchor, musikalische Leitung: J. Walter",
-   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300838",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-01-24"
-   ],
-   "termin_zeit": "09:30 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:1943626aaebb",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Kindergottesdienst",
-   "text": "Gemeindesaal der Kirchengemeinde Frohnau · KiGo-Team",
-   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-37273696",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-01-24"
-   ],
-   "termin_zeit": "11:00 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:f10f7bb8a351",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Teestuben-Disco für Kinder ab 8 Jahren",
-   "text": "Jugendhaus \"Die Teestube\" · Team Teestuben-Disco · 1,50 Euro",
-   "url": "https://www.ekg-frohnau.de/b/teestuben-disco-fur-kinder-ab-8-jahren-59342459",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Fuchssteinerweg 20-26",
-   "lat": 52.6357449,
-   "lng": 13.2962628,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-01-29"
-   ],
-   "termin_zeit": "17:00 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:6fa1600266fc",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Gottesdienst - auch im Livestream",
-   "text": "Gemeindesaal der Kirchengemeinde Frohnau · Pfarrerin Dr. Elisabeth Roth, Gesangsquartett, musikalische Leitung: Jörg Walter",
-   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300839",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-01-31"
-   ],
-   "termin_zeit": "09:30 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:e95768895080",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Gottesdienst - auch im Livestream",
-   "text": "Gemeindesaal der Kirchengemeinde Frohnau · Pfarrer Lorenz Opitz, Blockflötenensemble, Leitung: Bettina Gutsche, Flügel: NN",
-   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300840",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-02-07"
-   ],
-   "termin_zeit": "09:30 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:790b128aad87",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Kindergottesdienst",
-   "text": "Gemeindesaal der Kirchengemeinde Frohnau · KiGo-Team",
-   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-37410133",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-02-07"
-   ],
-   "termin_zeit": "11:00 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:833179e678bd",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Gesellschaftsspiele für ältere Erwachsene",
-   "text": "Johanneskirche linker Vorraum · Roswitha Gebhard u.a.",
-   "url": "https://www.ekg-frohnau.de/b/gesellschaftsspiele-fur-altere-erwachsene-39624870",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-02-12"
-   ],
-   "termin_zeit": "15:00 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:56a2a777c762",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Gottesdienst mit Abendmahl - auch im Livestream",
-   "text": "Gemeindesaal der Kirchengemeinde Frohnau · Pfarrer Lorenz Opitz, Kantatenchor, musikalische Leitung: Jörg Walter",
-   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300841",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-02-14"
-   ],
-   "termin_zeit": "09:30 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:7d84b33d20ea",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Kindergottesdienst",
-   "text": "Gemeindesaal der Kirchengemeinde Frohnau · KiGo-Team",
-   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-37700628",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-02-14"
-   ],
-   "termin_zeit": "11:00 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:7a4cc0b4ab55",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Sitzung des Gemeindebeirates",
-   "text": "Gemeindesaal der Kirchengemeinde Frohnau",
-   "url": "https://www.ekg-frohnau.de/b/sitzung-des-gemeindebeirates-68150275",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-02-15"
-   ],
-   "termin_zeit": "19:30 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:d84324cae9a4",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Familiengottesdienst mit Taufen - auch im Livestream",
-   "text": "Gemeindesaal der Kirchengemeinde Frohnau · Pfarrerin Dr. Elisabeth Roth,",
-   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300844",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-02-21"
+    "2027-03-07"
    ],
    "termin_zeit": "09:30 Uhr"
   },
@@ -736,56 +208,12 @@
    "termin_zeit": "11:00 Uhr"
   },
   {
-   "id": "ekg_frohnau:e772f50ea0bc",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Teestuben-Disco für Kinder ab 8 Jahren",
-   "text": "Jugendhaus \"Die Teestube\" · Team Teestuben-Disco · 1,50 Euro",
-   "url": "https://www.ekg-frohnau.de/b/teestuben-disco-fur-kinder-ab-8-jahren-59342499",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Fuchssteinerweg 20-26",
-   "lat": 52.6357449,
-   "lng": 13.2962628,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-02-26"
-   ],
-   "termin_zeit": "17:00 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:45e8962240c6",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Gottesdienst - auch im Livestream",
-   "text": "Gemeindesaal der Kirchengemeinde Frohnau · Prädikantin Dr. Maren Topf-Schleuning",
-   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300842",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-02-28"
-   ],
-   "termin_zeit": "09:30 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:6288a64bdd8b",
+   "id": "ekg_frohnau:1943626aaebb",
    "quelle": "ekg_frohnau",
    "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
    "titel": "Kindergottesdienst",
    "text": "Gemeindesaal der Kirchengemeinde Frohnau · KiGo-Team",
-   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-38009741",
+   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-37273696",
    "datum": "2026-12-28T19:27:38Z",
    "kategorie": "oeffentlich",
    "ort": "Zeltinger Platz 18",
@@ -797,7 +225,7 @@
     "frohnau"
    ],
    "termine": [
-    "2027-02-28"
+    "2027-01-24"
    ],
    "termin_zeit": "11:00 Uhr"
   },
@@ -824,28 +252,6 @@
    "termin_zeit": "18:00 Uhr"
   },
   {
-   "id": "ekg_frohnau:06236deb3f91",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Gottesdienst - auch im Livestream",
-   "text": "Gemeindesaal der Kirchengemeinde Frohnau · Pfarrerin Dr. Elisabeth Roth",
-   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300845",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-03-07"
-   ],
-   "termin_zeit": "09:30 Uhr"
-  },
-  {
    "id": "ekg_frohnau:203dd388db0b",
    "quelle": "ekg_frohnau",
    "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
@@ -864,116 +270,6 @@
    ],
    "termine": [
     "2027-03-07"
-   ],
-   "termin_zeit": "11:00 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:8a741a5cce42",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Gesellschaftsspiele für ältere Erwachsene",
-   "text": "Johanneskirche linker Vorraum · Roswitha Gebhard u.a.",
-   "url": "https://www.ekg-frohnau.de/b/gesellschaftsspiele-fur-altere-erwachsene-39624872",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-03-12"
-   ],
-   "termin_zeit": "15:00 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:de03293281d1",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Gottesdienst - auch im Livestream",
-   "text": "Gemeindesaal der Kirchengemeinde Frohnau · Pfarrer Lorenz Opitz",
-   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300843",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-03-14"
-   ],
-   "termin_zeit": "09:30 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:9876022e300b",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Kindergottesdienst",
-   "text": "Gemeindesaal der Kirchengemeinde Frohnau · KiGo-Team",
-   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-38290111",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-03-14"
-   ],
-   "termin_zeit": "11:00 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:b61b6d0c1081",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Gottesdienst - auch im Livestream",
-   "text": "Johanneskirche Frohnau · Pfarrer Gerold Vorländer, Bläserchor, Leitung: Stephan Rudolph",
-   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70301482",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-03-21"
-   ],
-   "termin_zeit": "10:00 Uhr"
-  },
-  {
-   "id": "ekg_frohnau:58306c59a426",
-   "quelle": "ekg_frohnau",
-   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
-   "titel": "Kindergottesdienst",
-   "text": "Gemeindesaal der Kirchengemeinde Frohnau · KiGo-Team",
-   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-38410200",
-   "datum": "2026-12-28T19:27:38Z",
-   "kategorie": "oeffentlich",
-   "ort": "Zeltinger Platz 18",
-   "lat": 52.6341846,
-   "lng": 13.2919723,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-03-21"
    ],
    "termin_zeit": "11:00 Uhr"
   },
@@ -1000,12 +296,12 @@
    "termin_zeit": "11:00 Uhr"
   },
   {
-   "id": "ekg_frohnau:e219ef2db1dc",
+   "id": "ekg_frohnau:45e8962240c6",
    "quelle": "ekg_frohnau",
    "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
    "titel": "Gottesdienst - auch im Livestream",
-   "text": "Johanneskirche Frohnau",
-   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70301485",
+   "text": "Gemeindesaal der Kirchengemeinde Frohnau · Prädikantin Dr. Maren Topf-Schleuning",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300842",
    "datum": "2026-12-28T19:27:38Z",
    "kategorie": "oeffentlich",
    "ort": "Zeltinger Platz 18",
@@ -1017,9 +313,383 @@
     "frohnau"
    ],
    "termine": [
-    "2027-03-28"
+    "2027-02-28"
    ],
-   "termin_zeit": "10:00 Uhr"
+   "termin_zeit": "09:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:46e644cdae20",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Konzert Blockflötenensembe EUTERPE",
+   "text": "Gemeindesaal der Kirchengemeinde Frohnau · EUTERPE unter der Leitung von Claudia Oberle · Eintritt ist frei. Spenden werden erbeten.",
+   "url": "https://www.ekg-frohnau.de/b/konzert-blockflotenensembe-euterpe-claudia-oberle-69119806",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-01-10"
+   ],
+   "termin_zeit": "16:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:4a5e46f81a9f",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Ökumenischer Kindergottesdienst in St. Hildegard",
+   "text": "Katholische Kirchengemeinde St. Hildegard · KiGo-Team",
+   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-37015384",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Senheimer Str. 35-37",
+   "lat": 52.6393821,
+   "lng": 13.2918529,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-01-10"
+   ],
+   "termin_zeit": "11:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:56a2a777c762",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gottesdienst mit Abendmahl - auch im Livestream",
+   "text": "Gemeindesaal der Kirchengemeinde Frohnau · Pfarrer Lorenz Opitz, Kantatenchor, musikalische Leitung: Jörg Walter",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300841",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-02-14"
+   ],
+   "termin_zeit": "09:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:58306c59a426",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Kindergottesdienst",
+   "text": "Gemeindesaal der Kirchengemeinde Frohnau · KiGo-Team",
+   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-38410200",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-03-21"
+   ],
+   "termin_zeit": "11:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:601b54aa1002",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Taizé-Gebet",
+   "text": "Jugendhaus Taizé-Raum · Pfarrer Lorenz Opitz",
+   "url": "https://www.ekg-frohnau.de/b/taize-gebet-69567258",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Fuchssteinerweg 20-26",
+   "lat": 52.6357449,
+   "lng": 13.2962628,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-01-08"
+   ],
+   "termin_zeit": "19:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:6288a64bdd8b",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Kindergottesdienst",
+   "text": "Gemeindesaal der Kirchengemeinde Frohnau · KiGo-Team",
+   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-38009741",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-02-28"
+   ],
+   "termin_zeit": "11:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:6fa1600266fc",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gottesdienst - auch im Livestream",
+   "text": "Gemeindesaal der Kirchengemeinde Frohnau · Pfarrerin Dr. Elisabeth Roth, Gesangsquartett, musikalische Leitung: Jörg Walter",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300839",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-01-31"
+   ],
+   "termin_zeit": "09:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:71ad7661db63",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gottesdienst - auch im Livestream",
+   "text": "Gemeindesaal der Kirchengemeinde Frohnau · Prädikant Andreas Vetter, Orgel: Claudia Bartkowski",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300836",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-01-10"
+   ],
+   "termin_zeit": "09:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:74b34143bf97",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Kindergottesdienst",
+   "text": "Gemeindesaal der Kirchengemeinde Frohnau · KiGo-Team",
+   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-37150820",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-01-17"
+   ],
+   "termin_zeit": "11:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:790b128aad87",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Kindergottesdienst",
+   "text": "Gemeindesaal der Kirchengemeinde Frohnau · KiGo-Team",
+   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-37410133",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-02-07"
+   ],
+   "termin_zeit": "11:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:7a4cc0b4ab55",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Sitzung des Gemeindebeirates",
+   "text": "Gemeindesaal der Kirchengemeinde Frohnau",
+   "url": "https://www.ekg-frohnau.de/b/sitzung-des-gemeindebeirates-68150275",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-02-15"
+   ],
+   "termin_zeit": "19:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:7d84b33d20ea",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Kindergottesdienst",
+   "text": "Gemeindesaal der Kirchengemeinde Frohnau · KiGo-Team",
+   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-37700628",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-02-14"
+   ],
+   "termin_zeit": "11:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:816701b84b46",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gesellschaftsspiele für ältere Erwachsene",
+   "text": "Gemeindesaal rechter Vorraum · Roswitha Gebhard u.a.",
+   "url": "https://www.ekg-frohnau.de/b/gesellschaftsspiele-fur-altere-erwachsene-39624871",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-01-08"
+   ],
+   "termin_zeit": "15:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:833179e678bd",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gesellschaftsspiele für ältere Erwachsene",
+   "text": "Johanneskirche linker Vorraum · Roswitha Gebhard u.a.",
+   "url": "https://www.ekg-frohnau.de/b/gesellschaftsspiele-fur-altere-erwachsene-39624870",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-02-12"
+   ],
+   "termin_zeit": "15:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:833dc670c23f",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gottesdienst mit Abendmahl - auch im Livestream",
+   "text": "Gemeindesaal der Kirchengemeinde Frohnau · Pfarrer Lorenz Opitz, Elternchor, musikalische Leitung: J. Walter",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300838",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-01-24"
+   ],
+   "termin_zeit": "09:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:837fefff0c87",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Feuerwerk für zwei Trompeten und Orgel - Glühweinausschank ab 21:40 - Becher mitbringen!",
+   "text": "Johanneskirche Frohnau · Orgel: Jörg Walter, Trompete: Stephan Rudolph und Nicolai Wagener · Eintritt frei - Spende erbeten",
+   "url": "https://www.ekg-frohnau.de/b/feuerwerk-fur-orgel-mit-gluhweinausschank-ab-21-45-becher-mitbringen-kopie-68434537",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2026-12-31"
+   ],
+   "termin_zeit": "22:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:83e8ade56c03",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Literaturkreis",
+   "text": "Gemeindesaal linker Vorraum",
+   "url": "https://www.ekg-frohnau.de/b/literaturkreis-69468667",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-01-14"
+   ],
+   "termin_zeit": "14:30 Uhr"
   },
   {
    "id": "ekg_frohnau:87f355816337",
@@ -1044,101 +714,83 @@
    "termin_zeit": "10:00 Uhr"
   },
   {
-   "id": "bagatelle:668251a88cb4",
-   "quelle": "bagatelle",
-   "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Neujahrskonzert",
-   "text": "Centre Bagatelle",
-   "url": "https://www.centre-bagatelle.de/events/neujahrskonzert/",
-   "datum": "2026-12-28T17:26:26Z",
+   "id": "ekg_frohnau:8a741a5cce42",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gesellschaftsspiele für ältere Erwachsene",
+   "text": "Johanneskirche linker Vorraum · Roswitha Gebhard u.a.",
+   "url": "https://www.ekg-frohnau.de/b/gesellschaftsspiele-fur-altere-erwachsene-39624872",
+   "datum": "2026-12-28T19:27:38Z",
    "kategorie": "oeffentlich",
-   "ort": "Centre Bagatelle",
-   "lat": 52.634748,
-   "lng": 13.2929,
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
    "genauigkeit": "adresse",
    "abgerufen": "2026-12-29T15:24:30Z",
    "orte": [
     "frohnau"
    ],
    "termine": [
-    "2027-01-01"
-   ]
+    "2027-03-12"
+   ],
+   "termin_zeit": "15:00 Uhr"
   },
   {
-   "id": "bagatelle:2bfc4d350b3e",
-   "quelle": "bagatelle",
-   "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "It´s Dan-Tastic II",
-   "text": "Centre Bagatelle · Modern / Folk / Crossover",
-   "url": "https://www.centre-bagatelle.de/musik/its-dan-tastic-ii/",
-   "datum": "2026-12-28T17:26:26Z",
+   "id": "ekg_frohnau:9331f056dd36",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Armenien Reiseerinnerungen der letzten Gemeindereise und Vorschau Gemeindereise 2027",
+   "text": "Gemeindesaal der Kirchengemeinde Frohnau · Mitreisende, Gerald und Petra Mertens, Gerold Vorländer, Duduk-Spieler Wolfgang",
+   "url": "https://www.ekg-frohnau.de/b/armenien-reiseerinnerungen-69093731",
+   "datum": "2026-12-28T19:27:38Z",
    "kategorie": "oeffentlich",
-   "ort": "Centre Bagatelle",
-   "lat": 52.634748,
-   "lng": 13.2929,
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
    "genauigkeit": "adresse",
    "abgerufen": "2026-12-29T15:24:30Z",
    "orte": [
     "frohnau"
    ],
    "termine": [
-    "2027-01-08"
-   ]
+    "2027-01-15"
+   ],
+   "termin_zeit": "19:30 Uhr"
   },
   {
-   "id": "bagatelle:ce9249c644cf",
-   "quelle": "bagatelle",
-   "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Rendez-vous au Centre Bagatelle - Ulli Zelle und Raiko Thal",
-   "text": "Centre Bagatelle · Talk",
-   "url": "https://www.centre-bagatelle.de/entertainment/rendez-vous-au-centre-bagatelle-ulli-zelle-und-raiko-thal/",
-   "datum": "2026-12-28T17:26:26Z",
+   "id": "ekg_frohnau:9876022e300b",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Kindergottesdienst",
+   "text": "Gemeindesaal der Kirchengemeinde Frohnau · KiGo-Team",
+   "url": "https://www.ekg-frohnau.de/b/kindergottesdienst-36433319-38290111",
+   "datum": "2026-12-28T19:27:38Z",
    "kategorie": "oeffentlich",
-   "ort": "Centre Bagatelle",
-   "lat": 52.634748,
-   "lng": 13.2929,
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
    "genauigkeit": "adresse",
    "abgerufen": "2026-12-29T15:24:30Z",
    "orte": [
     "frohnau"
    ],
    "termine": [
-    "2027-01-13"
-   ]
-  },
-  {
-   "id": "bagatelle:4b969b052954",
-   "quelle": "bagatelle",
-   "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Neujahrsempfang - Willkommen 2027",
-   "text": "Centre Bagatelle · Sonderveranstaltungen · Feiern Sie den traditionellen Neujahrsempfang im Kulturhaus Centre Bagatelle mit klassischer Musik, einem reichhaltigen Buffet und bester Gesellschaft. Später lädt DJ Lupo mit",
-   "url": "https://www.centre-bagatelle.de/events/neujahrsempfang-willkommen-2027/",
-   "datum": "2026-12-28T17:26:26Z",
-   "kategorie": "oeffentlich",
-   "ort": "Centre Bagatelle",
-   "lat": 52.634748,
-   "lng": 13.2929,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
+    "2027-03-14"
    ],
-   "termine": [
-    "2027-01-16"
-   ]
+   "termin_zeit": "11:00 Uhr"
   },
   {
-   "id": "bagatelle:30b106b81b40",
-   "quelle": "bagatelle",
-   "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Musik für erwachsene Rock-Gourmets",
-   "text": "Centre Bagatelle · Modern / Folk / Crossover",
-   "url": "https://www.centre-bagatelle.de/musik/musik-fuer-erwachsene-rock-gourmets/",
-   "datum": "2026-12-28T17:26:26Z",
+   "id": "ekg_frohnau:afed8b7e9f72",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Taizé-Gebet",
+   "text": "Jugendhaus Taizé-Raum · Pfarrer Lorenz Opitz",
+   "url": "https://www.ekg-frohnau.de/b/taize-gebet-69567339",
+   "datum": "2026-12-28T19:27:38Z",
    "kategorie": "oeffentlich",
-   "ort": "Centre Bagatelle",
-   "lat": 52.634748,
-   "lng": 13.2929,
+   "ort": "Fuchssteinerweg 20-26",
+   "lat": 52.6357449,
+   "lng": 13.2962628,
    "genauigkeit": "adresse",
    "abgerufen": "2026-12-29T15:24:30Z",
    "orte": [
@@ -1146,41 +798,197 @@
    ],
    "termine": [
     "2027-01-22"
-   ]
+   ],
+   "termin_zeit": "18:30 Uhr"
   },
   {
-   "id": "bagatelle:b05f6ed7d8d7",
-   "quelle": "bagatelle",
-   "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Julia Pietschmann - Anladen",
-   "text": "Centre Bagatelle · Ausstellungen",
-   "url": "https://www.centre-bagatelle.de/dialog/julia-pietschmann-anladen/",
-   "datum": "2026-12-28T17:26:26Z",
+   "id": "ekg_frohnau:b61b6d0c1081",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gottesdienst - auch im Livestream",
+   "text": "Johanneskirche Frohnau · Pfarrer Gerold Vorländer, Bläserchor, Leitung: Stephan Rudolph",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70301482",
+   "datum": "2026-12-28T19:27:38Z",
    "kategorie": "oeffentlich",
-   "ort": "Centre Bagatelle",
-   "lat": 52.634748,
-   "lng": 13.2929,
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
    "genauigkeit": "adresse",
    "abgerufen": "2026-12-29T15:24:30Z",
    "orte": [
     "frohnau"
    ],
    "termine": [
-    "2027-01-28"
-   ]
+    "2027-03-21"
+   ],
+   "termin_zeit": "10:00 Uhr"
   },
   {
-   "id": "bagatelle:3c67376edacf",
-   "quelle": "bagatelle",
-   "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Lateinamerikanischen Rhythmen zwischen Jazz und Klassik",
-   "text": "Centre Bagatelle · Modern / Folk / Crossover",
-   "url": "https://www.centre-bagatelle.de/musik/lateinamerikanischen-rhythmen-zwischen-jazz-und-klassik/",
-   "datum": "2026-12-28T17:26:26Z",
+   "id": "ekg_frohnau:c09b5f3c54ca",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Regionaler Gottesdienst  in der Dorfkirche Alt-Hermsdorf",
+   "text": "Dorfkirche Alt-Hermsdorf",
+   "url": "https://www.ekg-frohnau.de/b/regionaler-gottesdienst-in-der-dorfkirche-alt-hermsdorf-59342113",
+   "datum": "2026-12-28T19:27:38Z",
    "kategorie": "oeffentlich",
-   "ort": "Centre Bagatelle",
-   "lat": 52.634748,
-   "lng": 13.2929,
+   "ort": "Almutstraße 7",
+   "lat": 52.615043,
+   "lng": 13.3179812,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-01-03"
+   ],
+   "termin_zeit": "10:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:d7435e60f251",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gottesdienst mit Taufen - auch im Livestream",
+   "text": "Gemeindesaal der Kirchengemeinde Frohnau · Pfarrerin Dr. Elisabeth Roth, Bläserchor, Leitung: Stephan Rudolph, Flügel: Jörg Walter",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300837",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-01-17"
+   ],
+   "termin_zeit": "09:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:d84324cae9a4",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Familiengottesdienst mit Taufen - auch im Livestream",
+   "text": "Gemeindesaal der Kirchengemeinde Frohnau · Pfarrerin Dr. Elisabeth Roth,",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300844",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-02-21"
+   ],
+   "termin_zeit": "09:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:dc1f9dd17b97",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "FrohLaWi-Filmabend \"Ackerflimmern\"",
+   "text": "Gemeindesaal der Kirchengemeinde Frohnau",
+   "url": "https://www.ekg-frohnau.de/b/frohlawi-filmabend-ackerflimmern-69378341",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-01-22"
+   ],
+   "termin_zeit": "20:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:de03293281d1",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gottesdienst - auch im Livestream",
+   "text": "Gemeindesaal der Kirchengemeinde Frohnau · Pfarrer Lorenz Opitz",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300843",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-03-14"
+   ],
+   "termin_zeit": "09:30 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:e219ef2db1dc",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gottesdienst - auch im Livestream",
+   "text": "Johanneskirche Frohnau",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70301485",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-03-28"
+   ],
+   "termin_zeit": "10:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:e772f50ea0bc",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Teestuben-Disco für Kinder ab 8 Jahren",
+   "text": "Jugendhaus \"Die Teestube\" · Team Teestuben-Disco · 1,50 Euro",
+   "url": "https://www.ekg-frohnau.de/b/teestuben-disco-fur-kinder-ab-8-jahren-59342499",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Fuchssteinerweg 20-26",
+   "lat": 52.6357449,
+   "lng": 13.2962628,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-02-26"
+   ],
+   "termin_zeit": "17:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:e95768895080",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Gottesdienst - auch im Livestream",
+   "text": "Gemeindesaal der Kirchengemeinde Frohnau · Pfarrer Lorenz Opitz, Blockflötenensemble, Leitung: Bettina Gutsche, Flügel: NN",
+   "url": "https://www.ekg-frohnau.de/b/gottesdienst-auch-im-livestream-70300840",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
    "genauigkeit": "adresse",
    "abgerufen": "2026-12-29T15:24:30Z",
    "orte": [
@@ -1188,28 +996,52 @@
    ],
    "termine": [
     "2027-02-07"
-   ]
+   ],
+   "termin_zeit": "09:30 Uhr"
   },
   {
-   "id": "bagatelle:6e192c592fe8",
-   "quelle": "bagatelle",
-   "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "AZNAVOUR - DER MANN, DER TAUSEND LIEDER",
-   "text": "Centre Bagatelle · Jazz / Chanson",
-   "url": "https://www.centre-bagatelle.de/musik/aznavour-der-mann-der-tausend-lieder-2/",
-   "datum": "2026-12-28T17:26:26Z",
+   "id": "ekg_frohnau:f10f7bb8a351",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Teestuben-Disco für Kinder ab 8 Jahren",
+   "text": "Jugendhaus \"Die Teestube\" · Team Teestuben-Disco · 1,50 Euro",
+   "url": "https://www.ekg-frohnau.de/b/teestuben-disco-fur-kinder-ab-8-jahren-59342459",
+   "datum": "2026-12-28T19:27:38Z",
    "kategorie": "oeffentlich",
-   "ort": "Centre Bagatelle",
-   "lat": 52.634748,
-   "lng": 13.2929,
+   "ort": "Fuchssteinerweg 20-26",
+   "lat": 52.6357449,
+   "lng": 13.2962628,
    "genauigkeit": "adresse",
    "abgerufen": "2026-12-29T15:24:30Z",
    "orte": [
     "frohnau"
    ],
    "termine": [
-    "2027-02-14"
-   ]
+    "2027-01-29"
+   ],
+   "termin_zeit": "17:00 Uhr"
+  },
+  {
+   "id": "ekg_frohnau:ffee5a7d0163",
+   "quelle": "ekg_frohnau",
+   "quelle_name": "Ev. Kirchengemeinde Frohnau – Termine",
+   "titel": "Ökumenischer Gottesdienst zum Jahreswechsel",
+   "text": "Johanneskirche Frohnau · Pfarrerin Dr. Elisabeth Roth, Gemeindereferentin Katrin Schmidt, Orgel: Olav Zimmermann",
+   "url": "https://www.ekg-frohnau.de/b/okumenischer-gottesdienst-zum-jahreswechsel-67231409",
+   "datum": "2026-12-28T19:27:38Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz 18",
+   "lat": 52.6341846,
+   "lng": 13.2919723,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2026-12-31"
+   ],
+   "termin_zeit": "18:00 Uhr"
   },
   {
    "id": "bagatelle:148a9b3e982f",
@@ -1230,153 +1062,6 @@
    ],
    "termine": [
     "2027-02-19"
-   ]
-  },
-  {
-   "id": "bagatelle:6d0e6be6033a",
-   "quelle": "bagatelle",
-   "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Das verschwundene Land",
-   "text": "Centre Bagatelle · Literatur",
-   "url": "https://www.centre-bagatelle.de/dialog/das-verschwundene-land/",
-   "datum": "2026-12-28T17:26:26Z",
-   "kategorie": "oeffentlich",
-   "ort": "Centre Bagatelle",
-   "lat": 52.634748,
-   "lng": 13.2929,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-02-25"
-   ]
-  },
-  {
-   "id": "bagatelle:2d6861d3ff3d",
-   "quelle": "bagatelle",
-   "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Quelle und Rannenberg",
-   "text": "Centre Bagatelle · Modern / Folk / Crossover",
-   "url": "https://www.centre-bagatelle.de/musik/quelle-und-rannenberg/",
-   "datum": "2026-12-28T17:26:26Z",
-   "kategorie": "oeffentlich",
-   "ort": "Centre Bagatelle",
-   "lat": 52.634748,
-   "lng": 13.2929,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-02-26"
-   ]
-  },
-  {
-   "id": "bagatelle:2ebca62b6168",
-   "quelle": "bagatelle",
-   "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Three!",
-   "text": "Centre Bagatelle · Jazz / Chanson",
-   "url": "https://www.centre-bagatelle.de/musik/three/",
-   "datum": "2026-12-28T17:26:26Z",
-   "kategorie": "oeffentlich",
-   "ort": "Centre Bagatelle",
-   "lat": 52.634748,
-   "lng": 13.2929,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-02-28"
-   ]
-  },
-  {
-   "id": "bagatelle:55520c161d2d",
-   "quelle": "bagatelle",
-   "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Comedy Bagatelle",
-   "text": "Centre Bagatelle · Comedy",
-   "url": "https://www.centre-bagatelle.de/entertainment/comedy-bagatelle/",
-   "datum": "2026-12-28T17:26:26Z",
-   "kategorie": "oeffentlich",
-   "ort": "Centre Bagatelle",
-   "lat": 52.634748,
-   "lng": 13.2929,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-03-05"
-   ]
-  },
-  {
-   "id": "bagatelle:7795dd4af349",
-   "quelle": "bagatelle",
-   "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "ALL YOU NEED IS LOVE",
-   "text": "Centre Bagatelle · Talk",
-   "url": "https://www.centre-bagatelle.de/entertainment/all-you-need-is-love/",
-   "datum": "2026-12-28T17:26:26Z",
-   "kategorie": "oeffentlich",
-   "ort": "Centre Bagatelle",
-   "lat": 52.634748,
-   "lng": 13.2929,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-03-10"
-   ]
-  },
-  {
-   "id": "bagatelle:7df8f340e666",
-   "quelle": "bagatelle",
-   "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Swing, Soul & Lebensfreude",
-   "text": "Centre Bagatelle · Modern / Folk / Crossover",
-   "url": "https://www.centre-bagatelle.de/musik/swing-soul-lebensfreude/",
-   "datum": "2026-12-28T17:26:26Z",
-   "kategorie": "oeffentlich",
-   "ort": "Centre Bagatelle",
-   "lat": 52.634748,
-   "lng": 13.2929,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-03-12"
-   ]
-  },
-  {
-   "id": "bagatelle:a6765440f8b2",
-   "quelle": "bagatelle",
-   "quelle_name": "Centre Bagatelle – Veranstaltungen",
-   "titel": "Aufgehende Sterne der Harmonie",
-   "text": "Centre Bagatelle · Klassik",
-   "url": "https://www.centre-bagatelle.de/musik/aufgehende-sterne-der-harmonie/",
-   "datum": "2026-12-28T17:26:26Z",
-   "kategorie": "oeffentlich",
-   "ort": "Centre Bagatelle",
-   "lat": 52.634748,
-   "lng": 13.2929,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
-   "orte": [
-    "frohnau"
-   ],
-   "termine": [
-    "2027-03-19"
    ]
   },
   {
@@ -1422,6 +1107,258 @@
    ]
   },
   {
+   "id": "bagatelle:2bfc4d350b3e",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "It´s Dan-Tastic II",
+   "text": "Centre Bagatelle · Modern / Folk / Crossover",
+   "url": "https://www.centre-bagatelle.de/musik/its-dan-tastic-ii/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-01-08"
+   ]
+  },
+  {
+   "id": "bagatelle:2d6861d3ff3d",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Quelle und Rannenberg",
+   "text": "Centre Bagatelle · Modern / Folk / Crossover",
+   "url": "https://www.centre-bagatelle.de/musik/quelle-und-rannenberg/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-02-26"
+   ]
+  },
+  {
+   "id": "bagatelle:2ebca62b6168",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Three!",
+   "text": "Centre Bagatelle · Jazz / Chanson",
+   "url": "https://www.centre-bagatelle.de/musik/three/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-02-28"
+   ]
+  },
+  {
+   "id": "bagatelle:30b106b81b40",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Musik für erwachsene Rock-Gourmets",
+   "text": "Centre Bagatelle · Modern / Folk / Crossover",
+   "url": "https://www.centre-bagatelle.de/musik/musik-fuer-erwachsene-rock-gourmets/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-01-22"
+   ]
+  },
+  {
+   "id": "bagatelle:3c67376edacf",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Lateinamerikanischen Rhythmen zwischen Jazz und Klassik",
+   "text": "Centre Bagatelle · Modern / Folk / Crossover",
+   "url": "https://www.centre-bagatelle.de/musik/lateinamerikanischen-rhythmen-zwischen-jazz-und-klassik/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-02-07"
+   ]
+  },
+  {
+   "id": "bagatelle:4b969b052954",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Neujahrsempfang - Willkommen 2027",
+   "text": "Centre Bagatelle · Sonderveranstaltungen · Feiern Sie den traditionellen Neujahrsempfang im Kulturhaus Centre Bagatelle mit klassischer Musik, einem reichhaltigen Buffet und bester Gesellschaft. Später lädt DJ Lupo mit",
+   "url": "https://www.centre-bagatelle.de/events/neujahrsempfang-willkommen-2027/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-01-16"
+   ]
+  },
+  {
+   "id": "bagatelle:55520c161d2d",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Comedy Bagatelle",
+   "text": "Centre Bagatelle · Comedy",
+   "url": "https://www.centre-bagatelle.de/entertainment/comedy-bagatelle/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-03-05"
+   ]
+  },
+  {
+   "id": "bagatelle:668251a88cb4",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Neujahrskonzert",
+   "text": "Centre Bagatelle",
+   "url": "https://www.centre-bagatelle.de/events/neujahrskonzert/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-01-01"
+   ]
+  },
+  {
+   "id": "bagatelle:6d0e6be6033a",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Das verschwundene Land",
+   "text": "Centre Bagatelle · Literatur",
+   "url": "https://www.centre-bagatelle.de/dialog/das-verschwundene-land/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-02-25"
+   ]
+  },
+  {
+   "id": "bagatelle:6e192c592fe8",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "AZNAVOUR - DER MANN, DER TAUSEND LIEDER",
+   "text": "Centre Bagatelle · Jazz / Chanson",
+   "url": "https://www.centre-bagatelle.de/musik/aznavour-der-mann-der-tausend-lieder-2/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-02-14"
+   ]
+  },
+  {
+   "id": "bagatelle:7795dd4af349",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "ALL YOU NEED IS LOVE",
+   "text": "Centre Bagatelle · Talk",
+   "url": "https://www.centre-bagatelle.de/entertainment/all-you-need-is-love/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-03-10"
+   ]
+  },
+  {
+   "id": "bagatelle:7df8f340e666",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Swing, Soul & Lebensfreude",
+   "text": "Centre Bagatelle · Modern / Folk / Crossover",
+   "url": "https://www.centre-bagatelle.de/musik/swing-soul-lebensfreude/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-03-12"
+   ]
+  },
+  {
    "id": "bagatelle:8f31dc0d5893",
    "quelle": "bagatelle",
    "quelle_name": "Centre Bagatelle – Veranstaltungen",
@@ -1443,6 +1380,48 @@
    ]
   },
   {
+   "id": "bagatelle:a6765440f8b2",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Aufgehende Sterne der Harmonie",
+   "text": "Centre Bagatelle · Klassik",
+   "url": "https://www.centre-bagatelle.de/musik/aufgehende-sterne-der-harmonie/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-03-19"
+   ]
+  },
+  {
+   "id": "bagatelle:b05f6ed7d8d7",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Julia Pietschmann - Anladen",
+   "text": "Centre Bagatelle · Ausstellungen",
+   "url": "https://www.centre-bagatelle.de/dialog/julia-pietschmann-anladen/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-01-28"
+   ]
+  },
+  {
    "id": "bagatelle:c73744e64a94",
    "quelle": "bagatelle",
    "quelle_name": "Centre Bagatelle – Veranstaltungen",
@@ -1461,6 +1440,27 @@
    ],
    "termine": [
     "2027-04-11"
+   ]
+  },
+  {
+   "id": "bagatelle:ce9249c644cf",
+   "quelle": "bagatelle",
+   "quelle_name": "Centre Bagatelle – Veranstaltungen",
+   "titel": "Rendez-vous au Centre Bagatelle - Ulli Zelle und Raiko Thal",
+   "text": "Centre Bagatelle · Talk",
+   "url": "https://www.centre-bagatelle.de/entertainment/rendez-vous-au-centre-bagatelle-ulli-zelle-und-raiko-thal/",
+   "datum": "2026-12-28T17:26:26Z",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:24:30Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-01-13"
    ]
   },
   {
@@ -1533,6 +1533,42 @@
    "abgerufen": "2026-12-28T20:11:45Z",
    "orte": [
     "frohnau"
+   ]
+  },
+  {
+   "id": "dorfzeitung_hermsdorf:5940270751f4",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Four Wings Stiftung spendet 10.000 Euro an die Kinderhilfe",
+   "text": "Jannis Wlachojiannis und Arne Schippmann von der Kinderhilfe, Tropical-Islands-Geschäftsführer Madany Sanyang und Beate Wendenburg, Director Marketing & Pricing bei Tropical Islands (v. l.), zeigen bei der Übergabe im Tropical Islands den Spendenscheck. Links und rechts stehen die Maskottchen Isla und Tiki.",
+   "url": "https://die-dorfzeitung.de/four-wings-stiftung-spendet-10-000-euro-an-die-kinderhilfe/",
+   "datum": "2026-12-20T11:00:00Z",
+   "kategorie": "oeffentlich",
+   "ort": "S-Bahnhof Hermsdorf",
+   "lat": 52.618169,
+   "lng": 13.306804,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ]
+  },
+  {
+   "id": "dorfzeitung_hermsdorf:66ab11eb5b3e",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Drei mutmaßliche Einbrecher in Hermsdorf festgenommen",
+   "text": "In der Ulmenstraße in Hermsdorf hat die Polizei am Abend des 18. Dezember 2026 drei mutmaßliche Einbrecher festgenommen. Archivbild: © DZ Polizeieinsatzkräfte nahmen am Abend des 18. Dezember 2026 in Hermsdorf drei mutmaßliche Einbrecher fest.",
+   "url": "https://die-dorfzeitung.de/drei-mutmassliche-einbrecher-in-hermsdorf-festgenommen/",
+   "datum": "2026-12-19T13:00:00Z",
+   "kategorie": "polizei",
+   "ort": "Ulmenstraße",
+   "lat": 52.614305,
+   "lng": 13.312906,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
    ]
   },
   {
@@ -1650,6 +1686,24 @@
    ]
   },
   {
+   "id": "dorfzeitung_hermsdorf:fd87ce753ac9",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Politiker zu Besuch bei den Winterspielen des VfB Hermsdorf",
+   "text": "Beim Besuch am 6. Dezember probieren die Gäste aus dem Rathaus Reinickendorf die Turngeräte der Winterspiele in der Sporthalle der Gustav-Dreyer-Schule aus. Bild: © VfB Hermsdorf Auch in diesem Winter lädt der VfB Hermsdorf von November bis März wieder zu seinen beliebten Winterspielen ein.",
+   "url": "https://die-dorfzeitung.de/politiker-zu-besuch-bei-den-winterspielen-des-vfb-hermsdorf/",
+   "datum": "2026-12-11T18:00:00Z",
+   "kategorie": "oeffentlich",
+   "ort": "Hermsdorf",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ]
+  },
+  {
    "id": "ev_schule_news:574a9a89e99a",
    "quelle": "ev_schule_news",
    "quelle_name": "Evangelische Schule Frohnau – News",
@@ -1722,6 +1776,24 @@
    ]
   },
   {
+   "id": "dorfzeitung_hermsdorf:5027e4d92f08",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Familie nach Zusammenstoß mit Bus in Hermsdorf aus Auto geschnitten",
+   "text": "Feuerwehrleute und Polizisten stehen in der Burgfrauenstraße zwischen dem Bus mit zersplitterter Frontscheibe und dem beschädigten Auto. Bild: © Berliner Feuerwehr Aktualisierung vom 4. Dezember 2026: Nach Angaben der Polizei wurden bei einem Verkehrsunfall am Donnerstagnachmittag in Hermsdorf vier Personen verletzt.",
+   "url": "https://die-dorfzeitung.de/vier-verletzte-nach-unfall-zwischen-bus-und-auto-in-hermsdorf/",
+   "datum": "2026-12-03T20:00:00Z",
+   "kategorie": "feuerwehr",
+   "ort": "Burgfrauenstraße",
+   "lat": 52.626864,
+   "lng": 13.30491,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ]
+  },
+  {
    "id": "ev_schule_news:d44416768dbc",
    "quelle": "ev_schule_news",
    "quelle_name": "Evangelische Schule Frohnau – News",
@@ -1758,6 +1830,24 @@
    ]
   },
   {
+   "id": "dorfzeitung_hermsdorf:237aa8c6e542",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Fürst-Bismarck-Steg über das Tegeler Fließ ab sofort gesperrt",
+   "text": "Im März 2026 wurde der Fürst-Bismarck-Steg aus Sicherheitsgründen in der Breite eingeschränkt, damit sich weniger Personen gleichzeitig auf dem Steg befinden. Wegen starker Fäulnisschäden an den Holzlängsträgern ist die Brücke nun voll gesperrt.",
+   "url": "https://die-dorfzeitung.de/fuerst-bismarck-steg-ueber-das-tegeler-fliess-ab-sofort-gesperrt/",
+   "datum": "2026-12-02T17:00:00Z",
+   "kategorie": "verwaltung",
+   "ort": "Mühlenfeldstraße",
+   "lat": 52.607789,
+   "lng": 13.292368,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ]
+  },
+  {
    "id": "ev_schule_news:0fe946c60918",
    "quelle": "ev_schule_news",
    "quelle_name": "Evangelische Schule Frohnau – News",
@@ -1773,6 +1863,46 @@
    "abgerufen": "2026-12-28T20:11:45Z",
    "orte": [
     "frohnau"
+   ]
+  },
+  {
+   "id": "dorfzeitung_hermsdorf:32a6c36a632a",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Elisabethstift Hermsdorf beendet Jubiläumsjahr mit Weihnachtsmarkt",
+   "text": "BVV-Vorsteherin Emine Demirbüken-Wegner (2. v. l.) nimmt einen Adventskranz vom Weihnachtsmarkt des Elisabethstifts mit nach Hause. Links steht Vorstand Alfred Enns, rechts das Team der Einrichtung.",
+   "url": "https://die-dorfzeitung.de/elisabethstift-hermsdorf-beendet-jubilaeumsjahr-mit-weihnachtsmarkt/",
+   "datum": "2026-12-02T12:00:00Z",
+   "kategorie": "oeffentlich",
+   "ort": "Hermsdorf",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ]
+  },
+  {
+   "id": "dorfzeitung_hermsdorf:4de853e117d8",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Gespräch in Hermsdorf über den Einfluss der Kirchen auf die Politik",
+   "text": "Gregor Engelbreth (links) und Martin Vogel sprechen am 9. Dezember um 19 Uhr in der Apostel-Paulus-Kirche über den Einfluss der Kirchen auf die Politik. Bild: © Gemeinde Maria Gnaden Wie politisch darf Glaubensverkündung sein? Darüber sprechen am Mittwoch, 9.",
+   "url": "https://die-dorfzeitung.de/gespraech-in-hermsdorf-ueber-den-einfluss-der-kirchen-auf-die-politik/",
+   "datum": "2026-12-02T07:00:00Z",
+   "kategorie": "oeffentlich",
+   "ort": "S-Bahnhof Hermsdorf",
+   "lat": 52.618169,
+   "lng": 13.306804,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "termine": [
+    "2026-12-09",
+    "2026-12-18"
    ]
   },
   {
@@ -1811,24 +1941,6 @@
    "lng": 13.2929,
    "genauigkeit": "adresse",
    "abgerufen": "2026-12-27T20:52:44Z",
-   "orte": [
-    "frohnau"
-   ]
-  },
-  {
-   "id": "bezirksamt_jahr:6a69811cfafb",
-   "quelle": "bezirksamt_jahr",
-   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
-   "titel": "Zwei Reinickendorfer mit Berliner Ehrennadel ausgezeichnet",
-   "text": "Mit der Berliner Ehrennadel geehrt: Christa Nagel und Manfred Scholz © BA Rdf Am 30. November 2026 wurden im Festsaal des Roten Rathauses zwölf Berliner Ehrennadeln für besonderes soziales Engagement verliehen. Zwei Auszeichnungen gingen an die Reinickendorfer Ehrenamtlichen Christa Nagel und Manfred Scholz.",
-   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1746160.php",
-   "datum": "2026-12-01",
-   "kategorie": "verwaltung",
-   "ort": "Centre Bagatelle",
-   "lat": 52.634748,
-   "lng": 13.2929,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:24:30Z",
    "orte": [
     "frohnau"
    ]
@@ -2110,6 +2222,24 @@
    ]
   },
   {
+   "id": "bezirksamt_jahr:fdb41920b75e",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "100 Jahre Frohnauer Kantorei: Ein Jahrhundert Musik und Gemeinschaft",
+   "text": "Der Bezirk gratuliert zum Jubiläum: BVV-Vorsteherin Emine Demirbüken-Wegner mit Bezirksbürgermeister Sebastian Pieper (re.) und Kulturstadtrat Felix Lederle. © BA Rdf Mit einem festlichen Konzert in der Johanneskirche hat die Frohnauer Kantorei am Samstag, 14. November ihr 100-jähriges Bestehen gefeiert.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1740105.php",
+   "datum": "2026-11-16",
+   "kategorie": "oeffentlich",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "frohnau"
+   ]
+  },
+  {
    "id": "dorfzeitung:5bcd627eccb3",
    "quelle": "dorfzeitung",
    "quelle_name": "Die Dorfzeitung – Frohnau",
@@ -2146,6 +2276,27 @@
    ]
   },
   {
+   "id": "dorfzeitung_hermsdorf:d4dbefa0e784",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Bäckerei Laufer feiert 115 Jahre mit Jubiläumsfest in Hermsdorf",
+   "text": "Seniorchef Wolfgang Laufer (l.) und Bäckermeister Patrick Seefluth arbeiten in der Backstube der Konditorei Laufer. Bild: © Laufer Die Feinbäckerei & Konditorei Laufer wird 115 Jahre alt und feiert das mit einem weihnachtlichen Jubiläumsfest. Am Samstag, 28.",
+   "url": "https://die-dorfzeitung.de/baeckerei-laufer-feiert-115-jahre-mit-jubilaeumsfest-in-hermsdorf/",
+   "datum": "2026-11-12T11:00:00Z",
+   "kategorie": "oeffentlich",
+   "ort": "Laufer",
+   "lat": 52.617146,
+   "lng": 13.316011,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "termine": [
+    "2026-11-28"
+   ]
+  },
+  {
    "id": "ev_schule_news:4a4f53fc02eb",
    "quelle": "ev_schule_news",
    "quelle_name": "Evangelische Schule Frohnau – News",
@@ -2161,6 +2312,29 @@
    "abgerufen": "2026-12-28T20:11:45Z",
    "orte": [
     "frohnau"
+   ]
+  },
+  {
+   "id": "bezirksamt_jahr:ea0eddb972be",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "„Kultur-Frühstück“ in Reinickendorf: Gemeinsam den Bezirk touristisch und kulturell stärken",
+   "text": "Am Donnerstag, dem 5. November 2026, begrüßte der neu gewählte Bezirksbürgermeister Sebastian Pieper (CDU) Gäste im Creator House BEYDES in Berlin-Tegel beim touristischen Netzwerkformat „Kultur-Frühstück“.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1738614.php",
+   "datum": "2026-11-12",
+   "kategorie": "oeffentlich",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2027-04-10",
+    "2027-04-18",
+    "2027-06-21"
    ]
   },
   {
@@ -2182,6 +2356,27 @@
    ]
   },
   {
+   "id": "bezirksamt_jahr:c6e392f9ca88",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Reinickendorf erinnert an Opfer nationalsozialistischer Gewaltherrschaft",
+   "text": "88 Jahre nach den Novemberpogromen hat der Bezirk Reinickendorf am heutigen 9. November der Opfer nationalsozialistischer Gewaltherrschaft gedacht. Bei einer Gedenkveranstaltung am Mahnmal im Rathauspark erinnerte Bezirksbürgermeister Sebastian Pieper (CDU) insbesondere an das Leid der jüdischen Bevölkerung und …",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1736922.php",
+   "datum": "2026-11-09",
+   "kategorie": "politik",
+   "ort": "Falkentaler Steig 16",
+   "lat": 52.620803,
+   "lng": 13.302529,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "termine": [
+    "2026-11-09"
+   ]
+  },
+  {
    "id": "dorfzeitung:d92b0143f1b9",
    "quelle": "dorfzeitung",
    "quelle_name": "Die Dorfzeitung – Frohnau",
@@ -2200,6 +2395,24 @@
    ],
    "orte": [
     "frohnau"
+   ]
+  },
+  {
+   "id": "dorfzeitung_hermsdorf:6f9a10cee639",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Tödlicher Verkehrsunfall auf der Frohnauer Straße in Hermsdorf",
+   "text": "Auf der Frohnauer Straße in Hermsdorf ist am Freitagmittag ein Auto gegen einen Baum geprallt, die Reanimation der befreiten Person blieb erfolglos. Symbolfoto: © DZ Auf der Frohnauer Straße in Hermsdorf ist am Freitag, 6. November, zur Mittagszeit ein Auto gegen einen Baum geprallt.",
+   "url": "https://die-dorfzeitung.de/toedlicher-verkehrsunfall-auf-der-frohnauer-strasse-in-hermsdorf/",
+   "datum": "2026-11-07T17:00:00Z",
+   "kategorie": "feuerwehr",
+   "ort": "Frohnauer Straße",
+   "lat": 52.625713,
+   "lng": 13.29147,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
    ]
   },
   {
@@ -2236,6 +2449,70 @@
    "abgerufen": "2026-12-27T16:44:34Z",
    "orte": [
     "frohnau"
+   ]
+  },
+  {
+   "id": "bezirksamt_jahr:3b49c909a3d9",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Fahrbahninstandsetzung in Frohnauer Burgfrauenstraße wird fortgesetzt",
+   "text": "Nachdem im September 2026 die Fahrbahnsanierung der Burgfrauenstraße begonnen wurde, werden nun die Restarbeiten zwischen der Straße Am Zwinger und dem Zeltinger Platz ausgeführt. Die Bauarbeiten finden in der Nacht vom 11. auf den 12. November 2026 in der Zeit von 18 Uhr bis 6 Uhr statt.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1734701.php",
+   "datum": "2026-11-04",
+   "kategorie": "verkehr",
+   "ort": "Burgfrauenstraße",
+   "lat": 52.628624,
+   "lng": 13.295531,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2026-11-12"
+   ]
+  },
+  {
+   "id": "dorfzeitung_hermsdorf:bc27a095e5ee",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "70. Herbstwaldlauf startet am 29. November im Tegeler Forst",
+   "text": "Vorfreude bei den Läuferinnen und Läufern vor dem Start des Herbstwaldlaufs im Tegeler Forst. Bild: © SC Tegeler Forst Unser traditioneller Herbstwaldlauf ist Berlins ältester Crosslauf zum Start in die Adventszeit. Dieses Jahr fällt der Startschuss am 29. November.",
+   "url": "https://die-dorfzeitung.de/70-herbstwaldlauf-startet-am-29-november-im-tegeler-forst/",
+   "datum": "2026-10-31T16:00:00Z",
+   "kategorie": "oeffentlich",
+   "ort": "Läufer",
+   "lat": 52.617146,
+   "lng": 13.316011,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "termine": [
+    "2026-11-29"
+   ]
+  },
+  {
+   "id": "dorfzeitung_hermsdorf:324ae189fb1d",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Hermsdorfer Büchermarkt sammelt für Bildungsprojekt in Guatemala",
+   "text": "Beim Hermsdorfer Büchermarkt liegen Romane, Krimis und Sachbücher in langen Kistenreihen zum Stöbern bereit. Bild: © Ingrid Haxter Am Samstag, 7. November, von 10:00 bis 15:00 Uhr und am Sonntag, 8.",
+   "url": "https://die-dorfzeitung.de/hermsdorfer-buechermarkt-sammelt-fuer-bildungsprojekt-in-guatemala/",
+   "datum": "2026-10-31T08:00:00Z",
+   "kategorie": "oeffentlich",
+   "ort": "Wachsmuthstraße 25",
+   "lat": 52.617456,
+   "lng": 13.311047,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "termine": [
+    "2026-11-07",
+    "2026-11-08"
    ]
   },
   {
@@ -2296,6 +2573,47 @@
    "abgerufen": "2026-12-29T03:29:25Z",
    "orte": [
     "frohnau"
+   ],
+   "laeuft_bis": "2027-12-31"
+  },
+  {
+   "id": "bezirksamt_jahr:09555ca86d94",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Fuchssteinerweg in Frohnau wird erneuert Baubeginn am 2. November 2026 geplant",
+   "text": "Das Straßen- und Grünflächenamt des Bezirksamtes Reinickendorf beginnt voraussichtlich am 2. November 2026 mit dem Neubau des Fuchssteinerwegs zwischen der Zeltinger Straße und der Markgrafenstraße. Fahrbahn, Gehwege und Gehwegüberfahrten werden vollständig erneuert.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1730290.php",
+   "datum": "2026-10-23",
+   "kategorie": "verkehr",
+   "ort": "Fuchssteinerweg",
+   "lat": 52.635076,
+   "lng": 13.293863,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "frohnau"
+   ],
+   "laeuft_bis": "2027-10-31",
+   "termine": [
+    "2026-11-02"
+   ]
+  },
+  {
+   "id": "dorfzeitung_hermsdorf:0a091ba94f31",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Sushi-Haus soll bis Ende des Jahres abgerissen werden",
+   "text": "Seit Jahren stehen das ehemalige Sushi-Haus und das Nachbargebäude am Waldseeweg leer. Bis Ende des Jahres soll es für den geplanten Neubau abgerissen werden. Bild: © DZ Es tut sich etwas auf dem zentral gelegenen Gelände Waldseeweg/Ecke Schlossstraße auf der Nordseite des S-Bahnhofs Hermsdorf.",
+   "url": "https://die-dorfzeitung.de/sushi-haus-soll-bis-ende-des-jahres-abgerissen-werden/",
+   "datum": "2026-10-22T07:00:00Z",
+   "kategorie": "wohnen",
+   "ort": "Waldseeweg",
+   "lat": 52.620987,
+   "lng": 13.313401,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
    ]
   },
   {
@@ -2315,6 +2633,47 @@
    "orte": [
     "frohnau"
    ]
+  },
+  {
+   "id": "dorfzeitung_hermsdorf:bd1cd00a9981",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Straße Alt-Hermsdorf wird ab Ende Oktober erneuert und voll gesperrt",
+   "text": "Das Museum Reinickendorf befindet sich in der Straße Alt-Hermsdorf. Die Zufahrt ist während der Baumaßnahme nicht möglich. Bild: © DZ Das Straßen- und Grünflächenamt des Bezirksamtes Reinickendorf erneuert die Fahrbahn der Straße Alt-Hermsdorf nördlich der Kreuzung Almutstraße/Seebadstraße in 13467 Berlin auf einer …",
+   "url": "https://die-dorfzeitung.de/strasse-alt-hermsdorf-wird-ab-ende-oktober-erneuert-und-voll-gesperrt/",
+   "datum": "2026-10-19T11:00:00Z",
+   "kategorie": "verkehr",
+   "ort": "Almutstraße",
+   "lat": 52.614867,
+   "lng": 13.317367,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "laeuft_bis": "2026-12-21",
+   "termine": [
+    "2026-10-26"
+   ]
+  },
+  {
+   "id": "bezirksamt_jahr:79d95a0ba4a8",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Fahrbahnerneuerung der Straße Alt-Hermsdorf",
+   "text": "Das Straßen- und Grünflächenamt des Bezirksamtes Reinickendorf erneuert die Fahrbahn der Straße Alt-Hermsdorf nördlich der Kreuzung Almutstraße/Seebadstraße in 13467 Berlin auf einer Fläche von rund 900 Quadratmetern grundhaft. Die Arbeiten beginnen voraussichtlich in der 44.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1727445.php",
+   "datum": "2026-10-19",
+   "kategorie": "verkehr",
+   "ort": "Almutstraße",
+   "lat": 52.614867,
+   "lng": 13.317367,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "laeuft_bis": "2026-12-14"
   },
   {
    "id": "dorfzeitung:c20cbb76991b",
@@ -2353,6 +2712,24 @@
    ]
   },
   {
+   "id": "bezirksamt_jahr:cd4d1ce7f069",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Bauarbeiten in der Senheimer Straße in Frohnau abgeschlossen",
+   "text": "Die Bauarbeiten in der Senheimer Straße im Ortsteil Frohnau sind abgeschlossen. Auf einer Länge von rund 775 Metern wurde die Fahrbahn zwischen der Schönfließer Straße und der Zeltinger Straße grundhaft erneuert. Der Abschnitt ist wieder für den Verkehr freigegeben.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1726836.php",
+   "datum": "2026-10-16",
+   "kategorie": "verkehr",
+   "ort": "Senheimer Straße",
+   "lat": 52.639423,
+   "lng": 13.29221,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "frohnau"
+   ]
+  },
+  {
    "id": "ev_schule_news:837449d89ec2",
    "quelle": "ev_schule_news",
    "quelle_name": "Evangelische Schule Frohnau – News",
@@ -2368,6 +2745,31 @@
    "abgerufen": "2026-12-28T20:11:45Z",
    "orte": [
     "frohnau"
+   ]
+  },
+  {
+   "id": "dorfzeitung_hermsdorf:5548f6f8ff04",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Ausstellung „BEING LINGUISTIQUE – von der Kunst zu schreiben“ im Museum Reinickendorf",
+   "text": "Sieben Lautsprecher an der Wand bilden die Audioinstallation „The Sky Above The Port“ von Martin Groß aus dem Jahr 2022. Bild: © Martin Groß Am Dienstag, 13. Oktober 2026, eröffnet um 18.30 Uhr in der GalerieETAGE im Museum Reinickendorf die Ausstellung „BEING LINGUSTIQUE – von der Kunst zu schreiben“.",
+   "url": "https://die-dorfzeitung.de/museum-reinickendorf-zeigt-kunst-rund-um-sprache-und-schrift/",
+   "datum": "2026-10-10T07:00:00Z",
+   "kategorie": "oeffentlich",
+   "ort": "Hermsdorf",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "termine": [
+    "2026-10-13",
+    "2026-10-14",
+    "2026-10-29",
+    "2026-11-26",
+    "2027-01-31"
    ]
   },
   {
@@ -2407,6 +2809,45 @@
    ]
   },
   {
+   "id": "bezirksamt_jahr:fe9659ac537f",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Start des Pilotprojekts zur ehrenamtlichen Grünpflege in Frohnau",
+   "text": "Mit der Unterzeichnung einer Vereinbarung zur ehrenamtlichen Pflege öffentlicher Grünflächen startet im Bezirk Reinickendorf ein neues Pilotprojekt für mehr Eigeninitiative und Mitverantwortung der Reinickendorferinnen und Reinickendorfer. Der Bürgerverein in der Gartenstadt Frohnau e.V.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1723774.php",
+   "datum": "2026-10-09",
+   "kategorie": "politik",
+   "ort": "Konzer Platz",
+   "lat": 52.638677,
+   "lng": 13.298653,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "frohnau"
+   ],
+   "termine": [
+    "2026-10-13"
+   ]
+  },
+  {
+   "id": "dorfzeitung_hermsdorf:1beecabc2f8b",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Sparkassen-Stiftung fördert Verein Kinderhilfe in Hermsdorf",
+   "text": "Der Verein Kinderhilfe hat seinen Stützpunkt in Reinickendorf im Barbara-Schulz-Haus in Alt-Hermsdorf. Bild: © DZ Insgesamt 23 Berliner Projekte und Initiativen erhalten eine Förderung zwischen 5.000 und 15.000 Euro aus dem PS-Sparen und Gewinnen der Berliner Sparkasse.",
+   "url": "https://die-dorfzeitung.de/sparkassen-stiftung-foerdert-verein-kinderhilfe-in-hermsdorf/",
+   "datum": "2026-10-08T17:12:34Z",
+   "kategorie": "oeffentlich",
+   "ort": "Spielplatz",
+   "lat": 52.623166,
+   "lng": 13.319138,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ]
+  },
+  {
    "id": "dorfzeitung:dc6d407df81d",
    "quelle": "dorfzeitung",
    "quelle_name": "Die Dorfzeitung – Frohnau",
@@ -2425,6 +2866,123 @@
    ]
   },
   {
+   "id": "dorfzeitung_hermsdorf:597c2b7a9613",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Vortrag im Museum Reinickendorf zum Abschluss des Poser-Straumer-Jubiläumsjahres",
+   "text": "Das Plakat des Bürgervereins zeigt ein markantes Landhaus in der Gartenstadt. Bild: © Bürgerverein in der Gartenstadt Frohnau e.V. Die Bauten der Architekten Heinrich Straumer und Paul Poser prägen bis heute das Bild der Gartenstadt Frohnau.",
+   "url": "https://die-dorfzeitung.de/vortrag-im-museum-reinickendorf-zum-abschluss-des-poser-straumer-jubilaeumsjahres/",
+   "datum": "2026-10-06T19:00:00Z",
+   "kategorie": "oeffentlich",
+   "ort": "Hermsdorf",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "termine": [
+    "2026-10-08"
+   ]
+  },
+  {
+   "id": "bezirksamt_jahr:e5aa1d2db600",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "60 Jahre Freundschaft: Reinickendorf und Antony feiern ihre Partnerschaft",
+   "text": "Mit einem festlichen Empfang im Kulturhaus Centre Bagatelle hat Reinickendorf am Sonntag, 4. Oktober den Besuch aus der französischen Partnerstadt Antony und das 60-jährige Bestehen der Städtepartnerschaft gewürdigt.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1721625.php",
+   "datum": "2026-10-05",
+   "kategorie": "oeffentlich",
+   "ort": "Centre Bagatelle",
+   "lat": 52.634748,
+   "lng": 13.2929,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "frohnau"
+   ]
+  },
+  {
+   "id": "bezirksamt_jahr:2bdde1b7b0ce",
+   "quelle": "bezirksamt_jahr",
+   "quelle_name": "Bezirksamt Reinickendorf – Pressemitteilungen (Jahreslisten)",
+   "titel": "Liebe auf den ersten Ton: Bundespreisträger Clemens Hilsdorf erhält Reinickendorfer Ehrenfuchs",
+   "text": "Reinickendorf kann stolz auf seinen musikalischen Nachwuchs sein: Bezirksbürgermeisterin Emine Demirbüken-Wegner (CDU) hat den jungen Hornisten Clemens Hilsdorf mit dem Ehrenfuchs des Bezirks ausgezeichnet.",
+   "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/2026/pressemitteilung.1720979.php",
+   "datum": "2026-10-02",
+   "kategorie": "politik",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "frohnau"
+   ]
+  },
+  {
+   "id": "dorfzeitung_hermsdorf:7092048147a6",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Vater und Sohn fangen 103 cm langen Hecht im Waldsee",
+   "text": "Karsten Bähn und sein Sohn Johannes zeigen am Ufer des Waldsees in Hermsdorf den 103 Zentimeter langen Hecht. Bild: © Karsten Bähn Wie so oft bin ich an jenem Tag mit meinem Sohn Johannes an den Waldsee in Hermsdorf angeln gegangen. Diesmal wollten wir den Raubfischen an die Flossen.",
+   "url": "https://die-dorfzeitung.de/vater-und-sohn-fangen-103-cm-langen-hecht-im-waldsee/",
+   "datum": "2026-09-29T15:00:00Z",
+   "kategorie": "oeffentlich",
+   "ort": "Hermsdorf",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ]
+  },
+  {
+   "id": "dorfzeitung_hermsdorf:ccf85268a354",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Telekom erweitert Glasfasernetz für 5.000 Haushalte in Hermsdorf",
+   "text": "Bauarbeiter und Techniker der Telekom verlegen Glasfaserleitungen in einem Wohngebiet. Ab dem Frühjahr 2027 beginnen diese Arbeiten auch in einem Teil von Hermsdorf. Symbolbild: © Deutsche Telekom AG In Hermsdorf sollen weitere 5.000 Haushalte und Unternehmen schnelles Internet über Glasfaser bekommen.",
+   "url": "https://die-dorfzeitung.de/telekom-erweitert-glasfasernetz-fuer-5-000-haushalte-in-hermsdorf/",
+   "datum": "2026-09-28T16:00:00Z",
+   "kategorie": "verkehr",
+   "ort": "Heidenheimer Straße",
+   "lat": 52.615812,
+   "lng": 13.300226,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "termine": [
+    "2026-10-30"
+   ]
+  },
+  {
+   "id": "dorfzeitung_hermsdorf:e677537f5d4a",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Finissage von „MORE THAN BEAUTY“ mit JOKAklubi-Performance",
+   "text": "Drei Künstlerinnen der Gruppe JOKAklubi bei einer Performance. Bild: © Timothy Haccius Am Sonntag, 4. Oktober 2026, von 14 bis 16 Uhr findet in der GalerieETAGE im Museum Reinickendorf in der Straße Alt-Hermsdorf 35 im Rahmen der Kunstwoche der Kommunalen Galerien Berlin die Finissage der Ausstellung „MORE THAN …",
+   "url": "https://die-dorfzeitung.de/finissage-von-more-than-beauty-mit-jokaklubi-performance/",
+   "datum": "2026-09-27T09:00:00Z",
+   "kategorie": "oeffentlich",
+   "ort": "S-Bahnhof Hermsdorf",
+   "lat": 52.618169,
+   "lng": 13.306804,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "termine": [
+    "2026-10-04"
+   ]
+  },
+  {
    "id": "dorfzeitung:9b5187e0e171",
    "quelle": "dorfzeitung",
    "quelle_name": "Die Dorfzeitung – Frohnau",
@@ -2440,6 +2998,27 @@
    "abgerufen": "2026-12-27T22:17:00Z",
    "orte": [
     "frohnau"
+   ]
+  },
+  {
+   "id": "dorfzeitung_hermsdorf:bab3dbf5f414",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Comic-Preisträgerin Ulli Lust liest im Museum Reinickendorf",
+   "text": "Comic-Preisträgerin Ulli Lust liest im Museum Reinickendorf aus ihrem Projekt „Die Frau als Mensch“. Bild: © Barbara Dietl / Reprodukt Verlag Wie viel weibliches Wirken steckt in den frühen Kapiteln der Menschheitsgeschichte?",
+   "url": "https://die-dorfzeitung.de/comic-preistraegerin-ulli-lust-liest-im-museum-reinickendorf/",
+   "datum": "2026-09-23T07:00:00Z",
+   "kategorie": "oeffentlich",
+   "ort": "Hermsdorf",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "termine": [
+    "2026-09-30"
    ]
   },
   {
@@ -2497,6 +3076,45 @@
    ]
   },
   {
+   "id": "dorfzeitung_hermsdorf:26458855c313",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Aktionstag zum Welt-Alzheimertag: 30 Jahre Geriatrie im Dominikus",
+   "text": "Die Caritas-Klinik Dominikus in der Kurhausstraße lädt am 22. September zum Aktionstag rund um Demenz und Altersmedizin ein. Bild: © DZ Ein Demenzparcours, Informationsstände und ein Impulsvortrag: Am 22.",
+   "url": "https://die-dorfzeitung.de/aktionstag-zum-welt-alzheimertag-30-jahre-geriatrie-im-dominikus/",
+   "datum": "2026-09-15T06:00:00Z",
+   "kategorie": "oeffentlich",
+   "ort": "S-Bahnhof Hermsdorf",
+   "lat": 52.618169,
+   "lng": 13.306804,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "termine": [
+    "2026-09-22"
+   ]
+  },
+  {
+   "id": "dorfzeitung_hermsdorf:123ecf1a0ef5",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Digitalisierungsfrühstück in Hermsdorf: Wie Firmen digital unabhängig bleiben",
+   "text": "Wie unabhängig ist ein Unternehmen von seinen digitalen Werkzeugen? Was passiert, wenn Cloud-Dienste teurer werden, Softwareanbieter ihre Geschäftsbedingungen ändern oder wichtige Unternehmensdaten nicht ohne Weiteres übertragen werden können?",
+   "url": "https://die-dorfzeitung.de/digitalisierungsfruehstueck-in-hermsdorf-wie-firmen-digital-unabhaengig-bleiben/",
+   "datum": "2026-09-13T10:00:00Z",
+   "kategorie": "politik",
+   "ort": "Hermsdorf",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ]
+  },
+  {
    "id": "dorfzeitung:f5ec9aa1249a",
    "quelle": "dorfzeitung",
    "quelle_name": "Die Dorfzeitung – Frohnau",
@@ -2551,6 +3169,27 @@
    ]
   },
   {
+   "id": "dorfzeitung_hermsdorf:0e6c768cc429",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Braucht unsere Demokratie eine Reform? Hajo Schumacher zu Gast in Hermsdorf",
+   "text": "Der Journalist und Autor Dr. Hajo Schumacher ist Gast beim Hermsdorfer Kirchengespräch in der Gemeinde Maria Graden. Bild: © privat Im Vorfeld der Wahl zum Berliner Abgeordnetenhaus und den Bezirksvertretungen diskutieren wir aktuelle Fragen der Politik. Die Gemeinde Maria Gnaden in der Katholischen Pfarrei St.",
+   "url": "https://die-dorfzeitung.de/braucht-unsere-demokratie-eine-reform-hajo-schumacher-zu-gast-in-hermsdorf/",
+   "datum": "2026-09-02T06:00:00Z",
+   "kategorie": "oeffentlich",
+   "ort": "Hermsdorfer Damm 195",
+   "lat": 52.621447,
+   "lng": 13.307207,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "termine": [
+    "2026-09-09"
+   ]
+  },
+  {
    "id": "dorfzeitung:5a95eceb4c1b",
    "quelle": "dorfzeitung",
    "quelle_name": "Die Dorfzeitung – Frohnau",
@@ -2569,6 +3208,29 @@
    ]
   },
   {
+   "id": "dorfzeitung_hermsdorf:9342044a6d61",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Musik-Quiz kehrt ins Hermsdorfer Brit-Pub zurück",
+   "text": "Moderator Dietmar Rudigkeit führt im Hermsdorfer Brit-Pub durch das Musik-Quiz. Bild: © privat Am 13. April 2019 begann im Brit-Pub die unglaubliche Geschichte des Hermsdorfer Musik-Quiz mit Moderator Dietmar Rudigkeit. Gestartet an einem Samstag in kleiner Runde mit ca.",
+   "url": "https://die-dorfzeitung.de/musik-quiz-kehrt-ins-hermsdorfer-brit-pub-zurueck/",
+   "datum": "2026-08-29T16:00:00Z",
+   "kategorie": "oeffentlich",
+   "ort": "S-Bahnhof Hermsdorf",
+   "lat": 52.618169,
+   "lng": 13.306804,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "termine": [
+    "2026-09-05",
+    "2026-09-15",
+    "2026-09-26"
+   ]
+  },
+  {
    "id": "entwicklungsstadt_suche:8ac08c9980e4",
    "quelle": "entwicklungsstadt_suche",
    "quelle_name": "Entwicklungsstadt Berlin – Suche „Frohnau“",
@@ -2584,6 +3246,46 @@
    "abgerufen": "2026-12-29T03:29:25Z",
    "orte": [
     "frohnau"
+   ]
+  },
+  {
+   "id": "dorfzeitung_hermsdorf:cea7138061e6",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Artist Talk zur Ausstellung „More Than Beauty“ im Museum Reinickendorf",
+   "text": "Nadira Husains Arbeit „Équilove, mo mo“ aus dem Jahr 2021 verbindet Siebdruck, Gouache und Acryl auf Leinwand und Stoff. Bild: © Nadira Husain Am Dienstag, dem 1. September 2026, findet um 18.30 Uhr in der GalerieETAGE im Museum Reinickendorf ein Artist Talk zur Ausstellung „MORE THAN BEAUTY“ statt.",
+   "url": "https://die-dorfzeitung.de/artist-talk-zur-ausstellung-more-than-beauty-im-museum-reinickendorf/",
+   "datum": "2026-08-26T10:00:00Z",
+   "kategorie": "oeffentlich",
+   "ort": "Almutstraße",
+   "lat": 52.614867,
+   "lng": 13.317367,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "termine": [
+    "2026-09-01",
+    "2026-10-04"
+   ]
+  },
+  {
+   "id": "dorfzeitung_hermsdorf:8896e631f671",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Glienicker und Hermsdorfer gehen zum 65. Jahrestag des Mauerbaus über die Schildower Straße",
+   "text": "Dr. Helmut Bodensiek (links) aus dem Waldseeviertel und Dr. Bernd Pickel (rechts) aus Glienicke reichen sich über die Landesgrenze hinweg die Hand. Bild: © Initiative Offene Nachbarschaft Am Ortsausgang von Glienicke/Nordbahn begann am Donnerstag, 13.",
+   "url": "https://die-dorfzeitung.de/glienicker-und-hermsdorfer-gehen-zum-65-jahrestag-des-mauerbaus-ueber-die-schildower-strasse/",
+   "datum": "2026-08-15T07:30:00Z",
+   "kategorie": "verkehr",
+   "ort": "Schildower Straße",
+   "lat": 52.622407,
+   "lng": 13.319244,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
    ]
   },
   {
@@ -2631,6 +3333,71 @@
    ]
   },
   {
+   "id": "dorfzeitung_hermsdorf:85490d340abb",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Ferienprogramm im Museum Reinickendorf geht im August weiter",
+   "text": "Das Museum Reinickendorf befindet sich in Alt-Hermsdorf 35. Bild: © DZ Ein Workshop über Körperbilder und zwei Tage an der Töpferscheibe: Im Museum Reinickendorf stehen im August letzten beiden Ferienangebote dieses Sommers auf dem Programm. Am Freitag, 7.",
+   "url": "https://die-dorfzeitung.de/ferienprogramm-im-museum-reinickendorf-geht-im-august-weiter/",
+   "datum": "2026-07-28T06:00:00Z",
+   "kategorie": "oeffentlich",
+   "ort": "Hermsdorf",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "termine": [
+    "2026-08-07",
+    "2026-08-19",
+    "2026-08-20"
+   ]
+  },
+  {
+   "id": "dorfzeitung_hermsdorf:8d66b6d6c4c6",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "37. Ferienspiele des VfB Hermsdorf starten am 3. August",
+   "text": "Der Geschicklichkeitsparcours gehörte schon 2025 zum Programm der Ferienspiele. Bild: © VfB Hermsdorf In der zweiten Sommerferienhälfte wird das Gelände der Gustav-Dreyer-Grundschule in Hermsdorf wieder zum großen Sportplatz für Kinder. Der VfB Hermsdorf richtet in diesem Sommer zum 37. Mal seine Ferienspiele aus.",
+   "url": "https://die-dorfzeitung.de/37-ferienspiele-des-vfb-hermsdorf-starten-am-3-august/",
+   "datum": "2026-07-26T08:00:00Z",
+   "kategorie": "oeffentlich",
+   "ort": "Sportplatz",
+   "lat": 52.622734,
+   "lng": 13.292083,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "termine": [
+    "2026-08-03",
+    "2026-08-07",
+    "2026-08-10",
+    "2026-08-14"
+   ]
+  },
+  {
+   "id": "dorfzeitung_hermsdorf:48141aceb312",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Durchfahrtverbot für Lastwagen im Waldseeviertel bleibt bestehen",
+   "text": "Schwerlastverkehr im Wohngebiet: Ein Sattelzug quert eine Kreuzung im Waldseeviertel. Bild: © Initiative Offene Nachbarschaft Der zuständige Verkehrs­stadtrat Sebastian Pieper (CDU) hat eine erfreuliche Nachricht für alle Anwohnerinnen und Anwohner des Waldseeviertels in Berlin-Hermsdorf: Das Durchfahrtsverbot für …",
+   "url": "https://die-dorfzeitung.de/durchfahrtverbot-fuer-lastwagen-im-waldseeviertel-bleibt-bestehen/",
+   "datum": "2026-07-25T10:00:00Z",
+   "kategorie": "verkehr",
+   "ort": "Schildower Straße",
+   "lat": 52.622407,
+   "lng": 13.319244,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ]
+  },
+  {
    "id": "entwicklungsstadt_suche:8a9ea3e4ea4f",
    "quelle": "entwicklungsstadt_suche",
    "quelle_name": "Entwicklungsstadt Berlin – Suche „Frohnau“",
@@ -2650,6 +3417,24 @@
    ],
    "orte": [
     "frohnau"
+   ]
+  },
+  {
+   "id": "dorfzeitung_hermsdorf:b9fdd634bbdd",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Hunderte Kinder und Eltern fordern sichere Schulwege",
+   "text": "Ein Banner mit der Aufschrift „Schulstraßen jetzt“ und dem Motto #SelbstundSicher steht am Rand der Fichtestraße, davor haben sich Kinder und Erwachsene versammelt. Bild: © Mathias Adelhoefer Am Donnerstag, 18.",
+   "url": "https://die-dorfzeitung.de/hunderte-kinder-und-eltern-fordern-sichere-schulwege/",
+   "datum": "2026-07-06T06:00:00Z",
+   "kategorie": "verkehr",
+   "ort": "Fichtestraße",
+   "lat": 52.61231,
+   "lng": 13.305751,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
    ]
   },
   {
@@ -2689,6 +3474,45 @@
    ]
   },
   {
+   "id": "dorfzeitung_hermsdorf:23227bd0317f",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "„Sch*** auf Noten!“ – Segen vor der Zeugnisvergabe",
+   "text": "Segen vor den Zeugnissen. Grafik: ev. Kirche Hermsdorf Die Region Hermsdorf & Frohnau lädt Schüler:innen am 7. Juli zu einem besonderen Segen und einem kleinen Fest vor der Johanneskirche am Zeltinger Platz in Frohnau ein.",
+   "url": "https://die-dorfzeitung.de/sch-auf-noten-segen-vor-der-zeugnisvergabe/",
+   "datum": "2026-06-30T11:26:00Z",
+   "kategorie": "oeffentlich",
+   "ort": "Hermsdorf",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "termine": [
+    "2026-07-07"
+   ]
+  },
+  {
+   "id": "dorfzeitung_hermsdorf:30b55b1130c9",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Neuer Leseraum in der Bibliothek des Museums Reinickendorf",
+   "text": "Zwei Besucher arbeiten im Lese- und Arbeitsraum der Präsenzbibliothek mit Archivmaterial, ringsum stehen die Regale des Buch- und Aktenbestandes. Bild: © Bezirksamt Reinickendorf Die Präsenzbibliothek im Archiv des Museums Reinickendorf erweitert ihr Angebot: Künftig steht die Bibliothek Besucherinnen und Besuchern …",
+   "url": "https://die-dorfzeitung.de/neuer-leseraum-in-der-bibliothek-des-museums-reinickendorf/",
+   "datum": "2026-06-24T06:00:00Z",
+   "kategorie": "oeffentlich",
+   "ort": "Hermsdorf",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ]
+  },
+  {
    "id": "frohnauer_sc:57d432b6b604",
    "quelle": "frohnauer_sc",
    "quelle_name": "Frohnauer SC – News",
@@ -2707,6 +3531,45 @@
    ]
   },
   {
+   "id": "dorfzeitung_hermsdorf:9809faee9deb",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Besucherrekord beim Tag der offenen Tür der Caritas-Klinik Dominikus",
+   "text": "Tag der offenen Tür im Dominikus-Krankenhaus 2026 Medizin zum Anfassen auch für die Jüngsten. © Caritas-Klinik Dominikus Die Caritas-Klinik Dominikus in Berlin-Reinickendorf verzeichnete beim diesjährigen Tag der offenen Tür am Samstag, den 6.",
+   "url": "https://die-dorfzeitung.de/besucherrekord-beim-tag-der-offenen-tuer-der-caritas-klinik-dominikus/",
+   "datum": "2026-06-13T16:29:28Z",
+   "kategorie": "politik",
+   "ort": "Hermsdorf",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ]
+  },
+  {
+   "id": "dorfzeitung_hermsdorf:31619d5810e8",
+   "quelle": "dorfzeitung_hermsdorf",
+   "quelle_name": "Die Dorfzeitung – Hermsdorf",
+   "titel": "Bühnenfüchse Theaterfest in Hermsdorf für Familien",
+   "text": "Das Clownstheaterstück Mimi & Gaston. Bild: Roger Rossell Am Samstag, den 27. Juni 2026 von 14 bis 18 Uhr, laden die Bühnenfüchse Reinickendorf zu einem vielfältigen Theaterprogramm für die ganze Familie ein.",
+   "url": "https://die-dorfzeitung.de/buehnenfuechse-theaterfest-in-hermsdorf-fuer-familien/",
+   "datum": "2026-06-13T08:00:00Z",
+   "kategorie": "oeffentlich",
+   "ort": "Wachsmuthstraße 25",
+   "lat": 52.617456,
+   "lng": 13.311047,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-29T15:50:32Z",
+   "orte": [
+    "hermsdorf"
+   ],
+   "termine": [
+    "2026-06-27"
+   ]
+  },
+  {
    "id": "viz:9cf73b5fce33",
    "quelle": "viz",
    "quelle_name": "VIZ Berlin – Baustellen (Verkehrsredaktion)",
@@ -2719,7 +3582,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:28:08Z",
+   "abgerufen": "2026-12-29T15:50:32Z",
    "orte": [
     "frohnau",
     "hermsdorf"
