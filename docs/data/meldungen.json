@@ -1,6 +1,6 @@
 {
- "generiert": "2026-12-28T20:04:37Z",
- "anzahl": 102,
+ "generiert": "2026-12-29T02:01:12Z",
+ "anzahl": 123,
  "meldungen": [
   {
    "id": "viz_tic:3a7811e4724b",
@@ -9,14 +9,33 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-28T20:04:37Z",
+   "datum": "2026-12-29T02:01:12Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:04:37Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "gueltig_bis": "2027-02-28T23:59:00Z"
+  },
+  {
+   "id": "ev_schule_termine:892ac8c1f6f9",
+   "quelle": "ev_schule_termine",
+   "quelle_name": "Evangelische Schule Frohnau – Termine",
+   "titel": "Schulfest und Tag der offenen Tür in der Grunschule",
+   "text": "Evangelische Schule Frohnau, Sigismundkorso 13",
+   "url": "https://www.ev-frohnau.de/termine",
+   "datum": "2026-12-28T20:11:45Z",
+   "kategorie": "oeffentlich",
+   "ort": "Sigismundkorso 13",
+   "lat": 52.630663,
+   "lng": 13.282571,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T20:11:45Z",
+   "termine": [
+    "2027-06-18"
+   ],
+   "termin_zeit": "16:00 Uhr"
   },
   {
    "id": "buddhistisches_haus:f618123e87f5",
@@ -87,7 +106,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2026-12-31"
    ],
@@ -106,7 +125,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2026-12-31"
    ],
@@ -125,7 +144,7 @@
    "lat": 52.615043,
    "lng": 13.3179812,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-01-03"
    ],
@@ -144,7 +163,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-01-08"
    ],
@@ -163,7 +182,7 @@
    "lat": 52.6357449,
    "lng": 13.2962628,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-01-08"
    ],
@@ -182,7 +201,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-01-10"
    ],
@@ -201,7 +220,7 @@
    "lat": 52.6393821,
    "lng": 13.2918529,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-01-10"
    ],
@@ -220,7 +239,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-01-10"
    ],
@@ -239,7 +258,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-01-14"
    ],
@@ -258,7 +277,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-01-15"
    ],
@@ -277,7 +296,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-01-17"
    ],
@@ -296,7 +315,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-01-17"
    ],
@@ -315,7 +334,7 @@
    "lat": 52.6357449,
    "lng": 13.2962628,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-01-22"
    ],
@@ -334,7 +353,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-01-22"
    ],
@@ -353,7 +372,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-01-24"
    ],
@@ -372,7 +391,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-01-24"
    ],
@@ -391,7 +410,7 @@
    "lat": 52.6357449,
    "lng": 13.2962628,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-01-29"
    ],
@@ -410,7 +429,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-01-31"
    ],
@@ -429,7 +448,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-02-07"
    ],
@@ -448,7 +467,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-02-07"
    ],
@@ -467,7 +486,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-02-12"
    ],
@@ -486,7 +505,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-02-14"
    ],
@@ -505,7 +524,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-02-14"
    ],
@@ -524,7 +543,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-02-15"
    ],
@@ -543,7 +562,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-02-21"
    ],
@@ -562,7 +581,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-02-21"
    ],
@@ -581,7 +600,7 @@
    "lat": 52.6357449,
    "lng": 13.2962628,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-02-26"
    ],
@@ -600,7 +619,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-02-28"
    ],
@@ -619,7 +638,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-02-28"
    ],
@@ -638,7 +657,7 @@
    "lat": 52.6393821,
    "lng": 13.2918529,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-03-05"
    ],
@@ -657,7 +676,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-03-07"
    ],
@@ -676,7 +695,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-03-07"
    ],
@@ -695,7 +714,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-03-12"
    ],
@@ -714,7 +733,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-03-14"
    ],
@@ -733,7 +752,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-03-14"
    ],
@@ -752,7 +771,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-03-21"
    ],
@@ -771,7 +790,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-03-21"
    ],
@@ -790,7 +809,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-03-26"
    ],
@@ -809,7 +828,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-03-28"
    ],
@@ -828,7 +847,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:49:27Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-04-04"
    ],
@@ -847,7 +866,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:27:38Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-01-01"
    ]
@@ -865,7 +884,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:27:38Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-01-08"
    ]
@@ -883,7 +902,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:27:38Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-01-13"
    ]
@@ -901,7 +920,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:27:38Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-01-16"
    ]
@@ -919,7 +938,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:27:38Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-01-22"
    ]
@@ -937,7 +956,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:27:38Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-01-28"
    ]
@@ -955,7 +974,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:27:38Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-02-07"
    ]
@@ -973,7 +992,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:27:38Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-02-14"
    ]
@@ -991,7 +1010,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:27:38Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-02-19"
    ]
@@ -1009,7 +1028,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:27:38Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-02-25"
    ]
@@ -1027,7 +1046,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:27:38Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-02-26"
    ]
@@ -1045,7 +1064,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:27:38Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-02-28"
    ]
@@ -1063,7 +1082,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:27:38Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-03-05"
    ]
@@ -1081,7 +1100,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:27:38Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-03-10"
    ]
@@ -1099,7 +1118,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:27:38Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-03-12"
    ]
@@ -1117,7 +1136,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:27:38Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-03-19"
    ]
@@ -1135,7 +1154,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:27:38Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-04-02"
    ]
@@ -1153,7 +1172,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:27:38Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-04-08"
    ]
@@ -1171,7 +1190,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:27:38Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-04-09"
    ]
@@ -1189,7 +1208,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:27:38Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "termine": [
     "2027-04-11"
    ]
@@ -1222,7 +1241,22 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-28T19:40:22Z"
+   "abgerufen": "2026-12-29T02:01:12Z"
+  },
+  {
+   "id": "ev_schule_news:f443341227d7",
+   "quelle": "ev_schule_news",
+   "quelle_name": "Evangelische Schule Frohnau – News",
+   "titel": "Weihnachtsgrüße im Linoldruck",
+   "text": "Im 1. Semester hat sich der Q1 Kunst-Grundkurs mit einer traditionsreichen Drucktechnik beschäftigt: dem Linoldruck. Dabei werden die Motive spiegelverkehrt in eine Linolplatte geschnitten, mit Farbe eingewalzt und anschließend auf Papier gedruckt. Jeder Druck ist ein kleines Unikat.",
+   "url": "https://www.ev-frohnau.de/weihnachtsgruesse-im-linoldruck/",
+   "datum": "2026-12-20T16:44:37Z",
+   "kategorie": "oeffentlich",
+   "ort": "Sigismundkorso 13",
+   "lat": 52.630663,
+   "lng": 13.282571,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T20:11:45Z"
   },
   {
    "id": "ekg_frohnau_news:93f673e782b4",
@@ -1237,7 +1271,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-28T19:40:22Z"
+   "abgerufen": "2026-12-29T02:01:12Z"
   },
   {
    "id": "ekg_frohnau_news:9645ace3c5e1",
@@ -1252,7 +1286,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-28T19:40:22Z"
+   "abgerufen": "2026-12-29T02:01:12Z"
   },
   {
    "id": "dorfzeitung:81e91f1ea4ac",
@@ -1297,7 +1331,37 @@
    "lat": 52.635076,
    "lng": 13.293863,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T19:40:22Z"
+   "abgerufen": "2026-12-29T02:01:12Z"
+  },
+  {
+   "id": "ev_schule_news:574a9a89e99a",
+   "quelle": "ev_schule_news",
+   "quelle_name": "Evangelische Schule Frohnau – News",
+   "titel": "Der erste Schnee ist gefallen!",
+   "text": "Der Winter ist in Frohnau eingekehrt und hat unseren Schulhof mit einer weißen Schneedecke überzogen. Die Freude bei unseren Schülerinnen und Schülern ist groß. In den Pausen ging es voller Vorfreude nach draußen, um im Schnee zu spielen, die ersten Schneemänner zu formen und die winterliche Atmosphäre gemeinsam zu …",
+   "url": "https://www.ev-frohnau.de/der-erste-schnee-ist-gefallen/",
+   "datum": "2026-12-11T10:45:01Z",
+   "kategorie": "oeffentlich",
+   "ort": "Sigismundkorso 13",
+   "lat": 52.630663,
+   "lng": 13.282571,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T20:11:45Z"
+  },
+  {
+   "id": "ev_schule_news:952e75123571",
+   "quelle": "ev_schule_news",
+   "quelle_name": "Evangelische Schule Frohnau – News",
+   "titel": "Anmeldung für den Übergang in unser Gymnasium zum Schuljahr 2027/2028",
+   "text": "Die Aufnahmegespräche für das kommende Schuljahr finden vom 9. bis 17. Februar 2027 statt. Für die Teilnahme ist eine vorherige telefonische Terminvereinbarung erforderlich. Ab dem 6. Januar 2027 können Sie nach den Weihnachtsferien einen Gesprächstermin mit unserem Sekretariat vereinbaren.",
+   "url": "https://www.ev-frohnau.de/anmeldung-fuer-den-uebergang-in-unser-gymnasium-zum-schuljahr-2027-2028/",
+   "datum": "2026-12-09T09:34:12Z",
+   "kategorie": "oeffentlich",
+   "ort": "Sigismundkorso 13",
+   "lat": 52.630663,
+   "lng": 13.282571,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T20:11:45Z"
   },
   {
    "id": "ekg_frohnau_news:24180ad87dca",
@@ -1312,7 +1376,37 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-28T19:40:22Z"
+   "abgerufen": "2026-12-29T02:01:12Z"
+  },
+  {
+   "id": "ev_schule_news:4d42047fa533",
+   "quelle": "ev_schule_news",
+   "quelle_name": "Evangelische Schule Frohnau – News",
+   "titel": "Concert de Noël – Weihnachtskonzert in der Johanneskirche am 15. Dezember um 19.00 Uhr",
+   "text": "Am Dienstag, dem 15. Dezember 2026, um 19 Uhr laden die musikalischen Ensembles der Evangelischen Schule Frohnau zum Weihnachtskonzert in die Johanneskirche ein. Familien, Freunde und alle, die sich mit Musik auf Weihnachten einstimmen möchten, sind herzlich willkommen. Der Eintritt ist frei.",
+   "url": "https://www.ev-frohnau.de/concert-de-noel-weihnachtskonzert-in-der-johanneskirche-am-15-dezember-um-19-00-uhr/",
+   "datum": "2026-12-04T10:55:37Z",
+   "kategorie": "oeffentlich",
+   "ort": "Sigismundkorso 13",
+   "lat": 52.630663,
+   "lng": 13.282571,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T20:11:45Z"
+  },
+  {
+   "id": "ev_schule_news:d44416768dbc",
+   "quelle": "ev_schule_news",
+   "quelle_name": "Evangelische Schule Frohnau – News",
+   "titel": "Unser Winterzauber wird vorbereitet.",
+   "text": "An unserer Schule laufen die Vorbereitungen für den Winterzauber auf Hochtouren. Mit vielen Ideen und helfenden Händen bereiten wir ein gemütliches Beisammensein in der Adventszeit vor. Wir freuen uns darauf, mit unserer Schulgemeinschaft und unseren Gästen Zeit zu verbringen und ins Gespräch zu kommen.",
+   "url": "https://www.ev-frohnau.de/unser-winterzauber-wird-vorbereitet/",
+   "datum": "2026-12-03T10:13:27Z",
+   "kategorie": "oeffentlich",
+   "ort": "Sigismundkorso 13",
+   "lat": 52.630663,
+   "lng": 13.282571,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T20:11:45Z"
   },
   {
    "id": "dorfzeitung:7c54c2b9a658",
@@ -1328,6 +1422,21 @@
    "lng": 13.291996,
    "genauigkeit": "adresse",
    "abgerufen": "2026-12-27T16:44:34Z"
+  },
+  {
+   "id": "ev_schule_news:0fe946c60918",
+   "quelle": "ev_schule_news",
+   "quelle_name": "Evangelische Schule Frohnau – News",
+   "titel": "Weihnachten im Schuhkarton – gemeinsam eine Freude machen",
+   "text": "Mit unserer Sammelaktion „Weihnachten im Schuhkarton” wollen wir Menschen unterstützen, die sich zu Weihnachten nur wenig leisten können. Dafür sammeln wir Geschenke für die Stadtmission und laden unsere gesamte Schulgemeinschaft herzlich zum Mitmachen ein.",
+   "url": "https://www.ev-frohnau.de/weihnachten-im-schuhkarton-gemeinsam-eine-freude-machen/",
+   "datum": "2026-12-02T12:55:47Z",
+   "kategorie": "oeffentlich",
+   "ort": "Sigismundkorso 13",
+   "lat": 52.630663,
+   "lng": 13.282571,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T20:11:45Z"
   },
   {
    "id": "bezirksamt:6a69811cfafb",
@@ -1360,6 +1469,21 @@
    "abgerufen": "2026-12-27T16:44:34Z"
   },
   {
+   "id": "ev_schule_news:61672cc4da36",
+   "quelle": "ev_schule_news",
+   "quelle_name": "Evangelische Schule Frohnau – News",
+   "titel": "Tag der offenen Tür – Einblicke und Begegnungen",
+   "text": "Am 19. November war unser Gymnasium zum Tag der offenen Tür gut besucht. Viele Familien nutzten die Gelegenheit, unsere Schule kennenzulernen, die Fachräume zu erkunden und mit Lehrkräften sowie Schülerinnen und Schülern ins Gespräch zu kommen.",
+   "url": "https://www.ev-frohnau.de/tag-der-offenen-tuer-einblicke-und-begegnungen/",
+   "datum": "2026-11-29T13:42:47Z",
+   "kategorie": "oeffentlich",
+   "ort": "Sigismundkorso 13",
+   "lat": 52.630663,
+   "lng": 13.282571,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T20:11:45Z"
+  },
+  {
    "id": "dorfzeitung:8911af369e36",
    "quelle": "dorfzeitung",
    "quelle_name": "Die Dorfzeitung – Frohnau",
@@ -1376,6 +1500,66 @@
    "termine": [
     "2026-12-02"
    ]
+  },
+  {
+   "id": "ev_schule_news:d9eaac2559cd",
+   "quelle": "ev_schule_news",
+   "quelle_name": "Evangelische Schule Frohnau – News",
+   "titel": "Kunst in unseren Schulfluren",
+   "text": "Im unteren Schulflur „flattern“ viele bunte Blätter an den Fenstern, die von unseren beiden fünften Klassen gestaltet wurden. Auch im ersten Obergeschoss gibt es Neues zu entdecken: Pünktlich zum Elternsprechtag und zum Tag der offenen Tür konnten dort Arbeiten der drei Grundkurse Bildende Kunst aus den …",
+   "url": "https://www.ev-frohnau.de/kunst-in-unseren-schulfluren/",
+   "datum": "2026-11-29T12:41:39Z",
+   "kategorie": "oeffentlich",
+   "ort": "Sigismundkorso 13",
+   "lat": 52.630663,
+   "lng": 13.282571,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T20:11:45Z"
+  },
+  {
+   "id": "ev_schule_news:268f468ebb7f",
+   "quelle": "ev_schule_news",
+   "quelle_name": "Evangelische Schule Frohnau – News",
+   "titel": "Buß- und Bettag – Zeit zum Innehalten",
+   "text": "Anlässlich des Buß- und Bettags fand an unserer Schule eine Andacht für die Klassen 1 bis 12 statt. Der Religionsgrundkurs Q1 gestaltete sie mit szenischen Beiträgen, Gedanken und gemeinsamen Liedern.",
+   "url": "https://www.ev-frohnau.de/buss-und-bettag-zeit-zum-innehalten/",
+   "datum": "2026-11-29T11:45:53Z",
+   "kategorie": "oeffentlich",
+   "ort": "Sigismundkorso 13",
+   "lat": 52.630663,
+   "lng": 13.282571,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T20:11:45Z"
+  },
+  {
+   "id": "ev_schule_news:d4b5d139df26",
+   "quelle": "ev_schule_news",
+   "quelle_name": "Evangelische Schule Frohnau – News",
+   "titel": "Scheck für den Lesetreff",
+   "text": "Unser Lesetreff durfte sich über eine Spende aus den Einnahmen des Sommerfestes freuen. Überreicht wurde sie in Form eines symbolischen Schecks. Damit kommt ein Teil des Erlöses einem Ort zugute, der für unsere Schülerinnen und Schüler viel bedeutet.",
+   "url": "https://www.ev-frohnau.de/scheck-fuer-den-lesetreff/",
+   "datum": "2026-11-29T11:21:17Z",
+   "kategorie": "oeffentlich",
+   "ort": "Sigismundkorso 13",
+   "lat": 52.630663,
+   "lng": 13.282571,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T20:11:45Z"
+  },
+  {
+   "id": "ev_schule_news:1f1b4b30e02e",
+   "quelle": "ev_schule_news",
+   "quelle_name": "Evangelische Schule Frohnau – News",
+   "titel": "Fortschritt der Bauarbeiten",
+   "text": "Die Arbeiten an unserem Anbau schreiten weiter voran. Im Raum der Stille wurden inzwischen neue Fenster eingebaut. Auch die neue mobile Trennwand ist fertiggestellt. Sie ermöglicht es künftig, zwei Klassenräume flexibel voneinander zu trennen oder zu einem größeren Raum zusammenzulegen.",
+   "url": "https://www.ev-frohnau.de/unser-anbau/",
+   "datum": "2026-11-29T11:08:35Z",
+   "kategorie": "oeffentlich",
+   "ort": "Sigismundkorso 13",
+   "lat": 52.630663,
+   "lng": 13.282571,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T20:11:45Z"
   },
   {
    "id": "bezirksamt_jahr:21932469af05",
@@ -1405,7 +1589,22 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-28T19:40:22Z"
+   "abgerufen": "2026-12-29T02:01:12Z"
+  },
+  {
+   "id": "ev_schule_news:af77a45cd45c",
+   "quelle": "ev_schule_news",
+   "quelle_name": "Evangelische Schule Frohnau – News",
+   "titel": "Weihnachtschaos in der EV am 9.12.26 um 18.30 – wir laden ein",
+   "text": "Der Theaterkurs Q3 lädt am 9. Dezember 2026 um 18:30 Uhr herzlich zu „Weihnachtschaos in der EV“ ein. Die Schülerinnen und Schüler singen sich durch die Adventszeit. Der Kurs freut sich auf viele Gäste und einen gemeinsamen vorweihnachtlichen Abend!",
+   "url": "https://www.ev-frohnau.de/weihnachtschaos-in-der-ev-am-9-12-26-um-18-30-wir-laden-ein/",
+   "datum": "2026-11-24T08:42:54Z",
+   "kategorie": "oeffentlich",
+   "ort": "Sigismundkorso 13",
+   "lat": 52.630663,
+   "lng": 13.282571,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T20:11:45Z"
   },
   {
    "id": "bezirksamt_jahr:406dd2c1f6b1",
@@ -1423,6 +1622,21 @@
    "abgerufen": "2026-12-27T20:52:44Z"
   },
   {
+   "id": "ev_schule_news:ef8bfbf6933c",
+   "quelle": "ev_schule_news",
+   "quelle_name": "Evangelische Schule Frohnau – News",
+   "titel": "„A Christmas Carol“ – Weihnachtslesung im Lesetreff",
+   "text": "Am 25. November 2026 von 14.00 bis 15:30 Uhr lädt der Lesetreff der Evangelischen Schule Frohnau zu einer Lesung aus Charles Dickens’ Weihnachtsgeschichte „A Christmas Carol“ ein.",
+   "url": "https://www.ev-frohnau.de/a-christmas-carol-weihnachtslesung-im-lesetreff/",
+   "datum": "2026-11-18T11:41:12Z",
+   "kategorie": "oeffentlich",
+   "ort": "Sigismundkorso 13",
+   "lat": 52.630663,
+   "lng": 13.282571,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T20:11:45Z"
+  },
+  {
    "id": "dorfzeitung:0b26988f2936",
    "quelle": "dorfzeitung",
    "quelle_name": "Die Dorfzeitung – Frohnau",
@@ -1436,6 +1650,21 @@
    "lng": 13.291115,
    "genauigkeit": "adresse",
    "abgerufen": "2026-12-27T16:44:34Z"
+  },
+  {
+   "id": "ev_schule_news:74bbb880fd4d",
+   "quelle": "ev_schule_news",
+   "quelle_name": "Evangelische Schule Frohnau – News",
+   "titel": "Solarstrom vom Turnhallendach",
+   "text": "In den Herbstferien wurden auf dem Dach unserer Turnhalle zwei neue Photovoltaikanlagen installiert und erfolgreich in Betrieb genommen. Seitdem erzeugen wir eigenen Solarstrom und leisten damit einen weiteren Beitrag zu einer nachhaltigeren Energieversorgung unserer Schule.",
+   "url": "https://www.ev-frohnau.de/solarstrom-vom-turnhallendach/",
+   "datum": "2026-11-17T08:15:10Z",
+   "kategorie": "oeffentlich",
+   "ort": "Sigismundkorso 13",
+   "lat": 52.630663,
+   "lng": 13.282571,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T20:11:45Z"
   },
   {
    "id": "dorfzeitung:574d34e4a7ae",
@@ -1480,7 +1709,37 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-28T19:40:22Z"
+   "abgerufen": "2026-12-29T02:01:12Z"
+  },
+  {
+   "id": "ev_schule_news:4a4f53fc02eb",
+   "quelle": "ev_schule_news",
+   "quelle_name": "Evangelische Schule Frohnau – News",
+   "titel": "Gemeinsam St. Martin feiern",
+   "text": "Die Kinder unserer Grundschule besuchten zu St. Martin zunächst das Haus Friedenshöhe, um dort wieder für die Bewohnerinnen und Bewohner zu singen. Ihr Gesang wurde mit großer Dankbarkeit aufgenommen. Anschließend ging es weiter zum Zeltinger Platz in die Johanneskirche, wo das Martinsspiel stattfand.",
+   "url": "https://www.ev-frohnau.de/gemeinsam-st-martin-feiern/",
+   "datum": "2026-11-12T09:26:00Z",
+   "kategorie": "oeffentlich",
+   "ort": "Zeltinger Platz",
+   "lat": 52.633616,
+   "lng": 13.291115,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T20:11:45Z"
+  },
+  {
+   "id": "ev_schule_news:65ec5b45a774",
+   "quelle": "ev_schule_news",
+   "quelle_name": "Evangelische Schule Frohnau – News",
+   "titel": "Zu Fuß zur Schule",
+   "text": "Unsere beiden diesjährigen Aktionswochen „Zu Fuß zur Schule“ wurden von Kindern und Eltern erneut sehr gut angenommen. Neu war die enge Zusammenarbeit mit den beiden anderen Frohnauer Grundschulen. So konnten die Kinder an vielen Stempelstellen in Frohnau ihren Tagesstempel abholen.",
+   "url": "https://www.ev-frohnau.de/zu-fuss-zur-schule/",
+   "datum": "2026-11-09T07:53:29Z",
+   "kategorie": "oeffentlich",
+   "ort": "Sigismundkorso 13",
+   "lat": 52.630663,
+   "lng": 13.282571,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T20:11:45Z"
   },
   {
    "id": "dorfzeitung:d92b0143f1b9",
@@ -1499,6 +1758,21 @@
    "termine": [
     "2026-11-12"
    ]
+  },
+  {
+   "id": "ev_schule_news:575ad2cffc76",
+   "quelle": "ev_schule_news",
+   "quelle_name": "Evangelische Schule Frohnau – News",
+   "titel": "Weihnachtszauber am 4. Dezember 2026 auf dem Grundschulhof",
+   "text": "Die Evangelische Schule Frohnau lädt am 4. Dezember 2026 von 16 bis 20 Uhr zum „Weihnachtszauber” auf den Grundschulhof ein. Bei einem weihnachtlichen Programm, warmem Punsch und Leckereien können die Gäste zusammenkommen, ins Gespräch kommen und sich auf die Adventszeit einstimmen.",
+   "url": "https://www.ev-frohnau.de/weihnachtszauber-am-4-dezember-2026-auf-dem-grundschulhof/",
+   "datum": "2026-11-06T08:34:42Z",
+   "kategorie": "oeffentlich",
+   "ort": "Sigismundkorso 13",
+   "lat": 52.630663,
+   "lng": 13.282571,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T20:11:45Z"
   },
   {
    "id": "dorfzeitung:266c3c4d4c82",
@@ -1552,6 +1826,21 @@
    ]
   },
   {
+   "id": "ev_schule_news:fcc59600a31a",
+   "quelle": "ev_schule_news",
+   "quelle_name": "Evangelische Schule Frohnau – News",
+   "titel": "Helfen lernen: Reanimationstraining für die Jahrgänge 7 bis 10",
+   "text": "Wie kann ich helfen, wenn ein Mensch plötzlich zusammenbricht? Mit dieser Frage beschäftigten sich unsere Schülerinnen und Schüler der Jahrgänge 7 bis 10 am 16. Oktober 2026, dem Weltreanimationstag. Passend dazu führte ein Team der Caritas ein praktisches Training in unserer unteren Sporthalle durch.",
+   "url": "https://www.ev-frohnau.de/helfen-lernen-reanimationstraining-fuer-die-jahrgaenge-7-bis-10/",
+   "datum": "2026-10-19T12:56:09Z",
+   "kategorie": "oeffentlich",
+   "ort": "Sigismundkorso 13",
+   "lat": 52.630663,
+   "lng": 13.282571,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T20:11:45Z"
+  },
+  {
    "id": "dorfzeitung:c20cbb76991b",
    "quelle": "dorfzeitung",
    "quelle_name": "Die Dorfzeitung – Frohnau",
@@ -1580,6 +1869,36 @@
    "lng": 13.298653,
    "genauigkeit": "adresse",
    "abgerufen": "2026-12-27T22:17:00Z"
+  },
+  {
+   "id": "ev_schule_news:837449d89ec2",
+   "quelle": "ev_schule_news",
+   "quelle_name": "Evangelische Schule Frohnau – News",
+   "titel": "Crosslauf am 12. Oktober 2026",
+   "text": "Bei gutem Laufwetter waren viele Schülerinnen und Schüler der 4., 5. und 6. Klassen unserer Grundschule mit Begeisterung beim diesjährigen Crosslauf dabei. Auch aus den Klassen 7 bis 10 des Gymnasiums gingen einige an den Start. Eine gute Atmosphäre und ein faires Miteinander prägten den Tag.",
+   "url": "https://www.ev-frohnau.de/crosslauf-am-12-oktober-2026/",
+   "datum": "2026-10-13T12:37:10Z",
+   "kategorie": "oeffentlich",
+   "ort": "Sigismundkorso 13",
+   "lat": 52.630663,
+   "lng": 13.282571,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T20:11:45Z"
+  },
+  {
+   "id": "ev_schule_news:94c769103ceb",
+   "quelle": "ev_schule_news",
+   "quelle_name": "Evangelische Schule Frohnau – News",
+   "titel": "Unser Gymnasium kennenlernen: Tag der offenen Tür",
+   "text": "Am Donnerstag, den 19. November 2026, von 16 bis 19 Uhr laden wir interessierte Kinder und ihre Familien herzlich in unser Gymnasium in der Benediktinerstraße 11–19 ein. Bei Führungen durch die Schule und Einblicken in unsere Fachräume können Sie und Ihr unsere Schule kennenlernen.",
+   "url": "https://www.ev-frohnau.de/unser-gymnasium-kennenlernen-tag-der-offenen-tuer/",
+   "datum": "2026-10-09T08:10:05Z",
+   "kategorie": "oeffentlich",
+   "ort": "Benediktinerstraße 11",
+   "lat": 52.631465,
+   "lng": 13.283104,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-28T20:11:45Z"
   },
   {
    "id": "dorfzeitung:d5494dca88b1",
@@ -1729,7 +2048,7 @@
    "lat": 52.641635,
    "lng": 13.287602,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:54:20Z"
+   "abgerufen": "2026-12-29T02:01:12Z"
   },
   {
    "id": "frohnauer_sc:d6df77aae334",
@@ -1744,7 +2063,7 @@
    "lat": 52.641635,
    "lng": 13.287602,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:54:20Z"
+   "abgerufen": "2026-12-29T02:01:12Z"
   },
   {
    "id": "frohnauer_sc:57d432b6b604",
@@ -1759,7 +2078,7 @@
    "lat": 52.641635,
    "lng": 13.287602,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T17:54:20Z"
+   "abgerufen": "2026-12-29T02:01:12Z"
   },
   {
    "id": "viz:9cf73b5fce33",
@@ -1774,7 +2093,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-28T20:04:37Z",
+   "abgerufen": "2026-12-29T02:01:12Z",
    "gueltig_bis": "2027-02-28T17:00:00Z"
   }
  ]
