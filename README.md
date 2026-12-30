@@ -60,6 +60,7 @@ Jede Meldung trägt ein Feld `orte` (`frohnau`, `hermsdorf`, `glienicke` oder me
 ## Apotheken und Ladesäulen
 
 - Frohnau: von Hand gepflegt in `docs/data/orte.json`.
+- Schalter „Haltestellen“: Die Quelle `haltestellen` holt einmal pro Woche alle Haltestellen der drei Orte vom VBB (`docs/data/haltestellen.json`). Die Abfahrten lädt der Browser erst beim Antippen einer Haltestelle.
 - Hermsdorf und Glienicke: Die Quelle `osm_orte` fragt einmal pro Woche OpenStreetMap ab (Overpass) und schreibt `docs/data/orte_osm.json`.
 
 ## Regelmäßig aktualisieren

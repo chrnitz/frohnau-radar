@@ -760,6 +760,17 @@
       "note": "Füllt die Schalter Apotheken und Laden für Hermsdorf und Glienicke, Abruf einmal pro Woche. Öffnungszeiten und Ladesäulen stammen von Freiwilligen und können fehlen oder veraltet sein. Die Orte in Frohnau stehen fest in docs/data/orte.json."
     },
     {
+      "id": "haltestellen",
+      "orte": ["frohnau", "hermsdorf", "glienicke"],
+      "name": "Haltestellen für die Karte (VBB)",
+      "kind": "vbb_haltestellen",
+      "enabled": true,
+      "url": "https://v6.vbb.transport.rest/",
+      "api_urls": ["https://v6.vbb.transport.rest", "https://v6.bvg.transport.rest"],
+      "min_interval_minutes": 10080,
+      "note": "Füllt den Schalter Haltestellen, Abruf einmal pro Woche. Die Abfahrten selbst holt erst der Browser, wenn eine Haltestelle angetippt wird. Lieferant ist die Community-Schnittstelle transport.rest, ohne Gewähr."
+    },
+    {
       "id": "feuerwehr",
       "name": "Berliner Feuerwehr",
       "kind": "none",

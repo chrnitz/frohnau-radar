@@ -163,6 +163,16 @@ body[data-view="liste"] .mapwrap,body[data-view="quellen"] .mapwrap,body[data-vi
 .pin.apo{background:#fff;border:2px solid #2e9e5b;font-size:14px;box-shadow:0 1px 5px rgba(0,0,0,.5)}
 .pin.lade{background:#fff;border:2px solid #1f7ae0;font-size:14px;box-shadow:0 1px 5px rgba(0,0,0,.5)}
 
+/* Haltestellen: gelbes H wie auf dem Schild, S-Bahn grün; weit herausgezoomt nur Punkte */
+.halt{width:22px;height:22px;margin:2px;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;background:#ffd500;border:2px solid #1c6b34;color:#1c6b34;font:700 12px/1 system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.halt.bahn{background:#1c7a3c;border-color:#fff;color:#fff}
+.fern .halt:not(.bahn){width:12px;height:12px;margin:7px;font-size:0;border-width:2px}
+.haltpopup .leaflet-popup-content-wrapper,.haltpopup .leaflet-popup-tip{background:var(--bg2);color:var(--text)}
+.haltpopup .leaflet-popup-content{margin:12px 14px}
+.haltpopup .hname{display:block;font-size:15px;padding-right:14px}
+.haltpopup .hlinien,.haltpopup .hinfo{font-size:12px;color:var(--dim);margin-top:4px}
+.haltpopup .dep{padding:6px 0;font-size:13px}
+.haltpopup .dep .tm b{font-size:14px}
 
 /* Orte: alle gedrückt = alles */
 .orte{display:flex;gap:8px}
@@ -177,5 +187,7 @@ body[data-view="liste"] .mapwrap,body[data-view="quellen"] .mapwrap,body[data-vi
   .controls input{order:1;flex:1 1 0;min-width:160px}
   .controls select{order:2;flex:none}
   .controls::after{content:"";order:3;flex-basis:100%;height:0;margin-top:-8px}
-  .controls .tbtn{order:4;flex:1 1 auto;padding:7px 6px;font-size:13px}
+  .controls{gap:8px 6px}
+  .controls .tbtn{order:4;flex:1 1 auto;padding:7px 3px;font-size:12px}
+  .tbtn .lang{display:none}
 }

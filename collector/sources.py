@@ -38,6 +38,7 @@ class Context:
         self.kw_hash = hashlib.sha1(("v2|" + "|".join(sorted(self.keywords))).encode("utf-8")).hexdigest()[:8]
         self.bbox = config["frohnau"]["bbox"]
         self.now = now or datetime.now(timezone.utc)
+        self.haltestellen = None              # Haltestellen für die Karte, falls in diesem Lauf geholt
         self.feste_orte = None                # Apotheken und Ladesäulen, falls in diesem Lauf geholt
         self.http_text = http_text or (lambda url: netutil.get_text(url, self.ua))
         self.http_json = http_json or (lambda url: netutil.get_json(url, self.ua))
@@ -1482,6 +1483,75 @@ def fetch_osm_orte(source, ctx):
     raise netutil.FetchError(" · ".join(errors)[:280])
 
 
+# --------------------------------------------------------------------------- Haltestellen für die Karte
+UMKREIS_M = 900
+
+
+def haltestellen_raster(config, orte):
+    """Abfragepunkte im Abstand von gut einem Kilometer, die mit UMKREIS_M alle Orte lückenlos abdecken."""
+    d_lat, d_lng = 0.010, 0.0165
+    punkte = set()
+    for o in orte:
+        b = config[o]["bbox"]
+        for i in range(int(b["south"] / d_lat), int(b["north"] / d_lat) + 2):
+            for j in range(int(b["west"] / d_lng), int(b["east"] / d_lng) + 2):
+                p = (round(i * d_lat, 4), round(j * d_lng, 4))
+                if geo._abstand_m(p[0], p[1], config[o]["grenze"]) <= UMKREIS_M:
+                    punkte.add(p)
+    return sorted(punkte)
+
+
+def parse_haltestellen(data, config, orte):
+    """Antwort von /locations/nearby -> {Stationsnummer: Haltestelle}, beide Straßenseiten zusammengefasst."""
+    if not isinstance(data, list):
+        raise netutil.FetchError("Haltestellen: unerwartetes Datenformat")
+    out = {}
+    for e in data:
+        station = e.get("station") or e
+        lage = station.get("location") or e.get("location") or {}
+        lat, lng, name, nr = lage.get("latitude"), lage.get("longitude"), station.get("name") or e.get("name"), str(station.get("id") or "")
+        if lat is None or lng is None or not name or not re.match(r"^\d+$", nr):
+            continue
+        hier = [o for o in orte if geo._abstand_m(lat, lng, config[o]["grenze"]) <= 100]  # Haltestellen an Grenzstraßen zählen für beide Seiten
+        if not hier:
+            continue
+        linien = {str(l.get("name")) for l in (e.get("lines") or []) + (station.get("lines") or []) if l.get("name")}
+        bahn = bool((station.get("products") or e.get("products") or {}).get("suburban"))
+        name = re.sub(r"^[^,]*/Nordbahn,\s*|\s*\(Berlin\)$", "", name.strip())
+        out[nr] = {"id": nr, "name": name, "lat": round(lat, 6), "lng": round(lng, 6), "orte": hier, "bahn": bahn, "linien": sorted(linien, key=_linie_key)}
+    return out
+
+
+def _linie_key(name):
+    m = re.match(r"^(\D*)(\d*)", name)
+    return ({"S": 0, "": 1}.get(m.group(1), 2), int(m.group(2) or 0), name)
+
+
+def fetch_haltestellen(source, ctx):
+    orte = ctx.source_orte(source)
+    errors = []
+    for base in source["api_urls"]:
+        gefunden = {}
+        try:
+            for lat, lng in haltestellen_raster(ctx.config, orte):
+                url = "%s/locations/nearby?%s" % (base, urlencode({
+                    "latitude": lat, "longitude": lng, "distance": UMKREIS_M, "results": 60, "poi": "false", "stops": "true", "linesOfStops": "true"}))
+                for nr, h in parse_haltestellen(ctx.http_json(url), ctx.config, orte).items():
+                    alt = gefunden.get(nr)
+                    if alt:
+                        h["linien"] = sorted(set(h["linien"]) | set(alt["linien"]), key=_linie_key)
+                    gefunden[nr] = h
+        except netutil.FetchError as exc:  # nur vollständige Listen übernehmen, die bisherige bleibt stehen
+            errors.append("%s: %s" % (urlparse(base).netloc, str(exc).split(" (http")[0]))
+            continue
+        if any(not any(o in h["orte"] for h in gefunden.values()) for o in orte):
+            errors.append("%s: nicht für jeden Ort Haltestellen gefunden" % urlparse(base).netloc)
+            continue
+        ctx.haltestellen = sorted(gefunden.values(), key=lambda h: (h["name"], h["id"]))  # -> docs/data/haltestellen.json
+        return [], {"gefunden": len(gefunden), "relevant": len(gefunden), "dienst": urlparse(base).netloc}
+    raise netutil.FetchError(" · ".join(errors)[:280])
+
+
 # --------------------------------------------------------------------------- Glienicke/Nordbahn: Listen mit Links
 _GENERISCH_RE = re.compile(r"^(?:weiterlesen|weiter|mehr(?: erfahren)?|vorschaubild|pressemeldung|details|bild|der link öffnet.*|textanriss.*|©.*)?[\s»›….]*$",
                            re.IGNORECASE | re.DOTALL)
@@ -1839,6 +1909,7 @@ def fetch_oberhavel(source, ctx):
 
 
 FETCHERS = {
+    "vbb_haltestellen": fetch_haltestellen,
     "nolis": fetch_nolis,
     "nolis_termine": fetch_nolis_termine,
     "polizei_bb": fetch_polizei_bb,

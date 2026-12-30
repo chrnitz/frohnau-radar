@@ -127,13 +127,14 @@ async function getJson(path) {
   return res.json();
 }
 async function load() {
-  const [d, s, l, r, o, osm] = await Promise.allSettled([
-    getJson("data/meldungen.json"), getJson("data/status.json"), getJson("data/links.json"), getJson("data/lauf.json"), getJson("data/orte.json"), getJson("data/orte_osm.json"),
+  const [d, s, l, r, o, osm, halt] = await Promise.allSettled([
+    getJson("data/meldungen.json"), getJson("data/status.json"), getJson("data/links.json"), getJson("data/lauf.json"), getJson("data/orte.json"), getJson("data/orte_osm.json"), getJson("data/haltestellen.json"),
   ]);
   state.data = d.status === "fulfilled" ? d.value : { meldungen: [] };
   state.status = s.status === "fulfilled" ? s.value : { quellen: [] };
   if (l.status === "fulfilled") state.links = l.value;
   state.festeOrte = festeOrteZusammen(o.status === "fulfilled" ? o.value : {}, osm.status === "fulfilled" ? osm.value : {});
+  if (halt.status === "fulfilled") state.haltestellen = halt.value.haltestellen || [];
   state.lauf = r.status === "fulfilled" ? r.value.letzter_lauf : null;
   renderAll();
 }
@@ -258,7 +259,7 @@ function initMap() {
   }).addTo(map);
   map.fitBounds(state.orte.flatMap((o) => ORTE[o].bounds));
   layer = L.layerGroup().addTo(map);
-  orteLayer = { apo: L.layerGroup(), lade: L.layerGroup() };
+  orteLayer = { apo: L.layerGroup(), lade: L.layerGroup(), halt: L.layerGroup() };
   map.on("click", () => selectItem(null));
   map.on("zoomend", () => renderMap());
 }
@@ -304,6 +305,54 @@ function renderOrte() {
   }
 }
 
+/* Haltestellen: eigene Ebene, die nur bei einer Änderung neu entsteht, sonst ginge ein offenes Abfahrtsfenster beim Neuladen der Daten zu. */
+const HALT_ZOOM = 15; // weiter weg nur Punkte statt Symbole
+const haltState = { gezeichnet: null, timer: null, offen: null };
+function renderHaltestellen() {
+  if (!map || !orteLayer) return;
+  $("map").classList.toggle("fern", map.getZoom() < HALT_ZOOM);
+  const hier = (state.haltestellen || []).filter(imOrt);
+  const on = !!state.zeigeHalt && hier.length > 0;
+  const b = $("halt");
+  b.disabled = !hier.length;
+  b.setAttribute("aria-pressed", String(on));
+  const stand = on ? hier.map((s) => s.id + s.lat + s.lng + s.name).join() : "";
+  if (stand === haltState.gezeichnet) return;
+  haltState.gezeichnet = stand;
+  orteLayer.halt.clearLayers();
+  if (!on) { map.removeLayer(orteLayer.halt); return; }
+  for (const s of hier) {
+    const box = h("div", { class: "abfahrten" });
+    L.marker([s.lat, s.lng], { zIndexOffset: s.bahn ? -150 : -200, title: s.name, alt: "Haltestelle " + s.name, icon: L.divIcon({ className: "", iconSize: [26, 26], iconAnchor: [13, 13],
+      html: '<div class="halt' + (s.bahn ? " bahn" : "") + '">' + (s.bahn ? "S" : "H") + "</div>" }) })
+      .bindPopup(box, { className: "haltpopup", minWidth: 250, maxWidth: 290 })
+      .on("popupopen", (e) => { haltState.offen = s.id; if (state.selected) selectItem(null); zeigeAbfahrten(s, box, e.popup, true); })
+      .on("popupclose", () => { if (haltState.offen === s.id) { haltState.offen = null; clearTimeout(haltState.timer); } })
+      .addTo(orteLayer.halt);
+  }
+  orteLayer.halt.addTo(map);
+}
+
+/* Abfahrten erst beim Antippen holen, danach alle 30 Sekunden, solange das Fenster offen ist. */
+async function zeigeAbfahrten(s, box, popup, neu) {
+  clearTimeout(haltState.timer);
+  const kopf = [h("b", { class: "hname" }, s.name), s.linien && s.linien.length ? h("div", { class: "hlinien" }, "Linien " + s.linien.join(", ")) : null];
+  const fuellen = (...rest) => { box.replaceChildren(...kopf.filter(Boolean), ...rest); popup.update(); };
+  if (neu) fuellen(h("div", { class: "hinfo" }, "Lade Abfahrten …"));
+  if (neu || !document.hidden) {
+    const erg = await holeAbfahrten(s.id);
+    if (haltState.offen !== s.id) return; // inzwischen geschlossen oder andere Haltestelle geöffnet
+    if (erg.fehler) fuellen(h("div", { class: "hinfo" }, "Die Abfahrten konnten gerade nicht geladen werden. Neuer Versuch in 30 Sekunden."));
+    else {
+      const deps = kommende(erg.list).slice(0, 7);
+      fuellen(...(deps.length ? deps.map(depRow) : [h("div", { class: "hinfo" }, "Keine Abfahrten in den nächsten 90 Minuten.")]),
+        h("div", { class: "hinfo" }, "Stand " + fmtClock(new Date().toISOString()) + " Uhr · VBB, ohne Gewähr"));
+    }
+  }
+  clearTimeout(haltState.timer);
+  haltState.timer = setTimeout(() => { if (haltState.offen === s.id) zeigeAbfahrten(s, box, popup, false); }, 30000);
+}
+
 function pinIcon(m, selected) {
   const c = catOf(m.kategorie), s = selected ? 32 : 24;
   return L.divIcon({ className: "", iconSize: [s, s], iconAnchor: [s / 2, s / 2],
@@ -327,6 +376,7 @@ function clusterItems(items) {
 function renderMap() {
   if (!map) return;
   renderOrte();
+  renderHaltestellen();
   layer.clearLayers();
   const items = visible();
   const located = items.filter((x) => x.lat != null);
@@ -471,7 +521,7 @@ function depRow(d) {
     : h("small", { class: delay >= 2 ? "late" : "ontime" }, (mins <= 0 ? "jetzt" : "in " + mins + " Min.") + (delay >= 2 ? " · +" + delay : ""));
   return h("div", { class: "dep" + (d.cancelled ? " cx" : "") },
     h("span", { class: "ln" + (/85/.test(name) ? " s85" : "") }, name),
-    h("span", { class: "to" }, d.direction || "", d.platform ? " · Gl. " + d.platform : ""),
+    h("span", { class: "to" }, (d.direction || "").replace(/\s*\(Berlin\)$/, ""), d.platform ? " · Gl. " + d.platform : ""),
     h("span", { class: "tm" }, h("b", null, fmtClock(when)), rest));
 }
 
@@ -541,6 +591,9 @@ function serviceBlocks() {
 }
 
 /* Abfahrten eines Bahnhofs. erg: { list } oder { fehler } */
+/* Abfahrten, die noch nicht vorbei sind (eine Minute Spielraum) */
+const kommende = (list) => list.filter((d) => new Date(d.when || d.plannedWhen).getTime() >= Date.now() - 60000);
+
 function bahnhofBlock(id, erg) {
   const ort = ORTE[id];
   const out = [h("div", { class: "sec" }, ort.bus ? "🚌 Nächste Busse ab " + ort.bus : "🚆 Nächste S-Bahn ab S " + ort.name)];
@@ -548,8 +601,7 @@ function bahnhofBlock(id, erg) {
     out.push(h("div", { class: "empty" }, "Die Abfahrten konnten gerade nicht geladen werden. Bitte später erneut versuchen.",
       h("div", { class: "hint", style: "margin-top:8px" }, "Technische Angabe: " + erg.fehler)));
   } else {
-    const now = Date.now() - 60000;
-    const deps = erg.list.filter((d) => new Date(d.when || d.plannedWhen).getTime() >= now);
+    const deps = kommende(erg.list);
     const buses = deps.filter((d) => d.line && d.line.product === "bus");
     const trains = deps.filter((d) => !buses.includes(d));
     const north = trains.filter((d) => /frohnau|oranienburg|hennigsdorf|borgsdorf|birkenwerder|hohen neuendorf|schildow|mühlenbeck/i.test(d.direction || ""));
@@ -578,14 +630,14 @@ function renderSbahn(orte, ergebnisse) {
     ...serviceBlocks());
 }
 
-/* Holt die Abfahrten eines Bahnhofs, notfalls über den Ausweichdienst. Wirft nie. */
-async function holeAbfahrten(id) {
+/* Holt die Abfahrten einer Haltestelle (VBB-Nummer), notfalls über den Ausweichdienst. Wirft nie. */
+async function holeAbfahrten(stop) {
   const problems = [];
   for (const api of SBAHN_APIS) {
     const ctrl = new AbortController();
     const to = setTimeout(() => ctrl.abort(), 10000);
     try {
-      const res = await fetch(api + "/stops/" + ORTE[id].stop + SBAHN_PATH, { signal: ctrl.signal, cache: "no-store" });
+      const res = await fetch(api + "/stops/" + encodeURIComponent(stop) + SBAHN_PATH, { signal: ctrl.signal, cache: "no-store" });
       if (!res.ok) throw new Error("HTTP " + res.status);
       const j = await res.json();
       const list = Array.isArray(j) ? j : j.departures;
@@ -595,7 +647,7 @@ async function holeAbfahrten(id) {
       problems.push(api.split("/")[2] + ": " + (e.name === "AbortError" ? "Zeitüberschreitung" : (e.message === "Failed to fetch" ? "keine Verbindung oder blockiert" : e.message)));
     } finally { clearTimeout(to); }
   }
-  console.error("S-Bahn " + id + ":", problems);
+  console.error("Abfahrten " + stop + ":", problems);
   return { fehler: problems.join(" · ") };
 }
 
@@ -604,7 +656,7 @@ async function loadSbahn() {
   if (state.view !== "sbahn") return;
   const lauf = ++sbahnState.lauf; // wird inzwischen umgeschaltet, verfällt das ältere Ergebnis
   const orte = [...state.orte];
-  const ergebnisse = await Promise.all(orte.map(holeAbfahrten));
+  const ergebnisse = await Promise.all(orte.map((o) => holeAbfahrten(ORTE[o].stop)));
   if (lauf !== sbahnState.lauf) return;
   renderSbahn(orte, ergebnisse);
   sbahnState.timer = setTimeout(loadSbahn, 30000);
@@ -626,6 +678,7 @@ function init() {
   for (const id of Object.keys(ORTE)) $("ort-" + id).addEventListener("click", () => toggleOrt(id));
   $("apo").addEventListener("click", () => { state.zeigeApo = !state.zeigeApo; renderOrte(); });
   $("lade").addEventListener("click", () => { state.zeigeLade = !state.zeigeLade; renderOrte(); });
+  $("halt").addEventListener("click", () => { state.zeigeHalt = !state.zeigeHalt; renderHaltestellen(); });
   $("termine").addEventListener("click", () => { state.termine = !state.termine; state.idFilter = null; selectItem(null); renderAll(); });
   $("days").addEventListener("change", (e) => {
     state.days = parseInt(e.target.value, 10);

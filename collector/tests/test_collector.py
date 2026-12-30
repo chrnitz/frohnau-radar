@@ -712,7 +712,7 @@ class HermsdorfTests(unittest.TestCase):
 
     def test_gewuenschte_quellen(self):
         beide = {s["id"] for s in CONFIG["sources"] if "hermsdorf" in (s.get("orte") or [])}
-        self.assertEqual(beide, {"polizei", "bezirksamt", "bezirksamt_jahr", "strassenbau", "ordnungsamt", "forsten", "raz", "viz", "viz_tic", "nina", "dorfzeitung_hermsdorf", "osm_orte"})
+        self.assertEqual(beide, {"polizei", "bezirksamt", "bezirksamt_jahr", "strassenbau", "ordnungsamt", "forsten", "raz", "viz", "viz_tic", "nina", "dorfzeitung_hermsdorf", "osm_orte", "haltestellen"})
 
     def test_viz_nach_ortsgrenze(self):
         def f(i, lat, lng):
@@ -901,7 +901,7 @@ class GlienickeTests(unittest.TestCase):
     def test_quellen(self):
         ids = {s["id"] for s in CONFIG["sources"] if "glienicke" in (s.get("orte") or [])}
         self.assertEqual(ids, {"polizei", "bezirksamt", "raz", "viz", "viz_tic", "osm_orte", "glienicke_verkehr", "glienicke_aktuelles",
-                               "glienicke_termine", "polizei_bb", "feuerwehr_glienicke", "oberhavel_presse", "dorfzeitung_glienicke", "nina_ohv"})
+                               "glienicke_termine", "polizei_bb", "feuerwehr_glienicke", "oberhavel_presse", "dorfzeitung_glienicke", "nina_ohv", "haltestellen"})
         reihenfolge = [s["id"] for s in CONFIG["sources"]]  # doppelt eingestellte Meldungen gehören zur Verkehrsquelle
         self.assertLess(reihenfolge.index("glienicke_verkehr"), reihenfolge.index("glienicke_aktuelles"))
         self.assertTrue(all(s["kind"] in sources.FETCHERS for s in CONFIG["sources"] if s.get("enabled")))
@@ -1143,6 +1143,79 @@ class GlienickeTests(unittest.TestCase):
 
     def test_telefon(self):
         self.assertEqual(sources._osm_tel("+49 33056 12345"), "033056 12345")
+
+
+class HaltestellenTests(unittest.TestCase):
+    ORTE = ["frohnau", "hermsdorf", "glienicke"]
+    SRC = next(s for s in CONFIG["sources"] if s["id"] == "haltestellen")
+
+    @staticmethod
+    def _halt(nr, name, lat, lng, linien, bahn=False):
+        lage = {"type": "location", "latitude": lat, "longitude": lng}
+        return {"type": "stop", "id": "30" + nr[-3:], "name": name, "location": dict(lage, latitude=lat + 0.0003), "products": {"suburban": bahn, "bus": not bahn},
+                "station": {"type": "station", "id": nr, "name": name, "location": lage, "products": {"suburban": bahn, "bus": not bahn}}, "lines": [{"name": l} for l in linien]}
+
+    def _alle(self):
+        return [self._halt("900092201", "S Frohnau (Berlin)", 52.632309, 13.290443, ["S1", "S1", "S1"], True),
+                self._halt("900093201", "S Hermsdorf (Berlin)", 52.617333, 13.307757, ["S85", "S1"], True),
+                self._halt("900093203", "Hermsdorfer Damm/Berliner Str. (Berlin)", 52.621909, 13.312997, ["N20", "806", "220", "N25", "326"]),
+                self._halt("900200503", "Glienicke/Nordbahn, Sportplatzweg", 52.634862, 13.323164, ["810", "806"]),
+                self._halt("900099999", "Weit weg (Berlin)", 52.59, 13.285, ["1"])]
+
+    def _ctx(self, http_json):
+        return sources.Context(json.loads(json.dumps(CONFIG)), {}, http_json=http_json, now=NOW)
+
+    def test_raster_deckt_alle_orte_ab(self):
+        import geo
+        punkte = sources.haltestellen_raster(CONFIG, self.ORTE)
+        self.assertLess(len(punkte), 60)  # der Dienst erlaubt 100 Anfragen pro Minute
+        for o in self.ORTE:
+            b, n = CONFIG[o]["bbox"], 25
+            for i in range(n + 1):
+                for j in range(n + 1):
+                    lat, lng = b["south"] + (b["north"] - b["south"]) * i / n, b["west"] + (b["east"] - b["west"]) * j / n
+                    if geo._abstand_m(lat, lng, CONFIG[o]["grenze"]) > 0:
+                        continue
+                    self.assertTrue(any(((lat - p[0]) * 111200) ** 2 + ((lng - p[1]) * 67600) ** 2 <= (sources.UMKREIS_M - 50) ** 2 for p in punkte), (o, lat, lng))
+
+    def test_haltestellen(self):
+        ctx = self._ctx(lambda u: self._alle())
+        items, stats = sources.fetch_haltestellen(self.SRC, ctx)
+        h = {x["id"]: x for x in ctx.haltestellen}
+        self.assertEqual((items, stats["gefunden"], len(h)), ([], 4, 4))
+        self.assertEqual((h["900092201"]["name"], h["900092201"]["linien"], h["900092201"]["bahn"], h["900092201"]["orte"]), ("S Frohnau", ["S1"], True, ["frohnau"]))
+        self.assertEqual((h["900200503"]["name"], h["900200503"]["orte"], h["900200503"]["lat"], h["900200503"]["bahn"]), ("Sportplatzweg", ["glienicke"], 52.634862, False))
+        self.assertEqual(h["900093203"]["linien"], ["220", "326", "806", "N20", "N25"])
+
+    def test_ausfall_behaelt_alte_liste_und_nutzt_ausweichdienst(self):
+        zaehler = []
+
+        def teils(u):
+            zaehler.append(u)
+            if "vbb" in u and len(zaehler) > 3:
+                raise sources.netutil.FetchError("HTTP 503 (%s)" % u)
+            return self._alle()
+        ctx = self._ctx(teils)
+        self.assertEqual(sources.fetch_haltestellen(self.SRC, ctx)[1]["dienst"], "v6.bvg.transport.rest")
+
+        def tot(u):
+            raise sources.netutil.FetchError("HTTP 503 (%s)" % u)
+        for antwort in (tot, lambda u: [], lambda u: {"error": True}, lambda u: self._alle()[:2]):
+            ctx = self._ctx(antwort)
+            with self.assertRaises(sources.netutil.FetchError):
+                sources.fetch_haltestellen(self.SRC, ctx)
+            self.assertIsNone(ctx.haltestellen)
+
+    def test_datei_wird_geschrieben_und_bleibt_bei_ausfall(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = json.loads(json.dumps(CONFIG))
+            cfg["sources"] = [dict(self.SRC, min_interval_minutes=0)]
+
+            def lauf(antwort):
+                collect.run(cfg, tmp, os.path.join(tmp, "s"), geocode=False, now=NOW, ctx_factory=lambda c, seen: self._ctx(antwort))
+                return collect.load_json(os.path.join(tmp, "haltestellen.json"), {})["haltestellen"]
+            self.assertEqual(len(lauf(lambda u: self._alle())), 4)
+            self.assertEqual(len(lauf(lambda u: [])), 4)
 
 
 class EndToEndTests(unittest.TestCase):
