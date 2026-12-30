@@ -17,6 +17,11 @@
 "miss": true,
 "t": 1798559498
 },
+"beethovenstraße, glienicke/nordbahn": {
+"lat": 52.639224,
+"lng": 13.313886,
+"t": 1798589791
+},
 "benediktinerstraße 11, frohnau, berlin": {
 "lat": 52.631465,
 "lng": 13.283104,
@@ -114,6 +119,11 @@
 "lng": 13.294035,
 "t": 1798560677
 },
+"franz-schubert-straße, glienicke/nordbahn": {
+"lat": 52.637443,
+"lng": 13.31068,
+"t": 1798589791
+},
 "frohnauer straße, hermsdorf, berlin": {
 "lat": 52.625713,
 "lng": 13.29147,
@@ -142,6 +152,11 @@
 "gewässerufer, hermsdorf, berlin": {
 "miss": true,
 "t": 1798559793
+},
+"goebenstraße, glienicke/nordbahn": {
+"lat": 52.63242,
+"lng": 13.315232,
+"t": 1798589793
 },
 "hainbuchenstraße 64, frohnau, berlin": {
 "lat": 52.63471,
@@ -238,6 +253,11 @@
 "miss": true,
 "t": 1798575181
 },
+"kieler straße, glienicke/nordbahn": {
+"lat": 52.638068,
+"lng": 13.32916,
+"t": 1798589792
+},
 "kirchplatz, frohnau, berlin": {
 "miss": true,
 "t": 1798486847
@@ -326,6 +346,11 @@
 "lat": 52.644209,
 "lng": 13.300469,
 "t": 1798409841
+},
+"oranienburger chaussee, glienicke/nordbahn": {
+"lat": 52.631293,
+"lng": 13.310177,
+"t": 1798589794
 },
 "pforzheimer straße, hermsdorf, berlin": {
 "miss": true,

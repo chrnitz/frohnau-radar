@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-29T20:42:13Z",
+ "letzter_lauf": "2026-12-30T00:14:16Z",
  "quellen": [
   {
    "id": "polizei",
@@ -14,9 +14,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:42:13Z",
-   "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-29T20:42:13Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -36,9 +36,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:42:13Z",
-   "dauer_s": 23.1,
-   "letzter_lauf": "2026-12-29T20:42:13Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 18.8,
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -58,9 +58,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:42:13Z",
-   "dauer_s": 21.3,
-   "letzter_lauf": "2026-12-29T20:42:13Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 16.7,
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -78,9 +78,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:42:13Z",
-   "dauer_s": 14.6,
-   "letzter_lauf": "2026-12-29T20:42:13Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 7.3,
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "frohnau"
    ]
@@ -97,9 +97,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:42:13Z",
-   "dauer_s": 11.5,
-   "letzter_lauf": "2026-12-29T20:42:13Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 6.4,
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "hermsdorf"
    ]
@@ -116,9 +116,9 @@
    "laut_plan_beendet": 3,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:42:13Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-29T20:42:13Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -137,9 +137,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:42:13Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
    "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-29T20:42:13Z",
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -157,25 +157,25 @@
    "je_seite": [
     10,
     5,
-    3,
-    5,
     4,
-    2,
+    4,
     5,
+    3,
+    3,
     1,
     1,
     0,
     0
    ],
-   "zeitraum": "2026-12-29 bis 2027-02-11",
+   "zeitraum": "2026-12-30 bis 2027-02-11",
    "orte": [
     "frohnau"
    ],
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:10:50Z",
-   "dauer_s": 18.7,
-   "letzter_lauf": "2026-12-29T20:10:50Z"
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 17.3,
+   "letzter_lauf": "2026-12-30T00:14:16Z"
   },
   {
    "id": "bagatelle",
@@ -189,9 +189,9 @@
    "zeitraum": "2027-01-01 bis 2027-04-11",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:10:50Z",
-   "dauer_s": 3.6,
-   "letzter_lauf": "2026-12-29T20:10:50Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 3.0,
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "frohnau"
    ]
@@ -209,9 +209,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:42:13Z",
-   "dauer_s": 1.5,
-   "letzter_lauf": "2026-12-29T20:42:13Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 1.4,
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -229,9 +229,9 @@
    "quelle": "html",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:24:30Z",
-   "dauer_s": 6.6,
-   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 5.8,
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "frohnau"
    ]
@@ -248,9 +248,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:42:13Z",
-   "dauer_s": 1.5,
-   "letzter_lauf": "2026-12-29T20:42:13Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 1.2,
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "frohnau"
    ]
@@ -267,9 +267,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:42:13Z",
-   "dauer_s": 2.9,
-   "letzter_lauf": "2026-12-29T20:42:13Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 2.6,
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -288,9 +288,9 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:42:13Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
    "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-29T20:42:13Z",
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -303,15 +303,15 @@
    "url": "https://viz.berlin.de/verkehr-in-berlin/baustellen-sperrungen-und-sonstige-storungen/",
    "hinweis": "Rohdaten der Landesmeldestelle, mehr Meldungen als die Verkehrsredaktion. Datumsformat dd.mm.yyyy wird ggf. nicht gelesen.",
    "rev": null,
-   "gefunden": 308,
+   "gefunden": 309,
    "relevant": 1,
    "quelle": "https://api.viz.berlin.de/tic3/baustellen_sperrungen_tic.json",
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:42:13Z",
-   "dauer_s": 1.4,
-   "letzter_lauf": "2026-12-29T20:42:13Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 1.2,
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -329,9 +329,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/110000000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:42:13Z",
-   "dauer_s": 1.4,
-   "letzter_lauf": "2026-12-29T20:42:13Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -348,9 +348,9 @@
    "zeitraum": "2024-03-18 bis 2026-07-01",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:10:50Z",
-   "dauer_s": 1.3,
-   "letzter_lauf": "2026-12-29T20:10:50Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 1.2,
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "frohnau"
    ]
@@ -369,9 +369,9 @@
    "zeitraum": "2026-12-31 bis 2027-04-04",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:10:50Z",
-   "dauer_s": 6.4,
-   "letzter_lauf": "2026-12-29T20:10:50Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 5.7,
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "frohnau"
    ]
@@ -389,9 +389,9 @@
    "zeitraum": "2024-05-22 bis 2026-12-29",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:10:50Z",
-   "dauer_s": 1.7,
-   "letzter_lauf": "2026-12-29T20:10:50Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 1.4,
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "frohnau"
    ]
@@ -422,9 +422,9 @@
    "zeitraum": "2026-12-26 bis 2028-01-03",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:24:30Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
    "dauer_s": 3.8,
-   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "frohnau"
    ]
@@ -441,9 +441,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:10:50Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
    "dauer_s": 3.3,
-   "letzter_lauf": "2026-12-29T20:10:50Z",
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "frohnau"
    ]
@@ -459,9 +459,9 @@
    "zeitraum": "2027-06-18 bis 2027-06-18",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T15:24:30Z",
-   "dauer_s": 1.5,
-   "letzter_lauf": "2026-12-29T15:24:30Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 1.2,
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "frohnau"
    ]
@@ -479,9 +479,9 @@
    "offen": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:42:13Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
    "dauer_s": 2.6,
-   "letzter_lauf": "2026-12-29T20:42:13Z",
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "glienicke"
    ]
@@ -499,9 +499,9 @@
    "offen": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:42:13Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
    "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-29T20:42:13Z",
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "glienicke"
    ]
@@ -517,9 +517,9 @@
    "ausgeblendet": 22,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:38:25Z",
-   "dauer_s": 2.8,
-   "letzter_lauf": "2026-12-29T20:38:25Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 1.6,
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "glienicke"
    ]
@@ -530,17 +530,17 @@
    "url": "https://polizei.brandenburg.de/pressemeldungen",
    "hinweis": "Landesweite Liste, höchstens einmal pro Stunde. Geladen werden Meldungen aus Glienicke/Nordbahn und dem Landkreis Oberhavel, behalten nur solche mit Bezug zu Glienicke/Nordbahn. Die Seite schützt Teile mit einer Sicherheitsabfrage; kommt der Collector nicht durch, steht hier ein Fehler.",
    "rev": null,
-   "seiten": 25,
-   "gefunden": 248,
-   "geladen": 0,
-   "relevant": 0,
+   "seiten": 1,
+   "gefunden": 0,
+   "geladen": 16,
+   "relevant": 9,
    "luecke": false,
-   "offen": 16,
+   "offen": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:10:50Z",
-   "dauer_s": 43.0,
-   "letzter_lauf": "2026-12-29T20:10:50Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 31.2,
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "glienicke"
    ]
@@ -555,9 +555,9 @@
    "relevant": 76,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:10:50Z",
-   "dauer_s": 1.5,
-   "letzter_lauf": "2026-12-29T20:10:50Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 1.6,
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "glienicke"
    ]
@@ -574,9 +574,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:42:13Z",
-   "dauer_s": 1.5,
-   "letzter_lauf": "2026-12-29T20:42:13Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 1.3,
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "glienicke"
    ]
@@ -593,9 +593,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:42:13Z",
-   "dauer_s": 1.9,
-   "letzter_lauf": "2026-12-29T20:42:13Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 1.8,
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "glienicke"
    ]
@@ -611,9 +611,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/120650000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:42:13Z",
-   "dauer_s": 0.4,
-   "letzter_lauf": "2026-12-29T20:42:13Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 0.3,
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "glienicke"
    ]
@@ -640,6 +640,26 @@
    ]
   },
   {
+   "id": "haltestellen",
+   "name": "Haltestellen für die Karte (VBB)",
+   "url": "https://v6.vbb.transport.rest/",
+   "hinweis": "Füllt den Schalter Haltestellen, Abruf einmal pro Woche. Die Abfahrten selbst holt erst der Browser, wenn eine Haltestelle angetippt wird. Lieferant ist die Community-Schnittstelle transport.rest, ohne Gewähr.",
+   "rev": null,
+   "gefunden": 53,
+   "relevant": 53,
+   "dienst": "v6.vbb.transport.rest",
+   "status": "ok",
+   "fehler": null,
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 18.4,
+   "letzter_lauf": "2026-12-30T00:14:16Z",
+   "orte": [
+    "frohnau",
+    "hermsdorf",
+    "glienicke"
+   ]
+  },
+  {
    "id": "feuerwehr",
    "name": "Berliner Feuerwehr",
    "url": "https://www.berliner-feuerwehr.de/",
@@ -659,14 +679,14 @@
    "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
    "hinweis": "Wertet die Echtzeitdaten der nächsten 4 Stunden am S-Bahnhof Frohnau aus (S1, S85, Bus 125 und 220): amtliche Störungshinweise, ausfallende Abfahrten, Verspätungen über 10 Minuten. 0 Meldungen heißt: aktuell keine Störung. Lieferant ist die Community-Schnittstelle transport.rest, ohne Gewähr.",
    "rev": null,
-   "gefunden": 59,
-   "relevant": 4,
+   "gefunden": 29,
+   "relevant": 0,
    "dienst": "v6.vbb.transport.rest",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-29T20:42:13Z",
-   "dauer_s": 1.7,
-   "letzter_lauf": "2026-12-29T20:42:13Z",
+   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "dauer_s": 1.3,
+   "letzter_lauf": "2026-12-30T00:14:16Z",
    "orte": [
     "frohnau"
    ]
