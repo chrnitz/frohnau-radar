@@ -1,43 +1,7 @@
 {
- "generiert": "2026-12-30T20:48:25Z",
- "anzahl": 424,
+ "generiert": "2026-12-30T20:56:26Z",
+ "anzahl": 421,
  "meldungen": [
-  {
-   "id": "sbahn_hermsdorf:9ca4403116d7",
-   "quelle": "sbahn_hermsdorf",
-   "quelle_name": "Störungen S-Bahn und Bus ab S Hermsdorf (VBB/BVG)",
-   "titel": "Halt entfällt",
-   "text": "S-Bahnhof Hermsdorf · Linien S1",
-   "url": "https://sbahn.berlin/en/plan-a-journey/rail-stations/hermsdorf/",
-   "datum": "2026-12-30T20:48:25Z",
-   "kategorie": "verkehr",
-   "ort": "S-Bahnhof Hermsdorf",
-   "lat": 52.618169,
-   "lng": 13.306804,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T20:48:25Z",
-   "orte": [
-    "hermsdorf"
-   ]
-  },
-  {
-   "id": "sbahn_hermsdorf:a22753a7c4e5",
-   "quelle": "sbahn_hermsdorf",
-   "quelle_name": "Störungen S-Bahn und Bus ab S Hermsdorf (VBB/BVG)",
-   "titel": "S1: Fällt aus",
-   "text": "S-Bahnhof Hermsdorf · Linien S1",
-   "url": "https://sbahn.berlin/en/plan-a-journey/rail-stations/hermsdorf/",
-   "datum": "2026-12-30T20:48:25Z",
-   "kategorie": "verkehr",
-   "ort": "S-Bahnhof Hermsdorf",
-   "lat": 52.618169,
-   "lng": 13.306804,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T20:48:25Z",
-   "orte": [
-    "hermsdorf"
-   ]
-  },
   {
    "id": "viz_tic:3a7811e4724b",
    "quelle": "viz_tic",
@@ -45,13 +9,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-30T20:48:25Z",
+   "datum": "2026-12-30T20:56:26Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T20:48:25Z",
+   "abgerufen": "2026-12-30T20:56:26Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -1946,7 +1910,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T20:48:25Z",
+   "abgerufen": "2026-12-30T20:56:26Z",
    "orte": [
     "hermsdorf"
    ]
@@ -2126,7 +2090,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T20:48:25Z",
+   "abgerufen": "2026-12-30T20:56:26Z",
    "orte": [
     "hermsdorf"
    ],
@@ -2204,7 +2168,7 @@
    "lat": 52.63544,
    "lng": 13.295141,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T20:48:25Z",
+   "abgerufen": "2026-12-30T20:56:26Z",
    "orte": [
     "frohnau"
    ],
@@ -5221,24 +5185,6 @@
    ]
   },
   {
-   "id": "vfb_hermsdorf:fcb573023385",
-   "quelle": "vfb_hermsdorf",
-   "quelle_name": "VfB Hermsdorf – Neuigkeiten",
-   "titel": "REWE “Scheine für Vereine” – ab 07.09.2026!",
-   "text": "reduce the risk of injury Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque efficitur augue eget dictum hendrerit. Ut faucibus ultrices suscipit. Proin consectetur tempor massa sed consequat. In ut mauris consequat, pulvinar erat quis, lobortis augue. Duis iaculis libero at lectus lobortis ullamcorper.",
-   "url": "https://vfbhermsdorf.de/how-to-improve-your-willpower/",
-   "datum": "2026-09-28T16:13:46Z",
-   "kategorie": "oeffentlich",
-   "ort": "Seebadstraße 30",
-   "lat": 52.617307,
-   "lng": 13.32568,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T20:44:57Z",
-   "orte": [
-    "hermsdorf"
-   ]
-  },
-  {
    "id": "vfb_hermsdorf:babc36e65872",
    "quelle": "vfb_hermsdorf",
    "quelle_name": "VfB Hermsdorf – Neuigkeiten",
@@ -6219,7 +6165,7 @@
    "lat": 52.633984,
    "lng": 13.291996,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T20:48:25Z",
+   "abgerufen": "2026-12-30T20:56:26Z",
    "orte": [
     "frohnau"
    ],
@@ -6514,7 +6460,7 @@
    "lat": 52.625545,
    "lng": 13.326691,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T20:48:25Z",
+   "abgerufen": "2026-12-30T20:56:26Z",
    "orte": [
     "glienicke",
     "hermsdorf"
@@ -8264,7 +8210,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T20:48:25Z",
+   "abgerufen": "2026-12-30T20:56:26Z",
    "orte": [
     "frohnau",
     "hermsdorf"
