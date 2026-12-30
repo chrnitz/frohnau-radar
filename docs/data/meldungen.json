@@ -1,7 +1,27 @@
 {
- "generiert": "2026-12-30T05:24:04Z",
+ "generiert": "2026-12-30T05:27:40Z",
  "anzahl": 384,
  "meldungen": [
+  {
+   "id": "viz_tic:3a7811e4724b",
+   "quelle": "viz_tic",
+   "quelle_name": "VIZ Berlin – Baustellen (Landesmeldestelle)",
+   "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
+   "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
+   "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
+   "datum": "2026-12-30T05:27:40Z",
+   "kategorie": "verkehr",
+   "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
+   "lat": 52.62724,
+   "lng": 13.2891,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-30T05:27:40Z",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ],
+   "gueltig_bis": "2027-02-28T23:59:00Z"
+  },
   {
    "id": "sbahn:03008d9c292b",
    "quelle": "sbahn",
@@ -15,7 +35,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T05:24:04Z",
+   "abgerufen": "2026-12-30T05:27:40Z",
    "orte": [
     "frohnau"
    ]
@@ -33,7 +53,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T05:24:04Z",
+   "abgerufen": "2026-12-30T05:27:40Z",
    "orte": [
     "frohnau"
    ]
@@ -51,7 +71,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T05:24:04Z",
+   "abgerufen": "2026-12-30T05:27:40Z",
    "orte": [
     "frohnau"
    ]
@@ -69,7 +89,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T05:24:04Z",
+   "abgerufen": "2026-12-30T05:27:40Z",
    "orte": [
     "frohnau"
    ]
@@ -87,30 +107,10 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T05:24:04Z",
+   "abgerufen": "2026-12-30T05:27:40Z",
    "orte": [
     "frohnau"
    ]
-  },
-  {
-   "id": "viz_tic:3a7811e4724b",
-   "quelle": "viz_tic",
-   "quelle_name": "VIZ Berlin – Baustellen (Landesmeldestelle)",
-   "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
-   "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
-   "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-30T05:24:04Z",
-   "kategorie": "verkehr",
-   "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
-   "lat": 52.62724,
-   "lng": 13.2891,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T05:24:04Z",
-   "orte": [
-    "frohnau",
-    "hermsdorf"
-   ],
-   "gueltig_bis": "2027-02-28T23:59:00Z"
   },
   {
    "id": "glienicke_termine:207029cc92e3",
@@ -1762,7 +1762,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T05:24:04Z",
+   "abgerufen": "2026-12-30T05:27:40Z",
    "orte": [
     "hermsdorf"
    ]
@@ -1942,7 +1942,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T05:24:04Z",
+   "abgerufen": "2026-12-30T05:27:40Z",
    "orte": [
     "hermsdorf"
    ],
@@ -2020,7 +2020,7 @@
    "lat": 52.63544,
    "lng": 13.295141,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T05:24:04Z",
+   "abgerufen": "2026-12-30T05:27:40Z",
    "orte": [
     "frohnau"
    ],
@@ -2659,7 +2659,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T05:24:04Z",
+   "abgerufen": "2026-12-30T05:27:40Z",
    "orte": [
     "hermsdorf"
    ],
@@ -5579,7 +5579,7 @@
    "lat": 52.633984,
    "lng": 13.291996,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T05:24:04Z",
+   "abgerufen": "2026-12-30T05:27:40Z",
    "orte": [
     "frohnau"
    ],
@@ -5856,7 +5856,7 @@
    "lat": 52.625545,
    "lng": 13.326691,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T05:24:04Z",
+   "abgerufen": "2026-12-30T05:27:40Z",
    "orte": [
     "glienicke",
     "hermsdorf"
@@ -7477,7 +7477,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T05:24:04Z",
+   "abgerufen": "2026-12-30T05:27:40Z",
    "orte": [
     "frohnau",
     "hermsdorf"
