@@ -1,7 +1,63 @@
 {
- "generiert": "2026-12-30T20:44:57Z",
+ "generiert": "2026-12-30T20:48:25Z",
  "anzahl": 424,
  "meldungen": [
+  {
+   "id": "sbahn_hermsdorf:9ca4403116d7",
+   "quelle": "sbahn_hermsdorf",
+   "quelle_name": "Störungen S-Bahn und Bus ab S Hermsdorf (VBB/BVG)",
+   "titel": "Halt entfällt",
+   "text": "S-Bahnhof Hermsdorf · Linien S1",
+   "url": "https://sbahn.berlin/en/plan-a-journey/rail-stations/hermsdorf/",
+   "datum": "2026-12-30T20:48:25Z",
+   "kategorie": "verkehr",
+   "ort": "S-Bahnhof Hermsdorf",
+   "lat": 52.618169,
+   "lng": 13.306804,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-30T20:48:25Z",
+   "orte": [
+    "hermsdorf"
+   ]
+  },
+  {
+   "id": "sbahn_hermsdorf:a22753a7c4e5",
+   "quelle": "sbahn_hermsdorf",
+   "quelle_name": "Störungen S-Bahn und Bus ab S Hermsdorf (VBB/BVG)",
+   "titel": "S1: Fällt aus",
+   "text": "S-Bahnhof Hermsdorf · Linien S1",
+   "url": "https://sbahn.berlin/en/plan-a-journey/rail-stations/hermsdorf/",
+   "datum": "2026-12-30T20:48:25Z",
+   "kategorie": "verkehr",
+   "ort": "S-Bahnhof Hermsdorf",
+   "lat": 52.618169,
+   "lng": 13.306804,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-30T20:48:25Z",
+   "orte": [
+    "hermsdorf"
+   ]
+  },
+  {
+   "id": "viz_tic:3a7811e4724b",
+   "quelle": "viz_tic",
+   "quelle_name": "VIZ Berlin – Baustellen (Landesmeldestelle)",
+   "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
+   "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
+   "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
+   "datum": "2026-12-30T20:48:25Z",
+   "kategorie": "verkehr",
+   "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
+   "lat": 52.62724,
+   "lng": 13.2891,
+   "genauigkeit": "adresse",
+   "abgerufen": "2026-12-30T20:48:25Z",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ],
+   "gueltig_bis": "2027-02-28T23:59:00Z"
+  },
   {
    "id": "museum_reinickendorf:3277e2aa5560",
    "quelle": "museum_reinickendorf",
@@ -201,44 +257,6 @@
    "termin_zeit": "14:00–15:00"
   },
   {
-   "id": "sbahn:3eb347b9a10f",
-   "quelle": "sbahn",
-   "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
-   "titel": "Halt entfällt",
-   "text": "S-Bahnhof Frohnau, S-Bahnhof Hermsdorf · Linien S1",
-   "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
-   "datum": "2026-12-30T20:44:57Z",
-   "kategorie": "verkehr",
-   "ort": "Frohnau",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T20:44:57Z",
-   "orte": [
-    "frohnau",
-    "hermsdorf"
-   ]
-  },
-  {
-   "id": "sbahn:b518d5f59bfd",
-   "quelle": "sbahn",
-   "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
-   "titel": "S1: Fällt aus",
-   "text": "S-Bahnhof Frohnau, S-Bahnhof Hermsdorf · Linien S1",
-   "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
-   "datum": "2026-12-30T20:44:57Z",
-   "kategorie": "verkehr",
-   "ort": "Frohnau",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T20:44:57Z",
-   "orte": [
-    "frohnau",
-    "hermsdorf"
-   ]
-  },
-  {
    "id": "vfb_hermsdorf_termine:ffdd7bf776cc",
    "quelle": "vfb_hermsdorf_termine",
    "quelle_name": "VfB Hermsdorf – Termine",
@@ -259,26 +277,6 @@
     "2027-01-17"
    ],
    "termin_zeit": "11:00"
-  },
-  {
-   "id": "viz_tic:3a7811e4724b",
-   "quelle": "viz_tic",
-   "quelle_name": "VIZ Berlin – Baustellen (Landesmeldestelle)",
-   "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
-   "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
-   "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-30T20:44:57Z",
-   "kategorie": "verkehr",
-   "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
-   "lat": 52.62724,
-   "lng": 13.2891,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T20:44:57Z",
-   "orte": [
-    "frohnau",
-    "hermsdorf"
-   ],
-   "gueltig_bis": "2027-02-28T23:59:00Z"
   },
   {
    "id": "dorfzeitung_hermsdorf:f42edb0f0108",
@@ -1948,7 +1946,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T20:44:57Z",
+   "abgerufen": "2026-12-30T20:48:25Z",
    "orte": [
     "hermsdorf"
    ]
@@ -2128,7 +2126,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T20:44:57Z",
+   "abgerufen": "2026-12-30T20:48:25Z",
    "orte": [
     "hermsdorf"
    ],
@@ -2206,7 +2204,7 @@
    "lat": 52.63544,
    "lng": 13.295141,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T20:44:57Z",
+   "abgerufen": "2026-12-30T20:48:25Z",
    "orte": [
     "frohnau"
    ],
@@ -3257,6 +3255,9 @@
    "abgerufen": "2026-12-30T20:44:57Z",
    "orte": [
     "glienicke"
+   ],
+   "termine": [
+    "2026-11-25"
    ]
   },
   {
@@ -6218,7 +6219,7 @@
    "lat": 52.633984,
    "lng": 13.291996,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T20:44:57Z",
+   "abgerufen": "2026-12-30T20:48:25Z",
    "orte": [
     "frohnau"
    ],
@@ -6513,7 +6514,7 @@
    "lat": 52.625545,
    "lng": 13.326691,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T20:44:57Z",
+   "abgerufen": "2026-12-30T20:48:25Z",
    "orte": [
     "glienicke",
     "hermsdorf"
@@ -8263,7 +8264,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T20:44:57Z",
+   "abgerufen": "2026-12-30T20:48:25Z",
    "orte": [
     "frohnau",
     "hermsdorf"
