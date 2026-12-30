@@ -308,6 +308,8 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
         if item["datum"][:10] < cutoff and not laeuft_noch:  # laufende Baustellen bleiben, auch wenn die Meldung alt ist
             continue
         src = by_id.get(item["quelle"])
+        if src is not None and src.get("kind") == "wordpress" and sources.ausgeblendet(item, src):
+            continue  # inzwischen ausgeschlossen
         if src is not None:  # Kategorie mit der aktuellen Logik neu bestimmen
             item["kategorie"] = textutil.classify(
                 item["titel"] + "\n" + item.get("text", ""),

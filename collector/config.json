@@ -779,7 +779,7 @@
       "max_per_serie": 3,
       "min_interval_minutes": 180,
       "force_category": "oeffentlich",
-      "note": "Die nächsten rund zehn Termine aus dem Kulturkalender der Startseite, nur die im Museum in Alt-Hermsdorf. Termine der GalerieETAGE und Spaziergänge woanders werden ausgelassen, regelmäßige Angebote erscheinen höchstens dreimal."
+      "note": "Termine aus dem Kulturkalender der Startseite, nur die im Museum in Alt-Hermsdorf. Termine der GalerieETAGE und Spaziergänge woanders werden ausgelassen, regelmäßige Angebote erscheinen höchstens dreimal."
     },
     {
       "id": "vfb_hermsdorf",

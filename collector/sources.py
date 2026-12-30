@@ -357,9 +357,11 @@ def _wp_body(page):
     return html_to_text(m.group(0) if m else page)
 
 
-def _ausgeblendet(entry, source):
+def ausgeblendet(entry, source):
     """Beiträge, die laut Konfiguration nicht erscheinen sollen: nach Titel (ausschliessen) oder Schlagwort (ohne_schlagworte)."""
     if source.get("ausschliessen") and re.search(source["ausschliessen"], entry["titel"], re.IGNORECASE):
+        return True
+    if "lorem ipsum" in entry.get("text", "").lower():  # Blindtext: Beitrag beim Herausgeber noch nicht fertig
         return True
     return bool(set(source.get("ohne_schlagworte", [])) & set(entry.get("schlagworte", [])))
 
@@ -386,7 +388,7 @@ def fetch_wordpress(source, ctx):
             entries += [e for e in more if e["url"] not in [x["url"] for x in entries]]
         stats["gefunden"] = len(entries)
         for e in entries[: source.get("max_links", 15)]:
-            if _ausgeblendet(e, source):
+            if ausgeblendet(e, source):
                 stats["ausgeblendet"] = stats.get("ausgeblendet", 0) + 1
                 continue
             known = ctx.seen.get(e["url"])
@@ -1402,6 +1404,18 @@ def _vbb_clean(text):
     return re.sub(r"\s+", " ", html_to_text(text or "")).strip()
 
 
+def _fahrten(deps, limit=5):
+    """'22:00 Uhr Richtung Wannsee, 22:20 Uhr ...' – planmäßige Zeiten der betroffenen Fahrten, der Reihe nach."""
+    out = []
+    for d in sorted(deps, key=lambda x: x.get("plannedWhen") or x.get("when") or ""):
+        zeit = (d.get("plannedWhen") or d.get("when") or "")[11:16]
+        ziel = re.sub(r"^S\+?U? |\s*\(Berlin\)| Bhf\b", "", d.get("direction") or "").strip()
+        text = " ".join(x for x in (zeit and zeit + " Uhr", ziel and "Richtung " + ziel) if x)
+        if text and text not in out:
+            out.append(text)
+    return ", ".join(out[:limit]) + (" und %d weitere" % (len(out) - limit) if len(out) > limit else ""), len(out)
+
+
 def parse_vbb_stoerungen(data, source, now_iso):
     """Aus einer Abfahrtsliste: amtliche Warnungen (remarks), Ausfälle und größere Verspätungen -> Meldungen."""
     deps = data.get("departures") if isinstance(data, dict) else data
@@ -1418,13 +1432,29 @@ def parse_vbb_stoerungen(data, source, now_iso):
             if not (summary or text):
                 continue
             key = (summary or text)[:200]
-            entry = notes.setdefault(key, {"summary": summary, "text": text, "lines": [], "until": r.get("validUntil")})
+            entry = notes.setdefault(key, {"summary": summary, "text": text, "lines": [], "until": r.get("validUntil"), "deps": []})
+            entry["deps"].append(d)
             if line and line not in entry["lines"]:
                 entry["lines"].append(line)
+    cancelled = [d for d in deps if d.get("cancelled")]
+    viele_ausfaelle = len(cancelled) >= int(source.get("min_ausfaelle", 2))
     for key, n in notes.items():
+        nackt = not (n["summary"] and n["text"] and n["text"] != n["summary"]) and len(key) < 60  # nur "Halt entfällt", ohne Erklärung
+        if nackt and viele_ausfaelle and re.search(r"fällt aus|fahrtausfall", key, re.IGNORECASE) and all(d.get("cancelled") for d in n["deps"]):
+            continue  # steht schon in der Sammelmeldung zu den Ausfällen
         titel = n["summary"] or (n["text"][:90] + ("…" if len(n["text"]) > 90 else ""))
         body = " · ".join(x for x in [place, ("Linien " + ", ".join(sorted(n["lines"]))) if n["lines"] else "",
                                        n["text"] if n["text"] and n["text"] != titel else ""] if x)
+        if nackt:
+            fahrten, anzahl = _fahrten(n["deps"])
+            linien = ", ".join(sorted(n["lines"]))
+            if linien and not titel.startswith(linien):
+                titel = "%s: %s" % (linien, titel)
+            if anzahl == 1:
+                titel += " – " + fahrten
+            elif anzahl:
+                titel += " (%d Fahrten)" % anzahl
+                body += " · Betroffen: " + fahrten
         item = {"uid": "vbb:%s:%s" % (source["id"], hashlib.md5(key.encode("utf-8")).hexdigest()[:12]),
                 "titel": titel, "text": body, "url": source.get("url"), "datum": now_iso, "termine": []}
         if n["until"]:
@@ -1433,17 +1463,16 @@ def parse_vbb_stoerungen(data, source, now_iso):
             except Exception:  # noqa: BLE001
                 pass
         items.append(item)
-    cancelled = [d for d in deps if d.get("cancelled")]
-    if len(cancelled) >= int(source.get("min_ausfaelle", 2)):
+    if viele_ausfaelle:
         lines = sorted({((d.get("line") or {}).get("name") or "?") for d in cancelled})
         items.append({"uid": "vbb:%s:ausfall" % source["id"], "titel": "%d Abfahrten fallen aus (%s)" % (len(cancelled), ", ".join(lines)),
-                      "text": " · ".join(x for x in [place, "in den nächsten Stunden, Stand der Echtzeitdaten des VBB"] if x),
+                      "text": " · ".join(x for x in [place, _fahrten(cancelled)[0], "Stand der Echtzeitdaten des VBB"] if x),
                       "url": source.get("url"), "datum": now_iso, "termine": []})
     late = [d for d in deps if isinstance(d.get("delay"), (int, float)) and d["delay"] >= 600 and not d.get("cancelled")]
     if len(late) >= int(source.get("min_verspaetungen", 3)):
         lines = sorted({((d.get("line") or {}).get("name") or "?") for d in late})
         items.append({"uid": "vbb:%s:verspaetung" % source["id"], "titel": "Verspätungen über 10 Minuten (%s)" % ", ".join(lines),
-                      "text": " · ".join(x for x in [place, "%d Abfahrten betroffen, Stand der Echtzeitdaten des VBB" % len(late)] if x),
+                      "text": " · ".join(x for x in [place, "%d Abfahrten betroffen: %s" % (len(late), _fahrten(late)[0]), "Stand der Echtzeitdaten des VBB"] if x),
                       "url": source.get("url"), "datum": now_iso, "termine": []})
     return items, len(deps)
 

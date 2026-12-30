@@ -583,9 +583,26 @@ class VbbStoerungenTests(unittest.TestCase):
         self.assertNotIn("<b>", warn["text"])
         self.assertIn("2 Abfahrten fallen aus (S1, S85)", by)
         self.assertIn("Verspätungen über 10 Minuten (S1, S85)", by)
-        self.assertIn("Ersatzverkehr mit Bussen", by)          # status-Hinweis ohne Titel: Text wird Titel
+        self.assertIn("S1: Ersatzverkehr mit Bussen – 06:10 Uhr Richtung Wannsee", by)  # Hinweis ohne Erklärung: Fahrt nennen
+        self.assertIn("06:00 Uhr Richtung Wannsee, 06:10 Uhr", by["2 Abfahrten fallen aus (S1, S85)"]["text"])
+        self.assertIn("3 Abfahrten betroffen: 05:30 Uhr Richtung Wannsee, 05:40 Uhr Richtung Oranienburg", by["Verspätungen über 10 Minuten (S1, S85)"]["text"])
         self.assertNotIn("Geringe Auslastung erwartet", by)    # einfache Hinweise zählen nicht
         self.assertEqual(len({i["uid"] for i in items}), len(items))
+
+    def test_hinweise_ohne_erklaerung_nennen_die_fahrt(self):
+        def ab(zeit, ziel, text, aus=False):
+            return {"plannedWhen": "2026-12-30T%s:00+01:00" % zeit, "direction": ziel, "cancelled": aus, "line": {"name": "S1"},
+                    "remarks": [{"type": "status", "text": text}] if text else []}
+        src = dict(self.SRC, ort_name="S-Bahnhof Hermsdorf")
+        eine = [ab("22:00", "S Wannsee Bhf (Berlin)", "S1: Fällt aus", True)]
+        halt = [ab("22:%02d" % m, "S Oranienburg Bhf", "Halt entfällt") for m in (40, 5, 10, 15, 20, 25, 30)]
+        items, _ = sources.parse_vbb_stoerungen({"departures": eine + halt}, src, "x")
+        self.assertEqual([i["titel"] for i in items], ["S1: Fällt aus – 22:00 Uhr Richtung Wannsee", "S1: Halt entfällt (7 Fahrten)"])
+        self.assertTrue(items[1]["text"].startswith("S-Bahnhof Hermsdorf · Linien S1 · Betroffen: 22:05 Uhr Richtung Oranienburg, 22:10 Uhr"))
+        self.assertTrue(items[1]["text"].endswith("und 2 weitere"))
+        items, _ = sources.parse_vbb_stoerungen({"departures": eine + [ab("22:20", "S Frohnau (Berlin)", "S1: Fällt aus", True)]}, src, "x")
+        self.assertEqual([i["titel"] for i in items], ["2 Abfahrten fallen aus (S1)"])  # nicht doppelt
+        self.assertIn("22:00 Uhr Richtung Wannsee, 22:20 Uhr Richtung Frohnau", items[0]["text"])
 
     def test_ruhiger_betrieb_keine_meldungen(self):
         items, stats = sources.fetch_vbb_stoerungen(self.SRC, self._ctx({"https://a.test/dep": "vbb_ruhig.json"}))
@@ -1385,6 +1402,8 @@ class VereineKulturTests(unittest.TestCase):
         self.assertEqual([i["titel"] for i in items], ["Verabschiedung der Trainerin", "Neue Hecke"])
         self.assertEqual(stats["ausgeblendet"], 2)
         self.assertEqual([collect.build_item(src, i, self.Geo(), CONFIG, "x")["ort"] for i in items], ["VfB Hermsdorf, Am Ried 1", "Seebadstraße"])
+        blind = self.feed(("Scheine sammeln", [], "Lorem ipsum dolor sit amet"))
+        self.assertEqual(sources.fetch_wordpress(src, self._ctx({src["feed_url"]: blind}))[0], [])
         src = self._src("sv_glienicke")
         feed = self.feed(("Start in die Saison", ["Volleyball", "Wettkampf"], "x"), ("Einladung zum Singen", [], "Am 12. Dezember 2026 ab 17 Uhr."),
                          ("Versammlung", [], "Termine: 01.01.2027 Grillen, 05.06.2027 Sportfest"), ("Weihnachtsgruß 2026", [], "x"))
@@ -1392,6 +1411,22 @@ class VereineKulturTests(unittest.TestCase):
         fertig = [collect.build_item(src, i, self.Geo(), CONFIG, "x") for i in items]
         self.assertEqual([(m["titel"], m.get("termine")) for m in fertig], [("Einladung zum Singen", ["2026-12-12"]), ("Versammlung", None)])
         self.assertTrue(all(m["ort"].startswith("SV Glienicke") and m["orte"] == ["glienicke"] for m in fertig))
+
+    def test_ausgeschlossenes_verschwindet_aus_dem_bestand(self):
+        cfg = json.loads(json.dumps(CONFIG))
+        cfg["sources"] = [self._src("vfb_hermsdorf")]
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        alt = [{"id": "vfb_hermsdorf:%d" % n, "quelle": "vfb_hermsdorf", "titel": t, "text": x, "url": "https://v.test/%d" % n, "datum": "2026-12-01", "kategorie": "oeffentlich",
+                "ort": "Hermsdorf", "lat": None, "lng": None, "orte": ["hermsdorf"]} for n, (t, x) in enumerate([("Scheine", "Lorem ipsum dolor"), ("Hecke", "Gepflanzt.")])]
+        with open(os.path.join(tmp, "meldungen.json"), "w", encoding="utf-8") as fh:
+            json.dump({"meldungen": alt}, fh)
+
+        class Geo(self.Geo):
+            def save(self):
+                pass
+        collect.run(cfg, tmp, tmp, ctx_factory=lambda c, s: self._ctx({}), geocoder=Geo(), now=NOW)
+        self.assertEqual([m["titel"] for m in collect.load_json(os.path.join(tmp, "meldungen.json"), {})["meldungen"]], ["Hecke"])
 
     def test_bvv(self):
         src = self._src("bvv")
