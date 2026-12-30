@@ -1,5 +1,5 @@
 {
- "generiert": "2026-12-30T00:18:50Z",
+ "generiert": "2026-12-30T00:28:24Z",
  "anzahl": 379,
  "meldungen": [
   {
@@ -9,13 +9,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-30T00:18:50Z",
+   "datum": "2026-12-30T00:28:24Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:18:50Z",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -224,11 +224,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/62986/nr.-145-2026-h-tuernotoeffnung",
    "datum": "2026-12-29",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -1650,11 +1650,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/62969/nr.-144-2026-h-oel-land",
    "datum": "2026-12-27",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -1672,7 +1672,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:18:50Z",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "hermsdorf"
    ]
@@ -1794,11 +1794,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/62484/nr.-143-2026-h-klein",
    "datum": "2026-12-18",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -1852,7 +1852,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:18:50Z",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "hermsdorf"
    ],
@@ -1887,11 +1887,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/62482/nr.-142-2026-h-klein",
    "datum": "2026-12-16",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -1930,7 +1930,7 @@
    "lat": 52.63544,
    "lng": 13.295141,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:18:50Z",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "frohnau"
    ],
@@ -2001,11 +2001,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/62340/nr.-141-2026-h-hilfeleistung",
    "datum": "2026-12-14",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -2019,11 +2019,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/62293/nr.-139-2026-h-klein",
    "datum": "2026-12-13",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -2037,11 +2037,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/62311/nr.-140-2026-h-hilfeleistung",
    "datum": "2026-12-13",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -2127,11 +2127,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/62276/nr.-137-2026-b-bma",
    "datum": "2026-12-10",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -2145,11 +2145,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/62277/nr.-138-2026-b-klein",
    "datum": "2026-12-10",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -2306,11 +2306,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/62072/nr.-135-2026-h-oel-land",
    "datum": "2026-12-04",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -2324,11 +2324,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/62073/nr.-136-2026-b-klein",
    "datum": "2026-12-04",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -2569,7 +2569,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:18:50Z",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "hermsdorf"
    ],
@@ -2587,11 +2587,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/62013/nr.-134-2026-h-tuernotoeffnung",
    "datum": "2026-12-02",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -2716,11 +2716,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/61904/nr.-133-2026-h-hilfeleistung",
    "datum": "2026-11-30",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -2977,11 +2977,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/61783/nr.-130-2026-h-gas",
    "datum": "2026-11-24",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -2995,11 +2995,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/61784/nr.-131-2026-h-gas",
    "datum": "2026-11-24",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -3013,11 +3013,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/61785/nr.-132-2026-h-tuernotoeffnung",
    "datum": "2026-11-24",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -3088,11 +3088,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/61614/nr.-129-2026-h-hilfeleistung",
    "datum": "2026-11-20",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -3127,11 +3127,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/61605/nr.-128-2026-h-hilfeleistung",
    "datum": "2026-11-19",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -3163,11 +3163,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/61515/nr.-127-2026-h-oel-land",
    "datum": "2026-11-18",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -3235,11 +3235,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/61497/nr.-126-2026-b-gebaeude-gross",
    "datum": "2026-11-17",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -3566,11 +3566,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/61221/nr.-125-2026-h-vu-mit-p",
    "datum": "2026-11-07",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -3749,11 +3749,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/60957/nr.-124-2026-h-vu-ohne-p",
    "datum": "2026-10-26",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -3928,11 +3928,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/60725/nr.-123-2026-b-klein",
    "datum": "2026-10-21",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -4023,11 +4023,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/60646/nr.-122-2026-b-bma",
    "datum": "2026-10-18",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -4041,11 +4041,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/60621/nr.-120-2026-h-hilfeleistung",
    "datum": "2026-10-17",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -4059,11 +4059,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/60625/nr.-121-2026-b-bma",
    "datum": "2026-10-17",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -4113,11 +4113,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/60593/nr.-119-2026-b-bma",
    "datum": "2026-10-15",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -4131,11 +4131,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/60566/nr.-118-2026-h-hilfeleistung",
    "datum": "2026-10-14",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -4167,11 +4167,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/60524/e.-117-2026-h-tuernotoeffnung",
    "datum": "2026-10-12",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -4203,11 +4203,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/60489/nr.-116-2026-h-hilfeleistung",
    "datum": "2026-10-11",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -4303,11 +4303,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/60412/nr.-115-2026-h-klein",
    "datum": "2026-10-09",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -4339,11 +4339,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/60372/nr.-114-2026-h-tuernotoeffnung",
    "datum": "2026-10-08",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -4616,11 +4616,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/60232/nr.-113-2026-h-vu-mit-p",
    "datum": "2026-09-29",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -4676,11 +4676,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/60140/nr.-112-2026-b-klein",
    "datum": "2026-09-27",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -4715,11 +4715,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/60121/nr.-111-2026-h-tuernotoeffnung",
    "datum": "2026-09-26",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -4751,11 +4751,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/60085/nr.-110-2026-h-hilfeleistung",
    "datum": "2026-09-24",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -4898,11 +4898,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/59990/nr.-109-2026-b-gebaeude-gross",
    "datum": "2026-09-21",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -4974,11 +4974,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/59878/nr.-107-2016-h-hilfeleistung",
    "datum": "2026-09-18",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -4992,11 +4992,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/59846/nr.-106-2026-h-hilfeleistung",
    "datum": "2026-09-17",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -5028,11 +5028,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/59836/nr.-105-2026-h-oel-land",
    "datum": "2026-09-16",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -5146,11 +5146,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/59677/nr.-104-2026-h-tuernotoeffnung",
    "datum": "2026-09-13",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -5260,11 +5260,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/59584/nr.-103-2026-b-klein",
    "datum": "2026-09-08",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -5332,11 +5332,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/59560/nr.-102-2026-h-vu-mit-p",
    "datum": "2026-09-07",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -5489,7 +5489,7 @@
    "lat": 52.633984,
    "lng": 13.291996,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:18:50Z",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "frohnau"
    ],
@@ -5607,11 +5607,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/58877/nr.-101-2026-h-tuernotoeffnung",
    "datum": "2026-08-24",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -5690,11 +5690,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/58662/nr.-100-2026-h-hilfeleistung",
    "datum": "2026-08-19",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -5726,11 +5726,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/58658/nr.-99-2026-h-tuernotoeffnung",
    "datum": "2026-08-18",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -5766,7 +5766,7 @@
    "lat": 52.625545,
    "lng": 13.326691,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:18:50Z",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke",
     "hermsdorf"
@@ -5903,11 +5903,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/58461/nr.-98-2026-b-pkw",
    "datum": "2026-08-13",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -5960,11 +5960,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/58369/nr.-97-2026-h-klein",
    "datum": "2026-08-10",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -5978,11 +5978,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/58368/nr.-96-2026-h-hilfeleistung",
    "datum": "2026-08-10",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -5996,11 +5996,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/58305/nr.-95-2026-h-person-tmr",
    "datum": "2026-08-08",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -6076,11 +6076,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/58302/nr.-94-2026-h-oel-land",
    "datum": "2026-08-07",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -6094,11 +6094,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/58207/nr.-93-2026-b-gebaeude-gross",
    "datum": "2026-08-06",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -6169,11 +6169,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/58180/nr.-90-2026-h-vu-mit-p",
    "datum": "2026-08-05",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -6187,11 +6187,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/58206/nr.-92-2026-h-hilfeleistung",
    "datum": "2026-08-05",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -6205,11 +6205,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/58205/nr.-91-2026-b-bma",
    "datum": "2026-08-05",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -6264,11 +6264,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/58025/nr.-89-2026-h-tuernotoeffnung",
    "datum": "2026-07-30",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -6365,11 +6365,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/57812/nr.-88-2026-h-hilfeleistung",
    "datum": "2026-07-26",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -6462,11 +6462,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/57620/nr.-87-2026-h-oel-land",
    "datum": "2026-07-20",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -6480,11 +6480,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/57474/nr.-86-2026-h-klein",
    "datum": "2026-07-18",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -6520,11 +6520,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/57425/nr.-84-2026-h-oel-land",
    "datum": "2026-07-16",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -6538,11 +6538,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/57426/nr.-85-2026-b-klein",
    "datum": "2026-07-16",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -6599,11 +6599,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/57127/nr.-83-2026-h-klein",
    "datum": "2026-07-11",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -6617,11 +6617,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/57126/nr.-82-2026-h-hilfeleistung",
    "datum": "2026-07-10",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -6653,11 +6653,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/57028/nr.-80-2026-h-tuernotoeffnung",
    "datum": "2026-07-09",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -6671,11 +6671,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/57029/nr.-81-2026-b-bma",
    "datum": "2026-07-09",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -6689,11 +6689,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/56962/nr.-79-2026-h-vu-mit-p",
    "datum": "2026-07-08",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -6743,11 +6743,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/56916/nr.-76-2026-h-tuernotoeffnung",
    "datum": "2026-07-07",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -6761,11 +6761,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/56933/nr.-78-2026-h-vu-ohne-mit-p",
    "datum": "2026-07-07",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -6779,11 +6779,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/56927/nr.-77-2026-h-natur",
    "datum": "2026-07-07",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -6891,11 +6891,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/56680/nr.-75-2026-h-retten-aus-hoehen-u.-tiefen",
    "datum": "2026-07-01",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -7006,11 +7006,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/56432/nr.-73-2026-h-tuernotoeffnung",
    "datum": "2026-06-27",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -7024,11 +7024,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/56433/nr.-74-2026-h-kommunal",
    "datum": "2026-06-27",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -7042,11 +7042,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/56400/nr.-72-2026-b-gebaeude-gross",
    "datum": "2026-06-26",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -7060,11 +7060,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/56388/nr.-71-2026-h-vu-mit-p",
    "datum": "2026-06-26",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -7151,11 +7151,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/56327/nr.-70-2026-b-bma",
    "datum": "2026-06-24",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -7226,11 +7226,11 @@
    "url": "https://www.ffw-glienicke-nordbahn.de/einsaetze/ansicht/56326/nr.-69-2026-h-tuernotoeffnung",
    "datum": "2026-06-21",
    "kategorie": "feuerwehr",
-   "ort": "Glienicke/Nordbahn",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)",
+   "lat": 52.634197,
+   "lng": 13.313806,
+   "genauigkeit": "wache",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "glienicke"
    ]
@@ -7387,7 +7387,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:18:50Z",
+   "abgerufen": "2026-12-30T00:28:24Z",
    "orte": [
     "frohnau",
     "hermsdorf"
