@@ -620,7 +620,21 @@
       "listing_url": "https://www.glienicke.eu/portal/meldungen/uebersicht-0-22451.html?rubrik=904000018",
       "max_pages": 3,
       "force_category": "verkehr",
-      "note": "Baustellen und Sperrungen, die die Gemeinde veröffentlicht. Baustellen auf Landesstraßen und der B96 stehen zusätzlich nur auf der Karte des Landesbetriebs Straßenwesen, die keine offenen Daten anbietet."
+      "note": "Baustellen und Sperrungen, die die Gemeinde veröffentlicht. Baustellen auf der B96 und auf Landesstraßen kommen aus der Quelle Baustellen Brandenburg."
+    },
+    {
+      "id": "baustellen_bb",
+      "orte": ["frohnau", "hermsdorf", "glienicke"],
+      "name": "Baustellen Brandenburg – Umgebung Glienicke",
+      "kind": "baustellen_bb",
+      "enabled": true,
+      "url": "https://geoportal.brandenburg.de/de/cms/portal/start/map/7408",
+      "data_url": "https://ogc-api.geobasis-bb.de/datasets/baustelleninfo/collections/baustelleninfo/items",
+      "umkreis_ort": "glienicke",
+      "umkreis_m": 2000,
+      "min_interval_minutes": 180,
+      "force_category": "verkehr",
+      "note": "Baustellen und Sperrungen auf Bundes-, Landes- und Kreisstraßen in Brandenburg, in Glienicke/Nordbahn und bis 2 km darum herum. Geplante erscheinen 60 Tage vorher. 0 Meldungen heißt: aktuell nichts gemeldet. Daten: Landesbetrieb Straßenwesen Brandenburg, dl-de/by-2-0."
     },
     {
       "id": "glienicke_aktuelles",

@@ -25,7 +25,7 @@ from geo import Geocoder  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 SEEN_LIMIT = 5000
-REPLACE_KINDS = ("viz_baustellen", "nina", "kalender", "veranstaltungsseite", "ekbo_wochen", "churchdesk_events", "jahresprogramm", "schulkalender", "vbb_stoerungen", "strassenbau_liste", "nolis_termine")  # Meldungen werden bei Erfolg komplett ersetzt
+REPLACE_KINDS = ("viz_baustellen", "nina", "kalender", "veranstaltungsseite", "ekbo_wochen", "churchdesk_events", "jahresprogramm", "schulkalender", "vbb_stoerungen", "strassenbau_liste", "nolis_termine", "baustellen_bb")  # Meldungen werden bei Erfolg komplett ersetzt
 STATUS_REFRESH_HOURS = 6
 
 

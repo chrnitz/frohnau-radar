@@ -547,7 +547,7 @@ const SERVICE_BLOCKS = [
     ["Apotheken-Notdienst heute (Hermsdorf 13467)", "https://www.aponet.de/notdienstsuche/13467-Berlin", "Gleiche Suche, von Hermsdorf aus sortiert", "hermsdorf"],
     ["Apotheken-Notdienst heute (Glienicke 16548)", "https://www.aponet.de/notdienstsuche/16548-Glienicke", "Gleiche Suche, von Glienicke aus sortiert", "glienicke"],
     ["Stromausfall in Glienicke – E.DIS Netz", "https://www.e-dis-netz.de/", "Störungsnummer 03361 7332333, rund um die Uhr", "glienicke"],
-    ["Baustellen auf Landesstraßen und der B96", "https://webv3-biber.vmz.services/", "Karte des Landesbetriebs Straßenwesen Brandenburg", "glienicke"],
+    ["Baustellen auf Landesstraßen und der B96", "https://geoportal.brandenburg.de/de/cms/portal/start/map/7408", "Karte für ganz Brandenburg, täglich aktualisiert", "glienicke"],
     ["Schäden melden: Maerker Glienicke/Nordbahn", "https://maerker.brandenburg.de/bb/glienicke-nordbahn", "Schlaglöcher, Müll, defekte Laternen", "glienicke"],
     ["Notdienste und wichtige Nummern der Gemeinde", "https://www.glienicke.eu/mein-glienicke/was-erledige-ich-wo-/wichtige-telefonnummern-und-notdienste/", "u. a. Wasser, Gas, Bereitschaftsdienste", "glienicke"],
     ["BVG: aktuelle Störungen und Umleitungen", "https://www.bvg.de/de/verbindungen/stoerungsmeldungen", "Bus 125 und 220, Baustellen und Umleitungen", BERLIN],

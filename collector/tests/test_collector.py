@@ -1,6 +1,7 @@
 """Tests mit synthetischen Beispieldaten (keine echten Meldungen, kein Netzwerk)."""
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -712,7 +713,7 @@ class HermsdorfTests(unittest.TestCase):
 
     def test_gewuenschte_quellen(self):
         beide = {s["id"] for s in CONFIG["sources"] if "hermsdorf" in (s.get("orte") or [])}
-        self.assertEqual(beide, {"polizei", "bezirksamt", "bezirksamt_jahr", "strassenbau", "ordnungsamt", "forsten", "raz", "viz", "viz_tic", "nina", "dorfzeitung_hermsdorf", "osm_orte", "haltestellen"})
+        self.assertEqual(beide, {"polizei", "bezirksamt", "bezirksamt_jahr", "strassenbau", "ordnungsamt", "forsten", "raz", "viz", "viz_tic", "nina", "dorfzeitung_hermsdorf", "osm_orte", "haltestellen", "baustellen_bb"})
 
     def test_viz_nach_ortsgrenze(self):
         def f(i, lat, lng):
@@ -901,7 +902,7 @@ class GlienickeTests(unittest.TestCase):
     def test_quellen(self):
         ids = {s["id"] for s in CONFIG["sources"] if "glienicke" in (s.get("orte") or [])}
         self.assertEqual(ids, {"polizei", "bezirksamt", "raz", "viz", "viz_tic", "osm_orte", "glienicke_verkehr", "glienicke_aktuelles",
-                               "glienicke_termine", "polizei_bb", "feuerwehr_glienicke", "oberhavel_presse", "dorfzeitung_glienicke", "nina_ohv", "haltestellen"})
+                               "glienicke_termine", "polizei_bb", "feuerwehr_glienicke", "oberhavel_presse", "dorfzeitung_glienicke", "nina_ohv", "haltestellen", "baustellen_bb"})
         reihenfolge = [s["id"] for s in CONFIG["sources"]]  # doppelt eingestellte Meldungen gehören zur Verkehrsquelle
         self.assertLess(reihenfolge.index("glienicke_verkehr"), reihenfolge.index("glienicke_aktuelles"))
         self.assertTrue(all(s["kind"] in sources.FETCHERS for s in CONFIG["sources"] if s.get("enabled")))
@@ -1155,6 +1156,68 @@ class GlienickeTests(unittest.TestCase):
 
     def test_telefon(self):
         self.assertEqual(sources._osm_tel("+49 33056 12345"), "033056 12345")
+
+
+class BaustellenBrandenburgTests(unittest.TestCase):
+    SRC = next(s for s in CONFIG["sources"] if s["id"] == "baustellen_bb")
+
+    @staticmethod
+    def _f(nr, strasse, ort, beginn, ende, text, *punkte):
+        return {"type": "Feature", "id": "baustelleninfo_1", "geometry": {"type": "LineString", "coordinates": [[b, a] for a, b in punkte]}, "properties": {
+            "ID": nr, "Art": "Bauabschnitt", "Baustellen_Beginn": beginn, "Baustellen_Ende": ende, "Ortsangabe": ort, "Straßenummner": strasse, "Laenge_m": 20,
+            "Verkehrsinformation": text, "Status_Fahrstreifen": "Fahrstreifen offen in positive Richtung", "Zeitstempel": "2026-12-01"}}
+
+    def _lauf(self, *features):
+        self.urls = []
+
+        def http_json(u):
+            self.urls.append(u)
+            return {"type": "FeatureCollection", "numberMatched": len(features), "features": list(features)}
+        return sources.fetch_baustellen_bb(self.SRC, sources.Context(json.loads(json.dumps(CONFIG)), {}, http_json=http_json, now=NOW))
+
+    def test_umkreis_zusammenfassen_und_orte(self):
+        b96, hn, weit = (52.6365, 13.3065), (52.6480, 13.3150), (52.70, 13.33)
+        items, stats = self._lauf(
+            self._f("26_1", "B96", "Glienicke/Nordbahn (Oberhavel) 20 m.", "2026-12-01", "2027-01-31", "Kabelarbeiten\nHalbseitige Sperrung =&gt; Ampel", b96),
+            self._f("26_2", "B96", "Glienicke/Nordbahn (Oberhavel) 30 m.", "2026-12-05", "2027-02-15", "Kabelarbeiten\nHalbseitige Sperrung =&gt; Ampel", (52.6400, 13.3040)),
+            self._f("LS/1_1", "L30", "Mühlenbecker Land (Oberhavel) 140 m.", "2027-02-01", "2027-02-15", "Baugrunduntersuchung", hn),
+            self._f("9_1", "L21", "Mühlenbecker Land (Oberhavel) 10 m.", "2026-12-01", "2027-02-15", "Zu weit weg", weit),
+            self._f("8_1", "L30", "Glienicke/Nordbahn (Oberhavel)", "2026-10-01", "2026-12-20", "Schon vorbei", hn),
+            self._f("7_1", "L30", "Glienicke/Nordbahn (Oberhavel)", "2027-06-01", "2027-07-20", "Noch lange hin", hn),
+            self._f("6_1", "K6501", "Glienicke/Nordbahn (Oberhavel) 5 m.", "2026-11-01", "2999-12-31", "Dauerhafte Engstelle", hn))
+        self.assertEqual([i["titel"] for i in items], ["B96: Kabelarbeiten", "Geplant: L30: Baugrunduntersuchung", "K6501: Dauerhafte Engstelle"])
+        a, plan, offen = items
+        self.assertEqual((a["datum"], a["laeuft_bis"], a["ort"], a["orte"]), ("2026-12-01", "2027-02-15", "B96, Glienicke/Nordbahn", ["frohnau", "glienicke"]))
+        self.assertEqual(a["text"], "Seit 01.12.2026, voraussichtlich bis 15.02.2027. Halbseitige Sperrung → Ampel")
+        self.assertEqual((plan["laeuft_bis"], plan["orte"], plan["ort"]), (None, ["glienicke"], "L30, Mühlenbecker Land"))
+        self.assertTrue(plan["text"].startswith("Geplant ab 01.02.2027, voraussichtlich bis 15.02.2027."))
+        self.assertEqual(offen["laeuft_bis"], None)
+        self.assertIn("Ende offen", offen["text"])
+        self.assertEqual((stats["gefunden"], stats["relevant"]), (7, 3))
+        west, sued, ost, nord = map(float, re.search(r"bbox=([^&]+)", self.urls[0]).group(1).replace("%2C", ",").split(","))
+        self.assertTrue(west < 13.28 and sued < 52.605 and ost > 13.38 and nord > 52.66)
+
+    def test_nichts_gemeldet_ist_kein_fehler_kaputtes_format_schon(self):
+        self.assertEqual(self._lauf()[0], [])
+        with self.assertRaises(sources.netutil.FetchError):
+            sources.fetch_baustellen_bb(self.SRC, sources.Context(json.loads(json.dumps(CONFIG)), {}, http_json=lambda u: {"title": "Fehler"}, now=NOW))
+
+    def test_im_lauf(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = json.loads(json.dumps(CONFIG))
+            cfg["sources"] = [dict(self.SRC, min_interval_minutes=0)]
+            fs = [self._f("26_1", "L30", "Glienicke/Nordbahn (Oberhavel) 20 m.", "2026-12-01", "2027-01-31", "Leitungsbau", (52.6365, 13.3200))]
+
+            def lauf(antwort):
+                collect.run(cfg, tmp, os.path.join(tmp, "s"), geocode=False, now=NOW, ctx_factory=lambda c, seen: sources.Context(c, seen, http_json=antwort, now=NOW))
+                return collect.load_json(os.path.join(tmp, "meldungen.json"), {})["meldungen"]
+            m = lauf(lambda u: {"features": fs})
+            self.assertEqual([(x["kategorie"], x["laeuft_bis"], x["orte"], x["lat"]) for x in m], [("verkehr", "2027-01-31", ["glienicke"], 52.6365)])
+
+            def tot(u):
+                raise sources.netutil.FetchError("HTTP 503")
+            self.assertEqual(len(lauf(tot)), 1)  # Ausfall: Bestand bleibt
+            self.assertEqual(lauf(lambda u: {"features": []}), [])  # Baustelle beendet
 
 
 class HaltestellenTests(unittest.TestCase):

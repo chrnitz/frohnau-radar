@@ -7,6 +7,7 @@ import re
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from html import unescape as _unescape
 from html.parser import HTMLParser
 from urllib.parse import urlencode, urljoin, urlparse
 
@@ -522,6 +523,81 @@ def fetch_viz(source, ctx):
         keys = sorted((feats[0].get("properties") or {}).keys()) if feats and isinstance(feats[0], dict) else []
         return items, {"gefunden": total, "relevant": len(items), "quelle": url, "felder": ", ".join(keys)[:200]}
     raise last_error or netutil.FetchError("keine Daten-Adresse konfiguriert")
+
+
+# --------------------------------------------------------------------------- Baustellen Brandenburg (Geoportal, OGC API Features)
+def _bb_text(text):
+    text = _unescape(_unescape(str(text or "")))
+    text = re.sub(r"[-=]>|=?\s*und\s+gt;", "→", text)  # im Dienst teils zerlegte Pfeile
+    return "\n".join(z for z in (re.sub(r"\s+", " ", x).strip() for x in re.split(r"[\r\n]+|<br\s*/?>", text)) if z)
+
+
+def _linien_punkte(geom):
+    """Alle (lat, lng) einer GeoJSON-Geometrie."""
+    out = []
+
+    def geh(c):
+        if isinstance(c, list) and len(c) >= 2 and all(isinstance(x, (int, float)) for x in c[:2]):
+            out.append((c[1], c[0]))
+        elif isinstance(c, list):
+            for x in c:
+                geh(x)
+    geh((geom or {}).get("coordinates"))
+    return out
+
+
+def parse_baustellen_bb(data, config, source, now):
+    """GeoJSON des Landesbetriebs -> Meldungen im Umkreis. Teilstücke derselben Baustelle (Nummer_1, _2 ...) werden zusammengefasst."""
+    if not isinstance(data, dict) or not isinstance(data.get("features"), list):
+        raise netutil.FetchError("Baustellen Brandenburg: unerwartetes Datenformat")
+    heute, bald = now.strftime("%Y-%m-%d"), (now + timedelta(days=60)).strftime("%Y-%m-%d")
+    mitte, umkreis = config[source["umkreis_ort"]]["grenze"], source["umkreis_m"]
+    gruppen = {}
+    for f in data["features"]:
+        p, punkte = f.get("properties") or {}, _linien_punkte(f.get("geometry"))
+        beginn, ende = str(p.get("Baustellen_Beginn") or "")[:10], str(p.get("Baustellen_Ende") or "")[:10]
+        if not punkte or not re.match(r"^\d{4}-\d\d-\d\d$", beginn) or beginn > bald or (ende and ende < heute):
+            continue
+        abstand, punkt = min((geo._abstand_m(a, b, mitte), (a, b)) for a, b in punkte)
+        if abstand > umkreis:
+            continue
+        # Der Feldname ist im Dienst falsch geschrieben ("Straßenummner"); eine Korrektur dort soll nichts kaputt machen
+        strasse = next((str(v).strip() for k, v in p.items() if k.lower().startswith("straße") and v), "")
+        text = _bb_text(p.get("Verkehrsinformation"))
+        key = (re.sub(r"_\d+$", "", str(p.get("ID") or f.get("id") or "")), strasse, text)
+        g = gruppen.setdefault(key, {"abstand": abstand, "punkt": punkt, "beginn": beginn, "ende": ende, "stand": "", "ort": p.get("Ortsangabe") or ""})
+        if abstand < g["abstand"]:
+            g["abstand"], g["punkt"] = abstand, punkt
+        g["beginn"], g["ende"] = min(g["beginn"], beginn), max(g["ende"], ende)
+        g["stand"] = max(g["stand"], str(p.get("Zeitstempel") or "")[:10])
+    out = []
+    for (nummer, strasse, text), g in gruppen.items():
+        ort = re.sub(r"\s*(?:\([^)]*\))?\s*(?:\d+\s*m\.?)?\s*$", "", str(g["ort"])).strip()
+        zeilen = text.split("\n") if text else []
+        was = zeilen[0].rstrip(":. ") if zeilen else "Baustelle"
+        if len(was) > 90:
+            was = was[:87].rsplit(" ", 1)[0] + " …"
+        geplant, offen = g["beginn"] > heute, not g["ende"] or g["ende"] >= "2900"
+        tag = lambda d: ".".join(reversed(d.split("-")))
+        zeitraum = ("Geplant ab " if geplant else "Seit ") + tag(g["beginn"]) + (", Ende offen." if offen else ", voraussichtlich bis %s." % tag(g["ende"]))
+        out.append({
+            "uid": "%s|%s|%s" % (nummer, strasse, g["beginn"]), "titel": "%s%s%s" % ("Geplant: " if geplant else "", strasse + ": " if strasse else "", was),
+            "text": (zeitraum + " " + " ".join(zeilen[1:] or zeilen))[:3500], "url": source["url"],
+            "datum": (g["stand"] or heute) if geplant else g["beginn"], "laeuft_bis": None if geplant or offen else g["ende"],
+            "ort": ", ".join(x for x in (strasse, ort) if x) or None, "lat": round(g["punkt"][0], 6), "lng": round(g["punkt"][1], 6)})
+    return out
+
+
+def fetch_baustellen_bb(source, ctx):
+    b, rand = ctx.config[source["umkreis_ort"]]["bbox"], source["umkreis_m"] / 111000.0
+    url = "%s?%s" % (source["data_url"], urlencode({"f": "json", "limit": 200, "bbox": "%.4f,%.4f,%.4f,%.4f" % (
+        b["west"] - rand * 1.7, b["south"] - rand, b["east"] + rand * 1.7, b["north"] + rand)}))
+    data = ctx.http_json(url)
+    items = parse_baustellen_bb(data, ctx.config, source, ctx.now)
+    for it in items:
+        it["orte"] = [o for o in ctx.source_orte(source) if o == source["umkreis_ort"]
+                      or geo._abstand_m(it["lat"], it["lng"], ctx.config[o]["grenze"]) <= geo.GRENZ_PUFFER_M]
+    return items, {"gefunden": len(data["features"]), "relevant": len(items)}
 
 
 def parse_nina(data, now_iso):
@@ -1910,6 +1986,7 @@ def fetch_oberhavel(source, ctx):
 
 FETCHERS = {
     "vbb_haltestellen": fetch_haltestellen,
+    "baustellen_bb": fetch_baustellen_bb,
     "nolis": fetch_nolis,
     "nolis_termine": fetch_nolis_termine,
     "polizei_bb": fetch_polizei_bb,

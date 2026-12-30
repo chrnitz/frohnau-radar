@@ -47,7 +47,7 @@ Jede Meldung trägt ein Feld `orte` (`frohnau`, `hermsdorf`, `glienicke` oder me
 - Glienicke/Nordbahn liegt in Brandenburg und hat eigene Quellen: Gemeinde (Verkehrsmeldungen, Aktuelles, Veranstaltungen), Polizei Brandenburg, Freiwillige Feuerwehr, Landkreis Oberhavel, NINA für Oberhavel und die Dorfzeitung (Schlagwort). Aus Berlin suchen Polizei, Bezirksamt, RAZ und VIZ mit.
 - Gesucht wird nach „Glienicke/Nordbahn“, nicht nach „Glienicke“ allein, sonst kämen Glienicker Brücke, Groß Glienicke und andere dazu.
 - Meldet `polizei_bb` dauerhaft einen Fehler, zeigt die Polizeiseite dem Collector eine Sicherheitsabfrage. Diese wird nicht umgangen.
-- Baustellen auf Landesstraßen und der B96 gibt es nur auf der Karte des Landesbetriebs Straßenwesen (Link im Service-Tab), nicht als offene Daten.
+- Baustellen auf Bundes-, Landes- und Kreisstraßen liefert `baustellen_bb` aus dem Geoportal Brandenburg (Landesbetrieb Straßenwesen Brandenburg, Lizenz dl-de/by-2-0), im Umkreis von 2 km um Glienicke (`umkreis_m`).
 - VIZ-Baustellen werden nach ihrem Punkt zugeordnet. Bis 300 m an der Ortsgrenze zählen sie für beide.
 - Ortsgrenzen: vereinfachte Postleitzahlgebiete 13465 und 13467 (github.com/funkeinteraktiv/Berlin-Geodaten, Public Domain).
 
