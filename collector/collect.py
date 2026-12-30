@@ -120,6 +120,9 @@ def build_item(source, raw, geocoder, cfg, now_iso):
                 item["lat"], item["lng"] = place["lat"], place["lng"]
                 item["ort"] = place["ort"]
                 item["genauigkeit"] = "adresse"
+        elif source.get("fester_ort"):  # Einsatzort nicht genannt: an der Wache zeigen, mit entsprechendem Hinweis
+            fest = source["fester_ort"]
+            item["lat"], item["lng"], item["ort"], item["genauigkeit"] = fest["lat"], fest["lng"], fest["ort"], "wache"
         if item["lat"] is None and getattr(geocoder, "calls", 0) >= getattr(geocoder, "max_calls", 1e9):
             item["ort_offen"] = True  # Kontingent der Kartensuche war erschöpft: nächster Lauf versucht es erneut
         if item["lat"] is None and not item["ort"]:

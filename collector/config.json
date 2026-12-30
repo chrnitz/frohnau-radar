@@ -684,6 +684,8 @@
     },
     {
       "id": "feuerwehr_glienicke",
+      "rev": "wache",
+      "fester_ort": {"lat": 52.634197, "lng": 13.313806, "ort": "Feuerwache, Hattwichstraße 15 (Einsatzort nicht genannt)"},
       "orte": [
         "glienicke"
       ],
@@ -695,7 +697,7 @@
       "ort_name": "Glienicke",
       "min_interval_minutes": 55,
       "force_category": "feuerwehr",
-      "note": "Einsatzliste der Feuerwehr, meist ohne genaue Straße. Einzelne Einsätze liegen in Nachbarorten. Einsätze mit Personen im Gleis werden nicht übernommen."
+      "note": "Einsatzliste der Feuerwehr, meist ohne genaue Straße. Solche Einsätze stehen auf der Karte an der Feuerwache, Hattwichstraße 15. Einzelne Einsätze liegen in Nachbarorten. Einsätze mit Personen im Gleis werden nicht übernommen."
     },
     {
       "id": "oberhavel_presse",

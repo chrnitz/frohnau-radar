@@ -1091,6 +1091,18 @@ class GlienickeTests(unittest.TestCase):
         self.assertIn("22:26", items[2]["text"])
         self.assertEqual(stats["gefunden"], 5)
 
+    def test_feuerwehr_steht_an_der_wache(self):
+        import geo
+        src, w = self._src("feuerwehr_glienicke"), CONFIG["glienicke"]
+        self.assertEqual(geo._abstand_m(src["fester_ort"]["lat"], src["fester_ort"]["lng"], w["grenze"]), 0.0)
+        raw = {"uid": "1", "titel": "Feuerwehr Glienicke: Ölspur", "text": "Am 27.12.2026 wurde alarmiert.", "url": "u", "datum": "2026-12-27"}
+        g = Geocoder("/x", "t", CONFIG["frohnau"]["bbox"], delay=0, fetch_json=lambda u: [{"lat": "52.6335", "lon": "13.3290"}])
+        m = collect.build_item(src, raw, g, CONFIG, "2026-12-27T12:00:00Z")
+        self.assertEqual((m["lat"], m["lng"], "ort_offen" in m), (52.634197, 13.313806, False))
+        self.assertIn("Einsatzort nicht genannt", m["ort"])
+        m = collect.build_item(src, dict(raw, text="Ölspur in der Beethovenstraße."), g, CONFIG, "2026-12-27T12:00:00Z")  # Straße genannt: dort zeigen
+        self.assertEqual((m["ort"], m["lat"]), ("Beethovenstraße", 52.6335))
+
     def test_landkreis_navigation_zaehlt_nicht(self):
         src = self._src("oberhavel_presse")
         base = "https://www.oberhavel.de/Quicknavigation/Presse/Pressemitteilungen/"
