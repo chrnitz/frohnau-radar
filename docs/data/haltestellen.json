@@ -1,0 +1,763 @@
+{
+ "haltestellen": [
+  {
+   "id": "900092205",
+   "name": "Alemannenstr./Maximiliankorso",
+   "lat": 52.634143,
+   "lng": 13.281167,
+   "orte": [
+    "frohnau"
+   ],
+   "bahn": false,
+   "linien": [
+    "125"
+   ]
+  },
+  {
+   "id": "900093202",
+   "name": "Almutstr.",
+   "lat": 52.615311,
+   "lng": 13.317177,
+   "orte": [
+    "hermsdorf"
+   ],
+   "bahn": false,
+   "linien": [
+    "220",
+    "N20"
+   ]
+  },
+  {
+   "id": "900092102",
+   "name": "Am Pilz",
+   "lat": 52.642413,
+   "lng": 13.300763,
+   "orte": [
+    "frohnau"
+   ],
+   "bahn": false,
+   "linien": [
+    "125"
+   ]
+  },
+  {
+   "id": "900089454",
+   "name": "Am Tegeler Fließ",
+   "lat": 52.6034,
+   "lng": 13.289536,
+   "orte": [
+    "hermsdorf"
+   ],
+   "bahn": false,
+   "linien": [
+    "125",
+    "N25"
+   ]
+  },
+  {
+   "id": "900093207",
+   "name": "Amandastr.",
+   "lat": 52.626143,
+   "lng": 13.319371,
+   "orte": [
+    "hermsdorf",
+    "glienicke"
+   ],
+   "bahn": false,
+   "linien": [
+    "326"
+   ]
+  },
+  {
+   "id": "900092254",
+   "name": "An der Buche",
+   "lat": 52.630889,
+   "lng": 13.284394,
+   "orte": [
+    "frohnau"
+   ],
+   "bahn": false,
+   "linien": [
+    "125",
+    "220",
+    "N20"
+   ]
+  },
+  {
+   "id": "900092255",
+   "name": "Benediktinerstr.",
+   "lat": 52.630853,
+   "lng": 13.272941,
+   "orte": [
+    "frohnau"
+   ],
+   "bahn": false,
+   "linien": [
+    "220",
+    "N20"
+   ]
+  },
+  {
+   "id": "900093103",
+   "name": "Bergstr.",
+   "lat": 52.625522,
+   "lng": 13.297158,
+   "orte": [
+    "hermsdorf"
+   ],
+   "bahn": false,
+   "linien": [
+    "125"
+   ]
+  },
+  {
+   "id": "900200031",
+   "name": "Breitscheidstr.",
+   "lat": 52.639267,
+   "lng": 13.317357,
+   "orte": [
+    "glienicke"
+   ],
+   "bahn": false,
+   "linien": [
+    "806",
+    "809",
+    "810"
+   ]
+  },
+  {
+   "id": "900093151",
+   "name": "Dohnensteig",
+   "lat": 52.605297,
+   "lng": 13.291486,
+   "orte": [
+    "hermsdorf"
+   ],
+   "bahn": false,
+   "linien": [
+    "125",
+    "N25"
+   ]
+  },
+  {
+   "id": "900092256",
+   "name": "Dominikus-Krankenhaus",
+   "lat": 52.626215,
+   "lng": 13.294812,
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ],
+   "bahn": false,
+   "linien": [
+    "125"
+   ]
+  },
+  {
+   "id": "900092203",
+   "name": "Donnersmarckplatz",
+   "lat": 52.630134,
+   "lng": 13.280429,
+   "orte": [
+    "frohnau"
+   ],
+   "bahn": false,
+   "linien": [
+    "125",
+    "220",
+    "N20"
+   ]
+  },
+  {
+   "id": "900093153",
+   "name": "Drewitzer Str.",
+   "lat": 52.616974,
+   "lng": 13.301626,
+   "orte": [
+    "hermsdorf"
+   ],
+   "bahn": false,
+   "linien": [
+    "125",
+    "N25"
+   ]
+  },
+  {
+   "id": "900200504",
+   "name": "Elisabethstr.",
+   "lat": 52.63017,
+   "lng": 13.330454,
+   "orte": [
+    "glienicke"
+   ],
+   "bahn": false,
+   "linien": [
+    "806",
+    "810"
+   ]
+  },
+  {
+   "id": "900200506",
+   "name": "Elsässer Str.",
+   "lat": 52.633298,
+   "lng": 13.344846,
+   "orte": [
+    "glienicke"
+   ],
+   "bahn": false,
+   "linien": [
+    "806",
+    "810"
+   ]
+  },
+  {
+   "id": "900092257",
+   "name": "Friedhof Hermsdorf",
+   "lat": 52.626439,
+   "lng": 13.290983,
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ],
+   "bahn": false,
+   "linien": [
+    "125"
+   ]
+  },
+  {
+   "id": "900200501",
+   "name": "Friedrich-Wegner-Platz",
+   "lat": 52.635527,
+   "lng": 13.313995,
+   "orte": [
+    "glienicke"
+   ],
+   "bahn": false,
+   "linien": [
+    "806",
+    "809",
+    "810"
+   ]
+  },
+  {
+   "id": "900092252",
+   "name": "Fürstendamm",
+   "lat": 52.631078,
+   "lng": 13.305033,
+   "orte": [
+    "frohnau"
+   ],
+   "bahn": false,
+   "linien": [
+    "809"
+   ]
+  },
+  {
+   "id": "900092202",
+   "name": "Hainbuchenstr.",
+   "lat": 52.634251,
+   "lng": 13.27482,
+   "orte": [
+    "frohnau"
+   ],
+   "bahn": false,
+   "linien": [
+    "220",
+    "N20"
+   ]
+  },
+  {
+   "id": "900093102",
+   "name": "Heinsestr.",
+   "lat": 52.620084,
+   "lng": 13.302938,
+   "orte": [
+    "hermsdorf"
+   ],
+   "bahn": false,
+   "linien": [
+    "125",
+    "N25"
+   ]
+  },
+  {
+   "id": "900093203",
+   "name": "Hermsdorfer Damm/Berliner Str.",
+   "lat": 52.62243,
+   "lng": 13.312908,
+   "orte": [
+    "hermsdorf"
+   ],
+   "bahn": false,
+   "linien": [
+    "220",
+    "326",
+    "806",
+    "N20",
+    "N25"
+   ]
+  },
+  {
+   "id": "900093104",
+   "name": "Hermsdorfer Damm/Martin-Luther-Str.",
+   "lat": 52.614717,
+   "lng": 13.299433,
+   "orte": [
+    "hermsdorf"
+   ],
+   "bahn": false,
+   "linien": [
+    "125",
+    "N25"
+   ]
+  },
+  {
+   "id": "900093156",
+   "name": "Hohefeldstr.",
+   "lat": 52.620812,
+   "lng": 13.306588,
+   "orte": [
+    "hermsdorf"
+   ],
+   "bahn": false,
+   "linien": [
+    "125",
+    "326",
+    "806",
+    "N25"
+   ]
+  },
+  {
+   "id": "900093154",
+   "name": "Hohenzollernstr.",
+   "lat": 52.621999,
+   "lng": 13.300952,
+   "orte": [
+    "hermsdorf"
+   ],
+   "bahn": false,
+   "linien": [
+    "125"
+   ]
+  },
+  {
+   "id": "900092103",
+   "name": "Hubertusweg",
+   "lat": 52.655789,
+   "lng": 13.290417,
+   "orte": [
+    "frohnau"
+   ],
+   "bahn": false,
+   "linien": [
+    "125"
+   ]
+  },
+  {
+   "id": "900092259",
+   "name": "Im Amseltal",
+   "lat": 52.63399,
+   "lng": 13.284825,
+   "orte": [
+    "frohnau"
+   ],
+   "bahn": false,
+   "linien": [
+    "125"
+   ]
+  },
+  {
+   "id": "900092251",
+   "name": "Im Fischgrund",
+   "lat": 52.629541,
+   "lng": 13.294327,
+   "orte": [
+    "frohnau"
+   ],
+   "bahn": false,
+   "linien": [
+    "125",
+    "220",
+    "N20"
+   ]
+  },
+  {
+   "id": "900092101",
+   "name": "Invalidensiedlung",
+   "lat": 52.655169,
+   "lng": 13.284735,
+   "orte": [
+    "frohnau"
+   ],
+   "bahn": false,
+   "linien": [
+    "125"
+   ]
+  },
+  {
+   "id": "900092151",
+   "name": "Jägerstieg",
+   "lat": 52.651079,
+   "lng": 13.293895,
+   "orte": [
+    "frohnau"
+   ],
+   "bahn": false,
+   "linien": [
+    "125"
+   ]
+  },
+  {
+   "id": "900200505",
+   "name": "Kindelwaldpromenade",
+   "lat": 52.631653,
+   "lng": 13.338698,
+   "orte": [
+    "glienicke"
+   ],
+   "bahn": false,
+   "linien": [
+    "806",
+    "810"
+   ]
+  },
+  {
+   "id": "900200034",
+   "name": "Kirche",
+   "lat": 52.63061,
+   "lng": 13.31289,
+   "orte": [
+    "glienicke"
+   ],
+   "bahn": false,
+   "linien": [
+    "806",
+    "809"
+   ]
+  },
+  {
+   "id": "900092261",
+   "name": "Konzer Platz",
+   "lat": 52.639294,
+   "lng": 13.298597,
+   "orte": [
+    "frohnau"
+   ],
+   "bahn": false,
+   "linien": [
+    "125"
+   ]
+  },
+  {
+   "id": "900200502",
+   "name": "Lessingstr.",
+   "lat": 52.630008,
+   "lng": 13.325798,
+   "orte": [
+    "glienicke"
+   ],
+   "bahn": false,
+   "linien": [
+    "806",
+    "810"
+   ]
+  },
+  {
+   "id": "900093291",
+   "name": "Loerkesteig",
+   "lat": 52.626358,
+   "lng": 13.300224,
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ],
+   "bahn": false,
+   "linien": [
+    "125",
+    "220",
+    "326",
+    "N20"
+   ]
+  },
+  {
+   "id": "900092260",
+   "name": "Markgrafenstr.",
+   "lat": 52.637118,
+   "lng": 13.294947,
+   "orte": [
+    "frohnau"
+   ],
+   "bahn": false,
+   "linien": [
+    "125"
+   ]
+  },
+  {
+   "id": "900093205",
+   "name": "Marthastr.",
+   "lat": 52.62279,
+   "lng": 13.319434,
+   "orte": [
+    "hermsdorf"
+   ],
+   "bahn": false,
+   "linien": [
+    "326"
+   ]
+  },
+  {
+   "id": "900092204",
+   "name": "Maximiliankorso/Sigismundkorso",
+   "lat": 52.631806,
+   "lng": 13.270802,
+   "orte": [
+    "frohnau"
+   ],
+   "bahn": false,
+   "linien": [
+    "220",
+    "N20"
+   ]
+  },
+  {
+   "id": "900200032",
+   "name": "Märkische Allee",
+   "lat": 52.639006,
+   "lng": 13.322688,
+   "orte": [
+    "glienicke"
+   ],
+   "bahn": false,
+   "linien": [
+    "806",
+    "810"
+   ]
+  },
+  {
+   "id": "900093152",
+   "name": "Mühlenfeldstr.",
+   "lat": 52.607805,
+   "lng": 13.292223,
+   "orte": [
+    "hermsdorf"
+   ],
+   "bahn": false,
+   "linien": [
+    "125",
+    "N25"
+   ]
+  },
+  {
+   "id": "900093253",
+   "name": "Olafstr.",
+   "lat": 52.626907,
+   "lng": 13.305473,
+   "orte": [
+    "frohnau",
+    "hermsdorf",
+    "glienicke"
+   ],
+   "bahn": false,
+   "linien": [
+    "220",
+    "326",
+    "N20"
+   ]
+  },
+  {
+   "id": "900200507",
+   "name": "Paul-Singer-Str.",
+   "lat": 52.635339,
+   "lng": 13.355768,
+   "orte": [
+    "glienicke"
+   ],
+   "bahn": false,
+   "linien": [
+    "806",
+    "810"
+   ]
+  },
+  {
+   "id": "900093208",
+   "name": "Roswithastr.",
+   "lat": 52.622987,
+   "lng": 13.303109,
+   "orte": [
+    "hermsdorf"
+   ],
+   "bahn": false,
+   "linien": [
+    "125",
+    "326"
+   ]
+  },
+  {
+   "id": "900092201",
+   "name": "S Frohnau",
+   "lat": 52.632956,
+   "lng": 13.289563,
+   "orte": [
+    "frohnau"
+   ],
+   "bahn": true,
+   "linien": [
+    "S1",
+    "S85",
+    "125",
+    "220",
+    "N20"
+   ]
+  },
+  {
+   "id": "900093201",
+   "name": "S Hermsdorf",
+   "lat": 52.618169,
+   "lng": 13.306804,
+   "orte": [
+    "hermsdorf"
+   ],
+   "bahn": true,
+   "linien": [
+    "S1",
+    "S85",
+    "326",
+    "806",
+    "N25"
+   ]
+  },
+  {
+   "id": "900093251",
+   "name": "Schildower Str.",
+   "lat": 52.617711,
+   "lng": 13.315829,
+   "orte": [
+    "hermsdorf"
+   ],
+   "bahn": false,
+   "linien": [
+    "220",
+    "N20"
+   ]
+  },
+  {
+   "id": "900093101",
+   "name": "Schulzendorfer Str.",
+   "lat": 52.610654,
+   "lng": 13.295684,
+   "orte": [
+    "hermsdorf"
+   ],
+   "bahn": false,
+   "linien": [
+    "125",
+    "N25"
+   ]
+  },
+  {
+   "id": "900200503",
+   "name": "Sportplatzweg",
+   "lat": 52.634862,
+   "lng": 13.323164,
+   "orte": [
+    "glienicke"
+   ],
+   "bahn": false,
+   "linien": [
+    "806",
+    "810"
+   ]
+  },
+  {
+   "id": "900093204",
+   "name": "Veltheimstr.",
+   "lat": 52.627194,
+   "lng": 13.31146,
+   "orte": [
+    "hermsdorf",
+    "glienicke"
+   ],
+   "bahn": false,
+   "linien": [
+    "220",
+    "326",
+    "806",
+    "N20"
+   ]
+  },
+  {
+   "id": "900093206",
+   "name": "Veltheimstr./Schildower Str.",
+   "lat": 52.625639,
+   "lng": 13.324531,
+   "orte": [
+    "hermsdorf",
+    "glienicke"
+   ],
+   "bahn": false,
+   "linien": [
+    "326"
+   ]
+  },
+  {
+   "id": "900093252",
+   "name": "Waldseeweg",
+   "lat": 52.620569,
+   "lng": 13.313447,
+   "orte": [
+    "hermsdorf"
+   ],
+   "bahn": false,
+   "linien": [
+    "220",
+    "N20"
+   ]
+  },
+  {
+   "id": "900092258",
+   "name": "Welfenallee",
+   "lat": 52.628102,
+   "lng": 13.285068,
+   "orte": [
+    "frohnau"
+   ],
+   "bahn": false,
+   "linien": [
+    "125"
+   ]
+  },
+  {
+   "id": "900092281",
+   "name": "Zeltinger Platz",
+   "lat": 52.633154,
+   "lng": 13.291154,
+   "orte": [
+    "frohnau"
+   ],
+   "bahn": false,
+   "linien": [
+    "125",
+    "220",
+    "N20"
+   ]
+  },
+  {
+   "id": "900092282",
+   "name": "Zeltinger Platz/S Frohnau",
+   "lat": 52.633783,
+   "lng": 13.289958,
+   "orte": [
+    "frohnau"
+   ],
+   "bahn": false,
+   "linien": [
+    "125",
+    "220",
+    "809",
+    "N20"
+   ]
+  }
+ ],
+ "generiert": "2026-12-30T00:14:16Z",
+ "quelle": "VBB über transport.rest"
+}
