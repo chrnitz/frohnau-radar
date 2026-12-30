@@ -713,7 +713,8 @@ class HermsdorfTests(unittest.TestCase):
 
     def test_gewuenschte_quellen(self):
         beide = {s["id"] for s in CONFIG["sources"] if "hermsdorf" in (s.get("orte") or [])}
-        self.assertEqual(beide, {"polizei", "bezirksamt", "bezirksamt_jahr", "strassenbau", "ordnungsamt", "forsten", "raz", "viz", "viz_tic", "nina", "dorfzeitung_hermsdorf", "osm_orte", "haltestellen", "baustellen_bb"})
+        self.assertEqual(beide, {"polizei", "bezirksamt", "bezirksamt_jahr", "strassenbau", "ordnungsamt", "forsten", "raz", "viz", "viz_tic", "nina", "dorfzeitung_hermsdorf", "osm_orte", "haltestellen", "baustellen_bb",
+                                 "museum_reinickendorf", "vfb_hermsdorf", "vfb_hermsdorf_termine", "bvv", "sbahn_hermsdorf"})
 
     def test_viz_nach_ortsgrenze(self):
         def f(i, lat, lng):
@@ -902,7 +903,8 @@ class GlienickeTests(unittest.TestCase):
     def test_quellen(self):
         ids = {s["id"] for s in CONFIG["sources"] if "glienicke" in (s.get("orte") or [])}
         self.assertEqual(ids, {"polizei", "bezirksamt", "raz", "viz", "viz_tic", "osm_orte", "glienicke_verkehr", "glienicke_aktuelles",
-                               "glienicke_termine", "polizei_bb", "feuerwehr_glienicke", "oberhavel_presse", "dorfzeitung_glienicke", "nina_ohv", "haltestellen", "baustellen_bb"})
+                               "glienicke_termine", "polizei_bb", "feuerwehr_glienicke", "oberhavel_presse", "dorfzeitung_glienicke", "nina_ohv", "haltestellen", "baustellen_bb",
+                               "sv_glienicke", "bvv"})
         reihenfolge = [s["id"] for s in CONFIG["sources"]]  # doppelt eingestellte Meldungen gehören zur Verkehrsquelle
         self.assertLess(reihenfolge.index("glienicke_verkehr"), reihenfolge.index("glienicke_aktuelles"))
         self.assertTrue(all(s["kind"] in sources.FETCHERS for s in CONFIG["sources"] if s.get("enabled")))
@@ -1291,6 +1293,146 @@ class HaltestellenTests(unittest.TestCase):
                 return collect.load_json(os.path.join(tmp, "haltestellen.json"), {})["haltestellen"]
             self.assertEqual(len(lauf(lambda u: self._alle())), 4)
             self.assertEqual(len(lauf(lambda u: [])), 4)
+
+
+class VereineKulturTests(unittest.TestCase):
+    """Museum, VfB Hermsdorf, SV Glienicke, BVV und S-Bahn Hermsdorf (Seitenaufbau vom 30.12.2026, Inhalte erfunden)."""
+    MUSEUM = """<main><h2>Kulturkalender</h2>%s<a href="#">Alle anzeigen</a></main>"""
+
+    @staticmethod
+    def karte(art, haus, zeit, slug, titel, tag="div"):
+        return ('<div class="card"><figure></figure><div><{t}>%s</{t}><{t}>%s</{t}><{t}>%s</{t}></div><p><a href="https://museum-reinickendorf.de/termine/%s/">%s</a></p></div>'
+                % (art, haus, zeit, slug, titel)).replace("{t}", tag)
+
+    class Geo:
+        calls, max_calls = 0, 20
+
+        def __init__(self):
+            self.fragen = []
+
+        def lookup(self, query, bbox=None):
+            self.fragen.append(query)
+            return {"lat": 52.62, "lng": 13.31} if "35" in query or "Ried 1" in query or "64a" in query or "Seebad" in query else None
+
+    def _src(self, sid):
+        return json.loads(json.dumps(next(s for s in CONFIG["sources"] if s["id"] == sid)))
+
+    def _ctx(self, pages, seen=None):
+        def hole(url):
+            if url not in pages:
+                raise sources.netutil.FetchError("HTTP 404 (%s)" % url)
+            return pages[url]
+        return sources.Context(json.loads(json.dumps(CONFIG)), seen if seen is not None else {}, http_text=hole, http_json=hole, now=NOW)
+
+    def _museum(self, tag):
+        k = [self.karte("Workshop", "Museum Reinickendorf", "%02d.01.2027, 15:00–16:30 Uhr" % t, "naehen-%d" % t, "Nähen +++ dienstags 15-16.30 Uhr +++", tag) for t in (5, 12, 19, 26)]
+        k += [self.karte("Thematischer Spaziergang", "Unterwegs in Reinickendorf", "28.01.2027, 15:00–16:30 Uhr", "fliess", "Spaziergang am Fließ", tag),
+              self.karte("Ausstellung", "GalerieETAGE, Museum Reinickendorf", "17.02.2027–16.05.2027", "galerie", "Schau in der Galerie", tag),
+              self.karte("Ausstellung", "Museum Reinickendorf", "14.10.2026–31.01.2027", "schau", "Schau im Museum", tag),
+              self.karte("Führung, Museumsführung", "Museum Reinickendorf", "14.02.2027, 14:00–15:00 Uhr", "rundgang", "Rundgang Zeltinger Platz", tag),
+              self.karte("Vortrag", "Museum Reinickendorf", "02.12.2026, 18:30 Uhr", "alt", "Vergangener Vortrag", tag)]
+        src = self._src("museum_reinickendorf")
+        return src, sources.fetch_museum(src, self._ctx({src["listing_url"]: self.MUSEUM % "".join(k)}))
+
+    def test_museum(self):
+        for tag in ("div", "span"):  # Angaben als eigene Zeilen oder ohne Zwischenraum hintereinander
+            src, (items, stats) = self._museum(tag)
+            self.assertEqual([i["titel"] for i in items], ["Schau im Museum", "Nähen", "Nähen", "Nähen", "Rundgang Zeltinger Platz"], tag)
+            self.assertEqual((stats["gefunden"], stats["ausgeblendet"]), (9, 3))
+            self.assertEqual(items[0]["termine"], ["2027-01-31"])  # läuft schon: Ende zählt
+            self.assertIn("bis 31.01.2027", items[0]["text"])
+            self.assertEqual((items[1]["termine"], items[1]["termin_zeit"]), (["2027-01-05"], "15:00–16:30"))
+            geo = self.Geo()
+            m = collect.build_item(src, items[-1], geo, CONFIG, "2026-12-27T12:00:00Z")
+            self.assertEqual((m["ort"], m["lat"], m["orte"]), ("Museum Reinickendorf, Alt-Hermsdorf 35", 52.62, ["hermsdorf"]))
+            self.assertEqual(geo.fragen, ["Alt-Hermsdorf 35, 13467 Berlin"])  # Straße im Titel ist nur Thema
+
+    def test_museum_umgebaut_ist_ein_fehler(self):
+        src = self._src("museum_reinickendorf")
+        with self.assertRaises(sources.netutil.FetchError):
+            sources.fetch_museum(src, self._ctx({src["listing_url"]: "<main>neu</main>"}))
+
+    def test_vereinskalender(self):
+        src = self._src("vfb_hermsdorf_termine")
+
+        def ev(i, titel, start, ende, **kw):
+            return dict({"id": i, "title": titel, "url": "https://x.test/%d/" % i, "start_date": start, "end_date": ende, "all_day": False, "venue": [], "description": ""}, **kw)
+        data = {"events": [ev(1, "Empfang", "2027-01-17 11:00:00", "2027-01-17 11:00:00"),
+                           ev(2, "Show &#8220;Hope&#8221;", "2027-01-24 00:00:00", "2027-01-24 23:59:59", all_day=True, venue={"venue": "Große Arena Berlin"}),
+                           ev(3, "Turnier &#8220;Fließ&#8221;", "2026-12-26 09:00:00", "2026-12-28 18:00:00", venue={"venue": "Halle", "address": "Seebadstraße 1", "zip": "13467"}),
+                           ev(4, "Vorbei", "2026-12-01 09:00:00", "2026-12-01 18:00:00")]}
+        items, stats = sources.fetch_tribe_events(src, self._ctx({src["api_url"]: data}))
+        self.assertEqual([(i["titel"], i["termine"], i["termin_zeit"]) for i in items],
+                         [("Empfang", ["2027-01-17"], "11:00"), ("Turnier “Fließ”", ["2026-12-27"], "09:00")])
+        self.assertEqual(stats["ausgeblendet"], 1)
+        orte = [collect.build_item(src, i, self.Geo(), CONFIG, "2026-12-27T12:00:00Z")["ort"] for i in items]
+        self.assertEqual(orte, ["VfB Hermsdorf, Am Ried 1", "Seebadstraße 1"])
+        self.assertEqual(sources.fetch_tribe_events(src, self._ctx({src["api_url"]: {"events": []}}))[0], [])
+        with self.assertRaises(sources.netutil.FetchError):
+            sources.fetch_tribe_events(src, self._ctx({src["api_url"]: {"code": "x"}}))
+
+    @staticmethod
+    def feed(*eintraege):
+        return '<?xml version="1.0"?><rss version="2.0"><channel>%s</channel></rss>' % "".join(
+            "<item><title>%s</title><link>https://v.test/%d</link><pubDate>Sat, 05 Dec 2026 11:00:00 +0000</pubDate>%s<description>%s</description></item>"
+            % (t, n, "".join("<category>%s</category>" % c for c in cats), text) for n, (t, cats, text) in enumerate(eintraege))
+
+    def test_vereinsnachrichten(self):
+        src = self._src("vfb_hermsdorf")
+        feed = self.feed(("✷ Frohe Weihnachten! ✷", [], "x"), ("Wir nehmen Abschied von N. N.", [], "x"), ("Verabschiedung der Trainerin", [], "Danke."),
+                         ("Neue Hecke", ["Fußball"], "Pflanzung an der Seebadstraße."))
+        items, stats = sources.fetch_wordpress(src, self._ctx({src["feed_url"]: feed}))
+        self.assertEqual([i["titel"] for i in items], ["Verabschiedung der Trainerin", "Neue Hecke"])
+        self.assertEqual(stats["ausgeblendet"], 2)
+        self.assertEqual([collect.build_item(src, i, self.Geo(), CONFIG, "x")["ort"] for i in items], ["VfB Hermsdorf, Am Ried 1", "Seebadstraße"])
+        src = self._src("sv_glienicke")
+        feed = self.feed(("Start in die Saison", ["Volleyball", "Wettkampf"], "x"), ("Einladung zum Singen", [], "Am 12. Dezember 2026 ab 17 Uhr."),
+                         ("Versammlung", [], "Termine: 01.01.2027 Grillen, 05.06.2027 Sportfest"), ("Weihnachtsgruß 2026", [], "x"))
+        items, _ = sources.fetch_wordpress(src, self._ctx({src["feed_url"]: feed}))
+        fertig = [collect.build_item(src, i, self.Geo(), CONFIG, "x") for i in items]
+        self.assertEqual([(m["titel"], m.get("termine")) for m in fertig], [("Einladung zum Singen", ["2026-12-12"]), ("Versammlung", None)])
+        self.assertTrue(all(m["ort"].startswith("SV Glienicke") and m["orte"] == ["glienicke"] for m in fertig))
+
+    def test_bvv(self):
+        src = self._src("bvv")
+        b = "ba-reinickendorf/politik-und-verwaltung/bezirksverordnetenversammlung/"
+        liste = ('<p>21. Dezember 2026 – <a href="/%sartikel.3.php">Verabschiedung</a></p><p>02.&nbsp;Dezember 2026 &ndash; <a href="%sartikel.2.php">Geld für den VfB</a></p>'
+                 '<p>1. März 2026 – <strong><a class="x" href="/%sartikel.1.php">Neues aus Glienicke/Nordbahn</a></strong></p><p>Datenschutz <a href="/%sartikel.9.php">hier</a></p>' % (b, b, b, b))
+        art = '<nav>Hermsdorf</nav><h1>Titel</h1><p><a href="#kontakt">Direkt zur Kontaktinformation</a></p><p>%s</p><h2>Kontakt</h2><p>Eichborndamm 215, Frohnau</p>'
+        pages = {src["listing_url"]: liste, "https://www.berlin.de/%sartikel.3.php" % b: art % "Im Ratssaal.",
+                 "https://www.berlin.de/%sartikel.2.php" % b: art % "Der VfB Hermsdorf bekommt Pflanzen Am Ried.", "https://www.berlin.de/%sartikel.1.php" % b: art % "Text."}
+        seen = {}
+        items, stats = sources.fetch_bvv(src, self._ctx(pages, seen))
+        self.assertEqual([(i["titel"], i["datum"], i["orte"], i["text"]) for i in items],
+                         [("Geld für den VfB", "2026-12-02", ["hermsdorf"], "Der VfB Hermsdorf bekommt Pflanzen Am Ried."),
+                          ("Neues aus Glienicke/Nordbahn", "2026-03-01", ["glienicke"], "Text.")])
+        self.assertEqual(stats, {"gefunden": 3, "geladen": 3, "relevant": 2})
+        items, stats = sources.fetch_bvv(src, self._ctx(pages, seen))
+        self.assertEqual((items, stats["geladen"], stats["relevant"]), ([], 0, 2))
+        with self.assertRaises(sources.netutil.FetchError):
+            sources.fetch_bvv(src, self._ctx({src["listing_url"]: "<p>leer</p>"}))
+
+    def test_stoerung_an_beiden_bahnhoefen_erscheint_einmal(self):
+        cfg = json.loads(json.dumps(CONFIG))
+        cfg["sources"] = [s for s in cfg["sources"] if s["id"].startswith("sbahn")]
+        self.assertEqual([s["api_urls"][0].split("/")[4] for s in cfg["sources"]], ["900093201", "900092201"])
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+
+        def factory(c, seen):
+            return sources.Context(c, seen, http_json=lambda u: json.loads(fixture("vbb_abfahrten.json")), now=NOW)
+
+        class Geo(self.Geo):
+            def save(self):
+                pass
+        for _ in range(2):  # zweiter Lauf darf den Bahnhof nicht doppelt anhängen
+            collect.run(cfg, tmp, tmp, ctx_factory=factory, geocoder=Geo(), now=NOW)
+            ms = collect.load_json(os.path.join(tmp, "meldungen.json"), {})["meldungen"]
+            warn = [m for m in ms if m["titel"].startswith("S1: Zugausfälle")]
+            self.assertEqual(len(warn), 1)
+            self.assertEqual(warn[0]["orte"], ["frohnau", "hermsdorf"])
+            self.assertEqual(warn[0]["text"].split(" · ")[0], "S-Bahnhof Frohnau, S-Bahnhof Hermsdorf")
+            self.assertEqual(sorted(m["orte"][0] for m in ms if "fallen aus" in m["titel"]), ["frohnau", "hermsdorf"])
 
 
 class EndToEndTests(unittest.TestCase):

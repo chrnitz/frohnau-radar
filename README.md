@@ -45,6 +45,8 @@ Jede Meldung trägt ein Feld `orte` (`frohnau`, `hermsdorf`, `glienicke` oder me
 - Suchwörter, Straßen und Ortsgrenze je Ort stehen in `collector/config.json` unter `frohnau`, `hermsdorf` und `glienicke`. `ignorieren` nennt Namen, die nicht zählen (z. B. Hermsdorfer Straße in Wittenau).
 - Eine Quelle sucht nur in den Orten, die sie unter `"orte"` nennt. Ohne Angabe gilt Frohnau.
 - Glienicke/Nordbahn liegt in Brandenburg und hat eigene Quellen: Gemeinde (Verkehrsmeldungen, Aktuelles, Veranstaltungen), Polizei Brandenburg, Freiwillige Feuerwehr, Landkreis Oberhavel, NINA für Oberhavel und die Dorfzeitung (Schlagwort). Aus Berlin suchen Polizei, Bezirksamt, RAZ und VIZ mit.
+- Vereine und Kultur: `museum_reinickendorf`, `vfb_hermsdorf`, `vfb_hermsdorf_termine` (Hermsdorf) und `sv_glienicke` (Glienicke). Nennt ein Beitrag keine Straße, steht er am Sitz der Quelle (`adresse`). `ausschliessen` (Titel) und `ohne_schlagworte` blenden Festtagsgrüße, Nachrufe und Spielberichte aus.
+- `bvv` liest die Pressemitteilungen der Bezirksverordnetenversammlung für alle drei Orte. Anträge und Drucksachen fehlen, weil das Sitzungssystem von außen nicht erreichbar war.
 - Gesucht wird nach „Glienicke/Nordbahn“, nicht nach „Glienicke“ allein, sonst kämen Glienicker Brücke, Groß Glienicke und andere dazu.
 - Meldet `polizei_bb` dauerhaft einen Fehler, zeigt die Polizeiseite dem Collector eine Sicherheitsabfrage. Diese wird nicht umgangen.
 - Baustellen auf Bundes-, Landes- und Kreisstraßen liefert `baustellen_bb` aus dem Geoportal Brandenburg (Landesbetrieb Straßenwesen Brandenburg, Lizenz dl-de/by-2-0), im Umkreis von 2 km um Glienicke (`umkreis_m`).

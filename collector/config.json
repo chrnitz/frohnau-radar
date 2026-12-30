@@ -132,6 +132,7 @@
   },
   "hermsdorf": {
     "name": "Hermsdorf",
+    "strassen": ["Am Ried", "Alt-Hermsdorf"],
     "center": [
       52.617,
       13.309
@@ -761,6 +762,114 @@
       "note": "Aktive Warnungen des Bundes für den Landkreis Oberhavel. Gilt dieselbe Warnung auch für Berlin, erscheint sie einmal."
     },
     {
+      "id": "museum_reinickendorf",
+      "orte": [
+        "hermsdorf"
+      ],
+      "name": "Museum Reinickendorf – Termine in Alt-Hermsdorf",
+      "kind": "museum",
+      "enabled": true,
+      "url": "https://museum-reinickendorf.de/",
+      "listing_url": "https://museum-reinickendorf.de/",
+      "ort_name": "Museum Reinickendorf, Alt-Hermsdorf 35",
+      "adresse": {
+        "suche": "Alt-Hermsdorf 35, 13467 Berlin",
+        "name": "Museum Reinickendorf, Alt-Hermsdorf 35"
+      },
+      "max_per_serie": 3,
+      "min_interval_minutes": 180,
+      "force_category": "oeffentlich",
+      "note": "Die nächsten rund zehn Termine aus dem Kulturkalender der Startseite, nur die im Museum in Alt-Hermsdorf. Termine der GalerieETAGE und Spaziergänge woanders werden ausgelassen, regelmäßige Angebote erscheinen höchstens dreimal."
+    },
+    {
+      "id": "vfb_hermsdorf",
+      "orte": [
+        "hermsdorf"
+      ],
+      "name": "VfB Hermsdorf – Neuigkeiten",
+      "kind": "wordpress",
+      "enabled": true,
+      "url": "https://vfbhermsdorf.de/neuigkeiten/",
+      "feed_url": "https://vfbhermsdorf.de/feed/",
+      "listing_url": "https://vfbhermsdorf.de/neuigkeiten/",
+      "max_links": 20,
+      "feed_pages": 2,
+      "require_keyword": false,
+      "ausschliessen": "frohe weihnacht|weihnachtsgru|neujahrsgr|\\babschied|nachruf|\\btrauer",
+      "adresse": {
+        "suche": "Am Ried 1, 13467 Berlin",
+        "name": "VfB Hermsdorf, Am Ried 1"
+      },
+      "termine": false,
+      "min_interval_minutes": 180,
+      "force_category": "oeffentlich",
+      "note": "Beiträge der Hauptseite des Vereins. Spielberichte der Abteilungen stehen auf eigenen Seiten und werden nicht gelesen. Festtagsgrüße und Nachrufe werden ausgelassen."
+    },
+    {
+      "id": "vfb_hermsdorf_termine",
+      "orte": [
+        "hermsdorf"
+      ],
+      "name": "VfB Hermsdorf – Termine",
+      "kind": "tribe_events",
+      "enabled": true,
+      "url": "https://vfbhermsdorf.de/termine-veranstaltungen/",
+      "api_url": "https://vfbhermsdorf.de/wp-json/tribe/events/v1/events?per_page=50",
+      "ort_name": "VfB Hermsdorf",
+      "ort_muster": "hermsdorf|13467|vfb",
+      "adresse": {
+        "suche": "Am Ried 1, 13467 Berlin",
+        "name": "VfB Hermsdorf, Am Ried 1"
+      },
+      "min_interval_minutes": 180,
+      "force_category": "oeffentlich",
+      "note": "Vereinskalender. Termine an Orten außerhalb von Hermsdorf werden ausgelassen. Nennt der Verein keinen Ort, steht der Termin am Vereinsheim."
+    },
+    {
+      "id": "bvv",
+      "orte": [
+        "frohnau",
+        "hermsdorf",
+        "glienicke"
+      ],
+      "name": "BVV Reinickendorf – Pressemitteilungen",
+      "kind": "bvv_presse",
+      "enabled": true,
+      "url": "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/bezirksverordnetenversammlung/",
+      "listing_url": "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/bezirksverordnetenversammlung/",
+      "max_links": 40,
+      "min_interval_minutes": 180,
+      "fallback_category": "verwaltung",
+      "note": "Mitteilungen der Vorsteherin der Bezirksverordnetenversammlung, nur solche mit Bezug zu einem der Orte. Anträge und Drucksachen sind nicht enthalten: Das Sitzungssystem war beim Einbau von außen nicht erreichbar."
+    },
+    {
+      "id": "sv_glienicke",
+      "orte": [
+        "glienicke"
+      ],
+      "name": "SV Glienicke/Nordbahn – Neuigkeiten",
+      "kind": "wordpress",
+      "enabled": true,
+      "url": "https://www.sv-glienicke.de/aktuelles/",
+      "feed_url": "https://www.sv-glienicke.de/feed/",
+      "listing_url": "https://www.sv-glienicke.de/aktuelles/",
+      "max_links": 20,
+      "feed_pages": 2,
+      "require_keyword": false,
+      "ausschliessen": "frohe weihnacht|weihnachtsgru|neujahrsgr|\\babschied|nachruf|\\btrauer",
+      "ohne_schlagworte": [
+        "Wettkampf"
+      ],
+      "adresse": {
+        "suche": "Hauptstraße 64a, 16548 Glienicke/Nordbahn",
+        "name": "SV Glienicke/Nordbahn, Hauptstraße 64a"
+      },
+      "termine": "einzeln",
+      "min_interval_minutes": 180,
+      "force_category": "oeffentlich",
+      "note": "Neuigkeiten des Sportvereins. Beiträge mit dem Schlagwort Wettkampf (Spielberichte), Festtagsgrüße und Nachrufe werden ausgelassen."
+    },
+    {
       "id": "osm_orte",
       "rev": "glienicke",
       "orte": ["hermsdorf", "glienicke"],
@@ -793,6 +902,25 @@
       "enabled": false,
       "url": "https://www.berliner-feuerwehr.de/",
       "note": "Keine offene Einsatz-Schnittstelle der Berliner Feuerwehr gefunden. Feuerwehreinsätze erscheinen nur, wenn Polizei, Bezirksamt oder Zeitungen darüber berichten."
+    },
+    {
+      "id": "sbahn_hermsdorf",
+      "name": "Störungen S-Bahn und Bus ab S Hermsdorf (VBB/BVG)",
+      "kind": "vbb_stoerungen",
+      "enabled": true,
+      "url": "https://sbahn.berlin/en/plan-a-journey/rail-stations/hermsdorf/",
+      "api_urls": [
+        "https://v6.vbb.transport.rest/stops/900093201/departures?duration=240&results=100&remarks=true&language=de",
+        "https://v6.bvg.transport.rest/stops/900093201/departures?duration=240&results=100&remarks=true&language=de"
+      ],
+      "ort_name": "S-Bahnhof Hermsdorf",
+      "force_category": "verkehr",
+      "min_ausfaelle": 2,
+      "min_verspaetungen": 3,
+      "note": "Wertet die Echtzeitdaten der nächsten 4 Stunden am S-Bahnhof Hermsdorf aus (S1, S85, Bus 326 und 806): amtliche Störungshinweise, ausfallende Abfahrten, Verspätungen über 10 Minuten. Steht derselbe Hinweis auch in Frohnau, erscheint er einmal für beide Orte. 0 Meldungen heißt: aktuell keine Störung. Lieferant ist die Community-Schnittstelle transport.rest, ohne Gewähr.",
+      "orte": [
+        "hermsdorf"
+      ]
     },
     {
       "id": "sbahn",

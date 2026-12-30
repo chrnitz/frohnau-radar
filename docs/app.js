@@ -112,7 +112,7 @@ function terminInZeitraum(m) {
   return diff <= state.days;
 }
 /* Laufende Baustelle: hat begonnen und das (geplante) Ende steht noch bevor. Sie bleibt in jedem Zeitraum sichtbar. */
-const bauEnde = (m) => (m.kategorie === "verkehr" && m.quelle !== "sbahn" ? m.laeuft_bis || m.gueltig_bis || null : null);
+const bauEnde = (m) => (m.kategorie === "verkehr" && !m.quelle.startsWith("sbahn") ? m.laeuft_bis || m.gueltig_bis || null : null);
 function laeuft(m) {
   const ende = parseDatum(bauEnde(m)), beginn = parseDatum(m.datum);
   return !!ende && ende.getTime() >= Date.now() - 432e5 && !!beginn && beginn.getTime() <= Date.now();

@@ -357,6 +357,13 @@ def _wp_body(page):
     return html_to_text(m.group(0) if m else page)
 
 
+def _ausgeblendet(entry, source):
+    """Beiträge, die laut Konfiguration nicht erscheinen sollen: nach Titel (ausschliessen) oder Schlagwort (ohne_schlagworte)."""
+    if source.get("ausschliessen") and re.search(source["ausschliessen"], entry["titel"], re.IGNORECASE):
+        return True
+    return bool(set(source.get("ohne_schlagworte", [])) & set(entry.get("schlagworte", [])))
+
+
 def fetch_wordpress(source, ctx):
     stats = {"gefunden": 0, "geladen": 0, "relevant": 0, "quelle": "feed"}
     items = []
@@ -379,6 +386,9 @@ def fetch_wordpress(source, ctx):
             entries += [e for e in more if e["url"] not in [x["url"] for x in entries]]
         stats["gefunden"] = len(entries)
         for e in entries[: source.get("max_links", 15)]:
+            if _ausgeblendet(e, source):
+                stats["ausgeblendet"] = stats.get("ausgeblendet", 0) + 1
+                continue
             known = ctx.seen.get(e["url"])
             if ctx.is_known(e["url"], source):
                 if known.get("relevant"):
@@ -1984,7 +1994,146 @@ def fetch_oberhavel(source, ctx):
     return items, stats
 
 
+# --------------------------------------------------------------------------- Museum Reinickendorf (Kulturkalender der Startseite)
+_MUSEUM_TAG_RE = re.compile(r"(\d{2}\.\d{2}\.\d{4})(?:\s*[–-]\s*(\d{2}\.\d{2}\.\d{4}))?")
+_MUSEUM_ZEIT_RE = re.compile(r"(\d{1,2}:\d{2})(?:\s*[–-]\s*(\d{1,2}:\d{2}))?\s*Uhr")
+
+
+def parse_museum(html_src, base_url):
+    """Karten 'Art / Haus / Datum, Uhrzeit / Titel'. im_haus=False: Termin findet woanders statt (GalerieETAGE, Spaziergänge)."""
+    out = []
+    for e in link_eintraege(html_src, r"/termine/([^/?#\"]+)/"):
+        davor = " | ".join(e["vor"].split("\n")[-4:])
+        treffer = list(_MUSEUM_TAG_RE.finditer(davor))
+        if not treffer:
+            continue
+        m = treffer[-1]
+        haus = re.search(r"(GalerieETAGE,\s*)?Museum Reinickendorf[\s|]*$", davor[:m.start()])
+        art = davor[:haus.start()].strip(" |").split(" | ")[-1] if haus else ""
+        zeit = _MUSEUM_ZEIT_RE.search(davor[m.end():])
+        tag = dmy_to_iso(m.group(1))
+        if not tag:
+            continue
+        titel = re.sub(r"\s*\+\+\+.*?\+\+\+\s*", " ", e["titel"]).strip() or e["titel"]
+        out.append({"id": e["id"], "titel": titel, "url": urljoin(base_url, e["href"]), "tag": tag, "ende": dmy_to_iso(m.group(2) or "") or tag,
+                    "zeit": "–".join(x for x in zeit.groups() if x) if zeit else None, "art": art, "im_haus": bool(haus and not haus.group(1))})
+    return out
+
+
+def fetch_museum(source, ctx):
+    heute = ctx.now.strftime("%Y-%m-%d")
+    events = parse_museum(ctx.http_text(source["listing_url"]), source["listing_url"])
+    if not events:
+        raise netutil.FetchError("keine Termine auf der Seite erkannt")
+    items, serien, ausgeblendet = [], {}, 0
+    for e in sorted(events, key=lambda x: (x["tag"], x["zeit"] or "")):
+        if e["ende"] < heute:
+            continue
+        serien[e["titel"]] = serien.get(e["titel"], 0) + 1
+        if not e["im_haus"] or serien[e["titel"]] > source.get("max_per_serie", 3):
+            ausgeblendet += 1
+            continue
+        laeuft = e["ende"] > e["tag"] and e["tag"] <= heute
+        bis = "bis %s" % ".".join(reversed(e["ende"].split("-"))) if e["ende"] > e["tag"] else ""
+        items.append({"uid": "termin:%s:%s" % (e["id"], e["tag"]), "titel": e["titel"], "url": e["url"], "datum": ctx.now_iso(), "am_ort": True,
+                      "text": " · ".join(x for x in (e["art"], e["zeit"] and e["zeit"] + " Uhr", bis, source.get("ort_name")) if x),
+                      "termine": [e["ende"] if laeuft else e["tag"]], "termin_zeit": e["zeit"]})
+    return items, {"gefunden": len(events), "relevant": len(items), "ausgeblendet": ausgeblendet}
+
+
+# --------------------------------------------------------------------------- Vereinskalender (WordPress, The Events Calendar)
+def parse_tribe_events(data):
+    if not isinstance(data, dict) or not isinstance(data.get("events"), list):
+        raise netutil.FetchError("Vereinskalender: unerwartetes Datenformat")
+    out = []
+    for e in data["events"]:
+        titel = re.sub(r"\s+", " ", html_to_text(e.get("title") or "")).strip()
+        start, ende = str(e.get("start_date") or ""), str(e.get("end_date") or "")
+        if not titel or not re.match(r"\d{4}-\d{2}-\d{2}", start):
+            continue
+        ort = e.get("venue") if isinstance(e.get("venue"), dict) else {}
+        von, bis = start[11:16], ende[11:16]
+        zeit = None if e.get("all_day") or not von else von + ("–" + bis if bis and bis != von and ende[:10] == start[:10] else "")
+        out.append({"id": e.get("id"), "titel": titel, "url": e.get("url") or "", "tag": start[:10], "ende": max(start[:10], ende[:10]), "zeit": zeit,
+                    "ort": " ".join(html_to_text(str(ort.get(k) or "")) for k in ("venue", "address", "zip", "city")).strip(),
+                    "info": html_to_text(e.get("description") or "")})
+    return out
+
+
+def fetch_tribe_events(source, ctx):
+    heute, items, ausgeblendet = ctx.now.strftime("%Y-%m-%d"), [], 0
+    events = parse_tribe_events(ctx.http_json(source["api_url"]))
+    for e in events:
+        if e["ende"] < heute:
+            continue
+        if e["ort"] and not re.search(source["ort_muster"], e["ort"], re.IGNORECASE):  # Ausflug, z. B. in eine Arena
+            ausgeblendet += 1
+            continue
+        items.append({"uid": "termin:%s:%s" % (e["id"], e["tag"]), "titel": e["titel"], "url": e["url"], "datum": ctx.now_iso(), "am_ort": not e["ort"],
+                      "text": " · ".join(x for x in (e["ort"] or source.get("ort_name"), e["zeit"] and e["zeit"] + " Uhr", e["info"]) if x),
+                      "termine": [max(heute, e["tag"])], "termin_zeit": e["zeit"]})
+    return items, {"gefunden": len(events), "relevant": len(items), "ausgeblendet": ausgeblendet}
+
+
+# --------------------------------------------------------------------------- Bezirksverordnetenversammlung (Pressemitteilungen)
+_MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
+_BVV_RE = re.compile(r"(\d{1,2})\.\s*(%s)\s+(\d{4})\s*(?:<[^>]*>|[–—-]|\s)*?<a\b[^>]*?href=\"([^\"]*bezirksverordnetenversammlung/artikel\.\d+\.php)\"[^>]*>(.*?)</a>"
+                     % "|".join(_MONATE), re.IGNORECASE | re.DOTALL)
+
+
+def parse_bvv_liste(html_src):
+    """Zeilen '2. Dezember 2026 – Titel'. Manche Links auf der Seite haben keinen führenden Schrägstrich."""
+    out = []
+    for m in _BVV_RE.finditer(_unescape(html_src or "").replace("\xa0", " ")):
+        titel = re.sub(r"\s+", " ", html_to_text(m.group(5))).strip()
+        monat = [x.lower() for x in _MONATE].index(m.group(2).lower()) + 1
+        tag = dmy_to_iso("%s.%d.%s" % (m.group(1), monat, m.group(3)))
+        if titel and tag:
+            out.append({"titel": titel, "tag": tag, "url": "https://www.berlin.de/ba-reinickendorf/" + m.group(4).split("ba-reinickendorf/")[-1]})
+    return out
+
+
+def parse_bvv_artikel(html_src):
+    """Text zwischen Überschrift und Kontaktblock (dort steht die Adresse des BVV-Büros)."""
+    zeilen = html_to_text(re.split(r"</h1\s*>", html_src or "", maxsplit=1, flags=re.IGNORECASE)[-1]).split("\n")
+    out = []
+    for z in zeilen:
+        if z.strip() == "Kontakt" or FOOTER_RE.match(z):
+            break
+        if z.strip() and not z.startswith("Direkt zur "):
+            out.append(z)
+    return "\n".join(out)[:3500]
+
+
+def fetch_bvv(source, ctx):
+    liste = parse_bvv_liste(ctx.http_text(source["listing_url"]))
+    if not liste:
+        raise netutil.FetchError("keine Pressemitteilungen auf der Seite erkannt")
+    stats, items = {"gefunden": len(liste), "geladen": 0, "relevant": 0}, []
+    for e in liste[: source.get("max_links", 40)]:
+        if ctx.is_known(e["url"], source):
+            stats["relevant"] += 1 if ctx.seen[e["url"]].get("relevant") else 0
+            continue
+        if ctx.fetched_articles >= ctx.max_new:
+            break
+        ctx.fetched_articles += 1
+        stats["geladen"] += 1
+        try:
+            text = parse_bvv_artikel(ctx.http_text(e["url"]))
+        except netutil.FetchError:
+            continue  # nächster Lauf versucht es erneut
+        orte = ctx.match(e["titel"] + "\n" + text, source)
+        ctx.seen[e["url"]] = {"relevant": bool(orte), "t": ctx.now_iso(), "kw": ctx.kw_for(source)}
+        if orte:
+            stats["relevant"] += 1
+            items.append({"uid": e["url"], "titel": e["titel"], "text": text, "url": e["url"], "datum": e["tag"], "orte": orte})
+    return items, stats
+
+
 FETCHERS = {
+    "museum": fetch_museum,
+    "tribe_events": fetch_tribe_events,
+    "bvv_presse": fetch_bvv,
     "vbb_haltestellen": fetch_haltestellen,
     "baustellen_bb": fetch_baustellen_bb,
     "nolis": fetch_nolis,

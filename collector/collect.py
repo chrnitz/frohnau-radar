@@ -25,7 +25,7 @@ from geo import Geocoder  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 SEEN_LIMIT = 5000
-REPLACE_KINDS = ("viz_baustellen", "nina", "kalender", "veranstaltungsseite", "ekbo_wochen", "churchdesk_events", "jahresprogramm", "schulkalender", "vbb_stoerungen", "strassenbau_liste", "nolis_termine", "baustellen_bb")  # Meldungen werden bei Erfolg komplett ersetzt
+REPLACE_KINDS = ("viz_baustellen", "nina", "kalender", "veranstaltungsseite", "ekbo_wochen", "churchdesk_events", "jahresprogramm", "schulkalender", "vbb_stoerungen", "strassenbau_liste", "nolis_termine", "baustellen_bb", "museum", "tribe_events")  # Meldungen werden bei Erfolg komplett ersetzt
 STATUS_REFRESH_HOURS = 6
 
 
@@ -101,7 +101,7 @@ def build_item(source, raw, geocoder, cfg, now_iso):
     if "termine" in raw:  # schon von der Quelle geliefert (Veranstaltungskalender)
         termine = raw["termine"]
     elif wants_termine(source, category):
-        termine = textutil.find_event_dates(text_all, raw["datum"])
+        termine = termine_im_text(source, text_all, raw["datum"])
     else:
         termine = []
     if termine:
@@ -109,7 +109,9 @@ def build_item(source, raw, geocoder, cfg, now_iso):
     if raw.get("termin_zeit"):
         item["termin_zeit"] = raw["termin_zeit"]
     if item["lat"] is None:
-        place = locate(raw["titel"] + "\n" + raw["text"], geocoder, orte, cfg)
+        # am_ort: Termin im Haus der Quelle, Straßennamen in Titel oder Text sind dann nur Thema
+        place = None if raw.get("am_ort") else locate(raw["titel"] + "\n" + raw["text"], geocoder, orte, cfg)
+        place = place or an_der_adresse(source, geocoder, orte, cfg)
         if place:
             item["lat"], item["lng"] = place["lat"], place["lng"]
             item["ort"] = place["ort"]
@@ -128,6 +130,19 @@ def build_item(source, raw, geocoder, cfg, now_iso):
         if item["lat"] is None and not item["ort"]:
             item["ort"] = " / ".join(cfg[o].get("name", o) for o in orte)
     return item
+
+
+def an_der_adresse(source, geocoder, orte, cfg):
+    """Sitz der Quelle (Verein, Museum) als Kartenpunkt, wenn die Meldung selbst keine Straße nennt."""
+    adresse = source.get("adresse")
+    res = geocoder.lookup(adresse["suche"], bbox=cfg[orte[0]]["bbox"]) if adresse else None
+    return {"lat": res["lat"], "lng": res["lng"], "ort": adresse["name"]} if res else None
+
+
+def termine_im_text(source, text, datum):
+    """termine = "einzeln": nur Beiträge mit genau einem Datum (Einladung), keine Jahresübersichten."""
+    tage = textutil.find_event_dates(text, datum)
+    return tage if source.get("termine") != "einzeln" or len(tage or []) == 1 else []
 
 
 def bauende_im_text(source, category, titel, text, datum):
@@ -149,6 +164,10 @@ def zusammenlegen(meldungen):
             out.append(m)
             continue
         erste["orte"] = sorted(set(erste["orte"]) | set(m["orte"]))
+        if str(m["_artikel"]).startswith("vbb|"):  # dieselbe Störung an zwei Bahnhöfen: beide nennen
+            bahnhof = m["text"].split(" · ")[0]
+            if bahnhof not in erste["text"].split(" · ")[0]:
+                erste["text"] = erste["text"].replace(" · ", ", %s · " % bahnhof, 1)
         for k in ("laeuft_bis", "termine"):
             if m.get(k) and not erste.get(k):
                 erste[k] = m[k]
@@ -263,7 +282,7 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
                 if not raw.get("titel"):
                     continue
                 item = build_item(source, raw, geocoder, config, now_iso)
-                if source["kind"] in ("kalender", "veranstaltungsseite", "ekbo_wochen", "churchdesk_events", "jahresprogramm", "schulkalender", "vbb_stoerungen", "nolis_termine") and item["id"] in existing:
+                if source["kind"] in ("kalender", "veranstaltungsseite", "ekbo_wochen", "churchdesk_events", "jahresprogramm", "schulkalender", "vbb_stoerungen", "nolis_termine", "museum", "tribe_events") and item["id"] in existing:
                     item["datum"] = existing[item["id"]]["datum"]  # Zeitpunkt der ersten Sichtung behalten
                 new_items[item["id"]] = item
         except Exception as exc:  # eine kaputte Quelle darf den Lauf nicht stoppen
@@ -302,7 +321,8 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
                 item["ort"] = place["ort"] if place else " / ".join(config[o].get("name", o) for o in item.get("orte") or ["frohnau"])
                 item["genauigkeit"] = "adresse" if place else "ortsteil"
             if item.get("ort_offen") and geocoder.calls < geocoder.max_calls:
-                place = locate(item["titel"] + "\n" + item.get("text", ""), geocoder, item.get("orte") or ["frohnau"], config)
+                place = locate(item["titel"] + "\n" + item.get("text", ""), geocoder, item.get("orte") or ["frohnau"], config) \
+                    or an_der_adresse(src, geocoder, item.get("orte") or ["frohnau"], config)
                 if place:
                     item.update({"lat": place["lat"], "lng": place["lng"], "ort": place["ort"], "genauigkeit": "adresse"})
                 if place or geocoder.calls < geocoder.max_calls:
@@ -313,7 +333,7 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
                     item["laeuft_bis"] = bauende
             if "termine" not in item:  # Bestand ohne Terminfeld einmalig nachrüsten (aus dem gespeicherten Auszug)
                 if wants_termine(src, item["kategorie"]):
-                    item["termine"] = textutil.find_event_dates(item["titel"] + "\n" + item.get("text", ""), item["datum"]) or []
+                    item["termine"] = termine_im_text(src, item["titel"] + "\n" + item.get("text", ""), item["datum"]) or []
                 else:
                     item["termine"] = []
                 if not item["termine"]:
@@ -327,6 +347,10 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
             item["_artikel"] = item["url"]
         elif (by_id.get(item["quelle"]) or {}).get("kind") == "nina":  # dieselbe Warnung für Berlin und Oberhavel
             item["_artikel"] = "nina|%s|%s" % (item["titel"], item["datum"])
+        elif (by_id.get(item["quelle"]) or {}).get("kind") == "vbb_stoerungen":
+            teile = item.get("text", "").split(" · ")
+            if len(teile) > 1 and teile[1].startswith("Linien "):  # amtlicher Hinweis; Ausfälle und Verspätungen gelten je Bahnhof
+                item["_artikel"] = "vbb|%s|%s" % (item["titel"], " · ".join(teile[2:])[:150])
     meldungen = sorted(zusammenlegen(merged.values()), key=lambda m: m["datum"], reverse=True)
 
     # Zustand bereinigen und speichern
