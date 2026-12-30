@@ -9,6 +9,21 @@
 "lng": 13.317367,
 "t": 1798559500
 },
+"alt-hermsdorf 35, 13467 berlin": {
+"lat": 52.615457,
+"lng": 13.318682,
+"t": 1798663626
+},
+"am ried 1, 13467 berlin": {
+"lat": 52.615887,
+"lng": 13.322403,
+"t": 1798663631
+},
+"am ried, hermsdorf, berlin": {
+"lat": 52.617013,
+"lng": 13.3232,
+"t": 1798663635
+},
 "aussteig, frohnau, berlin": {
 "miss": true,
 "t": 1798409299
@@ -55,6 +70,10 @@
 "lng": 13.2929,
 "t": 1798389900
 },
+"demirbüken-weg, hermsdorf, berlin": {
+"miss": true,
+"t": 1798663633
+},
 "dienstweg, glienicke/nordbahn": {
 "miss": true,
 "t": 1798575395
@@ -91,6 +110,10 @@
 "entscheidungsweg, glienicke/nordbahn": {
 "miss": true,
 "t": 1798575391
+},
+"erring, glienicke/nordbahn": {
+"miss": true,
+"t": 1798663649
 },
 "fahrradstraße, frohnau, berlin": {
 "miss": true,
@@ -187,6 +210,16 @@
 "lat": 52.630057,
 "lng": 13.319563,
 "t": 1798575189
+},
+"hauptstraße 64, glienicke/nordbahn": {
+"lat": 52.631063,
+"lng": 13.318467,
+"t": 1798663649
+},
+"hauptstraße 64a, 16548 glienicke/nordbahn": {
+"lat": 52.631739,
+"lng": 13.318992,
+"t": 1798663648
 },
 "hauptstraße 67, glienicke/nordbahn": {
 "lat": 52.631303,
@@ -352,6 +385,10 @@
 "lng": 13.310177,
 "t": 1798589794
 },
+"parkweg, hermsdorf, berlin": {
+"miss": true,
+"t": 1798663635
+},
 "pforzheimer straße, hermsdorf, berlin": {
 "miss": true,
 "t": 1798559792
@@ -408,6 +445,16 @@
 "lat": 52.631386,
 "lng": 13.31043,
 "t": 1798575240
+},
+"seebadstraße 30, hermsdorf, berlin": {
+"lat": 52.617307,
+"lng": 13.32568,
+"t": 1798663632
+},
+"seebadstraße, hermsdorf, berlin": {
+"lat": 52.614973,
+"lng": 13.320713,
+"t": 1798663630
 },
 "senftenberger ring 3a, hermsdorf, berlin": {
 "miss": true,
