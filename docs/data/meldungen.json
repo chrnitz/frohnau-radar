@@ -1,7 +1,97 @@
 {
- "generiert": "2026-12-30T01:30:43Z",
- "anzahl": 379,
+ "generiert": "2026-12-30T05:24:04Z",
+ "anzahl": 384,
  "meldungen": [
+  {
+   "id": "sbahn:03008d9c292b",
+   "quelle": "sbahn",
+   "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
+   "titel": "Zusatzfahrt",
+   "text": "S-Bahnhof Frohnau · Linien 1",
+   "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
+   "datum": "2026-12-30T05:24:04Z",
+   "kategorie": "verkehr",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-30T05:24:04Z",
+   "orte": [
+    "frohnau"
+   ]
+  },
+  {
+   "id": "sbahn:3eb347b9a10f",
+   "quelle": "sbahn",
+   "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
+   "titel": "Halt entfällt",
+   "text": "S-Bahnhof Frohnau · Linien S1",
+   "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
+   "datum": "2026-12-30T05:24:04Z",
+   "kategorie": "verkehr",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-30T05:24:04Z",
+   "orte": [
+    "frohnau"
+   ]
+  },
+  {
+   "id": "sbahn:875ddf9d36a3",
+   "quelle": "sbahn",
+   "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
+   "titel": "S1: Fahrt fällt aus zwischen S Frohnau (Berlin) und S Schöneberg (Berlin). Bitte benutzen …",
+   "text": "S-Bahnhof Frohnau · Linien S1 · S1: Fahrt fällt aus zwischen S Frohnau (Berlin) und S Schöneberg (Berlin). Bitte benutzen Sie eine andere Verbindung.",
+   "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
+   "datum": "2026-12-30T05:24:04Z",
+   "kategorie": "verkehr",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-30T05:24:04Z",
+   "orte": [
+    "frohnau"
+   ]
+  },
+  {
+   "id": "sbahn:a18cd1bc4a5f",
+   "quelle": "sbahn",
+   "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
+   "titel": "2 Abfahrten fallen aus (S1)",
+   "text": "S-Bahnhof Frohnau · in den nächsten Stunden, Stand der Echtzeitdaten des VBB",
+   "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
+   "datum": "2026-12-30T05:24:04Z",
+   "kategorie": "verkehr",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-30T05:24:04Z",
+   "orte": [
+    "frohnau"
+   ]
+  },
+  {
+   "id": "sbahn:b518d5f59bfd",
+   "quelle": "sbahn",
+   "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
+   "titel": "S1: Fällt aus",
+   "text": "S-Bahnhof Frohnau · Linien S1",
+   "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
+   "datum": "2026-12-30T05:24:04Z",
+   "kategorie": "verkehr",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2026-12-30T05:24:04Z",
+   "orte": [
+    "frohnau"
+   ]
+  },
   {
    "id": "viz_tic:3a7811e4724b",
    "quelle": "viz_tic",
@@ -9,13 +99,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-30T01:30:43Z",
+   "datum": "2026-12-30T05:24:04Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -35,7 +125,7 @@
    "lat": 52.635842,
    "lng": 13.319428,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ],
@@ -57,7 +147,7 @@
    "lat": 52.632333,
    "lng": 13.323274,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ],
@@ -79,7 +169,7 @@
    "lat": 52.632333,
    "lng": 13.323274,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ],
@@ -101,7 +191,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ],
@@ -123,7 +213,7 @@
    "lat": 52.630057,
    "lng": 13.319563,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ],
@@ -144,7 +234,7 @@
    "lat": 52.632333,
    "lng": 13.323274,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ],
@@ -166,7 +256,7 @@
    "lat": 52.632333,
    "lng": 13.323274,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ],
@@ -188,7 +278,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ],
@@ -210,7 +300,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ]
@@ -228,7 +318,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -333,7 +423,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -355,7 +445,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -377,7 +467,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -399,7 +489,7 @@
    "lat": 52.6393821,
    "lng": 13.2918529,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -421,7 +511,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -443,7 +533,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -465,7 +555,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -487,7 +577,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -509,7 +599,7 @@
    "lat": 52.6393821,
    "lng": 13.2918529,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -531,7 +621,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -553,7 +643,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -575,7 +665,7 @@
    "lat": 52.6357449,
    "lng": 13.2962628,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -597,7 +687,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -619,7 +709,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -641,7 +731,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -663,7 +753,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -685,7 +775,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -707,7 +797,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -729,7 +819,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -751,7 +841,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -773,7 +863,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -795,7 +885,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -817,7 +907,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -839,7 +929,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -861,7 +951,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -883,7 +973,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -905,7 +995,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -927,7 +1017,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -949,7 +1039,7 @@
    "lat": 52.6357449,
    "lng": 13.2962628,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -971,7 +1061,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -993,7 +1083,7 @@
    "lat": 52.615043,
    "lng": 13.3179812,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1015,7 +1105,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1037,7 +1127,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1059,7 +1149,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1081,7 +1171,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1103,7 +1193,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1125,7 +1215,7 @@
    "lat": 52.6357449,
    "lng": 13.2962628,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1147,7 +1237,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1169,7 +1259,7 @@
    "lat": 52.6357449,
    "lng": 13.2962628,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1191,7 +1281,7 @@
    "lat": 52.6341846,
    "lng": 13.2919723,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1213,7 +1303,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1234,7 +1324,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1255,7 +1345,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1276,7 +1366,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1297,7 +1387,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1318,7 +1408,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1339,7 +1429,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1360,7 +1450,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1381,7 +1471,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1402,7 +1492,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1423,7 +1513,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1444,7 +1534,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1465,7 +1555,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1486,7 +1576,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1507,7 +1597,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1528,7 +1618,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1549,7 +1639,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1570,7 +1660,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1591,7 +1681,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1612,7 +1702,7 @@
    "lat": 52.634748,
    "lng": 13.2929,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1654,7 +1744,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -1672,7 +1762,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "hermsdorf"
    ]
@@ -1708,7 +1798,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ]
@@ -1780,7 +1870,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ]
@@ -1798,7 +1888,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -1834,7 +1924,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ]
@@ -1852,7 +1942,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "hermsdorf"
    ],
@@ -1891,7 +1981,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -1930,7 +2020,7 @@
    "lat": 52.63544,
    "lng": 13.295141,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -1987,7 +2077,7 @@
    "lat": 52.635076,
    "lng": 13.293863,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ]
@@ -2005,7 +2095,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -2023,7 +2113,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -2041,7 +2131,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -2131,7 +2221,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -2149,7 +2239,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -2206,7 +2296,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ]
@@ -2310,7 +2400,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -2328,7 +2418,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -2569,7 +2659,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "hermsdorf"
    ],
@@ -2591,7 +2681,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -2720,7 +2810,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -2885,7 +2975,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ]
@@ -2981,7 +3071,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -2999,7 +3089,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -3017,7 +3107,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -3092,7 +3182,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -3131,7 +3221,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -3167,7 +3257,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -3239,7 +3329,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -3329,7 +3419,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ]
@@ -3570,7 +3660,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -3753,7 +3843,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -3932,7 +4022,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -4027,7 +4117,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -4045,7 +4135,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -4063,7 +4153,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -4117,7 +4207,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -4135,7 +4225,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -4171,7 +4261,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -4207,7 +4297,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -4307,7 +4397,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -4343,7 +4433,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -4620,7 +4710,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -4680,7 +4770,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -4719,7 +4809,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -4755,7 +4845,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -4902,7 +4992,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -4978,7 +5068,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -4996,7 +5086,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -5032,7 +5122,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -5150,7 +5240,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -5264,7 +5354,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -5336,7 +5426,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -5489,7 +5579,7 @@
    "lat": 52.633984,
    "lng": 13.291996,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ],
@@ -5611,7 +5701,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -5694,7 +5784,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -5730,7 +5820,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -5766,7 +5856,7 @@
    "lat": 52.625545,
    "lng": 13.326691,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke",
     "hermsdorf"
@@ -5907,7 +5997,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -5964,7 +6054,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -5982,7 +6072,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -6000,7 +6090,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -6080,7 +6170,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -6098,7 +6188,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -6173,7 +6263,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -6191,7 +6281,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -6209,7 +6299,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -6268,7 +6358,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -6369,7 +6459,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -6466,7 +6556,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -6484,7 +6574,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -6524,7 +6614,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -6542,7 +6632,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -6603,7 +6693,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -6621,7 +6711,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -6657,7 +6747,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -6675,7 +6765,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -6693,7 +6783,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -6747,7 +6837,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -6765,7 +6855,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -6783,7 +6873,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -6877,7 +6967,7 @@
    "lat": 52.641635,
    "lng": 13.287602,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ]
@@ -6895,7 +6985,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -6913,7 +7003,7 @@
    "lat": 52.641635,
    "lng": 13.287602,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ]
@@ -7010,7 +7100,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -7028,7 +7118,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -7046,7 +7136,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -7064,7 +7154,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -7155,7 +7245,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -7230,7 +7320,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "glienicke"
    ]
@@ -7330,7 +7420,7 @@
    "lat": 52.641635,
    "lng": 13.287602,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T00:14:16Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau"
    ]
@@ -7387,7 +7477,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T01:30:43Z",
+   "abgerufen": "2026-12-30T05:24:04Z",
    "orte": [
     "frohnau",
     "hermsdorf"
