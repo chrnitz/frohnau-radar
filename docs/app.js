@@ -269,6 +269,14 @@ function esc2(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, (c) => (
 /* Feste Orte (Apotheken, Ladesäulen) als eigene Ebenen, unabhängig von den Meldungen. */
 /* Ortsangabe in der Notdienstsuche von aponet.de */
 const notdienstOrt = (id) => { const o = ORTE[id] || ORTE.frohnau; return o.notdienst || o.plz + "-Berlin"; };
+/* Notdienst-Suche der Apothekerkammer Berlin im Fenster. Den Rahmen stellt die Kammer ausdrücklich zum Einbinden bereit
+   (Bezirk 13 = Reinickendorf). Geladen wird er erst beim Öffnen, vorher geht keine Anfrage an die Kammer. */
+const NOTDIENST_URL = "https://www.akberlin.de/notdienst.html?type=2546856&tx_akbnotdienst_notdienst[bezirk]=13";
+function zeigeNotdienst(ort) {
+  $("ndaponet").href = "https://www.aponet.de/notdienstsuche/" + notdienstOrt(ort);
+  $("ndrahmen").replaceChildren(h("iframe", { src: NOTDIENST_URL, title: "Notdienst-Suche der Apothekerkammer Berlin" }));
+  $("notdienst").showModal();
+}
 function ortePopup(kind, a) {
   const hier = orteVon(a);
   const notdienst = "https://www.aponet.de/notdienstsuche/" + notdienstOrt(hier[0]);
@@ -276,7 +284,7 @@ function ortePopup(kind, a) {
   if (kind === "apo") {
     const tel = a.tel ? '<br>Tel. <a href="tel:' + esc2(a.tel.replace(/\s/g, "")) + '">' + esc2(a.tel) + "</a>" : "";
     return "<b>" + esc2(a.name) + "</b>" + (a.adresse ? "<br>" + esc2(a.adresse) + ", " + esc2(ortsnamen(hier)) : "") + "<br>" + esc2(a.zeiten || "Öffnungszeiten nicht hinterlegt") + tel +
-      link(a.web, "Webseite") + link(notdienst, "Heutiger Notdienst (aponet)");
+      link(a.web, "Webseite") + (hier.some((o) => BERLIN.includes(o)) ? '<br><a href="' + esc2(notdienst) + '" data-notdienst="' + esc2(hier[0]) + '">Wer hat jetzt Notdienst?</a>' : link(notdienst, "Wer hat jetzt Notdienst? (aponet)"));
   }
   return "<b>Ladesäule · " + esc2(a.anbieter) + "</b>" + (a.adresse ? "<br>" + esc2(a.adresse) : "") + "<br>" +
     (a.punkte === null ? "Zahl der Ladepunkte nicht hinterlegt" : (a.punkte || 1) + " Ladepunkt" + ((a.punkte || 1) > 1 ? "e" : "")) +
@@ -529,6 +537,11 @@ function depRow(d) {
    (adressgenau oder ohne offene Schnittstelle), deshalb hier keine eigenen Daten. */
 const BERLIN = ["frohnau", "hermsdorf"];
 const SERVICE_BLOCKS = [
+  { title: "💊 Apotheken-Notdienst", knopf: true, hint: "Der Notdienst wechselt täglich, oft ist eine Apotheke in einem Nachbarort dran.", links: [
+    ["Nächste Notdienst-Apotheke ab Frohnau", "https://www.aponet.de/notdienstsuche/13465-Berlin", "aponet.de, nach Entfernung sortiert, mit Umland", "frohnau"],
+    ["Nächste Notdienst-Apotheke ab Hermsdorf", "https://www.aponet.de/notdienstsuche/13467-Berlin", "aponet.de, nach Entfernung sortiert, mit Umland", "hermsdorf"],
+    ["Nächste Notdienst-Apotheke ab Glienicke", "https://www.aponet.de/notdienstsuche/16548-Glienicke", "aponet.de, nach Entfernung sortiert, Berlin und Brandenburg", "glienicke"],
+  ]},
   { title: "🗑 Müll & Sperrmüll", ort: BERLIN, hint: "Die Abfuhrtermine hängen an deiner Adresse und stehen nur im Kalender der Berliner Stadtreinigung. Sperrmüll nur über die offizielle BSR-Seite buchen: Die BSR warnt vor unseriösen Anbietern, die sich als BSR ausgeben.", links: [
     ["Abfuhrkalender – wann wird meine Tonne geleert?", "https://www.bsr.de/abfuhrkalender", "Adressgenau für Restmüll, Biogut und Wertstoffe"],
     ["Sperrmüll-Abholung buchen", "https://www.bsr.de/sperrmuell-buchen", "Nur über bsr.de oder Telefon 030 7592-4900"],
@@ -543,9 +556,6 @@ const SERVICE_BLOCKS = [
     ["Sperrmüll anmelden", "https://www.awu-oberhavel.de/fuer-haushalte/entsorgung/sperrmuell-anmeldung", "AWU Oberhavel"],
   ]},
   { title: "⚡ Störungen & Warnungen", hint: "Bei Gefahr für Leib und Leben: 112. Einen Stromausfall bitte nicht über 110 oder 112 melden, sondern beim Netzbetreiber.", links: [
-    ["Apotheken-Notdienst heute (Frohnau 13465)", "https://www.aponet.de/notdienstsuche/13465-Berlin", "Der Notdienst wechselt täglich, meist ist eine Apotheke in anderen Ortsteilen dran. Karte: Schalter 💊 Apotheken", "frohnau"],
-    ["Apotheken-Notdienst heute (Hermsdorf 13467)", "https://www.aponet.de/notdienstsuche/13467-Berlin", "Gleiche Suche, von Hermsdorf aus sortiert", "hermsdorf"],
-    ["Apotheken-Notdienst heute (Glienicke 16548)", "https://www.aponet.de/notdienstsuche/16548-Glienicke", "Gleiche Suche, von Glienicke aus sortiert", "glienicke"],
     ["Stromausfall in Glienicke – E.DIS Netz", "https://www.e-dis-netz.de/", "Störungsnummer 03361 7332333, rund um die Uhr", "glienicke"],
     ["Baustellen auf Landesstraßen und der B96", "https://geoportal.brandenburg.de/de/cms/portal/start/map/7408", "Karte für ganz Brandenburg, täglich aktualisiert", "glienicke"],
     ["Schäden melden: Maerker Glienicke/Nordbahn", "https://maerker.brandenburg.de/bb/glienicke-nordbahn", "Schlaglöcher, Müll, defekte Laternen", "glienicke"],
@@ -585,6 +595,7 @@ function linkList(links) {
 function serviceBlocks() {
   return SERVICE_BLOCKS.filter((b) => hatOrt(b.ort)).flatMap((b) => [
     h("div", { class: "sec", style: "margin-top:26px" }, b.title),
+    ...(b.knopf && hatOrt(BERLIN) ? [h("button", { class: "ndknopf", type: "button", "data-notdienst": state.orte.find((o) => BERLIN.includes(o)) }, "Wer hat jetzt Notdienst in Reinickendorf?")] : []),
     linkList(b.links),
     ...(b.hint ? [h("p", { class: "hint" }, b.hint)] : []),
   ]);
@@ -678,6 +689,14 @@ function init() {
   for (const id of Object.keys(ORTE)) $("ort-" + id).addEventListener("click", () => toggleOrt(id));
   $("apo").addEventListener("click", () => { state.zeigeApo = !state.zeigeApo; renderOrte(); });
   $("lade").addEventListener("click", () => { state.zeigeLade = !state.zeigeLade; renderOrte(); });
+  // Erfassungsphase, weil Leaflet Klicks in Kartenfenstern nicht weitergibt
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("[data-notdienst]");
+    if (a) { e.preventDefault(); zeigeNotdienst(a.dataset.notdienst); }
+  }, true);
+  $("ndzu").addEventListener("click", () => $("notdienst").close());
+  $("notdienst").addEventListener("click", (e) => { if (e.target === $("notdienst")) $("notdienst").close(); });
+  $("notdienst").addEventListener("close", () => $("ndrahmen").replaceChildren());
   $("halt").addEventListener("click", () => { state.zeigeHalt = !state.zeigeHalt; renderHaltestellen(); });
   $("termine").addEventListener("click", () => { state.termine = !state.termine; state.idFilter = null; selectItem(null); renderAll(); });
   $("days").addEventListener("change", (e) => {
