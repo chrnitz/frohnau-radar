@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-30T01:30:43Z",
+ "letzter_lauf": "2026-12-30T16:27:54Z",
  "quellen": [
   {
    "id": "polizei",
@@ -8,15 +8,15 @@
    "hinweis": "Listenseite wird abgerufen, jede neue Meldung geladen und nur behalten, wenn Frohnau, Hermsdorf, Glienicke/Nordbahn, eine der Postleitzahlen oder eine bekannte Straße im Text vorkommt.",
    "rev": null,
    "seiten": 1,
-   "gefunden": 48,
-   "geladen": 0,
+   "gefunden": 50,
+   "geladen": 6,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T01:30:43Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-30T01:30:43Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 4.1,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -30,15 +30,15 @@
    "hinweis": "Adresse der Listenseite ist noch nicht im Live-Betrieb geprüft.",
    "rev": null,
    "seiten": 1,
-   "gefunden": 26,
-   "geladen": 26,
-   "relevant": 4,
+   "gefunden": 24,
+   "geladen": 24,
+   "relevant": 3,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T01:30:43Z",
-   "dauer_s": 19.7,
-   "letzter_lauf": "2026-12-30T01:30:43Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 17.7,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -53,14 +53,14 @@
    "rev": null,
    "seiten": 2,
    "gefunden": 100,
-   "geladen": 26,
+   "geladen": 24,
    "relevant": 12,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T01:30:43Z",
-   "dauer_s": 17.4,
-   "letzter_lauf": "2026-12-30T01:30:43Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 15.5,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -78,9 +78,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T01:30:43Z",
-   "dauer_s": 6.6,
-   "letzter_lauf": "2026-12-30T01:30:43Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 5.9,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "frohnau"
    ]
@@ -97,9 +97,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T01:30:43Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
    "dauer_s": 6.2,
-   "letzter_lauf": "2026-12-30T01:30:43Z",
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "hermsdorf"
    ]
@@ -116,9 +116,9 @@
    "laut_plan_beendet": 3,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T01:30:43Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2026-12-30T01:30:43Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 0.6,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -137,9 +137,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T01:30:43Z",
-   "dauer_s": 1.2,
-   "letzter_lauf": "2026-12-30T01:30:43Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 0.6,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -151,9 +151,9 @@
    "url": "https://www.berlin.de/land/kalender/index.php?c=9",
    "hinweis": "Liest die Trefferliste des Bezirkskalenders (bis 20 Seiten) und behält Einträge mit Frohnau-Bezug, z. B. Vorlesestunde Stadtteilbibliothek Frohnau; je Serie höchstens 3 Termine. Noch nicht im Live-Betrieb geprüft.",
    "rev": null,
-   "gefunden": 36,
+   "gefunden": 37,
    "relevant": 0,
-   "seiten": 11,
+   "seiten": 12,
    "je_seite": [
     10,
     5,
@@ -161,7 +161,8 @@
     4,
     5,
     3,
-    3,
+    4,
+    0,
     1,
     1,
     0,
@@ -173,9 +174,9 @@
    ],
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T00:14:16Z",
-   "dauer_s": 17.3,
-   "letzter_lauf": "2026-12-30T00:14:16Z"
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 16.7,
+   "letzter_lauf": "2026-12-30T16:27:54Z"
   },
   {
    "id": "bagatelle",
@@ -189,9 +190,9 @@
    "zeitraum": "2027-01-01 bis 2027-04-11",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T00:14:16Z",
-   "dauer_s": 3.0,
-   "letzter_lauf": "2026-12-30T00:14:16Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 2.3,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "frohnau"
    ]
@@ -209,9 +210,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T01:30:43Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-30T01:30:43Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 1.2,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -229,9 +230,9 @@
    "quelle": "html",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T00:14:16Z",
-   "dauer_s": 5.8,
-   "letzter_lauf": "2026-12-30T00:14:16Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 5.7,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "frohnau"
    ]
@@ -248,9 +249,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T01:30:43Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
    "dauer_s": 1.2,
-   "letzter_lauf": "2026-12-30T01:30:43Z",
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "frohnau"
    ]
@@ -267,9 +268,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T01:30:43Z",
-   "dauer_s": 2.9,
-   "letzter_lauf": "2026-12-30T01:30:43Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 2.5,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -282,15 +283,15 @@
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
    "hinweis": "Offene VIZ-Daten, nur Meldungen von besonderem verkehrlichem Interesse (vor allem Hauptstraßen). Die alte Adresse ist seit Juli 2025 eingefroren und wird nicht mehr benutzt.",
    "rev": null,
-   "gefunden": 161,
+   "gefunden": 159,
    "relevant": 1,
    "quelle": "https://api.viz.berlin.de/daten/baustellen_sperrungen_viz.json",
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T01:30:43Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
    "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-30T01:30:43Z",
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -303,15 +304,15 @@
    "url": "https://viz.berlin.de/verkehr-in-berlin/baustellen-sperrungen-und-sonstige-storungen/",
    "hinweis": "Rohdaten der Landesmeldestelle, mehr Meldungen als die Verkehrsredaktion. Datumsformat dd.mm.yyyy wird ggf. nicht gelesen.",
    "rev": null,
-   "gefunden": 310,
+   "gefunden": 318,
    "relevant": 1,
    "quelle": "https://api.viz.berlin.de/tic3/baustellen_sperrungen_tic.json",
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T01:30:43Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-30T01:30:43Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 1.2,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -329,9 +330,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/110000000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T01:30:43Z",
-   "dauer_s": 1.2,
-   "letzter_lauf": "2026-12-30T01:30:43Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 1.6,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -348,9 +349,9 @@
    "zeitraum": "2024-03-18 bis 2026-07-01",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T00:14:16Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
    "dauer_s": 1.2,
-   "letzter_lauf": "2026-12-30T00:14:16Z",
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "frohnau"
    ]
@@ -369,9 +370,9 @@
    "zeitraum": "2026-12-31 bis 2027-04-04",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T00:14:16Z",
-   "dauer_s": 5.7,
-   "letzter_lauf": "2026-12-30T00:14:16Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 6.5,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "frohnau"
    ]
@@ -382,16 +383,16 @@
    "url": "https://www.ekg-frohnau.de/",
    "hinweis": "Liest das Nachrichten-Widget (Aktuelles) der Gemeinde-Website: Titel, Anfangstext, Datum, Link. Daten wie bei den Terminen aus dem eingebetteten JSON des ChurchDesk-Fensters.",
    "rev": null,
-   "gefunden": 9,
-   "relevant": 9,
+   "gefunden": 8,
+   "relevant": 8,
    "seiten": 2,
    "seiten_gesamt": 2,
    "zeitraum": "2024-05-22 bis 2026-12-29",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T00:14:16Z",
-   "dauer_s": 1.4,
-   "letzter_lauf": "2026-12-30T00:14:16Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 1.3,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "frohnau"
    ]
@@ -422,9 +423,9 @@
    "zeitraum": "2026-12-26 bis 2028-01-03",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T00:14:16Z",
-   "dauer_s": 3.8,
-   "letzter_lauf": "2026-12-30T00:14:16Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 3.2,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "frohnau"
    ]
@@ -441,9 +442,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T00:14:16Z",
-   "dauer_s": 3.3,
-   "letzter_lauf": "2026-12-30T00:14:16Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 4.3,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "frohnau"
    ]
@@ -459,9 +460,9 @@
    "zeitraum": "2027-06-18 bis 2027-06-18",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T00:14:16Z",
-   "dauer_s": 1.2,
-   "letzter_lauf": "2026-12-30T00:14:16Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 1.1,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "frohnau"
    ]
@@ -479,9 +480,9 @@
    "offen": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T01:30:43Z",
-   "dauer_s": 3.0,
-   "letzter_lauf": "2026-12-30T01:30:43Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 2.2,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "glienicke"
    ]
@@ -496,9 +497,9 @@
    "relevant": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T00:40:00Z",
-   "dauer_s": 1.3,
-   "letzter_lauf": "2026-12-30T00:40:00Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 1.5,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -518,9 +519,9 @@
    "offen": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T01:30:43Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2026-12-30T01:30:43Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "glienicke"
    ]
@@ -536,9 +537,9 @@
    "ausgeblendet": 22,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T00:14:16Z",
-   "dauer_s": 1.6,
-   "letzter_lauf": "2026-12-30T00:14:16Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 1.7,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "glienicke"
    ]
@@ -549,17 +550,17 @@
    "url": "https://polizei.brandenburg.de/pressemeldungen",
    "hinweis": "Landesweite Liste, höchstens einmal pro Stunde. Geladen werden Meldungen aus Glienicke/Nordbahn und dem Landkreis Oberhavel, behalten nur solche mit Bezug zu Glienicke/Nordbahn. Die Seite schützt Teile mit einer Sicherheitsabfrage; kommt der Collector nicht durch, steht hier ein Fehler.",
    "rev": null,
-   "seiten": 1,
-   "gefunden": 0,
-   "geladen": 0,
+   "seiten": 8,
+   "gefunden": 65,
+   "geladen": 2,
    "relevant": 0,
    "luecke": false,
    "offen": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T01:30:43Z",
-   "dauer_s": 2.0,
-   "letzter_lauf": "2026-12-30T01:30:43Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 18.5,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "glienicke"
    ]
@@ -574,9 +575,9 @@
    "relevant": 76,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T01:30:43Z",
-   "dauer_s": 1.4,
-   "letzter_lauf": "2026-12-30T01:30:43Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 1.9,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "glienicke"
    ]
@@ -588,14 +589,14 @@
    "hinweis": "Die 15 neuesten Mitteilungen, nur solche, die Glienicke/Nordbahn im Artikel nennen. Kreisweite Themen ohne Ortsnennung erscheinen nicht.",
    "rev": null,
    "gefunden": 16,
-   "geladen": 0,
+   "geladen": 1,
    "relevant": 0,
-   "nicht_lesbar": 0,
+   "nicht_lesbar": 1,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T01:30:43Z",
-   "dauer_s": 2.1,
-   "letzter_lauf": "2026-12-30T01:30:43Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 2.9,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "glienicke"
    ]
@@ -612,9 +613,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T01:30:43Z",
-   "dauer_s": 1.5,
-   "letzter_lauf": "2026-12-30T01:30:43Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 1.7,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "glienicke"
    ]
@@ -630,9 +631,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/120650000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T01:30:43Z",
-   "dauer_s": 0.4,
-   "letzter_lauf": "2026-12-30T01:30:43Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 0.3,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "glienicke"
    ]
@@ -698,14 +699,14 @@
    "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
    "hinweis": "Wertet die Echtzeitdaten der nächsten 4 Stunden am S-Bahnhof Frohnau aus (S1, S85, Bus 125 und 220): amtliche Störungshinweise, ausfallende Abfahrten, Verspätungen über 10 Minuten. 0 Meldungen heißt: aktuell keine Störung. Lieferant ist die Community-Schnittstelle transport.rest, ohne Gewähr.",
    "rev": null,
-   "gefunden": 55,
+   "gefunden": 99,
    "relevant": 0,
    "dienst": "v6.vbb.transport.rest",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-30T01:30:43Z",
-   "dauer_s": 1.4,
-   "letzter_lauf": "2026-12-30T01:30:43Z",
+   "zuletzt_ok": "2026-12-30T16:27:54Z",
+   "dauer_s": 5.0,
+   "letzter_lauf": "2026-12-30T16:27:54Z",
    "orte": [
     "frohnau"
    ]
