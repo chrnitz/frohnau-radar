@@ -56,7 +56,33 @@ function h(tag, props, ...kids) {
 const orteVon = (m) => (m.orte && m.orte.length ? m.orte : ["frohnau"]);
 const ortsnamen = (ids) => ids.map((o) => (ORTE[o] || { name: o }).name).join(" / ");
 const imOrt = (m) => orteVon(m).some((o) => state.orte.includes(o));
-const ortMeldungen = () => (state.data.meldungen || []).filter(imOrt);
+const ortMeldungen = () => (state.data.meldungen || []).filter((m) => imOrt(m) && !veralteteStoerung(m));
+
+/* Störungen bei S-Bahn und Bus gelten nur kurz. Sie verschwinden nach der letzten betroffenen Fahrt (fahrt_bis) oder dem amtlichen
+   Ende (gueltig_bis). Ist der Stand der Quelle zu alt, weil Läufe ausfallen, verschwinden auch die ohne amtliches Ende. */
+const STOERUNG_MAX_MIN = 60;
+const istStoerung = (m) => m.quelle.startsWith("sbahn");
+function quellenStand(id) {
+  const st = state.status || {}, q = (st.quellen || []).find((x) => x.id === id);
+  if (q && q.status !== "ok") return q.zuletzt_ok || null; // letzter Abruf ging schief: der letzte gute zählt
+  return state.lauf || st.letzter_lauf || null;
+}
+function standVeraltet(id) {
+  const d = parseDatum(quellenStand(id));
+  return !!d && Date.now() - d.getTime() > STOERUNG_MAX_MIN * 60000;
+}
+function veralteteStoerung(m) {
+  if (!istStoerung(m)) return false;
+  const ende = parseDatum(m.fahrt_bis || m.gueltig_bis);
+  if (ende && ende.getTime() < Date.now()) return true;
+  return !(m.gueltig_bis && !m.fahrt_bis) && standVeraltet(m.quelle);
+}
+/* Hinweis statt Stille: Ohne ihn sähe "nichts zu sehen" wie "keine Störung" aus. */
+function stoerungsHinweis() {
+  const alt = ((state.status || {}).quellen || []).filter((q) => istStoerung({ quelle: q.id }) && q.status !== "deaktiviert" && imOrt({ orte: q.orte }) && standVeraltet(q.id));
+  if (!alt.length) return null;
+  return "⚠ Störungen bei S-Bahn und Bus (" + ortsnamen([...new Set(alt.flatMap((q) => q.orte || []))]) + "): letzter Stand " + ago(quellenStand(alt[0].id)).replace(/\.$/, "") + ". Veraltete Meldungen sind ausgeblendet, aktuelle Abfahrten stehen unter „Service“.";
+}
 /* Sammelpunkt einer Meldung ohne genauen Ort: der erste eingeschaltete Ortsteil, zu dem sie gehört. */
 const sammelOrt = (m) => orteVon(m).find((o) => state.orte.includes(o));
 function ortZeile(m) {
@@ -232,6 +258,8 @@ function renderList() {
       h("span", null, state.idFilter ? "Meldungen an diesem Ort" : "Nur Meldungen ohne genauen Ort (" + ortsnamen([state.onlyApprox]) + ")"),
       h("button", { onclick: () => { state.onlyApprox = null; state.idFilter = null; renderAll(); } }, "Alle zeigen")));
   }
+  const hinweis = ["all", "verkehr"].includes(state.cat) && !state.termine && !state.idFilter && !state.onlyApprox && !state.q ? stoerungsHinweis() : null;
+  if (hinweis) box.append(h("div", { class: "banner" }, h("span", null, hinweis)));
   if (!items.length) {
     const total = ortMeldungen().length;
     box.append(h("div", { class: "empty" }, total

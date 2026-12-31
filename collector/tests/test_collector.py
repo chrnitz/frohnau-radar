@@ -579,6 +579,8 @@ class VbbStoerungenTests(unittest.TestCase):
         warn = by["S1: Zugausfälle wegen Weichenstörung"]
         self.assertEqual(warn["gueltig_bis"][:10], "2026-12-29")
         self.assertIn("Linien S1", warn["text"])
+        self.assertNotIn("fahrt_bis", warn)  # amtlicher Hinweis mit eigener Gültigkeit
+        self.assertEqual(by["Verspätungen über 10 Minuten (S1, S85)"]["fahrt_bis"], "2026-12-29T04:50:00Z")
         self.assertIn("S-Bahnhof Frohnau", warn["text"])
         self.assertNotIn("<b>", warn["text"])
         self.assertIn("2 Abfahrten fallen aus (S1, S85)", by)
@@ -600,6 +602,9 @@ class VbbStoerungenTests(unittest.TestCase):
         self.assertEqual([i["titel"] for i in items], ["S1: Fällt aus – 22:00 Uhr Richtung Wannsee", "S1: Halt entfällt (7 Fahrten)"])
         self.assertTrue(items[1]["text"].startswith("S-Bahnhof Hermsdorf · Linien S1 · Betroffen: 22:05 Uhr Richtung Oranienburg, 22:10 Uhr"))
         self.assertTrue(items[1]["text"].endswith("und 2 weitere"))
+        self.assertEqual([i["fahrt_bis"] for i in items], ["2026-12-30T21:00:00Z", "2026-12-30T21:40:00Z"])  # danach blendet die App sie aus
+        fertig = collect.build_item(dict(src, name="x", kind="vbb_stoerungen", orte=["hermsdorf"]), items[0], VereineKulturTests.Geo(), CONFIG, "x")
+        self.assertEqual(fertig["fahrt_bis"], "2026-12-30T21:00:00Z")
         items, _ = sources.parse_vbb_stoerungen({"departures": eine + [ab("22:20", "S Frohnau (Berlin)", "S1: Fällt aus", True)]}, src, "x")
         self.assertEqual([i["titel"] for i in items], ["2 Abfahrten fallen aus (S1)"])  # nicht doppelt
         self.assertIn("22:00 Uhr Richtung Wannsee, 22:20 Uhr Richtung Frohnau", items[0]["text"])

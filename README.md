@@ -46,6 +46,7 @@ Jede Meldung trägt ein Feld `orte` (`frohnau`, `hermsdorf`, `glienicke` oder me
 - Eine Quelle sucht nur in den Orten, die sie unter `"orte"` nennt. Ohne Angabe gilt Frohnau.
 - Glienicke/Nordbahn liegt in Brandenburg und hat eigene Quellen: Gemeinde (Verkehrsmeldungen, Aktuelles, Veranstaltungen), Polizei Brandenburg, Freiwillige Feuerwehr, Landkreis Oberhavel, NINA für Oberhavel und die Dorfzeitung (Schlagwort). Aus Berlin suchen Polizei, Bezirksamt, RAZ und VIZ mit.
 - Vereine und Kultur: `museum_reinickendorf`, `vfb_hermsdorf`, `vfb_hermsdorf_termine` (Hermsdorf) und `sv_glienicke` (Glienicke). Nennt ein Beitrag keine Straße, steht er am Sitz der Quelle (`adresse`). `ausschliessen` (Titel) und `ohne_schlagworte` blenden Festtagsgrüße, Nachrufe und Spielberichte aus.
+- Störungen bei S-Bahn und Bus blendet die App nach der letzten betroffenen Fahrt (`fahrt_bis`) oder dem amtlichen Ende (`gueltig_bis`) aus. Ist der letzte Stand älter als 60 Minuten (`STOERUNG_MAX_MIN` in `docs/app.js`), verschwinden auch die ohne amtliches Ende und ein Hinweis erscheint.
 - `bvv` liest die Pressemitteilungen der Bezirksverordnetenversammlung für alle drei Orte. Anträge und Drucksachen fehlen, weil das Sitzungssystem von außen nicht erreichbar war.
 - Gesucht wird nach „Glienicke/Nordbahn“, nicht nach „Glienicke“ allein, sonst kämen Glienicker Brücke, Groß Glienicke und andere dazu.
 - Meldet `polizei_bb` dauerhaft einen Fehler, zeigt die Polizeiseite dem Collector eine Sicherheitsabfrage. Diese wird nicht umgangen.

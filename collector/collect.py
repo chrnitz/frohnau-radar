@@ -95,6 +95,8 @@ def build_item(source, raw, geocoder, cfg, now_iso):
     item["orte"] = orte
     if raw.get("gueltig_bis"):
         item["gueltig_bis"] = raw["gueltig_bis"]
+    if raw.get("fahrt_bis"):
+        item["fahrt_bis"] = raw["fahrt_bis"]
     bauende = raw.get("laeuft_bis") or bauende_im_text(source, category, raw["titel"], raw["text"], raw["datum"])
     if bauende:
         item["laeuft_bis"] = bauende

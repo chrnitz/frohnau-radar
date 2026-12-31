@@ -1416,6 +1416,17 @@ def _fahrten(deps, limit=5):
     return ", ".join(out[:limit]) + (" und %d weitere" % (len(out) - limit) if len(out) > limit else ""), len(out)
 
 
+def _letzte_fahrt(deps):
+    """Zeitpunkt der letzten betroffenen Fahrt (UTC). Danach ist die Meldung erledigt, die App blendet sie dann aus."""
+    zeiten = []
+    for d in deps:
+        try:
+            zeiten.append(datetime.fromisoformat(d.get("when") or d.get("plannedWhen") or "").astimezone(timezone.utc))
+        except (TypeError, ValueError):
+            pass
+    return max(zeiten).strftime("%Y-%m-%dT%H:%M:%SZ") if zeiten else None
+
+
 def parse_vbb_stoerungen(data, source, now_iso):
     """Aus einer Abfahrtsliste: amtliche Warnungen (remarks), Ausfälle und größere Verspätungen -> Meldungen."""
     deps = data.get("departures") if isinstance(data, dict) else data
@@ -1457,6 +1468,8 @@ def parse_vbb_stoerungen(data, source, now_iso):
                 body += " · Betroffen: " + fahrten
         item = {"uid": "vbb:%s:%s" % (source["id"], hashlib.md5(key.encode("utf-8")).hexdigest()[:12]),
                 "titel": titel, "text": body, "url": source.get("url"), "datum": now_iso, "termine": []}
+        if nackt:
+            item["fahrt_bis"] = _letzte_fahrt(n["deps"])
         if n["until"]:
             try:
                 item["gueltig_bis"] = _to_utc_iso(n["until"])
@@ -1467,13 +1480,13 @@ def parse_vbb_stoerungen(data, source, now_iso):
         lines = sorted({((d.get("line") or {}).get("name") or "?") for d in cancelled})
         items.append({"uid": "vbb:%s:ausfall" % source["id"], "titel": "%d Abfahrten fallen aus (%s)" % (len(cancelled), ", ".join(lines)),
                       "text": " · ".join(x for x in [place, _fahrten(cancelled)[0], "Stand der Echtzeitdaten des VBB"] if x),
-                      "url": source.get("url"), "datum": now_iso, "termine": []})
+                      "url": source.get("url"), "datum": now_iso, "termine": [], "fahrt_bis": _letzte_fahrt(cancelled)})
     late = [d for d in deps if isinstance(d.get("delay"), (int, float)) and d["delay"] >= 600 and not d.get("cancelled")]
     if len(late) >= int(source.get("min_verspaetungen", 3)):
         lines = sorted({((d.get("line") or {}).get("name") or "?") for d in late})
         items.append({"uid": "vbb:%s:verspaetung" % source["id"], "titel": "Verspätungen über 10 Minuten (%s)" % ", ".join(lines),
                       "text": " · ".join(x for x in [place, "%d Abfahrten betroffen: %s" % (len(late), _fahrten(late)[0]), "Stand der Echtzeitdaten des VBB"] if x),
-                      "url": source.get("url"), "datum": now_iso, "termine": []})
+                      "url": source.get("url"), "datum": now_iso, "termine": [], "fahrt_bis": _letzte_fahrt(late)})
     return items, len(deps)
 
 
