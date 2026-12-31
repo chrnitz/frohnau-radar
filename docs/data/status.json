@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2026-12-31T22:01:16Z",
+ "letzter_lauf": "2026-12-31T22:15:34Z",
  "quellen": [
   {
    "id": "polizei",
@@ -14,9 +14,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-31T22:01:16Z",
-   "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-31T22:01:16Z",
+   "zuletzt_ok": "2026-12-31T22:15:34Z",
+   "dauer_s": 0.6,
+   "letzter_lauf": "2026-12-31T22:15:34Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -32,13 +32,13 @@
    "seiten": 1,
    "gefunden": 24,
    "geladen": 24,
-   "relevant": 3,
+   "relevant": 2,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-31T22:01:16Z",
-   "dauer_s": 21.8,
-   "letzter_lauf": "2026-12-31T22:01:16Z",
+   "zuletzt_ok": "2026-12-31T22:15:34Z",
+   "dauer_s": 56.8,
+   "letzter_lauf": "2026-12-31T22:15:34Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -53,14 +53,14 @@
    "rev": null,
    "seiten": 2,
    "gefunden": 100,
-   "geladen": 24,
+   "geladen": 20,
    "relevant": 12,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-31T22:01:16Z",
-   "dauer_s": 19.8,
-   "letzter_lauf": "2026-12-31T22:01:16Z",
+   "zuletzt_ok": "2026-12-31T22:15:34Z",
+   "dauer_s": 10.3,
+   "letzter_lauf": "2026-12-31T22:15:34Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -78,9 +78,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-31T22:01:16Z",
-   "dauer_s": 7.8,
-   "letzter_lauf": "2026-12-31T22:01:16Z",
+   "zuletzt_ok": "2026-12-31T22:15:34Z",
+   "dauer_s": 5.7,
+   "letzter_lauf": "2026-12-31T22:15:34Z",
    "orte": [
     "frohnau"
    ]
@@ -97,9 +97,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-31T22:01:16Z",
-   "dauer_s": 7.1,
-   "letzter_lauf": "2026-12-31T22:01:16Z",
+   "zuletzt_ok": "2026-12-31T22:15:34Z",
+   "dauer_s": 5.3,
+   "letzter_lauf": "2026-12-31T22:15:34Z",
    "orte": [
     "hermsdorf"
    ]
@@ -116,9 +116,9 @@
    "laut_plan_beendet": 3,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-31T22:01:16Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-31T22:01:16Z",
+   "zuletzt_ok": "2026-12-31T22:15:34Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2026-12-31T22:15:34Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -137,9 +137,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-31T22:01:16Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2026-12-31T22:01:16Z",
+   "zuletzt_ok": "2026-12-31T22:15:34Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-31T22:15:34Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -209,9 +209,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-31T22:01:16Z",
-   "dauer_s": 1.6,
-   "letzter_lauf": "2026-12-31T22:01:16Z",
+   "zuletzt_ok": "2026-12-31T22:15:34Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2026-12-31T22:15:34Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -248,9 +248,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-31T22:01:16Z",
-   "dauer_s": 1.4,
-   "letzter_lauf": "2026-12-31T22:01:16Z",
+   "zuletzt_ok": "2026-12-31T22:15:34Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2026-12-31T22:15:34Z",
    "orte": [
     "frohnau"
    ]
@@ -267,9 +267,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-31T22:01:16Z",
-   "dauer_s": 2.7,
-   "letzter_lauf": "2026-12-31T22:01:16Z",
+   "zuletzt_ok": "2026-12-31T22:15:34Z",
+   "dauer_s": 2.3,
+   "letzter_lauf": "2026-12-31T22:15:34Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -288,9 +288,9 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-31T22:01:16Z",
-   "dauer_s": 1.4,
-   "letzter_lauf": "2026-12-31T22:01:16Z",
+   "zuletzt_ok": "2026-12-31T22:15:34Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-31T22:15:34Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -303,15 +303,15 @@
    "url": "https://viz.berlin.de/verkehr-in-berlin/baustellen-sperrungen-und-sonstige-storungen/",
    "hinweis": "Rohdaten der Landesmeldestelle, mehr Meldungen als die Verkehrsredaktion. Datumsformat dd.mm.yyyy wird ggf. nicht gelesen.",
    "rev": null,
-   "gefunden": 314,
+   "gefunden": 312,
    "relevant": 1,
    "quelle": "https://api.viz.berlin.de/tic3/baustellen_sperrungen_tic.json",
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-31T22:01:16Z",
-   "dauer_s": 2.2,
-   "letzter_lauf": "2026-12-31T22:01:16Z",
+   "zuletzt_ok": "2026-12-31T22:15:34Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-31T22:15:34Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -329,9 +329,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/110000000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-31T22:01:16Z",
-   "dauer_s": 1.0,
-   "letzter_lauf": "2026-12-31T22:01:16Z",
+   "zuletzt_ok": "2026-12-31T22:15:34Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2026-12-31T22:15:34Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -479,9 +479,9 @@
    "offen": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-31T22:01:16Z",
-   "dauer_s": 3.1,
-   "letzter_lauf": "2026-12-31T22:01:16Z",
+   "zuletzt_ok": "2026-12-31T22:15:34Z",
+   "dauer_s": 2.0,
+   "letzter_lauf": "2026-12-31T22:15:34Z",
    "orte": [
     "glienicke"
    ]
@@ -518,9 +518,9 @@
    "offen": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-31T22:01:16Z",
-   "dauer_s": 1.3,
-   "letzter_lauf": "2026-12-31T22:01:16Z",
+   "zuletzt_ok": "2026-12-31T22:15:34Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-31T22:15:34Z",
    "orte": [
     "glienicke"
    ]
@@ -593,9 +593,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-31T22:01:16Z",
-   "dauer_s": 1.4,
-   "letzter_lauf": "2026-12-31T22:01:16Z",
+   "zuletzt_ok": "2026-12-31T22:15:34Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2026-12-31T22:15:34Z",
    "orte": [
     "glienicke"
    ]
@@ -612,9 +612,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-31T22:01:16Z",
-   "dauer_s": 2.0,
-   "letzter_lauf": "2026-12-31T22:01:16Z",
+   "zuletzt_ok": "2026-12-31T22:15:34Z",
+   "dauer_s": 1.6,
+   "letzter_lauf": "2026-12-31T22:15:34Z",
    "orte": [
     "glienicke"
    ]
@@ -630,9 +630,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/120650000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-31T22:01:16Z",
-   "dauer_s": 0.5,
-   "letzter_lauf": "2026-12-31T22:01:16Z",
+   "zuletzt_ok": "2026-12-31T22:15:34Z",
+   "dauer_s": 0.3,
+   "letzter_lauf": "2026-12-31T22:15:34Z",
    "orte": [
     "glienicke"
    ]
@@ -643,13 +643,14 @@
    "url": "https://museum-reinickendorf.de/",
    "hinweis": "Termine aus dem Kulturkalender der Startseite, nur die im Museum in Alt-Hermsdorf. Termine der GalerieETAGE und Spaziergänge woanders werden ausgelassen, regelmäßige Angebote erscheinen höchstens dreimal.",
    "rev": null,
-   "status": "fehler",
-   "fehler": "FetchError: URLError: <urlopen error timed out> (https://museum-reinickendorf.de/)",
    "gefunden": 57,
    "relevant": 9,
-   "zuletzt_ok": "2026-12-31T18:45:54Z",
-   "dauer_s": 69.3,
-   "letzter_lauf": "2026-12-31T22:01:16Z",
+   "ausgeblendet": 48,
+   "status": "ok",
+   "fehler": null,
+   "zuletzt_ok": "2026-12-31T22:15:34Z",
+   "dauer_s": 1.5,
+   "letzter_lauf": "2026-12-31T22:15:34Z",
    "orte": [
     "hermsdorf"
    ]
@@ -798,9 +799,9 @@
    "dienst": "v6.vbb.transport.rest",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-31T22:01:16Z",
-   "dauer_s": 1.4,
-   "letzter_lauf": "2026-12-31T22:01:16Z",
+   "zuletzt_ok": "2026-12-31T22:15:34Z",
+   "dauer_s": 1.1,
+   "letzter_lauf": "2026-12-31T22:15:34Z",
    "orte": [
     "hermsdorf"
    ]
@@ -811,14 +812,14 @@
    "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
    "hinweis": "Wertet die Echtzeitdaten der nächsten 4 Stunden am S-Bahnhof Frohnau aus (S1, S85, Bus 125 und 220): amtliche Störungshinweise, ausfallende Abfahrten, Verspätungen über 10 Minuten. 0 Meldungen heißt: aktuell keine Störung. Lieferant ist die Community-Schnittstelle transport.rest, ohne Gewähr.",
    "rev": null,
-   "gefunden": 51,
+   "gefunden": 50,
    "relevant": 2,
    "dienst": "v6.vbb.transport.rest",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2026-12-31T22:01:16Z",
-   "dauer_s": 1.3,
-   "letzter_lauf": "2026-12-31T22:01:16Z",
+   "zuletzt_ok": "2026-12-31T22:15:34Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2026-12-31T22:15:34Z",
    "orte": [
     "frohnau"
    ]
