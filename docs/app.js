@@ -162,7 +162,38 @@ async function load() {
   state.festeOrte = festeOrteZusammen(o.status === "fulfilled" ? o.value : {}, osm.status === "fulfilled" ? osm.value : {});
   if (halt.status === "fulfilled") state.haltestellen = halt.value.haltestellen || [];
   state.lauf = r.status === "fulfilled" ? r.value.letzter_lauf : null;
+  if (d.status === "fulfilled") merkeBesuch();
   renderAll();
+}
+
+/* Neu seit dem letzten Besuch. Gespeichert wird nur in diesem Browser: basis = Meldungen, die beim letzten Besuch schon da waren,
+   gesehen = zuletzt angezeigter Stand. Nach 30 Minuten Pause beginnt ein neuer Besuch, ein Neuladen zwischendurch löscht die Markierung nicht. */
+const BESUCH_PAUSE_MIN = 30, BESUCH_KEY = "frohnau-radar-besuch";
+function merkeBesuch() {
+  if (document.hidden && state.besuch) return; // Seite liegt im Hintergrund: niemand hat etwas gesehen
+  const ids = (state.data.meldungen || []).map((m) => m.id), jetzt = Date.now();
+  if (!ids.length) return;
+  let b = state.besuch;
+  try { b = JSON.parse(localStorage.getItem(BESUCH_KEY)) || b; } catch (e) { /* Speicher gesperrt oder Eintrag unlesbar */ }
+  if (!b || !Array.isArray(b.basis) || !Array.isArray(b.gesehen)) b = { basis: ids, gesehen: ids, davor: null }; // erster Besuch: nichts markieren
+  else if (jetzt - b.zuletzt > BESUCH_PAUSE_MIN * 60000) b = { basis: b.gesehen, gesehen: ids, davor: b.zuletzt };
+  speichereBesuch({ ...b, gesehen: ids, zuletzt: jetzt });
+}
+function speichereBesuch(b) {
+  state.besuch = b;
+  state.bekannt = new Set(b.basis);
+  try { localStorage.setItem(BESUCH_KEY, JSON.stringify(b)); } catch (e) { /* gilt nur bis zum Neuladen */ }
+}
+const istNeu = (m) => !!state.bekannt && !state.bekannt.has(m.id);
+function allesGelesen() {
+  state.nurNeu = false;
+  if (state.besuch) speichereBesuch({ ...state.besuch, basis: (state.data.meldungen || []).map((m) => m.id) });
+  renderAll();
+}
+function zeigeNeue() {
+  Object.assign(state, { nurNeu: true, cat: "all", termine: false, idFilter: null, onlyApprox: null, q: "" });
+  $("search").value = "";
+  selectItem(null); setView("liste"); renderAll();
 }
 
 /* Frohnau steht fest in orte.json, Hermsdorf und Glienicke holt der Collector aus OpenStreetMap (orte_osm.json).
@@ -183,6 +214,7 @@ function base() {
   const q = state.q.trim().toLowerCase();
   return ortMeldungen().filter((m) => {
     const hatTermin = !!nextTermin(m);
+    if (state.nurNeu && !istNeu(m)) return false;
     if (state.termine && !terminInZeitraum(m)) return false;
     if (laeuft(m)) { /* unabhängig vom Zeitraum zeigen */ }
     else if (hatTermin) { if (!terminInZeitraum(m)) return false; }
@@ -196,6 +228,7 @@ const visible = () => base().filter((m) => state.cat === "all" || m.kategorie ==
 
 /* ---------------------------------------------------------------- Rendern */
 function renderAll() {
+  if (state.nurNeu && !ortMeldungen().some(istNeu)) state.nurNeu = false;
   renderOrtButtons(); renderStand(); renderTermineButton(); renderChips(); renderList(); renderMap(); renderDetail(); renderSources();
 }
 
@@ -228,6 +261,9 @@ function renderStand() {
   const n = ortMeldungen().length;
   const t = state.lauf || (state.status && state.status.letzter_lauf);
   $("stand").textContent = t ? "geprüft " + ago(t) + " · " + n + " Meldungen" : n + " Meldungen";
+  const neu = base().filter(istNeu).length;
+  $("neu").hidden = !neu;
+  $("neu").textContent = "✨ " + neu + " neu";
 }
 
 function renderTermineButton() {
@@ -260,6 +296,14 @@ function renderList() {
   }
   const hinweis = ["all", "verkehr"].includes(state.cat) && !state.termine && !state.idFilter && !state.onlyApprox && !state.q ? stoerungsHinweis() : null;
   if (hinweis) box.append(h("div", { class: "banner" }, h("span", null, hinweis)));
+  const neu = base().filter(istNeu).length;
+  if (neu && !state.termine && !state.idFilter && !state.onlyApprox) {
+    box.append(h("div", { class: "banner neu" },
+      h("span", null, "✨ " + (neu === 1 ? "1 neue Meldung" : neu + " neue Meldungen") + " seit deinem letzten Besuch" + (state.besuch.davor ? " (" + ago(new Date(state.besuch.davor).toISOString()) + ")" : "")),
+      h("div", { class: "knoepfe" },
+        h("button", { onclick: () => { if (state.nurNeu) { state.nurNeu = false; renderAll(); } else zeigeNeue(); } }, state.nurNeu ? "Alle zeigen" : "Nur neue"),
+        h("button", { onclick: allesGelesen }, "Gelesen"))));
+  }
   if (!items.length) {
     const total = ortMeldungen().length;
     box.append(h("div", { class: "empty" }, total
@@ -270,7 +314,7 @@ function renderList() {
   for (const m of items) {
     const c = catOf(m.kategorie);
     box.append(h("button", { class: "card", style: "--c:" + c.color, "aria-current": String(state.selected === m.id), onclick: () => selectItem(m.id, { fly: true, toMap: true }) },
-      h("div", { class: "meta" }, h("span", { class: "cat" }, c.icon + " " + c.label), h("span", null, rel(m.datum))),
+      h("div", { class: "meta" }, h("span", { class: "cat" }, c.icon + " " + c.label), h("span", null, istNeu(m) ? h("b", { class: "neumarke" }, "NEU") : null, rel(m.datum))),
       terminLine(m) ? h("div", { class: "termin" }, terminLine(m)) : null,
       bauZeile(m) ? h("div", { class: "termin" }, bauZeile(m)) : null,
       h("h3", null, m.titel),
@@ -392,7 +436,7 @@ async function zeigeAbfahrten(s, box, popup, neu) {
 function pinIcon(m, selected) {
   const c = catOf(m.kategorie), s = selected ? 32 : 24;
   return L.divIcon({ className: "", iconSize: [s, s], iconAnchor: [s / 2, s / 2],
-    html: '<div class="pin' + (selected ? " sel" : "") + '" style="--c:' + c.color + ";width:" + s + "px;height:" + s + 'px">' + c.icon + (nextTermin(m) ? '<i class="cal">📅</i>' : "") + "</div>" });
+    html: '<div class="pin' + (selected ? " sel" : "") + '" style="--c:' + c.color + ";width:" + s + "px;height:" + s + 'px">' + c.icon + (istNeu(m) ? '<i class="neupunkt"></i>' : "") + (nextTermin(m) ? '<i class="cal">📅</i>' : "") + "</div>" });
 }
 
 /* Pins, die auf dem Bildschirm zu nah beieinander liegen, werden zu einer Gruppe zusammengefasst. */
@@ -434,7 +478,7 @@ function renderMap() {
     const vague = items.filter((x) => x.lat == null && sammelOrt(x) === ort);
     if (!vague.length) continue;
     L.marker(ORTE[ort].center, { zIndexOffset: -500, icon: L.divIcon({ className: "", iconSize: [34, 34], iconAnchor: [17, 17],
-      html: '<div class="pin vague" style="width:34px;height:34px">' + vague.length + "</div>" }), keyboard: false })
+      html: '<div class="pin vague" style="width:34px;height:34px">' + (vague.some(istNeu) ? '<i class="neupunkt"></i>' : "") + vague.length + "</div>" }), keyboard: false })
       .on("click", (e) => { L.DomEvent.stopPropagation(e); state.onlyApprox = ort; setView("liste"); renderAll(); })
       .addTo(layer);
   }
@@ -448,7 +492,7 @@ function addCluster(list, offset) {
   const top = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
   const color = catOf(top).color;
   L.marker([lat, lng], { zIndexOffset: 200 + offset, keyboard: false, icon: L.divIcon({ className: "", iconSize: [38, 38], iconAnchor: [19, 19],
-    html: '<div class="pin cluster" style="--c:' + color + ';width:38px;height:38px">' + list.length + "</div>" }) })
+    html: '<div class="pin cluster" style="--c:' + color + ';width:38px;height:38px">' + (list.some(istNeu) ? '<i class="neupunkt"></i>' : "") + list.length + "</div>" }) })
     .on("click", (e) => {
       L.DomEvent.stopPropagation(e);
       const same = list.every((m) => m.lat === list[0].lat && m.lng === list[0].lng);
@@ -726,7 +770,9 @@ function init() {
   $("notdienst").addEventListener("click", (e) => { if (e.target === $("notdienst")) $("notdienst").close(); });
   $("notdienst").addEventListener("close", () => $("ndrahmen").replaceChildren());
   $("halt").addEventListener("click", () => { state.zeigeHalt = !state.zeigeHalt; renderHaltestellen(); });
-  $("termine").addEventListener("click", () => { state.termine = !state.termine; state.idFilter = null; selectItem(null); renderAll(); });
+  $("neu").addEventListener("click", zeigeNeue);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) load().catch(() => {}); }); // zurück auf der Seite: frisch laden
+  $("termine").addEventListener("click", () => { state.nurNeu = false; state.termine = !state.termine; state.idFilter = null; selectItem(null); renderAll(); });
   $("days").addEventListener("change", (e) => {
     state.days = parseInt(e.target.value, 10);
     try { localStorage.setItem("frohnau-radar-tage", e.target.value); } catch (err) { /* ignorieren */ }

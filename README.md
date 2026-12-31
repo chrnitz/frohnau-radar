@@ -54,6 +54,10 @@ Jede Meldung trägt ein Feld `orte` (`frohnau`, `hermsdorf`, `glienicke` oder me
 - VIZ-Baustellen werden nach ihrem Punkt zugeordnet. Bis 300 m an der Ortsgrenze zählen sie für beide.
 - Ortsgrenzen: vereinfachte Postleitzahlgebiete 13465 und 13467 (github.com/funkeinteraktiv/Berlin-Geodaten, Public Domain).
 
+## Neu seit dem letzten Besuch
+
+Die App merkt sich je Browser (`localStorage`, `frohnau-radar-besuch`), welche Meldungen schon da waren. Neue tragen „NEU“ und einen gelben Punkt auf der Karte. Nach 30 Minuten Pause (`BESUCH_PAUSE_MIN`) beginnt ein neuer Besuch. Es wird nichts an einen Server gesendet.
+
 ## Baustellen
 
 - Laufende Baustellen bleiben in jedem Zeitraum sichtbar. Das Ende kommt von VIZ, vom Straßenbauamt oder aus dem Artikeltext („bis Ende 2027“, „dauert etwa acht Wochen“) und steht im Feld `laeuft_bis` bzw. `gueltig_bis`.
