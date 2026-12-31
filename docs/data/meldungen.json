@@ -1,6 +1,6 @@
 {
- "generiert": "2026-12-30T23:50:22Z",
- "anzahl": 421,
+ "generiert": "2026-12-31T00:01:04Z",
+ "anzahl": 419,
  "meldungen": [
   {
    "id": "viz_tic:3a7811e4724b",
@@ -9,13 +9,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2026-12-30T23:50:22Z",
+   "datum": "2026-12-31T00:01:04Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T23:50:22Z",
+   "abgerufen": "2026-12-31T00:01:04Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -1910,7 +1910,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T23:50:22Z",
+   "abgerufen": "2026-12-31T00:01:04Z",
    "orte": [
     "hermsdorf"
    ]
@@ -2090,7 +2090,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-30T23:50:22Z",
+   "abgerufen": "2026-12-31T00:01:04Z",
    "orte": [
     "hermsdorf"
    ],
@@ -2168,7 +2168,7 @@
    "lat": 52.63544,
    "lng": 13.295141,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T23:50:22Z",
+   "abgerufen": "2026-12-31T00:01:04Z",
    "orte": [
     "frohnau"
    ],
@@ -6165,7 +6165,7 @@
    "lat": 52.633984,
    "lng": 13.291996,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T23:50:22Z",
+   "abgerufen": "2026-12-31T00:01:04Z",
    "orte": [
     "frohnau"
    ],
@@ -6460,7 +6460,7 @@
    "lat": 52.625545,
    "lng": 13.326691,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T23:50:22Z",
+   "abgerufen": "2026-12-31T00:01:04Z",
    "orte": [
     "glienicke",
     "hermsdorf"
@@ -8159,45 +8159,6 @@
    ]
   },
   {
-   "id": "dorfzeitung_hermsdorf:9809faee9deb",
-   "quelle": "dorfzeitung_hermsdorf",
-   "quelle_name": "Die Dorfzeitung – Hermsdorf",
-   "titel": "Besucherrekord beim Tag der offenen Tür der Caritas-Klinik Dominikus",
-   "text": "Tag der offenen Tür im Dominikus-Krankenhaus 2026 Medizin zum Anfassen auch für die Jüngsten. © Caritas-Klinik Dominikus Die Caritas-Klinik Dominikus in Berlin-Reinickendorf verzeichnete beim diesjährigen Tag der offenen Tür am Samstag, den 6.",
-   "url": "https://die-dorfzeitung.de/besucherrekord-beim-tag-der-offenen-tuer-der-caritas-klinik-dominikus/",
-   "datum": "2026-06-13T16:29:28Z",
-   "kategorie": "oeffentlich",
-   "ort": "Hermsdorf",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2026-12-29T15:50:32Z",
-   "orte": [
-    "hermsdorf"
-   ]
-  },
-  {
-   "id": "dorfzeitung_hermsdorf:31619d5810e8",
-   "quelle": "dorfzeitung_hermsdorf",
-   "quelle_name": "Die Dorfzeitung – Hermsdorf",
-   "titel": "Bühnenfüchse Theaterfest in Hermsdorf für Familien",
-   "text": "Das Clownstheaterstück Mimi & Gaston. Bild: Roger Rossell Am Samstag, den 27. Juni 2026 von 14 bis 18 Uhr, laden die Bühnenfüchse Reinickendorf zu einem vielfältigen Theaterprogramm für die ganze Familie ein.",
-   "url": "https://die-dorfzeitung.de/buehnenfuechse-theaterfest-in-hermsdorf-fuer-familien/",
-   "datum": "2026-06-13T08:00:00Z",
-   "kategorie": "oeffentlich",
-   "ort": "Wachsmuthstraße 25",
-   "lat": 52.617456,
-   "lng": 13.311047,
-   "genauigkeit": "adresse",
-   "abgerufen": "2026-12-29T15:50:32Z",
-   "orte": [
-    "hermsdorf"
-   ],
-   "termine": [
-    "2026-06-27"
-   ]
-  },
-  {
    "id": "viz:9cf73b5fce33",
    "quelle": "viz",
    "quelle_name": "VIZ Berlin – Baustellen (Verkehrsredaktion)",
@@ -8210,7 +8171,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2026-12-30T23:50:22Z",
+   "abgerufen": "2026-12-31T00:01:04Z",
    "orte": [
     "frohnau",
     "hermsdorf"
