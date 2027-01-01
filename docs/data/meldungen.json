@@ -1,7 +1,26 @@
 {
- "generiert": "2027-01-01T15:45:51Z",
- "anzahl": 427,
+ "generiert": "2027-01-01T16:00:56Z",
+ "anzahl": 428,
  "meldungen": [
+  {
+   "id": "sbahn:34c7048235b7",
+   "quelle": "sbahn",
+   "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
+   "titel": "S1: Fahrt fällt aus zwischen S Nordbahnhof (Berlin) und S Wannsee Bhf (Berlin). Bitte benu…",
+   "text": "S-Bahnhof Frohnau, S-Bahnhof Hermsdorf · Linien S1 · S1: Fahrt fällt aus zwischen S Nordbahnhof (Berlin) und S Wannsee Bhf (Berlin). Bitte benutzen Sie eine andere Verbindung.",
+   "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
+   "datum": "2027-01-01T16:00:56Z",
+   "kategorie": "verkehr",
+   "ort": "Frohnau",
+   "lat": null,
+   "lng": null,
+   "genauigkeit": "ortsteil",
+   "abgerufen": "2027-01-01T16:00:56Z",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ]
+  },
   {
    "id": "viz_tic:3a7811e4724b",
    "quelle": "viz_tic",
@@ -9,13 +28,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2027-01-01T15:45:51Z",
+   "datum": "2027-01-01T16:00:56Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T15:45:51Z",
+   "abgerufen": "2027-01-01T16:00:56Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -2121,7 +2140,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-01T15:45:51Z",
+   "abgerufen": "2027-01-01T16:00:56Z",
    "orte": [
     "hermsdorf"
    ],
@@ -2199,7 +2218,7 @@
    "lat": 52.63544,
    "lng": 13.295141,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T15:45:51Z",
+   "abgerufen": "2027-01-01T16:00:56Z",
    "orte": [
     "frohnau"
    ],
@@ -2274,17 +2293,13 @@
    "lat": 52.647531,
    "lng": 13.243032,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T15:00:55Z",
+   "abgerufen": "2027-01-01T16:00:56Z",
    "orte": [
     "frohnau",
     "hermsdorf",
     "glienicke"
    ],
-   "laeuft_bis": "2027-04-30",
-   "termine": [
-    "2026-12-14",
-    "2027-04-30"
-   ]
+   "laeuft_bis": "2027-04-30"
   },
   {
    "id": "feuerwehr_glienicke:9ea1ed520a6a",
@@ -6314,7 +6329,7 @@
    "lat": 52.633984,
    "lng": 13.291996,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T15:45:51Z",
+   "abgerufen": "2027-01-01T16:00:56Z",
    "orte": [
     "frohnau"
    ],
@@ -6609,7 +6624,7 @@
    "lat": 52.625545,
    "lng": 13.326691,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T15:45:51Z",
+   "abgerufen": "2027-01-01T16:00:56Z",
    "orte": [
     "glienicke",
     "hermsdorf"
@@ -8320,7 +8335,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T15:45:51Z",
+   "abgerufen": "2027-01-01T16:00:56Z",
    "orte": [
     "frohnau",
     "hermsdorf"
