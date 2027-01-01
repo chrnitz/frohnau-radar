@@ -1,13 +1,33 @@
 {
- "generiert": "2027-01-01T01:15:35Z",
- "anzahl": 426,
+ "generiert": "2027-01-01T01:30:42Z",
+ "anzahl": 425,
  "meldungen": [
+  {
+   "id": "viz_tic:3a7811e4724b",
+   "quelle": "viz_tic",
+   "quelle_name": "VIZ Berlin – Baustellen (Landesmeldestelle)",
+   "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
+   "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
+   "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
+   "datum": "2027-01-01T01:30:42Z",
+   "kategorie": "verkehr",
+   "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
+   "lat": 52.62724,
+   "lng": 13.2891,
+   "genauigkeit": "adresse",
+   "abgerufen": "2027-01-01T01:30:42Z",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ],
+   "gueltig_bis": "2027-02-28T23:59:00Z"
+  },
   {
    "id": "sbahn:a18cd1bc4a5f",
    "quelle": "sbahn",
    "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
-   "titel": "3 Abfahrten fallen aus (S1)",
-   "text": "S-Bahnhof Frohnau · 02:18 Uhr Richtung Oranienburg, 02:38 Uhr Richtung Oranienburg, 02:58 Uhr Richtung Oranienburg · Stand der Echtzeitdaten des VBB",
+   "titel": "2 Abfahrten fallen aus (S1)",
+   "text": "S-Bahnhof Frohnau · 02:38 Uhr Richtung Oranienburg, 02:58 Uhr Richtung Oranienburg · Stand der Echtzeitdaten des VBB",
    "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
    "datum": "2027-01-01T01:15:35Z",
    "kategorie": "verkehr",
@@ -15,7 +35,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-01T01:15:35Z",
+   "abgerufen": "2027-01-01T01:30:42Z",
    "orte": [
     "frohnau"
    ],
@@ -34,38 +54,18 @@
    "lat": 52.618169,
    "lng": 13.306804,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T01:15:35Z",
+   "abgerufen": "2027-01-01T01:30:42Z",
    "orte": [
     "hermsdorf"
    ],
    "fahrt_bis": "2027-01-01T01:55:00Z"
   },
   {
-   "id": "viz_tic:3a7811e4724b",
-   "quelle": "viz_tic",
-   "quelle_name": "VIZ Berlin – Baustellen (Landesmeldestelle)",
-   "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
-   "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
-   "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2027-01-01T01:15:35Z",
-   "kategorie": "verkehr",
-   "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
-   "lat": 52.62724,
-   "lng": 13.2891,
-   "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T01:15:35Z",
-   "orte": [
-    "frohnau",
-    "hermsdorf"
-   ],
-   "gueltig_bis": "2027-02-28T23:59:00Z"
-  },
-  {
    "id": "sbahn:03008d9c292b",
    "quelle": "sbahn",
    "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
-   "titel": "1: Zusatzfahrt (2 Fahrten)",
-   "text": "S-Bahnhof Frohnau · Linien 1 · Betroffen: 02:17 Uhr Richtung Oranienburg, 02:37 Uhr Richtung Oranienburg",
+   "titel": "1: Zusatzfahrt – 02:37 Uhr Richtung Oranienburg",
+   "text": "S-Bahnhof Frohnau · Linien 1",
    "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
    "datum": "2027-01-01T01:00:52Z",
    "kategorie": "verkehr",
@@ -73,18 +73,18 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-01T01:15:35Z",
+   "abgerufen": "2027-01-01T01:30:42Z",
    "orte": [
     "frohnau"
    ],
-   "fahrt_bis": "2027-01-01T01:37:00Z"
+   "fahrt_bis": "2027-01-01T01:38:00Z"
   },
   {
    "id": "sbahn:3eb347b9a10f",
    "quelle": "sbahn",
    "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
-   "titel": "S1: Halt entfällt (3 Fahrten)",
-   "text": "S-Bahnhof Frohnau · Linien S1 · Betroffen: 02:18 Uhr Richtung Oranienburg, 02:38 Uhr Richtung Oranienburg, 02:58 Uhr Richtung Oranienburg",
+   "titel": "S1: Halt entfällt (2 Fahrten)",
+   "text": "S-Bahnhof Frohnau · Linien S1 · Betroffen: 02:38 Uhr Richtung Oranienburg, 02:58 Uhr Richtung Oranienburg",
    "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
    "datum": "2027-01-01T01:00:52Z",
    "kategorie": "verkehr",
@@ -92,7 +92,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-01T01:15:35Z",
+   "abgerufen": "2027-01-01T01:30:42Z",
    "orte": [
     "frohnau"
    ],
@@ -102,8 +102,8 @@
    "id": "sbahn_hermsdorf:293504aaa5db",
    "quelle": "sbahn_hermsdorf",
    "quelle_name": "Störungen S-Bahn und Bus ab S Hermsdorf (VBB/BVG)",
-   "titel": "1: Zusatzfahrt (2 Fahrten)",
-   "text": "S-Bahnhof Hermsdorf · Linien 1 · Betroffen: 02:14 Uhr Richtung Oranienburg, 02:34 Uhr Richtung Oranienburg",
+   "titel": "1: Zusatzfahrt – 02:34 Uhr Richtung Oranienburg",
+   "text": "S-Bahnhof Hermsdorf · Linien 1",
    "url": "https://sbahn.berlin/en/plan-a-journey/rail-stations/hermsdorf/",
    "datum": "2027-01-01T01:00:52Z",
    "kategorie": "verkehr",
@@ -111,11 +111,11 @@
    "lat": 52.618169,
    "lng": 13.306804,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T01:15:35Z",
+   "abgerufen": "2027-01-01T01:30:42Z",
    "orte": [
     "hermsdorf"
    ],
-   "fahrt_bis": "2027-01-01T01:34:00Z"
+   "fahrt_bis": "2027-01-01T01:35:00Z"
   },
   {
    "id": "sbahn_hermsdorf:9ca4403116d7",
@@ -130,7 +130,7 @@
    "lat": 52.618169,
    "lng": 13.306804,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T01:15:35Z",
+   "abgerufen": "2027-01-01T01:30:42Z",
    "orte": [
     "hermsdorf"
    ],
@@ -181,26 +181,6 @@
    "termin_zeit": "11:00 Uhr"
   },
   {
-   "id": "sbahn:8272a34dda43",
-   "quelle": "sbahn",
-   "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
-   "titel": "Störung.",
-   "text": "S-Bahnhof Frohnau, S-Bahnhof Hermsdorf · Linien S1 · Wegen einer Großveranstaltung entfällt in Brandenburger Tor der planmäßige Verkehrshalt der Linien S1, S2, S25 und S26 in beiden Fahrtrichtungen.Wir bitten um Verständnis.",
-   "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
-   "datum": "2026-12-31T18:00:54Z",
-   "kategorie": "verkehr",
-   "ort": "Frohnau",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-01T01:15:35Z",
-   "orte": [
-    "frohnau",
-    "hermsdorf"
-   ],
-   "gueltig_bis": "2027-01-01T01:30:00Z"
-  },
-  {
    "id": "sbahn:3fab670a42e9",
    "quelle": "sbahn",
    "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
@@ -213,7 +193,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-01T01:15:35Z",
+   "abgerufen": "2027-01-01T01:30:42Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -2042,7 +2022,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-01T01:15:35Z",
+   "abgerufen": "2027-01-01T01:30:42Z",
    "orte": [
     "hermsdorf"
    ]
@@ -2222,7 +2202,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-01T01:15:35Z",
+   "abgerufen": "2027-01-01T01:30:42Z",
    "orte": [
     "hermsdorf"
    ],
@@ -2300,7 +2280,7 @@
    "lat": 52.63544,
    "lng": 13.295141,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T01:15:35Z",
+   "abgerufen": "2027-01-01T01:30:42Z",
    "orte": [
     "frohnau"
    ],
@@ -6297,7 +6277,7 @@
    "lat": 52.633984,
    "lng": 13.291996,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T01:15:35Z",
+   "abgerufen": "2027-01-01T01:30:42Z",
    "orte": [
     "frohnau"
    ],
@@ -6592,7 +6572,7 @@
    "lat": 52.625545,
    "lng": 13.326691,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T01:15:35Z",
+   "abgerufen": "2027-01-01T01:30:42Z",
    "orte": [
     "glienicke",
     "hermsdorf"
@@ -8303,7 +8283,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T01:15:35Z",
+   "abgerufen": "2027-01-01T01:30:42Z",
    "orte": [
     "frohnau",
     "hermsdorf"
