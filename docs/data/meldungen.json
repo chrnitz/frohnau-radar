@@ -1,5 +1,5 @@
 {
- "generiert": "2027-01-01T12:35:49Z",
+ "generiert": "2027-01-01T12:45:33Z",
  "anzahl": 420,
  "meldungen": [
   {
@@ -9,13 +9,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2027-01-01T12:35:49Z",
+   "datum": "2027-01-01T12:45:33Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T12:35:49Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -35,7 +35,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -97,7 +97,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -353,7 +353,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -542,7 +542,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -1903,7 +1903,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -1921,7 +1921,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-01T12:35:49Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "hermsdorf"
    ]
@@ -2047,7 +2047,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -2101,7 +2101,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-01T12:35:49Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "hermsdorf"
    ],
@@ -2140,7 +2140,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -2179,7 +2179,7 @@
    "lat": 52.63544,
    "lng": 13.295141,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T12:35:49Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "frohnau"
    ],
@@ -2254,7 +2254,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -2272,7 +2272,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -2290,7 +2290,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -2398,7 +2398,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -2416,7 +2416,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -2598,7 +2598,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -2616,7 +2616,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -2915,7 +2915,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -3062,7 +3062,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -3362,7 +3362,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -3380,7 +3380,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -3398,7 +3398,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -3473,7 +3473,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -3512,7 +3512,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -3548,7 +3548,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -3620,7 +3620,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -3993,7 +3993,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -4230,7 +4230,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -4409,7 +4409,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -4504,7 +4504,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -4522,7 +4522,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -4540,7 +4540,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -4594,7 +4594,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -4612,7 +4612,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -4648,7 +4648,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -4684,7 +4684,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -4856,7 +4856,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -4892,7 +4892,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -5190,7 +5190,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -5268,7 +5268,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -5328,7 +5328,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -5364,7 +5364,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -5511,7 +5511,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -5587,7 +5587,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -5605,7 +5605,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -5641,7 +5641,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -5759,7 +5759,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -5894,7 +5894,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -5984,7 +5984,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -6176,7 +6176,7 @@
    "lat": 52.633984,
    "lng": 13.291996,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T12:35:49Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "frohnau"
    ],
@@ -6298,7 +6298,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -6399,7 +6399,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -6435,7 +6435,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -6471,7 +6471,7 @@
    "lat": 52.625545,
    "lng": 13.326691,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T12:35:49Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke",
     "hermsdorf"
@@ -6612,7 +6612,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -6669,7 +6669,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -6687,7 +6687,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -6705,7 +6705,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -6785,7 +6785,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -6803,7 +6803,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -6878,7 +6878,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -6896,7 +6896,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -6914,7 +6914,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -6994,7 +6994,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -7095,7 +7095,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -7210,7 +7210,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -7228,7 +7228,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -7268,7 +7268,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -7286,7 +7286,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -7401,7 +7401,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -7419,7 +7419,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -7473,7 +7473,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -7491,7 +7491,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -7509,7 +7509,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -7563,7 +7563,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -7581,7 +7581,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -7599,7 +7599,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -7711,7 +7711,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -7844,7 +7844,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -7862,7 +7862,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -7880,7 +7880,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -7898,7 +7898,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -7989,7 +7989,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -8064,7 +8064,7 @@
    "lat": 52.634197,
    "lng": 13.313806,
    "genauigkeit": "wache",
-   "abgerufen": "2027-01-01T11:45:33Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "glienicke"
    ]
@@ -8182,7 +8182,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T12:35:49Z",
+   "abgerufen": "2027-01-01T12:45:33Z",
    "orte": [
     "frohnau",
     "hermsdorf"
