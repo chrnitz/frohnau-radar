@@ -1,5 +1,5 @@
 {
- "generiert": "2027-01-01T03:15:35Z",
+ "generiert": "2027-01-01T03:31:00Z",
  "anzahl": 419,
  "meldungen": [
   {
@@ -9,13 +9,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2027-01-01T03:15:35Z",
+   "datum": "2027-01-01T03:31:00Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T03:15:35Z",
+   "abgerufen": "2027-01-01T03:31:00Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -79,7 +79,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-01T03:15:35Z",
+   "abgerufen": "2027-01-01T03:31:00Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -1908,7 +1908,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-01T03:15:35Z",
+   "abgerufen": "2027-01-01T03:31:00Z",
    "orte": [
     "hermsdorf"
    ]
@@ -2088,7 +2088,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-01T03:15:35Z",
+   "abgerufen": "2027-01-01T03:31:00Z",
    "orte": [
     "hermsdorf"
    ],
@@ -2166,7 +2166,7 @@
    "lat": 52.63544,
    "lng": 13.295141,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T03:15:35Z",
+   "abgerufen": "2027-01-01T03:31:00Z",
    "orte": [
     "frohnau"
    ],
@@ -6163,7 +6163,7 @@
    "lat": 52.633984,
    "lng": 13.291996,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T03:00:54Z",
+   "abgerufen": "2027-01-01T03:31:00Z",
    "orte": [
     "frohnau"
    ],
@@ -6453,12 +6453,12 @@
    "text": "Dr. Helmut Bodensiek (links) aus dem Waldseeviertel und Dr. Bernd Pickel (rechts) aus Glienicke reichen sich über die Landesgrenze hinweg die Hand. Bild: © Initiative Offene Nachbarschaft Am Ortsausgang von Glienicke/Nordbahn begann am Donnerstag, 13.",
    "url": "https://die-dorfzeitung.de/glienicker-und-hermsdorfer-gehen-zum-65-jahrestag-des-mauerbaus-ueber-die-schildower-strasse/",
    "datum": "2026-08-15T07:30:00Z",
-   "kategorie": "oeffentlich",
+   "kategorie": "verkehr",
    "ort": "Schildower Straße",
    "lat": 52.625545,
    "lng": 13.326691,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T03:00:54Z",
+   "abgerufen": "2027-01-01T03:31:00Z",
    "orte": [
     "glienicke",
     "hermsdorf"
@@ -8169,7 +8169,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T03:15:35Z",
+   "abgerufen": "2027-01-01T03:31:00Z",
    "orte": [
     "frohnau",
     "hermsdorf"
