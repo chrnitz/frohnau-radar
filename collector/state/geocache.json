@@ -236,10 +236,20 @@
 "lng": 13.300226,
 "t": 1798559531
 },
+"hennigsdorfer straße, hohen neuendorf": {
+"lat": 52.67096,
+"lng": 13.261931,
+"t": 1798811599
+},
 "hermsdorfer damm 195, hermsdorf, berlin": {
 "lat": 52.621447,
 "lng": 13.307207,
 "t": 1798559533
+},
+"hermsdorfer straße, mühlenbecker land": {
+"lat": 52.628848,
+"lng": 13.353497,
+"t": 1798811601
 },
 "hohenbrucher straße, glienicke/nordbahn": {
 "miss": true,
@@ -262,6 +272,11 @@
 "lng": 13.283922,
 "t": 1798409838
 },
+"karl-marx-straße, hohen neuendorf": {
+"lat": 52.673446,
+"lng": 13.27316,
+"t": 1798811597
+},
 "karolinenstraße 19, hermsdorf, berlin": {
 "miss": true,
 "t": 1798560671
@@ -281,6 +296,11 @@
 "kastanienallee, glienicke/nordbahn": {
 "miss": true,
 "t": 1798575392
+},
+"kastanienallee, mühlenbecker land": {
+"lat": 52.659782,
+"lng": 13.385939,
+"t": 1798811601
 },
 "kein platz, glienicke/nordbahn": {
 "miss": true,
@@ -319,6 +339,11 @@
 "lng": 13.274074,
 "t": 1798409836
 },
+"liebenwalder straße 1, mühlenbecker land": {
+"lat": 52.667579,
+"lng": 13.380345,
+"t": 1798811602
+},
 "ludolfingerplatz, frohnau, berlin": {
 "lat": 52.63245,
 "lng": 13.287998,
@@ -333,6 +358,11 @@
 "lat": 52.617146,
 "lng": 13.316011,
 "t": 1798559526
+},
+"maria-weber-platz, hohen neuendorf": {
+"lat": 52.672754,
+"lng": 13.281674,
+"t": 1798811597
 },
 "markstraße, frohnau, berlin": {
 "miss": true,
