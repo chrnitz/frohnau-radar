@@ -1,5 +1,5 @@
 {
- "generiert": "2027-01-01T17:15:34Z",
+ "generiert": "2027-01-01T17:31:10Z",
  "anzahl": 427,
  "meldungen": [
   {
@@ -9,13 +9,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2027-01-01T17:15:34Z",
+   "datum": "2027-01-01T17:31:10Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T17:15:34Z",
+   "abgerufen": "2027-01-01T17:31:10Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -1941,7 +1941,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-01T17:15:34Z",
+   "abgerufen": "2027-01-01T17:31:10Z",
    "orte": [
     "hermsdorf"
    ]
@@ -2121,7 +2121,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-01T17:15:34Z",
+   "abgerufen": "2027-01-01T17:31:10Z",
    "orte": [
     "hermsdorf"
    ],
@@ -2199,7 +2199,7 @@
    "lat": 52.63544,
    "lng": 13.295141,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T17:15:34Z",
+   "abgerufen": "2027-01-01T17:31:10Z",
    "orte": [
     "frohnau"
    ],
@@ -6314,7 +6314,7 @@
    "lat": 52.633984,
    "lng": 13.291996,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T17:15:34Z",
+   "abgerufen": "2027-01-01T17:31:10Z",
    "orte": [
     "frohnau"
    ],
@@ -6609,7 +6609,7 @@
    "lat": 52.625545,
    "lng": 13.326691,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T17:15:34Z",
+   "abgerufen": "2027-01-01T17:31:10Z",
    "orte": [
     "glienicke",
     "hermsdorf"
@@ -8320,7 +8320,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T17:15:34Z",
+   "abgerufen": "2027-01-01T17:31:10Z",
    "orte": [
     "frohnau",
     "hermsdorf"
