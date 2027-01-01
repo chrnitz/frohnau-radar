@@ -736,7 +736,7 @@ class HermsdorfTests(unittest.TestCase):
     def test_gewuenschte_quellen(self):
         beide = {s["id"] for s in CONFIG["sources"] if "hermsdorf" in (s.get("orte") or [])}
         self.assertEqual(beide, {"polizei", "bezirksamt", "bezirksamt_jahr", "strassenbau", "ordnungsamt", "forsten", "raz", "viz", "viz_tic", "nina", "dorfzeitung_hermsdorf", "osm_orte", "haltestellen", "baustellen_bb",
-                                 "museum_reinickendorf", "vfb_hermsdorf", "vfb_hermsdorf_termine", "bvv", "sbahn_hermsdorf"})
+                                 "museum_reinickendorf", "vfb_hermsdorf", "vfb_hermsdorf_termine", "bvv", "sbahn_hermsdorf", "autobahn"})
 
     def test_viz_nach_ortsgrenze(self):
         def f(i, lat, lng):
@@ -926,7 +926,7 @@ class GlienickeTests(unittest.TestCase):
         ids = {s["id"] for s in CONFIG["sources"] if "glienicke" in (s.get("orte") or [])}
         self.assertEqual(ids, {"polizei", "bezirksamt", "raz", "viz", "viz_tic", "osm_orte", "glienicke_verkehr", "glienicke_aktuelles",
                                "glienicke_termine", "polizei_bb", "feuerwehr_glienicke", "oberhavel_presse", "dorfzeitung_glienicke", "nina_ohv", "haltestellen", "baustellen_bb",
-                               "sv_glienicke", "bvv"})
+                               "sv_glienicke", "bvv", "autobahn", "hohen_neuendorf", "muehlenbecker_land", "sbahn_bus_glienicke"})
         reihenfolge = [s["id"] for s in CONFIG["sources"]]  # doppelt eingestellte Meldungen gehören zur Verkehrsquelle
         self.assertLess(reihenfolge.index("glienicke_verkehr"), reihenfolge.index("glienicke_aktuelles"))
         self.assertTrue(all(s["kind"] in sources.FETCHERS for s in CONFIG["sources"] if s.get("enabled")))
@@ -1182,6 +1182,99 @@ class GlienickeTests(unittest.TestCase):
         self.assertEqual(sources._osm_tel("+49 33056 12345"), "033056 12345")
 
 
+class NachbarBaustellenTests(unittest.TestCase):
+    SRC = {s["id"]: dict(s, pause_s=0) for s in CONFIG["sources"]}
+    JETZT = datetime(2027, 1, 1, 14, 0, tzinfo=timezone.utc)
+    BASIS = "https://hohen-neuendorf.de/de/stadt-leben/aktuelles/"
+
+    class Geo:
+        def __init__(self, treffer=()):
+            self.treffer, self.fragen = treffer, []
+
+        def lookup(self, query, bbox=None):
+            self.fragen.append(query)
+            return {"lat": 52.67, "lng": 13.27} if any(t in query for t in self.treffer) else None
+
+    def _ctx(self, pages, seen):
+        def holen(u):
+            self.abgerufen.append(u)
+            if u not in pages:
+                raise sources.netutil.FetchError("HTTP 404")
+            return pages[u]
+        self.abgerufen = []
+        return sources.Context(json.loads(json.dumps(CONFIG)), seen, http_text=holen, http_json=holen, now=self.JETZT)
+
+    def _liste(self, *eintraege):
+        return "<a href='/de'>Start</a>" + "".join('<div class="views-row"><span>%s</span><div><a href="/de/stadt-leben/aktuelles/%s">%s</a></div></div>' % e for e in eintraege) \
+            + '<aside><a href="/de/stadt-leben/aktuelles/nebenan">Sperrung nebenan</a></aside>'
+
+    def test_hohen_neuendorf(self):
+        src = self.SRC["hohen_neuendorf"]
+        seite = '<article><h1>EÜ Hennigsdorfer Str.: Nächtliche Sperrungen</h1><p><em>(9. Dezember 2026)</em></p><p>Halbseitige Sperrungen an der Bahnbrücke in der Hennigsdorfer Straße finden vom 15. Februar bis 30. April 2027 statt.</p></article><aside>Grußwort</aside>'
+        pages = {src["listing_url"]: self._liste(("28.12.2026", "platz", "Bauarbeiten um den Maria-Weber-Platz"), ("23.12.2026", "gruss", "Grußwort zum Jahreswechsel"),
+                                                 ("09.12.2026", "eu", "EÜ Hennigsdorfer Str.: Nächtliche Sperrungen"), ("01.05.2026", "alt", "Sperrung im Mai")),
+                 self.BASIS + "platz": "<article><h1>x</h1><p>Die Triftstraße bleibt bis 31. März 2027 gesperrt.</p></article>", self.BASIS + "eu": seite}
+        seen = {}
+        items, stats = sources.fetch_gemeinde_baustellen(src, self._ctx(pages, seen))
+        self.assertEqual([i["url"].rsplit("/", 1)[1] for i in items], ["platz", "eu"])
+        self.assertEqual((stats["gefunden"], stats["relevant"], items[1]["datum"]), (4, 2, "2026-12-09"))
+        self.assertTrue(items[1]["text"].startswith("Halbseitige Sperrungen"))
+        self.assertNotIn("Grußwort", items[1]["text"])
+        geo_ = self.Geo(("Hennigsdorfer",))
+        fertig = collect.build_item(src, items[1], geo_, CONFIG, "x")
+        self.assertEqual((fertig["ort"], fertig["laeuft_bis"], fertig["kategorie"], fertig["orte"]), ("Hennigsdorfer Straße, Hohen Neuendorf", "2027-04-30", "verkehr", ["frohnau", "glienicke"]))
+        self.assertNotIn("termine", fertig)
+        self.assertFalse([f for f in geo_.fragen if "Frohnau" in f])
+        fertig = collect.build_item(src, items[0], self.Geo(("Oranienburger",)), CONFIG, "x")  # Straße unbekannt: am Rathaus, mit Hinweis
+        self.assertEqual((fertig["ort"], fertig["laeuft_bis"]), ("Hohen Neuendorf (genaue Stelle im Artikel)", "2027-03-31"))
+        self.assertEqual(sources.fetch_gemeinde_baustellen(src, self._ctx(pages, seen))[0], [])
+        self.assertEqual(len(self.abgerufen), 1)
+        pages[src["listing_url"]] = pages[src["listing_url"]].replace("28.12.2026", "30.12.2026")  # fortgeschriebener Artikel
+        neu = sources.fetch_gemeinde_baustellen(src, self._ctx(pages, seen))[0]
+        self.assertEqual([(i["uid"], i["datum"]) for i in neu], [(self.BASIS + "platz", "2026-12-30")])
+        with self.assertRaises(sources.netutil.FetchError):
+            sources.fetch_gemeinde_baustellen(src, self._ctx({src["listing_url"]: "<html>umgebaut</html>"}, {}))
+
+    def test_muehlenbecker_land(self):
+        src = self.SRC["muehlenbecker_land"]
+
+        def item(titel, text, tag, nr):
+            return "<item><pubDate>%s</pubDate><title><![CDATA[ %s ]]></title><link>https://www.muehlenbecker-land.de/index.php?id=24&amp;publish[id]=%d</link><description><![CDATA[ <img src='x.jpg' /> ]]><![CDATA[ <p>%s</p> ]]></description></item>" % (tag, titel, nr, text)
+        feed = '<?xml version="1.0" encoding="utf-8"?><rss version="2.0"><channel>%s</channel></rss>' % "".join([
+            item("Rückkehr zur eigenständigen Bauverwaltung", "Ende des Pilotprojekts.", "Mon, 21 Dec 2026 11:16:00 +0100", 1),
+            item("Hermsdorfer Straße: Endspurt trotz mancher Hindernisse", "Die Ausbauarbeiten in der Hermsdorfer Stra&szlig;e sind vorangekommen.", "Thu, 3 Dec 2026 11:34:00 +0100", 2)])
+        items, stats = sources.fetch_gemeinde_baustellen(src, self._ctx({src["feed_url"]: feed}, {}))
+        self.assertEqual([i["titel"] for i in items], ["Hermsdorfer Straße: Endspurt trotz mancher Hindernisse"])
+        self.assertEqual((stats["gefunden"], items[0]["datum"][:10]), (2, "2026-12-03"))
+        fertig = collect.build_item(src, items[0], self.Geo(("Hermsdorfer",)), CONFIG, "x")
+        self.assertEqual((fertig["ort"], fertig["orte"]), ("Hermsdorfer Straße, Mühlenbecker Land", ["glienicke"]))
+
+    @staticmethod
+    def _bau(nr, titel, kopf, lat, grund="Brückenprüfung", lage="A111: zwischen AS Stolpe und AS Hennigsdorf"):
+        return {"identifier": nr + "--vi-bs.1", "title": titel, "isBlocked": "false", "description": kopf + ["", lage, "", grund],
+                "geometry": {"type": "LineString", "coordinates": [[13.245, lat], [13.246, lat + 0.001]]}}
+
+    def test_autobahn(self):
+        src = self.SRC["autobahn"]
+        kurz = ["Die Baustelle ist zu folgenden Zeiträumen gültig:", "07.01.27 20:00 bis zum 08.01.27 05:00 Uhr."]
+        lang = ["Zeitraum dieser Bauphase:", "Beginn: 07.12.26 um 08:00 Uhr", "Ende: 31.03.27 um 16:00 Uhr", "(Ende der Gesamtmaßnahme: 30.04.27)"]
+        pages = {u: {"roadworks": []} if u.endswith("roadworks") else {"closure": []} for u in src["api_urls"]}
+        pages[src["api_urls"][0]] = {"roadworks": [
+            self._bau("1", "A111 | Stolpe - Hennigsdorf", kurz, 52.645), self._bau("1", "A111 | Hennigsdorf - Stolpe", kurz, 52.645, lage="Gegenrichtung"),
+            self._bau("2", "A111 | Stolpe - Hennigsdorf", lang, 52.645, "Fahrbahn"), self._bau("3", "A111 | Seidelstraße", lang, 52.57),
+            self._bau("4", "A111 | Stolpe", ["Beginn: 07.11.26", "Ende: 07.12.26"], 52.645)]}
+        pages[src["api_urls"][1]] = {"closure": [self._bau("5", "A111 | Stolpe", ["01.01.27 von 08:00 bis 16:00 Uhr"], 52.645, "Ölspur")]}
+        items, stats = sources.fetch_autobahn(src, self._ctx(pages, {}))
+        self.assertEqual([i["titel"] for i in items], ["Geplant: A111 Stolpe - Hennigsdorf – Brückenprüfung", "A111 Stolpe - Hennigsdorf – Fahrbahn", "Sperrung A111 Stolpe – Ölspur"])
+        self.assertEqual([(i["datum"], i["laeuft_bis"]) for i in items], [("2027-01-01", None), ("2026-12-07", "2027-03-31"), ("2027-01-01", "2027-01-01")])
+        self.assertIn("07.01.27 20:00 bis zum 08.01.27 05:00 Uhr", items[0]["text"])
+        self.assertIn("Gegenrichtung", items[0]["text"])
+        self.assertEqual((stats["gefunden"], stats["relevant"]), (6, 3))
+        pages[src["api_urls"][2]] = {"error": "x"}
+        with self.assertRaises(sources.netutil.FetchError):
+            sources.fetch_autobahn(src, self._ctx(pages, {}))
+
+
 class BaustellenBrandenburgTests(unittest.TestCase):
     SRC = next(s for s in CONFIG["sources"] if s["id"] == "baustellen_bb")
 
@@ -1213,7 +1306,7 @@ class BaustellenBrandenburgTests(unittest.TestCase):
         a, plan, offen = items
         self.assertEqual((a["datum"], a["laeuft_bis"], a["ort"], a["orte"]), ("2026-12-01", "2027-02-15", "B96, Glienicke/Nordbahn", ["frohnau", "glienicke"]))
         self.assertEqual(a["text"], "Seit 01.12.2026, voraussichtlich bis 15.02.2027. Halbseitige Sperrung → Ampel")
-        self.assertEqual((plan["laeuft_bis"], plan["orte"], plan["ort"]), (None, ["glienicke"], "L30, Mühlenbecker Land"))
+        self.assertEqual((plan["laeuft_bis"], plan["orte"], plan["ort"]), (None, ["frohnau", "glienicke"], "L30, Mühlenbecker Land"))
         self.assertTrue(plan["text"].startswith("Geplant ab 01.02.2027, voraussichtlich bis 15.02.2027."))
         self.assertEqual(offen["laeuft_bis"], None)
         self.assertIn("Ende offen", offen["text"])
@@ -1454,7 +1547,7 @@ class VereineKulturTests(unittest.TestCase):
 
     def test_stoerung_an_beiden_bahnhoefen_erscheint_einmal(self):
         cfg = json.loads(json.dumps(CONFIG))
-        cfg["sources"] = [s for s in cfg["sources"] if s["id"].startswith("sbahn")]
+        cfg["sources"] = [s for s in cfg["sources"] if s["id"] in ("sbahn", "sbahn_hermsdorf")]
         self.assertEqual([s["api_urls"][0].split("/")[4] for s in cfg["sources"]], ["900093201", "900092201"])
         tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, tmp)

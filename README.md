@@ -50,7 +50,8 @@ Jede Meldung trägt ein Feld `orte` (`frohnau`, `hermsdorf`, `glienicke` oder me
 - `bvv` liest die Pressemitteilungen der Bezirksverordnetenversammlung für alle drei Orte. Anträge und Drucksachen fehlen, weil das Sitzungssystem von außen nicht erreichbar war.
 - Gesucht wird nach „Glienicke/Nordbahn“, nicht nach „Glienicke“ allein, sonst kämen Glienicker Brücke, Groß Glienicke und andere dazu.
 - Meldet `polizei_bb` dauerhaft einen Fehler, zeigt die Polizeiseite dem Collector eine Sicherheitsabfrage. Diese wird nicht umgangen.
-- Baustellen auf Bundes-, Landes- und Kreisstraßen liefert `baustellen_bb` aus dem Geoportal Brandenburg (Landesbetrieb Straßenwesen Brandenburg, Lizenz dl-de/by-2-0), im Umkreis von 2 km um Glienicke (`umkreis_m`).
+- Baustellen auf Bundes-, Landes- und Kreisstraßen liefert `baustellen_bb` aus dem Geoportal Brandenburg (Landesbetrieb Straßenwesen Brandenburg, Lizenz dl-de/by-2-0), im Umkreis von 5 km um Glienicke (`umkreis_m`). Liegt eine Baustelle außerhalb der drei Orte, aber höchstens 1,5 km vor der Ortsgrenze (`zuordnung_m`), zählt sie auch für Frohnau oder Hermsdorf.
+- Kleinere Baustellen in Brandenburg: `hohen_neuendorf` und `muehlenbecker_land` übernehmen aus den Nachrichten der Gemeinden nur Beiträge zu Bauarbeiten und Sperrungen (`_BAUTHEMA_RE`). Straßen werden nur in der genannten Gemeinde gesucht (`gebiet`). `autobahn` liest die offene Schnittstelle der Autobahn GmbH für A111 und A10 im `ausschnitt`. `sbahn_bus_glienicke` zeigt Umleitungen und Störungen der Busse 806, 809 und 810.
 - VIZ-Baustellen werden nach ihrem Punkt zugeordnet. Bis 300 m an der Ortsgrenze zählen sie für beide.
 - Ortsgrenzen: vereinfachte Postleitzahlgebiete 13465 und 13467 (github.com/funkeinteraktiv/Berlin-Geodaten, Public Domain).
 
@@ -60,7 +61,8 @@ Die App merkt sich je Browser (`localStorage`, `frohnau-radar-besuch`), welche M
 
 ## Baustellen
 
-- Laufende Baustellen bleiben in jedem Zeitraum sichtbar. Das Ende kommt von VIZ, vom Straßenbauamt oder aus dem Artikeltext („bis Ende 2027“, „dauert etwa acht Wochen“) und steht im Feld `laeuft_bis` bzw. `gueltig_bis`.
+- Der Zeitraum „Heute“ zeigt nur Meldungen und Termine mit dem heutigen Datum, dazu gültige Warnungen und Störungen.
+- Laufende Baustellen bleiben in allen anderen Zeiträumen sichtbar. Das Ende kommt von VIZ, vom Straßenbauamt oder aus dem Artikeltext („bis Ende 2027“, „dauert etwa acht Wochen“) und steht im Feld `laeuft_bis` bzw. `gueltig_bis`.
 - Die Jahreslisten des Bezirksamts werden seitenweise gelesen (`page_param`, `max_pages`), beim ersten Mal bis 200 Tage zurück.
 - Die Übersicht des Straßenbauamts zeigt auch fertige Vorhaben. Übernommen wird nur, was laut Plan noch nicht beendet ist.
 

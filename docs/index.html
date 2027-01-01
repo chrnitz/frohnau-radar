@@ -34,7 +34,8 @@
     <button id="apo" class="tbtn" type="button" aria-pressed="false" title="Apotheken auf der Karte zeigen">💊 Apotheken</button>
     <button id="lade" class="tbtn" type="button" aria-pressed="false" title="Ladesäulen für E-Autos auf der Karte zeigen">🔌 Laden</button>
     <button id="halt" class="tbtn" type="button" aria-label="Haltestellen" aria-pressed="false" title="Haltestellen auf der Karte zeigen, antippen für die nächsten Abfahrten">🚏 Halte<span class="lang">stellen</span></button>
-    <select id="days" aria-label="Zeitraum" title="Meldungen der letzten Tage und laufende Baustellen; Termine der nächsten Tage">
+    <select id="days" aria-label="Zeitraum" title="Heute: nur Meldungen und Termine von heute. Sonst: Meldungen der letzten Tage, laufende Baustellen und Termine der nächsten Tage">
+      <option value="1">Heute</option>
       <option value="7">7 Tage</option>
       <option value="30" selected>30 Tage</option>
       <option value="60">60 Tage</option>
@@ -79,6 +80,6 @@
   <p class="hint">Ein Angebot der Apothekerkammer Berlin. Fenster bleibt leer? <a href="https://www.akberlin.de/patientinnen/notdienstfinder" target="_blank" rel="noopener noreferrer">Direkt bei der Kammer öffnen</a> · <a id="ndaponet" target="_blank" rel="noopener noreferrer">Suche mit Umland (aponet)</a></p>
 </dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="app.js?v=29"></script>
+<script src="app.js?v=30"></script>
 </body>
 </html>

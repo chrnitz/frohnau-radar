@@ -626,16 +626,123 @@
     {
       "id": "baustellen_bb",
       "orte": ["frohnau", "hermsdorf", "glienicke"],
-      "name": "Baustellen Brandenburg – Umgebung Glienicke",
+      "name": "Baustellen Brandenburg – Umgebung Glienicke und Frohnau",
       "kind": "baustellen_bb",
       "enabled": true,
       "url": "https://geoportal.brandenburg.de/de/cms/portal/start/map/7408",
       "data_url": "https://ogc-api.geobasis-bb.de/datasets/baustelleninfo/collections/baustelleninfo/items",
       "umkreis_ort": "glienicke",
-      "umkreis_m": 2000,
+      "umkreis_m": 5000,
+      "zuordnung_m": 1500,
+      "rev": "umkreis5",
       "min_interval_minutes": 180,
       "force_category": "verkehr",
-      "note": "Baustellen und Sperrungen auf Bundes-, Landes- und Kreisstraßen in Brandenburg, in Glienicke/Nordbahn und bis 2 km darum herum. Geplante erscheinen 60 Tage vorher. 0 Meldungen heißt: aktuell nichts gemeldet. Daten: Landesbetrieb Straßenwesen Brandenburg, dl-de/by-2-0."
+      "note": "Baustellen und Sperrungen auf Bundes-, Landes- und Kreisstraßen in Brandenburg, in Glienicke/Nordbahn und bis 5 km darum herum (Hohen Neuendorf, Bergfelde, Schönfließ, Schildow). Geplante erscheinen 60 Tage vorher. 0 Meldungen heißt: aktuell nichts gemeldet. Daten: Landesbetrieb Straßenwesen Brandenburg, dl-de/by-2-0."
+    },
+    {
+      "id": "hohen_neuendorf",
+      "orte": [
+        "frohnau",
+        "glienicke"
+      ],
+      "name": "Stadt Hohen Neuendorf – Baustellen und Sperrungen",
+      "kind": "gemeinde_baustellen",
+      "enabled": true,
+      "url": "https://hohen-neuendorf.de/de/stadt-leben/aktuelles/weitere-nachrichten",
+      "listing_url": "https://hohen-neuendorf.de/de/stadt-leben/aktuelles/weitere-nachrichten",
+      "link_pfad": "/stadt-leben/aktuelles/",
+      "gebiet": {
+        "name": "Hohen Neuendorf",
+        "bbox": {
+          "south": 52.64,
+          "north": 52.72,
+          "west": 13.2,
+          "east": 13.35
+        }
+      },
+      "adresse": {
+        "suche": "Oranienburger Straße 2, Hohen Neuendorf",
+        "name": "Hohen Neuendorf (genaue Stelle im Artikel)"
+      },
+      "pause_s": 10,
+      "min_interval_minutes": 55,
+      "termine": false,
+      "force_category": "verkehr",
+      "note": "Auch kleinere Baustellen und kurze Sperrungen in Hohen Neuendorf, Bergfelde, Stolpe und Borgsdorf. Aus den Nachrichten der Stadt werden nur Beiträge zu Bauarbeiten und Sperrungen übernommen."
+    },
+    {
+      "id": "muehlenbecker_land",
+      "orte": [
+        "glienicke"
+      ],
+      "name": "Gemeinde Mühlenbecker Land – Baustellen und Sperrungen",
+      "kind": "gemeinde_baustellen",
+      "enabled": true,
+      "url": "https://www.muehlenbecker-land.de/de/aktuelles-beteiligung/nachrichten",
+      "feed_url": "https://exchange.cmcitymedia.de/muehlenbeckerland/rssNews.php",
+      "gebiet": {
+        "name": "Mühlenbecker Land",
+        "bbox": {
+          "south": 52.62,
+          "north": 52.77,
+          "west": 13.33,
+          "east": 13.5
+        }
+      },
+      "adresse": {
+        "suche": "Liebenwalder Straße 1, Mühlenbecker Land",
+        "name": "Mühlenbecker Land (genaue Stelle im Artikel)"
+      },
+      "min_interval_minutes": 55,
+      "termine": false,
+      "force_category": "verkehr",
+      "note": "Bauarbeiten und Sperrungen in Schildow, Schönfließ, Mühlenbeck und Zühlsdorf, soweit die Gemeinde sie in ihren Nachrichten meldet."
+    },
+    {
+      "id": "autobahn",
+      "orte": [
+        "frohnau",
+        "hermsdorf",
+        "glienicke"
+      ],
+      "name": "Autobahn A111 und A10 – Baustellen und Sperrungen",
+      "kind": "autobahn",
+      "enabled": true,
+      "url": "https://www.autobahn.de/",
+      "api_urls": [
+        "https://verkehr.autobahn.de/o/autobahn/A111/services/roadworks",
+        "https://verkehr.autobahn.de/o/autobahn/A111/services/closure",
+        "https://verkehr.autobahn.de/o/autobahn/A10/services/roadworks",
+        "https://verkehr.autobahn.de/o/autobahn/A10/services/closure"
+      ],
+      "ausschnitt": {
+        "south": 52.6,
+        "north": 52.71,
+        "west": 13.19,
+        "east": 13.43
+      },
+      "min_interval_minutes": 55,
+      "force_category": "verkehr",
+      "note": "Auch kurze Tages- und Nachtbaustellen auf der A111 zwischen Hermsdorfer Damm und Kreuz Oranienburg und auf dem nördlichen Berliner Ring. Geplante erscheinen bis zu 60 Tage vorher. 0 Meldungen heißt: aktuell nichts gemeldet. Daten: Autobahn GmbH des Bundes."
+    },
+    {
+      "id": "sbahn_bus_glienicke",
+      "orte": [
+        "glienicke"
+      ],
+      "name": "Störungen und Umleitungen Bus in Glienicke (VBB/BVG)",
+      "kind": "vbb_stoerungen",
+      "enabled": true,
+      "url": "https://www.vbb.de/fahrinformation/",
+      "api_urls": [
+        "https://v6.vbb.transport.rest/stops/900200501/departures?duration=240&results=100&remarks=true&language=de",
+        "https://v6.bvg.transport.rest/stops/900200501/departures?duration=240&results=100&remarks=true&language=de"
+      ],
+      "ort_name": "Friedrich-Wegner-Platz",
+      "force_category": "verkehr",
+      "min_ausfaelle": 2,
+      "min_verspaetungen": 3,
+      "note": "Wertet die Echtzeitdaten der nächsten 4 Stunden an der Haltestelle Friedrich-Wegner-Platz aus (Bus 806, 809, 810). Umleitungshinweise zeigen oft auch kleinere Baustellen. 0 Meldungen heißt: aktuell keine Störung. Lieferant ist die Community-Schnittstelle transport.rest, ohne Gewähr."
     },
     {
       "id": "glienicke_aktuelles",

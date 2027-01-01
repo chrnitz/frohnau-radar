@@ -135,7 +135,15 @@ function terminInZeitraum(m) {
   if (!t) return false;
   if (!state.days) return true;
   const diff = Math.round((new Date(t + "T12:00:00") - new Date(todayIso() + "T12:00:00")) / 864e5);
-  return diff <= state.days;
+  return diff <= (state.days === 1 ? 0 : state.days);
+}
+/* Zeitraum „Heute“ meint den Kalendertag, nicht die letzten 24 Stunden: Meldungen und Termine mit dem heutigen Datum
+   und was gerade gilt (amtliche Warnungen, Störungen). Ältere Dauerbaustellen bleiben hier weg. */
+function vonHeute(m) {
+  if (istStoerung(m) || m.quelle.startsWith("nina") || (m.termine || []).includes(todayIso())) return true;
+  const d = parseDatum(m.datum);
+  const heute = !!d && !isNaN(d) && d.toLocaleDateString("sv-SE") === todayIso();
+  return heute && !(nextTermin(m) && m.termin_zeit); // Kalendereinträge zählen am Tag der Veranstaltung
 }
 /* Laufende Baustelle: hat begonnen und das (geplante) Ende steht noch bevor. Sie bleibt in jedem Zeitraum sichtbar. */
 const bauEnde = (m) => (m.kategorie === "verkehr" && !m.quelle.startsWith("sbahn") ? m.laeuft_bis || m.gueltig_bis || null : null);
@@ -216,7 +224,8 @@ function base() {
     const hatTermin = !!nextTermin(m);
     if (state.nurNeu && !istNeu(m)) return false;
     if (state.termine && !terminInZeitraum(m)) return false;
-    if (laeuft(m)) { /* unabhängig vom Zeitraum zeigen */ }
+    if (state.days === 1) { if (!vonHeute(m)) return false; }
+    else if (laeuft(m)) { /* unabhängig vom Zeitraum zeigen */ }
     else if (hatTermin) { if (!terminInZeitraum(m)) return false; }
     else if (cutoff && m.quelle !== "viz") { const d = parseDatum(m.datum); if (d && d.getTime() < cutoff) return false; }
     if (q && !(m.titel + " " + (m.text || "") + " " + (m.ort || "")).toLowerCase().includes(q)) return false;
@@ -307,7 +316,7 @@ function renderList() {
   if (!items.length) {
     const total = ortMeldungen().length;
     box.append(h("div", { class: "empty" }, total
-      ? (state.termine ? "Keine kommenden Termine gefunden." : "Keine Meldungen für diese Filter.")
+      ? (state.termine ? (state.days === 1 ? "Heute keine Termine." : "Keine kommenden Termine gefunden.") : state.days === 1 ? "Heute noch keine Meldungen für diese Filter. Oben einen längeren Zeitraum wählen, um ältere zu sehen." : "Keine Meldungen für diese Filter.")
       : "Noch keine Meldungen. Der Collector läuft regelmäßig; sobald er Treffer für " + ortsnamen(state.orte) + " findet, erscheinen sie hier."));
     return;
   }

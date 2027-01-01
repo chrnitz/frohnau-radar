@@ -25,7 +25,7 @@ from geo import Geocoder  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 SEEN_LIMIT = 5000
-REPLACE_KINDS = ("viz_baustellen", "nina", "kalender", "veranstaltungsseite", "ekbo_wochen", "churchdesk_events", "jahresprogramm", "schulkalender", "vbb_stoerungen", "strassenbau_liste", "nolis_termine", "baustellen_bb", "museum", "tribe_events")  # Meldungen werden bei Erfolg komplett ersetzt
+REPLACE_KINDS = ("viz_baustellen", "nina", "kalender", "veranstaltungsseite", "ekbo_wochen", "churchdesk_events", "jahresprogramm", "schulkalender", "vbb_stoerungen", "strassenbau_liste", "nolis_termine", "baustellen_bb", "autobahn", "museum", "tribe_events")  # Meldungen werden bei Erfolg komplett ersetzt
 STATUS_REFRESH_HOURS = 6
 
 
@@ -112,7 +112,7 @@ def build_item(source, raw, geocoder, cfg, now_iso):
         item["termin_zeit"] = raw["termin_zeit"]
     if item["lat"] is None:
         # am_ort: Termin im Haus der Quelle, Straßennamen in Titel oder Text sind dann nur Thema
-        place = None if raw.get("am_ort") else locate(raw["titel"] + "\n" + raw["text"], geocoder, orte, cfg)
+        place = None if raw.get("am_ort") else locate(raw["titel"] + "\n" + raw["text"], geocoder, orte, cfg, source.get("gebiet"))
         place = place or an_der_adresse(source, geocoder, orte, cfg)
         if place:
             item["lat"], item["lng"] = place["lat"], place["lng"]
@@ -137,7 +137,7 @@ def build_item(source, raw, geocoder, cfg, now_iso):
 def an_der_adresse(source, geocoder, orte, cfg):
     """Sitz der Quelle (Verein, Museum) als Kartenpunkt, wenn die Meldung selbst keine Straße nennt."""
     adresse = source.get("adresse")
-    res = geocoder.lookup(adresse["suche"], bbox=cfg[orte[0]]["bbox"]) if adresse else None
+    res = geocoder.lookup(adresse["suche"], bbox=(source.get("gebiet") or cfg[orte[0]])["bbox"]) if adresse else None
     return {"lat": res["lat"], "lng": res["lng"], "ort": adresse["name"]} if res else None
 
 
@@ -149,7 +149,7 @@ def termine_im_text(source, text, datum):
 
 def bauende_im_text(source, category, titel, text, datum):
     """Bis wann läuft die Baustelle laut Artikel? Nur bei Verkehrsmeldungen aus Zeitungen und Pressemitteilungen."""
-    if category != "verkehr" or source.get("kind") not in ("wordpress", "berlin_de_listing", "nolis"):
+    if category != "verkehr" or source.get("kind") not in ("wordpress", "berlin_de_listing", "nolis", "gemeinde_baustellen"):
         return None
     return textutil.find_bauende(titel, text, datum)
 
@@ -185,8 +185,16 @@ def wants_termine(source, category):
     return category not in ("polizei", "feuerwehr")
 
 
-def locate(text, geocoder, orte=("frohnau",), cfg=None):
-    """Sucht Straßen/Orte im Text und geocodiert den ersten Treffer in den genannten Ortsteilen."""
+def locate(text, geocoder, orte=("frohnau",), cfg=None, gebiet=None):
+    """Sucht Straßen/Orte im Text und geocodiert den ersten Treffer in den genannten Ortsteilen.
+    gebiet = Nachbargemeinde der Quelle: Dann wird nur dort gesucht, nicht in Frohnau, Hermsdorf oder Glienicke."""
+    if gebiet:
+        for street, number in textutil.find_streets(text):
+            for label in (["%s %s" % (street, number)] if number else []) + [street]:
+                res = geocoder.lookup("%s, %s" % (label, gebiet["name"]), bbox=gebiet["bbox"])
+                if res:
+                    return {"lat": res["lat"], "lng": res["lng"], "ort": "%s, %s" % (label, gebiet["name"])}
+        return None
     if "frohnau" in orte:
         for name in textutil.find_landmarks(text)[:1]:
             res = geocoder.lookup("%s, Berlin" % name)
@@ -284,7 +292,7 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
                 if not raw.get("titel"):
                     continue
                 item = build_item(source, raw, geocoder, config, now_iso)
-                if source["kind"] in ("kalender", "veranstaltungsseite", "ekbo_wochen", "churchdesk_events", "jahresprogramm", "schulkalender", "vbb_stoerungen", "nolis_termine", "museum", "tribe_events") and item["id"] in existing:
+                if source["kind"] in ("kalender", "veranstaltungsseite", "ekbo_wochen", "churchdesk_events", "jahresprogramm", "schulkalender", "vbb_stoerungen", "nolis_termine", "autobahn", "museum", "tribe_events") and item["id"] in existing:
                     item["datum"] = existing[item["id"]]["datum"]  # Zeitpunkt der ersten Sichtung behalten
                 new_items[item["id"]] = item
         except Exception as exc:  # eine kaputte Quelle darf den Lauf nicht stoppen
@@ -320,12 +328,12 @@ def run(config, out_dir, state_dir, only=None, geocode=True, ctx_factory=None, g
                 title=item["titel"],
             )
             if textutil.keine_strasse(item.get("ort")):  # frühere Fehlverortung (z. B. "Läufer"): neu suchen
-                place = locate(item["titel"] + "\n" + item.get("text", ""), geocoder, item.get("orte") or ["frohnau"], config)
+                place = locate(item["titel"] + "\n" + item.get("text", ""), geocoder, item.get("orte") or ["frohnau"], config, src.get("gebiet"))
                 item["lat"], item["lng"] = (place["lat"], place["lng"]) if place else (None, None)
                 item["ort"] = place["ort"] if place else " / ".join(config[o].get("name", o) for o in item.get("orte") or ["frohnau"])
                 item["genauigkeit"] = "adresse" if place else "ortsteil"
             if item.get("ort_offen") and geocoder.calls < geocoder.max_calls:
-                place = locate(item["titel"] + "\n" + item.get("text", ""), geocoder, item.get("orte") or ["frohnau"], config) \
+                place = locate(item["titel"] + "\n" + item.get("text", ""), geocoder, item.get("orte") or ["frohnau"], config, src.get("gebiet")) \
                     or an_der_adresse(src, geocoder, item.get("orte") or ["frohnau"], config)
                 if place:
                     item.update({"lat": place["lat"], "lng": place["lng"], "ort": place["ort"], "genauigkeit": "adresse"})

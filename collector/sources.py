@@ -4,6 +4,7 @@
 import json
 import hashlib
 import re
+import time
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -607,9 +608,117 @@ def fetch_baustellen_bb(source, ctx):
     data = ctx.http_json(url)
     items = parse_baustellen_bb(data, ctx.config, source, ctx.now)
     for it in items:
-        it["orte"] = [o for o in ctx.source_orte(source) if o == source["umkreis_ort"]
-                      or geo._abstand_m(it["lat"], it["lng"], ctx.config[o]["grenze"]) <= geo.GRENZ_PUFFER_M]
+        abstand = {o: geo._abstand_m(it["lat"], it["lng"], ctx.config[o]["grenze"]) for o in ctx.source_orte(source)}
+        # Vor den Toren (in keinem der Orte) zählt ein weiterer Abstand als an der Grenze zwischen zwei Orten
+        puffer = source.get("zuordnung_m", geo.GRENZ_PUFFER_M) if min(abstand.values()) > geo.GRENZ_PUFFER_M else geo.GRENZ_PUFFER_M
+        it["orte"] = [o for o in abstand if o == source["umkreis_ort"] or abstand[o] <= puffer]
     return items, {"gefunden": len(data["features"]), "relevant": len(items)}
+
+
+def parse_autobahn(data, source, now):
+    """Baustellen und Sperrungen der Autobahn GmbH im Kartenausschnitt; beide Fahrtrichtungen derselben Arbeit werden zusammengefasst."""
+    if not isinstance(data, dict) or not any(isinstance(data.get(k), list) for k in ("roadworks", "closure")):
+        raise netutil.FetchError("Autobahn: unerwartetes Datenformat")
+    b, out = source["ausschnitt"], {}
+    heute, bald = now.strftime("%Y-%m-%d"), (now + timedelta(days=60)).strftime("%Y-%m-%d")
+    for art in ("roadworks", "closure"):
+        for e in data.get(art) or []:
+            punkte = [p for p in _linien_punkte(e.get("geometry")) if geo.in_bbox(p[0], p[1], b)]
+            zeilen = [str(z).strip() for z in e.get("description") or []]
+            kopf = zeilen[:zeilen.index("")] if "" in zeilen else zeilen  # erster Absatz: die Zeiträume
+            tage = ["20%s-%s-%s" % (j, m, t) for z in kopf if "Gesamtmaßnahme" not in z for t, m, j in re.findall(r"\b(\d\d)\.(\d\d)\.(\d\d)\b", z)]
+            if not punkte or not tage or min(tage) > bald or max(tage) < heute:
+                continue
+            zeiten = [z.rstrip(".") for z in kopf if re.search(r"\d\d\.\d\d\.\d\d", z)]
+            rest = [z for z in zeilen[len(kopf):] if z]
+            grund = rest[-1] if rest else "Bauarbeiten"
+            key = (str(e.get("identifier") or "").split("--")[0], grund, tuple(zeiten))
+            g = out.setdefault(key, {"beginn": min(tage), "ende": max(tage), "punkt": punkte[len(punkte) // 2], "wo": [], "lage": [], "zu": False})
+            wo = re.sub(r"\s+", " ", str(e.get("title") or "Autobahn")).strip()
+            if wo not in g["wo"]:
+                g["wo"].append(wo)
+            g["lage"] += [z for z in rest[:-1] if z not in g["lage"]]
+            g["zu"] = g["zu"] or art == "closure" or str(e.get("isBlocked")).lower() == "true"
+    items = []
+    for (nummer, grund, zeiten), g in out.items():
+        geplant = g["beginn"] > heute
+        titel = "%s%s%s – %s" % ("Geplant: " if geplant else "", "Sperrung " if g["zu"] else "", g["wo"][0].replace(" | ", " "), grund)
+        items.append({"uid": "autobahn:%s:%s%s" % (nummer, hashlib.md5("|".join((grund,) + zeiten).encode("utf-8")).hexdigest()[:10], ":geplant" if geplant else ""),
+                      "titel": titel[:160], "text": " · ".join(list(zeiten) + g["lage"])[:3500], "url": source["url"], "termine": [],
+                      "datum": now.strftime("%Y-%m-%d") if geplant else g["beginn"], "laeuft_bis": None if geplant else g["ende"],
+                      "ort": g["wo"][0].replace(" | ", ", "), "lat": round(g["punkt"][0], 6), "lng": round(g["punkt"][1], 6)})
+    return items
+
+
+def fetch_autobahn(source, ctx):
+    zusammen = {"roadworks": [], "closure": []}
+    for url in source["api_urls"]:
+        data = ctx.http_json(url)
+        if not isinstance(data, dict) or not any(isinstance(data.get(k), list) for k in zusammen):
+            raise netutil.FetchError("Autobahn: unerwartetes Datenformat")
+        for k in zusammen:
+            zusammen[k] += data.get(k) or []
+    items = parse_autobahn(zusammen, source, ctx.now)
+    return items, {"gefunden": sum(map(len, zusammen.values())), "relevant": len(items)}
+
+
+_BAUTHEMA_RE = re.compile(r"baustelle|bauarbeiten|bauabschnitt|ausbauarbeiten|straßenbau|straßensanierung|fahrbahn|gehwegbau|sperrung|gesperrt|umleitung|halbseitig|"
+                          r"verkehrseinschränkung|einschränkungen im verkehr|rohrbruch|leitungsarbeiten|kanalarbeiten|kanalreinigung|\bEÜ\b|eisenbahnüberführung", re.IGNORECASE)
+
+
+def parse_datumsliste(html_src, base_url, pfad):
+    """Nachrichtenliste, in der vor jedem Link das Datum steht (Stadt Hohen Neuendorf)."""
+    out = []
+    for m in re.finditer(r"(\d\d)\.(\d\d)\.(\d{4})((?:(?!\d\d\.\d\d\.\d{4}).){0,800}?)<a\b[^>]*href=\"([^\"]+)\"[^>]*>(.*?)</a>", html_src or "", re.DOTALL):
+        url, titel = urljoin(base_url, _unescape(m.group(5))), html_to_text(m.group(6)).replace("\n", " ").strip()
+        if pfad in url and titel and url not in [e["url"] for e in out]:
+            out.append({"url": url, "titel": titel, "text": "", "datum": "%s-%s-%s" % (m.group(3), m.group(2), m.group(1))})
+    return out
+
+
+def _artikel_text(page, titel):
+    """Inhalt des <article>-Bereichs ohne Überschrift und ohne die Datumszeile am Anfang."""
+    m = re.search(r"<article\b[^>]*>(.*?)</article>", page or "", re.DOTALL | re.IGNORECASE)
+    if not m:
+        return ""
+    text = html_to_text(re.sub(r"<h1\b.*?</h1>", " ", m.group(1), flags=re.DOTALL | re.IGNORECASE)).strip()
+    return re.sub(r"^\((?:Update vom )?\d{1,2}\. \w+ \d{4}\)\s*", "", text)
+
+
+def fetch_gemeinde_baustellen(source, ctx):
+    """Nachbargemeinden: aus den allgemeinen Nachrichten nur Baustellen und Sperrungen übernehmen."""
+    grenze = (ctx.now - timedelta(days=ctx.config.get("retention_days", 120))).strftime("%Y-%m-%d")
+    if source.get("feed_url"):
+        try:
+            liste = parse_feed(ctx.http_text(source["feed_url"]))
+        except ET.ParseError as exc:
+            raise netutil.FetchError("Feed nicht lesbar: %s" % exc)
+    else:
+        liste = parse_datumsliste(ctx.http_text(source["listing_url"]), source["listing_url"], source["link_pfad"])
+    if not liste:
+        raise netutil.FetchError("keine Nachrichten auf der Übersichtsseite erkannt")
+    stats, items = {"gefunden": len(liste), "geladen": 0, "relevant": 0}, []
+    for e in liste:
+        if (e["datum"] or "9")[:10] < grenze or ausgeblendet(e, source) or not _BAUTHEMA_RE.search(e["titel"] + "\n" + e["text"]):
+            continue
+        stats["relevant"] += 1
+        key = "%s#%s" % (e["url"], (e["datum"] or "")[:10])  # die Gemeinde schreibt Artikel fort: neues Datum = neu lesen
+        if ctx.is_known(key, source):
+            continue
+        text = e["text"]
+        if not source.get("feed_url"):
+            if stats["geladen"] >= 4 or ctx.fetched_articles >= ctx.max_new:
+                continue  # der nächste Lauf macht weiter
+            ctx.fetched_articles += 1
+            stats["geladen"] += 1
+            time.sleep(source.get("pause_s", 0))  # Wunsch der Seite (robots.txt): Abstand zwischen zwei Abrufen
+            try:
+                text = _artikel_text(ctx.http_text(e["url"]), e["titel"])
+            except netutil.FetchError:
+                continue
+        ctx.seen[key] = {"relevant": True, "t": ctx.now_iso(), "kw": ctx.kw_for(source)}
+        items.append({"uid": e["url"], "titel": e["titel"], "text": text or e["titel"], "url": e["url"], "datum": e["datum"] or ctx.now_iso()})
+    return items, stats
 
 
 def parse_nina(data, now_iso):
@@ -2178,6 +2287,8 @@ FETCHERS = {
     "bvv_presse": fetch_bvv,
     "vbb_haltestellen": fetch_haltestellen,
     "baustellen_bb": fetch_baustellen_bb,
+    "autobahn": fetch_autobahn,
+    "gemeinde_baustellen": fetch_gemeinde_baustellen,
     "nolis": fetch_nolis,
     "nolis_termine": fetch_nolis_termine,
     "polizei_bb": fetch_polizei_bb,
