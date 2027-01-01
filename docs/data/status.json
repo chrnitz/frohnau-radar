@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2027-01-01T07:00:51Z",
+ "letzter_lauf": "2027-01-01T07:15:32Z",
  "quellen": [
   {
    "id": "polizei",
@@ -9,14 +9,14 @@
    "rev": null,
    "seiten": 1,
    "gefunden": 50,
-   "geladen": 0,
+   "geladen": 1,
    "relevant": 0,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T07:00:51Z",
-   "dauer_s": 0.7,
-   "letzter_lauf": "2027-01-01T07:00:51Z",
+   "zuletzt_ok": "2027-01-01T07:15:32Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2027-01-01T07:15:32Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -36,9 +36,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T07:00:51Z",
-   "dauer_s": 16.1,
-   "letzter_lauf": "2027-01-01T07:00:51Z",
+   "zuletzt_ok": "2027-01-01T07:15:32Z",
+   "dauer_s": 13.3,
+   "letzter_lauf": "2027-01-01T07:15:32Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -51,16 +51,16 @@
    "url": "https://www.berlin.de/ba-reinickendorf/aktuelles/pressemitteilungen/",
    "hinweis": "Blättert durch die Jahreslisten (50 Meldungen je Seite), bis die letzten 200 Tage erfasst sind. Nur Meldungen mit Bezug zu Frohnau oder Hermsdorf (unscharf: Straßen, Orte, Schreibvarianten). Noch nicht im Live-Betrieb geprüft.",
    "rev": null,
-   "seiten": 2,
-   "gefunden": 50,
+   "seiten": 3,
+   "gefunden": 100,
    "geladen": 24,
-   "relevant": 7,
+   "relevant": 12,
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T07:00:51Z",
-   "dauer_s": 24.2,
-   "letzter_lauf": "2027-01-01T07:00:51Z",
+   "zuletzt_ok": "2027-01-01T07:15:32Z",
+   "dauer_s": 12.6,
+   "letzter_lauf": "2027-01-01T07:15:32Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -78,9 +78,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T07:00:51Z",
-   "dauer_s": 5.6,
-   "letzter_lauf": "2027-01-01T07:00:51Z",
+   "zuletzt_ok": "2027-01-01T07:15:32Z",
+   "dauer_s": 5.7,
+   "letzter_lauf": "2027-01-01T07:15:32Z",
    "orte": [
     "frohnau"
    ]
@@ -97,9 +97,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T07:00:51Z",
-   "dauer_s": 5.6,
-   "letzter_lauf": "2027-01-01T07:00:51Z",
+   "zuletzt_ok": "2027-01-01T07:15:32Z",
+   "dauer_s": 5.5,
+   "letzter_lauf": "2027-01-01T07:15:32Z",
    "orte": [
     "hermsdorf"
    ]
@@ -110,15 +110,13 @@
    "url": "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/strassenbau/artikel.129276.php",
    "hinweis": "Liest die Übersicht der Bauvorhaben des Straßen- und Grünflächenamts. Gezeigt werden Vorhaben in Frohnau und Hermsdorf, deren geplantes Bauende noch nicht vorbei ist; fertige bleiben auf der Amtsseite oft stehen und werden hier ausgelassen.",
    "rev": null,
+   "status": "fehler",
+   "fehler": "FetchError: HTTP 429 (https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/strassenbau/artikel.129276.php)",
    "gefunden": 7,
    "relevant": 0,
-   "vor_ort": 3,
-   "laut_plan_beendet": 3,
-   "status": "ok",
-   "fehler": null,
    "zuletzt_ok": "2027-01-01T07:00:51Z",
-   "dauer_s": 0.7,
-   "letzter_lauf": "2027-01-01T07:00:51Z",
+   "dauer_s": 9.9,
+   "letzter_lauf": "2027-01-01T07:15:32Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -137,9 +135,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T07:00:51Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2027-01-01T07:00:51Z",
+   "zuletzt_ok": "2027-01-01T07:15:32Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2027-01-01T07:15:32Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -209,9 +207,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T07:00:51Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2027-01-01T07:00:51Z",
+   "zuletzt_ok": "2027-01-01T07:15:32Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2027-01-01T07:15:32Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -248,9 +246,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T07:00:51Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2027-01-01T07:00:51Z",
+   "zuletzt_ok": "2027-01-01T07:15:32Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2027-01-01T07:15:32Z",
    "orte": [
     "frohnau"
    ]
@@ -267,9 +265,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T07:00:51Z",
+   "zuletzt_ok": "2027-01-01T07:15:32Z",
    "dauer_s": 2.2,
-   "letzter_lauf": "2027-01-01T07:00:51Z",
+   "letzter_lauf": "2027-01-01T07:15:32Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -288,9 +286,9 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T07:00:51Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2027-01-01T07:00:51Z",
+   "zuletzt_ok": "2027-01-01T07:15:32Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2027-01-01T07:15:32Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -309,9 +307,9 @@
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T07:00:51Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2027-01-01T07:00:51Z",
+   "zuletzt_ok": "2027-01-01T07:15:32Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2027-01-01T07:15:32Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -329,9 +327,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/110000000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T07:00:51Z",
-   "dauer_s": 0.6,
-   "letzter_lauf": "2027-01-01T07:00:51Z",
+   "zuletzt_ok": "2027-01-01T07:15:32Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2027-01-01T07:15:32Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -479,9 +477,9 @@
    "offen": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T07:00:51Z",
-   "dauer_s": 2.3,
-   "letzter_lauf": "2027-01-01T07:00:51Z",
+   "zuletzt_ok": "2027-01-01T07:15:32Z",
+   "dauer_s": 1.7,
+   "letzter_lauf": "2027-01-01T07:15:32Z",
    "orte": [
     "glienicke"
    ]
@@ -518,9 +516,9 @@
    "offen": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T07:00:51Z",
+   "zuletzt_ok": "2027-01-01T07:15:32Z",
    "dauer_s": 0.8,
-   "letzter_lauf": "2027-01-01T07:00:51Z",
+   "letzter_lauf": "2027-01-01T07:15:32Z",
    "orte": [
     "glienicke"
    ]
@@ -593,9 +591,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T07:00:51Z",
-   "dauer_s": 1.3,
-   "letzter_lauf": "2027-01-01T07:00:51Z",
+   "zuletzt_ok": "2027-01-01T07:15:32Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2027-01-01T07:15:32Z",
    "orte": [
     "glienicke"
    ]
@@ -612,9 +610,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T07:00:51Z",
-   "dauer_s": 1.7,
-   "letzter_lauf": "2027-01-01T07:00:51Z",
+   "zuletzt_ok": "2027-01-01T07:15:32Z",
+   "dauer_s": 1.4,
+   "letzter_lauf": "2027-01-01T07:15:32Z",
    "orte": [
     "glienicke"
    ]
@@ -630,9 +628,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/120650000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T07:00:51Z",
+   "zuletzt_ok": "2027-01-01T07:15:32Z",
    "dauer_s": 0.3,
-   "letzter_lauf": "2027-01-01T07:00:51Z",
+   "letzter_lauf": "2027-01-01T07:15:32Z",
    "orte": [
     "glienicke"
    ]
@@ -794,14 +792,14 @@
    "url": "https://sbahn.berlin/en/plan-a-journey/rail-stations/hermsdorf/",
    "hinweis": "Wertet die Echtzeitdaten der nächsten 4 Stunden am S-Bahnhof Hermsdorf aus (S1, S85, Bus 326 und 806): amtliche Störungshinweise, ausfallende Abfahrten, Verspätungen über 10 Minuten. Steht derselbe Hinweis auch in Frohnau, erscheint er einmal für beide Orte. 0 Meldungen heißt: aktuell keine Störung. Lieferant ist die Community-Schnittstelle transport.rest, ohne Gewähr.",
    "rev": null,
-   "gefunden": 47,
+   "gefunden": 48,
    "relevant": 0,
    "dienst": "v6.vbb.transport.rest",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T07:00:51Z",
-   "dauer_s": 1.6,
-   "letzter_lauf": "2027-01-01T07:00:51Z",
+   "zuletzt_ok": "2027-01-01T07:15:32Z",
+   "dauer_s": 1.3,
+   "letzter_lauf": "2027-01-01T07:15:32Z",
    "orte": [
     "hermsdorf"
    ]
@@ -812,14 +810,14 @@
    "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
    "hinweis": "Wertet die Echtzeitdaten der nächsten 4 Stunden am S-Bahnhof Frohnau aus (S1, S85, Bus 125 und 220): amtliche Störungshinweise, ausfallende Abfahrten, Verspätungen über 10 Minuten. 0 Meldungen heißt: aktuell keine Störung. Lieferant ist die Community-Schnittstelle transport.rest, ohne Gewähr.",
    "rev": null,
-   "gefunden": 80,
+   "gefunden": 79,
    "relevant": 0,
    "dienst": "v6.vbb.transport.rest",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T07:00:51Z",
-   "dauer_s": 2.3,
-   "letzter_lauf": "2027-01-01T07:00:51Z",
+   "zuletzt_ok": "2027-01-01T07:15:32Z",
+   "dauer_s": 1.1,
+   "letzter_lauf": "2027-01-01T07:15:32Z",
    "orte": [
     "frohnau"
    ]
