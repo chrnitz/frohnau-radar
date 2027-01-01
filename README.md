@@ -59,6 +59,10 @@ Jede Meldung trägt ein Feld `orte` (`frohnau`, `hermsdorf`, `glienicke` oder me
 
 Die App merkt sich je Browser (`localStorage`, `frohnau-radar-besuch`), welche Meldungen schon da waren. Neue tragen „NEU“ und einen gelben Punkt auf der Karte. Nach 30 Minuten Pause (`BESUCH_PAUSE_MIN`) beginnt ein neuer Besuch. Es wird nichts an einen Server gesendet.
 
+## Filter zurücksetzen
+
+„↺ Zurücksetzen“ erscheint, sobald etwas gefiltert ist, und stellt alle Orte, alle Kategorien, 30 Tage, leere Suche und die ganze Karte wieder her. „✨ neu“ ist ein Schalter: Ein zweiter Druck stellt den Zustand davor wieder her. Filter ohne eigenen Knopf (Gruppe, Sammelpunkt) stehen als Hinweis auch auf der Karte.
+
 ## Baustellen
 
 - Der Zeitraum „Heute“ zeigt nur Meldungen und Termine mit dem heutigen Datum, dazu gültige Warnungen und Störungen.

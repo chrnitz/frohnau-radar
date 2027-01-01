@@ -210,3 +210,13 @@ body[data-view="liste"] .mapwrap,body[data-view="quellen"] .mapwrap,body[data-vi
 .banner.neu{background:rgba(217,164,65,.14)}
 .banner .knoepfe{display:flex;gap:6px;flex:none}
 .banner.neu button{border-color:#d9a441;color:#f0c36a}
+
+/* Zurücksetzen, Filterhinweis auf der Karte, kurzer Hinweis */
+.zurueck{flex:none;margin-left:auto;padding:5px 11px;border:1px solid var(--accent-d);border-radius:999px;background:var(--bg3);color:var(--accent);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+@media (max-width:640px){.top{position:relative}.zurueck{position:absolute;top:14px;right:14px}} /* neben dem Titel, damit nichts verrutscht */
+@media (max-width:385px){.zurueck .lang2{display:none}}
+.neuknopf[aria-pressed="true"]{background:#d9a441;color:#1a1300}
+.kartenhinweis{position:absolute;top:10px;left:54px;right:10px;z-index:850;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--accent-d);border-radius:8px;background:var(--bg2);color:var(--text);font-size:13px;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+.kartenhinweis button{flex:none;background:none;border:1px solid var(--accent-d);color:var(--accent);border-radius:6px;padding:4px 10px;cursor:pointer}
+@media (min-width:960px){.kartenhinweis{right:auto}}
+.kurz{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:2000;padding:9px 16px;border:1px solid var(--accent-d);border-radius:999px;background:var(--bg2);color:var(--text);font-size:14px;white-space:nowrap;box-shadow:0 3px 14px rgba(0,0,0,.6)}

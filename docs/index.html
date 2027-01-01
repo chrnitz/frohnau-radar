@@ -7,7 +7,7 @@
 <title>Frohnauer Radar</title>
 <meta name="description" content="Lokale Meldungen aus Berlin-Frohnau, Hermsdorf und Glienicke/Nordbahn: Polizei, Verkehr, Baustellen, Verwaltung und mehr – automatisch aus öffentlichen Quellen, auf der Karte verortet.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=26">
+<link rel="stylesheet" href="style.css?v=27">
 </head>
 <body data-view="karte">
 <header class="top">
@@ -18,6 +18,7 @@
       <p class="sub">Frohnau, Hermsdorf, Glienicke · Meldungen aus öffentlichen Quellen</p>
     </div>
   </div>
+  <button id="zurueck" class="zurueck" type="button" title="Alle Filter zurücksetzen und die ganze Karte zeigen" aria-label="Zurücksetzen" hidden>↺<span class="lang2"> Zurücksetzen</span></button>
   <div class="standzeile"><button id="neu" class="neuknopf" type="button" title="Neu seit deinem letzten Besuch" hidden></button><div class="stand" id="stand" aria-live="polite">Lade Daten …</div></div>
 </header>
 
@@ -51,6 +52,7 @@
   <section class="mapwrap" id="mapwrap" aria-label="Karte">
     <div id="map"></div>
     <div class="maperror" id="maperror" hidden>Die Karte konnte nicht geladen werden (Leaflet nicht erreichbar). Die Meldungen findest du unter „Meldungen".</div>
+    <div class="kartenhinweis" id="kartenhinweis" hidden></div>
     <article class="detail" id="detail" hidden></article>
   </section>
 
@@ -73,6 +75,8 @@
   <button data-view="quellen"><span aria-hidden="true">🔗</span>Quellen</button>
 </nav>
 
+<div id="kurz" class="kurz" role="status" hidden></div>
+
 <dialog id="notdienst" aria-labelledby="ndtitel">
   <div class="ndkopf"><b id="ndtitel">💊 Apotheken-Notdienst Reinickendorf</b><button id="ndzu" type="button" aria-label="Schließen">✕</button></div>
   <p class="hint">Im Fenster auf „Suchen“ tippen: Es zeigt die Apotheken, die jetzt Notdienst haben. Steht keine passende dabei, „auch in benachbarten Bezirken suchen“ ankreuzen. Der Notdienst wechselt um 9 Uhr. Dienste ändern sich manchmal kurzfristig, im Zweifel vorher anrufen.</p>
@@ -80,6 +84,6 @@
   <p class="hint">Ein Angebot der Apothekerkammer Berlin. Fenster bleibt leer? <a href="https://www.akberlin.de/patientinnen/notdienstfinder" target="_blank" rel="noopener noreferrer">Direkt bei der Kammer öffnen</a> · <a id="ndaponet" target="_blank" rel="noopener noreferrer">Suche mit Umland (aponet)</a></p>
 </dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="app.js?v=30"></script>
+<script src="app.js?v=31"></script>
 </body>
 </html>

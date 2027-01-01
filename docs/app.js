@@ -194,14 +194,60 @@ function speichereBesuch(b) {
 }
 const istNeu = (m) => !!state.bekannt && !state.bekannt.has(m.id);
 function allesGelesen() {
-  state.nurNeu = false;
+  neuAus();
   if (state.besuch) speichereBesuch({ ...state.besuch, basis: (state.data.meldungen || []).map((m) => m.id) });
   renderAll();
 }
+/* „Nur neue“ ist ein Schalter: Ein zweiter Druck stellt Suche, Kategorie, Termine und Ansicht wieder so her wie davor.
+   Was man währenddessen selbst an Suche oder Kategorie ändert, bleibt. */
 function zeigeNeue() {
+  if (state.nurNeu) { neuAus(); renderAll(); return; }
+  const { cat, termine, q, view } = state;
+  state.vorNeu = { cat, termine, q, view };
   Object.assign(state, { nurNeu: true, cat: "all", termine: false, idFilter: null, onlyApprox: null, q: "" });
   $("search").value = "";
   selectItem(null); setView("liste"); renderAll();
+}
+function neuAus() {
+  const v = state.vorNeu;
+  if (state.nurNeu && v) {
+    Object.assign(state, { cat: v.cat, termine: v.termine, q: v.q });
+    $("search").value = v.q;
+    if (state.view === "liste" && v.view === "karte") setView("karte");
+  }
+  state.nurNeu = false; state.vorNeu = null;
+}
+
+/* Filter, die kein eigener Knopf anzeigt. Der Hinweis steht über der Liste und auf der Karte. */
+function sonderFilter() {
+  if (state.idFilter) return "Meldungen an diesem Ort";
+  if (state.onlyApprox) return "Nur Meldungen ohne genauen Ort (" + ortsnamen([state.onlyApprox]) + ")";
+  return null;
+}
+const ohneSonderFilter = () => { state.idFilter = null; state.onlyApprox = null; };
+const START_TAGE = 30;
+const istGefiltert = () => state.orte.length < Object.keys(ORTE).length || state.cat !== "all" || !!state.q.trim() || state.days !== START_TAGE || state.termine || !!state.nurNeu || !!sonderFilter();
+function zuruecksetzen() {
+  ohneSonderFilter();
+  Object.assign(state, { nurNeu: false, vorNeu: null, cat: "all", termine: false, q: "", days: START_TAGE, selected: null, kartenStand: null,
+    orte: Object.keys(ORTE), zeigeApo: false, zeigeLade: false, zeigeHalt: false });
+  $("search").value = ""; $("days").value = String(START_TAGE);
+  try { localStorage.setItem("frohnau-radar-tage", String(START_TAGE)); localStorage.setItem("frohnau-radar-orte-2", state.orte.join(",")); } catch (e) { /* Speicher gesperrt */ }
+  renderAll(); zeigeOrte();
+  if (state.view === "sbahn") loadSbahn();
+}
+function renderFilterHinweis() {
+  $("zurueck").hidden = !istGefiltert();
+  $("neu").setAttribute("aria-pressed", String(!!state.nurNeu));
+  const text = sonderFilter() || (state.nurNeu ? "Nur neue Meldungen" : null), box = $("kartenhinweis");
+  box.hidden = !text;
+  if (text) box.replaceChildren(h("span", null, text), h("button", { type: "button", onclick: () => { ohneSonderFilter(); neuAus(); renderAll(); } }, "Alle zeigen"));
+}
+let hinweisTimer = null;
+function kurzHinweis(text) {
+  $("kurz").textContent = text; $("kurz").hidden = false;
+  clearTimeout(hinweisTimer);
+  hinweisTimer = setTimeout(() => { $("kurz").hidden = true; }, 2500);
 }
 
 /* Frohnau steht fest in orte.json, Hermsdorf und Glienicke holt der Collector aus OpenStreetMap (orte_osm.json).
@@ -237,8 +283,9 @@ const visible = () => base().filter((m) => state.cat === "all" || m.kategorie ==
 
 /* ---------------------------------------------------------------- Rendern */
 function renderAll() {
-  if (state.nurNeu && !ortMeldungen().some(istNeu)) state.nurNeu = false;
-  renderOrtButtons(); renderStand(); renderTermineButton(); renderChips(); renderList(); renderMap(); renderDetail(); renderSources();
+  if (state.nurNeu && !ortMeldungen().some(istNeu)) neuAus();
+  if (state.selected && !visible().some((m) => m.id === state.selected)) { state.selected = null; kartenStandZurueck(); } // passt nicht mehr zum Filter
+  renderFilterHinweis(); renderOrtButtons(); renderStand(); renderTermineButton(); renderChips(); renderList(); renderMap(); renderDetail(); renderSources();
 }
 
 function renderOrtButtons() {
@@ -248,10 +295,10 @@ function renderOrtButtons() {
 /* Alle gedrückt = alles, sonst nur die eingeschalteten Orte. Der Speichername trägt eine 2, damit Glienicke bei allen einmal eingeschaltet startet. Der letzte aktive bleibt an, sonst wäre die Seite leer. */
 function toggleOrt(id) {
   const an = state.orte.includes(id);
-  if (an && state.orte.length === 1) return;
+  if (an && state.orte.length === 1) { kurzHinweis("Ein Ort muss an bleiben"); return; }
   state.orte = Object.keys(ORTE).filter((o) => (o === id ? !an : state.orte.includes(o)));
   try { localStorage.setItem("frohnau-radar-orte-2", state.orte.join(",")); } catch (e) { /* Speicher gesperrt: gilt nur bis zum Neuladen */ }
-  state.idFilter = null; state.onlyApprox = null; state.selected = null;
+  ohneSonderFilter(); state.selected = null; state.kartenStand = null;
   renderAll();
   zeigeOrte();
   if (state.view === "sbahn") { $("sbahn").replaceChildren(h("div", { class: "empty" }, "Lade Abfahrten …")); loadSbahn(); }
@@ -271,7 +318,7 @@ function renderStand() {
   const t = state.lauf || (state.status && state.status.letzter_lauf);
   $("stand").textContent = t ? "geprüft " + ago(t) + " · " + n + " Meldungen" : n + " Meldungen";
   const neu = base().filter(istNeu).length;
-  $("neu").hidden = !neu;
+  $("neu").hidden = !neu && !state.nurNeu;
   $("neu").textContent = "✨ " + neu + " neu";
 }
 
@@ -287,7 +334,7 @@ function renderChips() {
   const box = $("chips");
   box.replaceChildren(...CATS.map((c) => {
     const n = c.id === "all" ? items.length : items.filter((m) => m.kategorie === c.id).length;
-    return h("button", { class: "chip", style: "--c:" + c.color, "aria-pressed": String(state.cat === c.id), onclick: () => { state.cat = c.id; state.idFilter = null; selectItem(null); renderAll(); } },
+    return h("button", { class: "chip", style: "--c:" + c.color, "aria-pressed": String(state.cat === c.id), onclick: () => { state.cat = c.id; if (state.vorNeu) state.vorNeu.cat = c.id; ohneSonderFilter(); selectItem(null); renderAll(); } },
       c.icon + " " + c.label, h("span", { class: "n" }, n));
   }));
 }
@@ -300,8 +347,8 @@ function renderList() {
   box.replaceChildren();
   if (state.onlyApprox || state.idFilter) {
     box.append(h("div", { class: "banner" },
-      h("span", null, state.idFilter ? "Meldungen an diesem Ort" : "Nur Meldungen ohne genauen Ort (" + ortsnamen([state.onlyApprox]) + ")"),
-      h("button", { onclick: () => { state.onlyApprox = null; state.idFilter = null; renderAll(); } }, "Alle zeigen")));
+      h("span", null, sonderFilter()),
+      h("button", { onclick: () => { ohneSonderFilter(); renderAll(); } }, "Alle zeigen")));
   }
   const hinweis = ["all", "verkehr"].includes(state.cat) && !state.termine && !state.idFilter && !state.onlyApprox && !state.q ? stoerungsHinweis() : null;
   if (hinweis) box.append(h("div", { class: "banner" }, h("span", null, hinweis)));
@@ -310,7 +357,7 @@ function renderList() {
     box.append(h("div", { class: "banner neu" },
       h("span", null, "✨ " + (neu === 1 ? "1 neue Meldung" : neu + " neue Meldungen") + " seit deinem letzten Besuch" + (state.besuch.davor ? " (" + ago(new Date(state.besuch.davor).toISOString()) + ")" : "")),
       h("div", { class: "knoepfe" },
-        h("button", { onclick: () => { if (state.nurNeu) { state.nurNeu = false; renderAll(); } else zeigeNeue(); } }, state.nurNeu ? "Alle zeigen" : "Nur neue"),
+        h("button", { onclick: zeigeNeue }, state.nurNeu ? "Alle zeigen" : "Nur neue"),
         h("button", { onclick: allesGelesen }, "Gelesen"))));
   }
   if (!items.length) {
@@ -342,6 +389,7 @@ function initMap() {
   layer = L.layerGroup().addTo(map);
   orteLayer = { apo: L.layerGroup(), lade: L.layerGroup(), halt: L.layerGroup() };
   map.on("click", () => selectItem(null));
+  map.on("dragstart", () => { state.kartenStand = null; }); // selbst verschoben: Ausschnitt behalten
   map.on("zoomend", () => renderMap());
 }
 
@@ -378,12 +426,15 @@ function renderOrte() {
   const defs = [["apo", "apotheken", "💊", "zeigeApo"], ["lade", "laden", "🔌", "zeigeLade"]];
   for (const [kind, key, icon, flag] of defs) {
     const lg = orteLayer[kind];
-    lg.clearLayers();
     const hier = festeOrteHier(key);
     const hatOrte = hier.length > 0;
     const on = !!state[flag] && hatOrte;
     const b = $(kind);
     if (b) { b.setAttribute("aria-pressed", on ? "true" : "false"); b.disabled = !hatOrte; }
+    const stand = on ? JSON.stringify(hier) : ""; // nur bei Änderung neu zeichnen, sonst ginge ein offenes Fenster beim Zoomen zu
+    if (stand === (lg.stand || "")) continue;
+    lg.stand = stand;
+    lg.clearLayers();
     if (!on) { map.removeLayer(lg); continue; }
     for (const a of hier) {
       L.marker([a.lat, a.lng], { zIndexOffset: -100, icon: L.divIcon({ className: "", iconSize: [26, 26], iconAnchor: [13, 13],
@@ -415,7 +466,7 @@ function renderHaltestellen() {
     L.marker([s.lat, s.lng], { zIndexOffset: s.bahn ? -150 : -200, title: s.name, alt: "Haltestelle " + s.name, icon: L.divIcon({ className: "", iconSize: [26, 26], iconAnchor: [13, 13],
       html: '<div class="halt' + (s.bahn ? " bahn" : "") + '">' + (s.bahn ? "S" : "H") + "</div>" }) })
       .bindPopup(box, { className: "haltpopup", minWidth: 250, maxWidth: 290 })
-      .on("popupopen", (e) => { haltState.offen = s.id; if (state.selected) selectItem(null); zeigeAbfahrten(s, box, e.popup, true); })
+      .on("popupopen", (e) => { haltState.offen = s.id; if (state.selected) { state.kartenStand = null; selectItem(null); } zeigeAbfahrten(s, box, e.popup, true); })
       .on("popupclose", () => { if (haltState.offen === s.id) { haltState.offen = null; clearTimeout(haltState.timer); } })
       .addTo(orteLayer.halt);
   }
@@ -564,14 +615,30 @@ function renderSources() {
 }
 
 /* ---------------------------------------------------------------- Interaktion */
+/* Kartenausschnitt von vor dem Öffnen einer Meldung wiederherstellen */
+function kartenStandZurueck() {
+  const s = state.kartenStand;
+  state.kartenStand = null;
+  if (!map || !s) return;
+  if (state.neuAusrichten) zeigeOrte();
+  else map.setView(s.mitte, s.zoom, { animate: false });
+}
+/* Apotheken, Ladesäulen und Haltestellen gibt es nur auf der Karte: beim Einschalten dorthin wechseln, falls sie nicht zu sehen ist. */
+function schalteEbene(flag, zeichne) {
+  state[flag] = !state[flag];
+  if (state[flag] && !$("map").offsetWidth) setView("karte");
+  zeichne();
+}
 function selectItem(id, opts) {
   opts = opts || {};
+  if (!id) kartenStandZurueck();
   state.selected = id;
   const m = id && (state.data.meldungen || []).find((x) => x.id === id);
   if (opts.toMap) setView("karte");
   renderList(); renderMap(); renderDetail();
   if (m && opts.fly && map && m.lat != null) {
-    setTimeout(() => { map.invalidateSize(); map.flyTo([m.lat, m.lng], Math.max(map.getZoom(), 16), { duration: 0.8 }); }, 60);
+    if (!state.kartenStand) state.kartenStand = { mitte: map.getCenter(), zoom: map.getZoom() };
+    setTimeout(() => { if (state.selected !== id) return; map.invalidateSize(); map.flyTo([m.lat, m.lng], Math.max(map.getZoom(), 16), { duration: 0.8 }); }, 60);
   }
 }
 
@@ -757,7 +824,7 @@ async function loadSbahn() {
 function init() {
   document.querySelectorAll(".tabbar button").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
   document.querySelectorAll(".ptabs button").forEach((b) => b.addEventListener("click", () => setView(b.dataset.tab)));
-  $("search").addEventListener("input", (e) => { state.q = e.target.value; renderChips(); renderList(); renderMap(); });
+  $("search").addEventListener("input", (e) => { state.q = e.target.value; if (state.vorNeu) state.vorNeu.q = state.q; renderAll(); });
   // Gewählten Zeitraum merken (nur dieses Gerät, nur der Wert), damit er beim Neuladen erhalten bleibt
   try {
     const saved = localStorage.getItem("frohnau-radar-tage");
@@ -768,8 +835,8 @@ function init() {
     if (orte.length) state.orte = orte;
   } catch (e) { /* Speicher gesperrt: alle Orte */ }
   for (const id of Object.keys(ORTE)) $("ort-" + id).addEventListener("click", () => toggleOrt(id));
-  $("apo").addEventListener("click", () => { state.zeigeApo = !state.zeigeApo; renderOrte(); });
-  $("lade").addEventListener("click", () => { state.zeigeLade = !state.zeigeLade; renderOrte(); });
+  $("apo").addEventListener("click", () => schalteEbene("zeigeApo", renderOrte));
+  $("lade").addEventListener("click", () => schalteEbene("zeigeLade", renderOrte));
   // Erfassungsphase, weil Leaflet Klicks in Kartenfenstern nicht weitergibt
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest("[data-notdienst]");
@@ -778,12 +845,14 @@ function init() {
   $("ndzu").addEventListener("click", () => $("notdienst").close());
   $("notdienst").addEventListener("click", (e) => { if (e.target === $("notdienst")) $("notdienst").close(); });
   $("notdienst").addEventListener("close", () => $("ndrahmen").replaceChildren());
-  $("halt").addEventListener("click", () => { state.zeigeHalt = !state.zeigeHalt; renderHaltestellen(); });
+  $("halt").addEventListener("click", () => schalteEbene("zeigeHalt", renderHaltestellen));
   $("neu").addEventListener("click", zeigeNeue);
+  $("zurueck").addEventListener("click", zuruecksetzen);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) load().catch(() => {}); }); // zurück auf der Seite: frisch laden
-  $("termine").addEventListener("click", () => { state.nurNeu = false; state.termine = !state.termine; state.idFilter = null; selectItem(null); renderAll(); });
+  $("termine").addEventListener("click", () => { const an = !state.termine; neuAus(); state.termine = an; ohneSonderFilter(); selectItem(null); renderAll(); });
   $("days").addEventListener("change", (e) => {
     state.days = parseInt(e.target.value, 10);
+    ohneSonderFilter();
     try { localStorage.setItem("frohnau-radar-tage", e.target.value); } catch (err) { /* ignorieren */ }
     renderAll();
   });
