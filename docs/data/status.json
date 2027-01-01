@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2027-01-01T03:00:54Z",
+ "letzter_lauf": "2027-01-01T03:15:35Z",
  "quellen": [
   {
    "id": "polizei",
@@ -14,9 +14,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T03:00:54Z",
-   "dauer_s": 0.6,
-   "letzter_lauf": "2027-01-01T03:00:54Z",
+   "zuletzt_ok": "2027-01-01T03:15:35Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2027-01-01T03:15:35Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -36,9 +36,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T03:00:54Z",
-   "dauer_s": 14.3,
-   "letzter_lauf": "2027-01-01T03:00:54Z",
+   "zuletzt_ok": "2027-01-01T03:15:35Z",
+   "dauer_s": 17.2,
+   "letzter_lauf": "2027-01-01T03:15:35Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -58,9 +58,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T03:00:54Z",
-   "dauer_s": 12.7,
-   "letzter_lauf": "2027-01-01T03:00:54Z",
+   "zuletzt_ok": "2027-01-01T03:15:35Z",
+   "dauer_s": 15.9,
+   "letzter_lauf": "2027-01-01T03:15:35Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -72,15 +72,13 @@
    "url": "https://die-dorfzeitung.de/category/frohnau/",
    "hinweis": "Alle Artikel der Kategorie Frohnau, bis zu vier Feed-Seiten (ca. 40 Artikel). Die Anzahl unter „mit Frohnau-Bezug“ umfasst auch früher übernommene Artikel.",
    "rev": null,
+   "status": "fehler",
+   "fehler": "FetchError: HTTP 500 (https://die-dorfzeitung.de/category/frohnau/)",
    "gefunden": 40,
-   "geladen": 0,
    "relevant": 40,
-   "quelle": "feed",
-   "status": "ok",
-   "fehler": null,
    "zuletzt_ok": "2027-01-01T03:00:54Z",
-   "dauer_s": 6.1,
-   "letzter_lauf": "2027-01-01T03:00:54Z",
+   "dauer_s": 60.1,
+   "letzter_lauf": "2027-01-01T03:15:35Z",
    "orte": [
     "frohnau"
    ]
@@ -91,15 +89,13 @@
    "url": "https://die-dorfzeitung.de/category/hermsdorf/",
    "hinweis": "Alle Artikel der Kategorie Hermsdorf, bis zu vier Feed-Seiten. Artikel, die auch in der Kategorie Frohnau stehen, erscheinen einmal und zählen für beide Ortsteile.",
    "rev": null,
+   "status": "fehler",
+   "fehler": "FetchError: TimeoutError: The read operation timed out (https://die-dorfzeitung.de/category/hermsdorf/)",
    "gefunden": 40,
-   "geladen": 0,
    "relevant": 40,
-   "quelle": "feed",
-   "status": "ok",
-   "fehler": null,
    "zuletzt_ok": "2027-01-01T03:00:54Z",
-   "dauer_s": 5.7,
-   "letzter_lauf": "2027-01-01T03:00:54Z",
+   "dauer_s": 119.8,
+   "letzter_lauf": "2027-01-01T03:15:35Z",
    "orte": [
     "hermsdorf"
    ]
@@ -116,9 +112,9 @@
    "laut_plan_beendet": 3,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T03:00:54Z",
-   "dauer_s": 0.7,
-   "letzter_lauf": "2027-01-01T03:00:54Z",
+   "zuletzt_ok": "2027-01-01T03:15:35Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2027-01-01T03:15:35Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -137,9 +133,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T03:00:54Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2027-01-01T03:00:54Z",
+   "zuletzt_ok": "2027-01-01T03:15:35Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2027-01-01T03:15:35Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -189,9 +185,9 @@
    "zeitraum": "2027-01-01 bis 2027-04-11",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T01:15:35Z",
-   "dauer_s": 3.0,
-   "letzter_lauf": "2027-01-01T01:15:35Z",
+   "zuletzt_ok": "2027-01-01T03:15:35Z",
+   "dauer_s": 3.4,
+   "letzter_lauf": "2027-01-01T03:15:35Z",
    "orte": [
     "frohnau"
    ]
@@ -209,9 +205,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T03:00:54Z",
+   "zuletzt_ok": "2027-01-01T03:15:35Z",
    "dauer_s": 0.9,
-   "letzter_lauf": "2027-01-01T03:00:54Z",
+   "letzter_lauf": "2027-01-01T03:15:35Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -248,9 +244,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T03:00:54Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2027-01-01T03:00:54Z",
+   "zuletzt_ok": "2027-01-01T03:15:35Z",
+   "dauer_s": 1.2,
+   "letzter_lauf": "2027-01-01T03:15:35Z",
    "orte": [
     "frohnau"
    ]
@@ -267,9 +263,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T03:00:54Z",
-   "dauer_s": 2.3,
-   "letzter_lauf": "2027-01-01T03:00:54Z",
+   "zuletzt_ok": "2027-01-01T03:15:35Z",
+   "dauer_s": 2.1,
+   "letzter_lauf": "2027-01-01T03:15:35Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -288,9 +284,9 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T03:00:54Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2027-01-01T03:00:54Z",
+   "zuletzt_ok": "2027-01-01T03:15:35Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2027-01-01T03:15:35Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -303,15 +299,15 @@
    "url": "https://viz.berlin.de/verkehr-in-berlin/baustellen-sperrungen-und-sonstige-storungen/",
    "hinweis": "Rohdaten der Landesmeldestelle, mehr Meldungen als die Verkehrsredaktion. Datumsformat dd.mm.yyyy wird ggf. nicht gelesen.",
    "rev": null,
-   "gefunden": 307,
+   "gefunden": 308,
    "relevant": 1,
    "quelle": "https://api.viz.berlin.de/tic3/baustellen_sperrungen_tic.json",
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T03:00:54Z",
-   "dauer_s": 0.7,
-   "letzter_lauf": "2027-01-01T03:00:54Z",
+   "zuletzt_ok": "2027-01-01T03:15:35Z",
+   "dauer_s": 1.1,
+   "letzter_lauf": "2027-01-01T03:15:35Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -329,9 +325,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/110000000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T03:00:54Z",
-   "dauer_s": 0.5,
-   "letzter_lauf": "2027-01-01T03:00:54Z",
+   "zuletzt_ok": "2027-01-01T03:15:35Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2027-01-01T03:15:35Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -479,9 +475,9 @@
    "offen": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T03:00:54Z",
-   "dauer_s": 3.2,
-   "letzter_lauf": "2027-01-01T03:00:54Z",
+   "zuletzt_ok": "2027-01-01T03:15:35Z",
+   "dauer_s": 2.5,
+   "letzter_lauf": "2027-01-01T03:15:35Z",
    "orte": [
     "glienicke"
    ]
@@ -518,9 +514,9 @@
    "offen": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T03:00:54Z",
-   "dauer_s": 0.8,
-   "letzter_lauf": "2027-01-01T03:00:54Z",
+   "zuletzt_ok": "2027-01-01T03:15:35Z",
+   "dauer_s": 0.9,
+   "letzter_lauf": "2027-01-01T03:15:35Z",
    "orte": [
     "glienicke"
    ]
@@ -593,9 +589,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T03:00:54Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2027-01-01T03:00:54Z",
+   "zuletzt_ok": "2027-01-01T03:15:35Z",
+   "dauer_s": 1.4,
+   "letzter_lauf": "2027-01-01T03:15:35Z",
    "orte": [
     "glienicke"
    ]
@@ -606,15 +602,13 @@
    "url": "https://die-dorfzeitung.de/?s=Glienicke%2FNordbahn",
    "hinweis": "Artikel mit dem Schlagwort Glienicke/Nordbahn. Eine eigene Rubrik für Glienicke gibt es nicht.",
    "rev": null,
+   "status": "fehler",
+   "fehler": "FetchError: TimeoutError: The read operation timed out (https://die-dorfzeitung.de/?s=Glienicke%2FNordbahn)",
    "gefunden": 10,
-   "geladen": 0,
    "relevant": 4,
-   "quelle": "feed",
-   "status": "ok",
-   "fehler": null,
    "zuletzt_ok": "2027-01-01T03:00:54Z",
-   "dauer_s": 1.5,
-   "letzter_lauf": "2027-01-01T03:00:54Z",
+   "dauer_s": 139.7,
+   "letzter_lauf": "2027-01-01T03:15:35Z",
    "orte": [
     "glienicke"
    ]
@@ -630,9 +624,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/120650000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T03:00:54Z",
+   "zuletzt_ok": "2027-01-01T03:15:35Z",
    "dauer_s": 0.3,
-   "letzter_lauf": "2027-01-01T03:00:54Z",
+   "letzter_lauf": "2027-01-01T03:15:35Z",
    "orte": [
     "glienicke"
    ]
@@ -794,14 +788,14 @@
    "url": "https://sbahn.berlin/en/plan-a-journey/rail-stations/hermsdorf/",
    "hinweis": "Wertet die Echtzeitdaten der nächsten 4 Stunden am S-Bahnhof Hermsdorf aus (S1, S85, Bus 326 und 806): amtliche Störungshinweise, ausfallende Abfahrten, Verspätungen über 10 Minuten. Steht derselbe Hinweis auch in Frohnau, erscheint er einmal für beide Orte. 0 Meldungen heißt: aktuell keine Störung. Lieferant ist die Community-Schnittstelle transport.rest, ohne Gewähr.",
    "rev": null,
-   "gefunden": 31,
+   "gefunden": 32,
    "relevant": 1,
    "dienst": "v6.vbb.transport.rest",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T03:00:54Z",
-   "dauer_s": 2.9,
-   "letzter_lauf": "2027-01-01T03:00:54Z",
+   "zuletzt_ok": "2027-01-01T03:15:35Z",
+   "dauer_s": 1.5,
+   "letzter_lauf": "2027-01-01T03:15:35Z",
    "orte": [
     "hermsdorf"
    ]
@@ -812,14 +806,14 @@
    "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
    "hinweis": "Wertet die Echtzeitdaten der nächsten 4 Stunden am S-Bahnhof Frohnau aus (S1, S85, Bus 125 und 220): amtliche Störungshinweise, ausfallende Abfahrten, Verspätungen über 10 Minuten. 0 Meldungen heißt: aktuell keine Störung. Lieferant ist die Community-Schnittstelle transport.rest, ohne Gewähr.",
    "rev": null,
-   "gefunden": 49,
+   "gefunden": 53,
    "relevant": 1,
    "dienst": "v6.vbb.transport.rest",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-01T03:00:54Z",
-   "dauer_s": 0.7,
-   "letzter_lauf": "2027-01-01T03:00:54Z",
+   "zuletzt_ok": "2027-01-01T03:15:35Z",
+   "dauer_s": 2.0,
+   "letzter_lauf": "2027-01-01T03:15:35Z",
    "orte": [
     "frohnau"
    ]
