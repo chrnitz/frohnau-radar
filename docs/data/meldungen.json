@@ -1,6 +1,6 @@
 {
- "generiert": "2027-01-01T13:45:45Z",
- "anzahl": 421,
+ "generiert": "2027-01-01T13:51:46Z",
+ "anzahl": 428,
  "meldungen": [
   {
    "id": "viz_tic:3a7811e4724b",
@@ -9,13 +9,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2027-01-01T13:45:45Z",
+   "datum": "2027-01-01T13:51:46Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T13:45:45Z",
+   "abgerufen": "2027-01-01T13:51:46Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -35,7 +35,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-01T13:45:45Z",
+   "abgerufen": "2027-01-01T13:51:46Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -1910,6 +1910,26 @@
    ]
   },
   {
+   "id": "hohen_neuendorf:d148a9723d21",
+   "quelle": "hohen_neuendorf",
+   "quelle_name": "Stadt Hohen Neuendorf – Baustellen und Sperrungen",
+   "titel": "Bauarbeiten um den Maria-Weber-Platz",
+   "text": "Die Arbeiten an der Schmutzwasserkanalisation im Zentrum Hohen Neuendorfs werden ab Anfang Januar ausgeweitet. Nach wie vor ist dort die Triftstraße bis voraussichtlich 31. März 2027 vollständig gesperrt. Ab dem 4.",
+   "url": "https://hohen-neuendorf.de/de/stadt-leben/aktuelles/bauarbeiten-um-den-maria-weber-platz",
+   "datum": "2026-12-28",
+   "kategorie": "verkehr",
+   "ort": "Maria-Weber-Platz, Hohen Neuendorf",
+   "lat": 52.672754,
+   "lng": 13.281674,
+   "genauigkeit": "adresse",
+   "abgerufen": "2027-01-01T13:51:46Z",
+   "orte": [
+    "frohnau",
+    "glienicke"
+   ],
+   "laeuft_bis": "2027-08-30"
+  },
+  {
    "id": "feuerwehr_glienicke:5269c6d5740b",
    "quelle": "feuerwehr_glienicke",
    "quelle_name": "Freiwillige Feuerwehr Glienicke/Nordbahn – Einsätze",
@@ -1940,7 +1960,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-01T13:45:45Z",
+   "abgerufen": "2027-01-01T13:51:46Z",
    "orte": [
     "hermsdorf"
    ]
@@ -2120,7 +2140,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-01T13:45:45Z",
+   "abgerufen": "2027-01-01T13:51:46Z",
    "orte": [
     "hermsdorf"
    ],
@@ -2198,7 +2218,7 @@
    "lat": 52.63544,
    "lng": 13.295141,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T13:45:45Z",
+   "abgerufen": "2027-01-01T13:51:46Z",
    "orte": [
     "frohnau"
    ],
@@ -2261,6 +2281,27 @@
    ]
   },
   {
+   "id": "autobahn:b95ff3127ff6",
+   "quelle": "autobahn",
+   "quelle_name": "Autobahn A111 und A10 – Baustellen und Sperrungen",
+   "titel": "Sperrung A111 Stolpe - Stolper Heide – Tank- und Rastanlage Stolper Heide, A111, Kompensation Brückenbauwerke",
+   "text": "Beginn: 14.12.26 um 13:30 Uhr · Ende: 30.04.27 um 23:45 Uhr · (Ende der Gesamtmaßnahme: 30.04.27) · A111: Dreieck Oranienburg -> Charlottenburg, zwischen 0.5 km hinter AS Stolpe und 0.4 km vor Stolper Heide · Länge: konnte nicht ermittelt werden",
+   "url": "https://www.autobahn.de/",
+   "datum": "2026-12-14",
+   "kategorie": "verkehr",
+   "ort": "A111, Stolpe - Stolper Heide",
+   "lat": 52.647531,
+   "lng": 13.243032,
+   "genauigkeit": "adresse",
+   "abgerufen": "2027-01-01T13:51:46Z",
+   "orte": [
+    "frohnau",
+    "hermsdorf",
+    "glienicke"
+   ],
+   "laeuft_bis": "2027-04-30"
+  },
+  {
    "id": "feuerwehr_glienicke:9ea1ed520a6a",
    "quelle": "feuerwehr_glienicke",
    "quelle_name": "Freiwillige Feuerwehr Glienicke/Nordbahn – Einsätze",
@@ -2275,6 +2316,25 @@
    "genauigkeit": "wache",
    "abgerufen": "2027-01-01T13:45:45Z",
    "orte": [
+    "glienicke"
+   ]
+  },
+  {
+   "id": "hohen_neuendorf:4bd453d1d2b9",
+   "quelle": "hohen_neuendorf",
+   "quelle_name": "Stadt Hohen Neuendorf – Baustellen und Sperrungen",
+   "titel": "EÜ Karl-Marx-Str.: Erneute Verschiebung",
+   "text": "Im Folgenden zitieren wir eine aktuelle Mitteilung der DB InfraGO AG zum Bauprojekt EÜ Karl-Marx-Straße: Die für 2026 geplante Freigabe der Karl-Marx-Straße für den Kfz-Verkehr und Radfahrende verzögert sich leider.",
+   "url": "https://hohen-neuendorf.de/de/stadt-leben/aktuelles/eu-karl-marx-str-erneute-verschiebung",
+   "datum": "2026-12-14",
+   "kategorie": "verkehr",
+   "ort": "Karl-Marx-Straße, Hohen Neuendorf",
+   "lat": 52.673446,
+   "lng": 13.27316,
+   "genauigkeit": "adresse",
+   "abgerufen": "2027-01-01T13:51:46Z",
+   "orte": [
+    "frohnau",
     "glienicke"
    ]
   },
@@ -2480,6 +2540,44 @@
    ]
   },
   {
+   "id": "hohen_neuendorf:28868448bcc1",
+   "quelle": "hohen_neuendorf",
+   "quelle_name": "Stadt Hohen Neuendorf – Baustellen und Sperrungen",
+   "titel": "EÜ Hennigsdorfer Str.: Nächtliche Sperrungen",
+   "text": "Aufgrund von Restarbeiten an der Eisenbahnüberführung kommt es zu Einschränkungen an der Bahnbrücke in der Hennigsdorfer Straße Hohen Neuendorf. Halbseitige Sperrungen finden vom 14. Dezember bis 18. Dezember 2026 sowie vom 15. Februar bis 30. April 2027 statt.",
+   "url": "https://hohen-neuendorf.de/de/stadt-leben/aktuelles/eu-hennigsdorfer-str-nachtliche-sperrungen",
+   "datum": "2026-12-09",
+   "kategorie": "verkehr",
+   "ort": "Hennigsdorfer Straße, Hohen Neuendorf",
+   "lat": 52.67096,
+   "lng": 13.261931,
+   "genauigkeit": "adresse",
+   "abgerufen": "2027-01-01T13:51:46Z",
+   "orte": [
+    "frohnau",
+    "glienicke"
+   ],
+   "laeuft_bis": "2027-04-30"
+  },
+  {
+   "id": "muehlenbecker_land:9d027fb49165",
+   "quelle": "muehlenbecker_land",
+   "quelle_name": "Gemeinde Mühlenbecker Land – Baustellen und Sperrungen",
+   "titel": "Kastanienallee: Die nächste Etappe steht bevor",
+   "text": "Die Sanierung der Kastanienallee im Ortsteil Mühlenbeck geht in die nächste Runde. Der nächste Bauabschnitt folgt im Sommer 2027.",
+   "url": "https://www.muehlenbecker-land.de/index.php?id=24&no_cache=1&publish[id]=1660133",
+   "datum": "2026-12-08T09:22:00Z",
+   "kategorie": "verkehr",
+   "ort": "Kastanienallee, Mühlenbecker Land",
+   "lat": 52.659782,
+   "lng": 13.385939,
+   "genauigkeit": "adresse",
+   "abgerufen": "2027-01-01T13:51:46Z",
+   "orte": [
+    "glienicke"
+   ]
+  },
+  {
    "id": "ekg_frohnau_news:24180ad87dca",
    "quelle": "ekg_frohnau_news",
    "quelle_name": "Ev. Kirchengemeinde Frohnau – Aktuelles",
@@ -2674,6 +2772,24 @@
    "abgerufen": "2026-12-29T15:50:32Z",
    "orte": [
     "hermsdorf"
+   ]
+  },
+  {
+   "id": "muehlenbecker_land:099e67bfc61a",
+   "quelle": "muehlenbecker_land",
+   "quelle_name": "Gemeinde Mühlenbecker Land – Baustellen und Sperrungen",
+   "titel": "Hermsdorfer Straße: Endspurt trotz mancher Hindernisse",
+   "text": "Nicht alles lief nach Plan, doch das Ergebnis kann sich sehen lassen: Die Ausbauarbeiten in der Hermsdorfer Straße sind ein gutes Stück vorangekommen.",
+   "url": "https://www.muehlenbecker-land.de/index.php?id=24&no_cache=1&publish[id]=1660000",
+   "datum": "2026-12-03T10:34:00Z",
+   "kategorie": "verkehr",
+   "ort": "Hermsdorfer Straße, Mühlenbecker Land",
+   "lat": 52.628848,
+   "lng": 13.353497,
+   "genauigkeit": "adresse",
+   "abgerufen": "2027-01-01T13:51:46Z",
+   "orte": [
+    "glienicke"
    ]
   },
   {
@@ -6048,6 +6164,24 @@
    ]
   },
   {
+   "id": "muehlenbecker_land:d175813c38da",
+   "quelle": "muehlenbecker_land",
+   "quelle_name": "Gemeinde Mühlenbecker Land – Baustellen und Sperrungen",
+   "titel": "Wichtige Pendler-Info: Bauarbeiten am Bahnhof Schönfließ beeinträchtigen Bahnverkehr",
+   "text": "Das Großprojekt „Elektronisches Stellwerk S8“ und begleitende Bau- und Erschließungsmaßnahmen sorgen für Einschränkungen im Bahnverkehr.",
+   "url": "https://www.muehlenbecker-land.de/index.php?id=24&no_cache=1&publish[id]=1652909",
+   "datum": "2026-09-03T06:29:00Z",
+   "kategorie": "verkehr",
+   "ort": "Mühlenbecker Land (genaue Stelle im Artikel)",
+   "lat": 52.667579,
+   "lng": 13.380345,
+   "genauigkeit": "adresse",
+   "abgerufen": "2027-01-01T13:51:46Z",
+   "orte": [
+    "glienicke"
+   ]
+  },
+  {
    "id": "dorfzeitung_hermsdorf:0e6c768cc429",
    "quelle": "dorfzeitung_hermsdorf",
    "quelle_name": "Die Dorfzeitung – Hermsdorf",
@@ -6195,7 +6329,7 @@
    "lat": 52.633984,
    "lng": 13.291996,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T13:45:45Z",
+   "abgerufen": "2027-01-01T13:51:46Z",
    "orte": [
     "frohnau"
    ],
@@ -6490,7 +6624,7 @@
    "lat": 52.625545,
    "lng": 13.326691,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T13:45:45Z",
+   "abgerufen": "2027-01-01T13:51:46Z",
    "orte": [
     "glienicke",
     "hermsdorf"
@@ -8201,7 +8335,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-01T13:45:45Z",
+   "abgerufen": "2027-01-01T13:51:46Z",
    "orte": [
     "frohnau",
     "hermsdorf"
