@@ -1,7 +1,27 @@
 {
- "generiert": "2027-01-02T19:00:55Z",
- "anzahl": 429,
+ "generiert": "2027-01-02T19:15:52Z",
+ "anzahl": 428,
  "meldungen": [
+  {
+   "id": "viz_tic:3a7811e4724b",
+   "quelle": "viz_tic",
+   "quelle_name": "VIZ Berlin – Baustellen (Landesmeldestelle)",
+   "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
+   "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
+   "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
+   "datum": "2027-01-02T19:15:52Z",
+   "kategorie": "verkehr",
+   "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
+   "lat": 52.62724,
+   "lng": 13.2891,
+   "genauigkeit": "adresse",
+   "abgerufen": "2027-01-02T19:15:52Z",
+   "orte": [
+    "frohnau",
+    "hermsdorf"
+   ],
+   "gueltig_bis": "2027-02-28T23:59:00Z"
+  },
   {
    "id": "sbahn:6b9234cb7dcf",
    "quelle": "sbahn",
@@ -15,50 +35,11 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-02T19:00:55Z",
+   "abgerufen": "2027-01-02T19:15:52Z",
    "orte": [
     "frohnau"
    ],
-   "fahrt_bis": "2027-01-02T20:10:00Z"
-  },
-  {
-   "id": "viz_tic:3a7811e4724b",
-   "quelle": "viz_tic",
-   "quelle_name": "VIZ Berlin – Baustellen (Landesmeldestelle)",
-   "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
-   "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
-   "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2027-01-02T19:00:55Z",
-   "kategorie": "verkehr",
-   "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
-   "lat": 52.62724,
-   "lng": 13.2891,
-   "genauigkeit": "adresse",
-   "abgerufen": "2027-01-02T19:00:55Z",
-   "orte": [
-    "frohnau",
-    "hermsdorf"
-   ],
-   "gueltig_bis": "2027-02-28T23:59:00Z"
-  },
-  {
-   "id": "sbahn:53eb37ea0a42",
-   "quelle": "sbahn",
-   "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
-   "titel": "125: Ausfall von Zwischenhalten (10 Fahrten)",
-   "text": "S-Bahnhof Frohnau · Linien 125 · Betroffen: 20:18 Uhr Richtung U Osloer Str., 20:38 Uhr Richtung U Osloer Str., 20:58 Uhr Richtung U Osloer Str., 21:18 Uhr Richtung U Osloer Str., 21:38 Uhr Richtung U Osloer Str. und 5 weitere",
-   "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
-   "datum": "2027-01-02T18:45:32Z",
-   "kategorie": "verkehr",
-   "ort": "Frohnau",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-02T19:00:55Z",
-   "orte": [
-    "frohnau"
-   ],
-   "fahrt_bis": "2027-01-02T22:18:00Z"
+   "fahrt_bis": "2027-01-02T20:12:00Z"
   },
   {
    "id": "feuerwehr_glienicke:8c30b87ad2cc",
@@ -1976,7 +1957,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-02T19:00:55Z",
+   "abgerufen": "2027-01-02T19:15:52Z",
    "orte": [
     "hermsdorf"
    ]
@@ -2156,7 +2137,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-02T19:00:55Z",
+   "abgerufen": "2027-01-02T19:15:52Z",
    "orte": [
     "hermsdorf"
    ],
@@ -2234,7 +2215,7 @@
    "lat": 52.63544,
    "lng": 13.295141,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-02T19:00:55Z",
+   "abgerufen": "2027-01-02T19:15:52Z",
    "orte": [
     "frohnau"
    ],
@@ -2315,7 +2296,11 @@
     "hermsdorf",
     "glienicke"
    ],
-   "laeuft_bis": "2027-04-30"
+   "laeuft_bis": "2027-04-30",
+   "termine": [
+    "2026-12-14",
+    "2027-04-30"
+   ]
   },
   {
    "id": "feuerwehr_glienicke:9ea1ed520a6a",
@@ -6345,7 +6330,7 @@
    "lat": 52.633984,
    "lng": 13.291996,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-02T19:00:55Z",
+   "abgerufen": "2027-01-02T19:15:52Z",
    "orte": [
     "frohnau"
    ],
@@ -6640,7 +6625,7 @@
    "lat": 52.625545,
    "lng": 13.326691,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-02T19:00:55Z",
+   "abgerufen": "2027-01-02T19:15:52Z",
    "orte": [
     "glienicke",
     "hermsdorf"
@@ -8351,7 +8336,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-02T19:00:55Z",
+   "abgerufen": "2027-01-02T19:15:52Z",
    "orte": [
     "frohnau",
     "hermsdorf"
