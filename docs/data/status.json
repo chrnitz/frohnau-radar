@@ -1,5 +1,5 @@
 {
- "letzter_lauf": "2027-01-02T00:15:54Z",
+ "letzter_lauf": "2027-01-02T00:30:42Z",
  "quellen": [
   {
    "id": "polizei",
@@ -14,9 +14,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-02T00:15:54Z",
-   "dauer_s": 1.0,
-   "letzter_lauf": "2027-01-02T00:15:54Z",
+   "zuletzt_ok": "2027-01-02T00:30:42Z",
+   "dauer_s": 0.6,
+   "letzter_lauf": "2027-01-02T00:30:42Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -36,9 +36,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-02T00:15:54Z",
-   "dauer_s": 20.6,
-   "letzter_lauf": "2027-01-02T00:15:54Z",
+   "zuletzt_ok": "2027-01-02T00:30:42Z",
+   "dauer_s": 13.6,
+   "letzter_lauf": "2027-01-02T00:30:42Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -58,9 +58,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-02T00:15:54Z",
-   "dauer_s": 19.7,
-   "letzter_lauf": "2027-01-02T00:15:54Z",
+   "zuletzt_ok": "2027-01-02T00:30:42Z",
+   "dauer_s": 12.1,
+   "letzter_lauf": "2027-01-02T00:30:42Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -78,9 +78,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-02T00:15:54Z",
-   "dauer_s": 7.4,
-   "letzter_lauf": "2027-01-02T00:15:54Z",
+   "zuletzt_ok": "2027-01-02T00:30:42Z",
+   "dauer_s": 5.9,
+   "letzter_lauf": "2027-01-02T00:30:42Z",
    "orte": [
     "frohnau"
    ]
@@ -97,9 +97,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-02T00:15:54Z",
-   "dauer_s": 7.0,
-   "letzter_lauf": "2027-01-02T00:15:54Z",
+   "zuletzt_ok": "2027-01-02T00:30:42Z",
+   "dauer_s": 6.4,
+   "letzter_lauf": "2027-01-02T00:30:42Z",
    "orte": [
     "hermsdorf"
    ]
@@ -116,9 +116,9 @@
    "laut_plan_beendet": 3,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-02T00:15:54Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2027-01-02T00:15:54Z",
+   "zuletzt_ok": "2027-01-02T00:30:42Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2027-01-02T00:30:42Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -137,9 +137,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-02T00:15:54Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2027-01-02T00:15:54Z",
+   "zuletzt_ok": "2027-01-02T00:30:42Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2027-01-02T00:30:42Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -209,9 +209,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-02T00:15:54Z",
-   "dauer_s": 1.5,
-   "letzter_lauf": "2027-01-02T00:15:54Z",
+   "zuletzt_ok": "2027-01-02T00:30:42Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2027-01-02T00:30:42Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -248,9 +248,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-02T00:15:54Z",
-   "dauer_s": 1.2,
-   "letzter_lauf": "2027-01-02T00:15:54Z",
+   "zuletzt_ok": "2027-01-02T00:30:42Z",
+   "dauer_s": 1.0,
+   "letzter_lauf": "2027-01-02T00:30:42Z",
    "orte": [
     "frohnau"
    ]
@@ -267,9 +267,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-02T00:15:54Z",
-   "dauer_s": 2.8,
-   "letzter_lauf": "2027-01-02T00:15:54Z",
+   "zuletzt_ok": "2027-01-02T00:30:42Z",
+   "dauer_s": 2.5,
+   "letzter_lauf": "2027-01-02T00:30:42Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -288,9 +288,9 @@
    "felder": "closed_lanes, content, direction, icon, id, lms_id, objectState, section, severity, street, subtype, total_lanes, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-02T00:15:54Z",
-   "dauer_s": 1.4,
-   "letzter_lauf": "2027-01-02T00:15:54Z",
+   "zuletzt_ok": "2027-01-02T00:30:42Z",
+   "dauer_s": 0.8,
+   "letzter_lauf": "2027-01-02T00:30:42Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -309,9 +309,9 @@
    "felder": "content, icon, id, objectState, section, severity, street, subtype, tstore, validity",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-02T00:15:54Z",
-   "dauer_s": 1.5,
-   "letzter_lauf": "2027-01-02T00:15:54Z",
+   "zuletzt_ok": "2027-01-02T00:30:42Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2027-01-02T00:30:42Z",
    "orte": [
     "frohnau",
     "hermsdorf",
@@ -329,9 +329,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/110000000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-02T00:15:54Z",
-   "dauer_s": 0.9,
-   "letzter_lauf": "2027-01-02T00:15:54Z",
+   "zuletzt_ok": "2027-01-02T00:30:42Z",
+   "dauer_s": 0.5,
+   "letzter_lauf": "2027-01-02T00:30:42Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -479,9 +479,9 @@
    "offen": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-02T00:15:54Z",
-   "dauer_s": 3.2,
-   "letzter_lauf": "2027-01-02T00:15:54Z",
+   "zuletzt_ok": "2027-01-02T00:30:42Z",
+   "dauer_s": 2.3,
+   "letzter_lauf": "2027-01-02T00:30:42Z",
    "orte": [
     "glienicke"
    ]
@@ -572,9 +572,9 @@
    "dienst": "v6.vbb.transport.rest",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-02T00:15:54Z",
-   "dauer_s": 0.7,
-   "letzter_lauf": "2027-01-02T00:15:54Z",
+   "zuletzt_ok": "2027-01-02T00:30:42Z",
+   "dauer_s": 0.6,
+   "letzter_lauf": "2027-01-02T00:30:42Z",
    "orte": [
     "glienicke"
    ]
@@ -592,9 +592,9 @@
    "offen": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-02T00:15:54Z",
-   "dauer_s": 1.3,
-   "letzter_lauf": "2027-01-02T00:15:54Z",
+   "zuletzt_ok": "2027-01-02T00:30:42Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2027-01-02T00:30:42Z",
    "orte": [
     "glienicke"
    ]
@@ -667,9 +667,9 @@
    "nicht_lesbar": 0,
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-02T00:15:54Z",
-   "dauer_s": 1.5,
-   "letzter_lauf": "2027-01-02T00:15:54Z",
+   "zuletzt_ok": "2027-01-02T00:30:42Z",
+   "dauer_s": 1.1,
+   "letzter_lauf": "2027-01-02T00:30:42Z",
    "orte": [
     "glienicke"
    ]
@@ -686,9 +686,9 @@
    "quelle": "feed",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-02T00:15:54Z",
-   "dauer_s": 1.9,
-   "letzter_lauf": "2027-01-02T00:15:54Z",
+   "zuletzt_ok": "2027-01-02T00:30:42Z",
+   "dauer_s": 1.6,
+   "letzter_lauf": "2027-01-02T00:30:42Z",
    "orte": [
     "glienicke"
    ]
@@ -704,9 +704,9 @@
    "quelle": "https://warnung.bund.de/api31/dashboard/120650000000.json",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-02T00:15:54Z",
-   "dauer_s": 0.5,
-   "letzter_lauf": "2027-01-02T00:15:54Z",
+   "zuletzt_ok": "2027-01-02T00:30:42Z",
+   "dauer_s": 0.3,
+   "letzter_lauf": "2027-01-02T00:30:42Z",
    "orte": [
     "glienicke"
    ]
@@ -873,9 +873,9 @@
    "dienst": "v6.vbb.transport.rest",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-02T00:15:54Z",
-   "dauer_s": 1.2,
-   "letzter_lauf": "2027-01-02T00:15:54Z",
+   "zuletzt_ok": "2027-01-02T00:30:42Z",
+   "dauer_s": 0.6,
+   "letzter_lauf": "2027-01-02T00:30:42Z",
    "orte": [
     "hermsdorf"
    ]
@@ -891,9 +891,9 @@
    "dienst": "v6.vbb.transport.rest",
    "status": "ok",
    "fehler": null,
-   "zuletzt_ok": "2027-01-02T00:15:54Z",
-   "dauer_s": 1.1,
-   "letzter_lauf": "2027-01-02T00:15:54Z",
+   "zuletzt_ok": "2027-01-02T00:30:42Z",
+   "dauer_s": 0.7,
+   "letzter_lauf": "2027-01-02T00:30:42Z",
    "orte": [
     "frohnau"
    ]
