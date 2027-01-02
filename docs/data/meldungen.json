@@ -1,6 +1,6 @@
 {
- "generiert": "2027-01-02T12:15:33Z",
- "anzahl": 435,
+ "generiert": "2027-01-02T12:30:45Z",
+ "anzahl": 434,
  "meldungen": [
   {
    "id": "viz_tic:3a7811e4724b",
@@ -9,13 +9,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2027-01-02T12:15:33Z",
+   "datum": "2027-01-02T12:30:45Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-02T12:15:33Z",
+   "abgerufen": "2027-01-02T12:30:45Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -35,7 +35,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-02T12:15:33Z",
+   "abgerufen": "2027-01-02T12:30:45Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -45,8 +45,8 @@
    "id": "sbahn:a18cd1bc4a5f",
    "quelle": "sbahn",
    "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
-   "titel": "3 Abfahrten fallen aus (S1)",
-   "text": "S-Bahnhof Frohnau · 13:28 Uhr Richtung Wannsee, 13:58 Uhr Richtung Wannsee, 14:48 Uhr Richtung Wannsee · Stand der Echtzeitdaten des VBB",
+   "titel": "2 Abfahrten fallen aus (S1)",
+   "text": "S-Bahnhof Frohnau · 13:58 Uhr Richtung Wannsee, 14:48 Uhr Richtung Wannsee · Stand der Echtzeitdaten des VBB",
    "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
    "datum": "2027-01-02T11:45:33Z",
    "kategorie": "verkehr",
@@ -54,7 +54,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-02T12:15:33Z",
+   "abgerufen": "2027-01-02T12:30:45Z",
    "orte": [
     "frohnau"
    ],
@@ -64,8 +64,8 @@
    "id": "sbahn:03008d9c292b",
    "quelle": "sbahn",
    "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
-   "titel": "1: Zusatzfahrt (2 Fahrten)",
-   "text": "S-Bahnhof Frohnau · Linien 1 · Betroffen: 13:28 Uhr Richtung Wannsee, 14:48 Uhr Richtung Wannsee",
+   "titel": "1: Zusatzfahrt – 14:48 Uhr Richtung Wannsee",
+   "text": "S-Bahnhof Frohnau · Linien 1",
    "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
    "datum": "2027-01-02T11:30:43Z",
    "kategorie": "verkehr",
@@ -73,7 +73,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-02T12:15:33Z",
+   "abgerufen": "2027-01-02T12:30:45Z",
    "orte": [
     "frohnau"
    ],
@@ -83,8 +83,8 @@
    "id": "sbahn:3eb347b9a10f",
    "quelle": "sbahn",
    "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
-   "titel": "S1: Halt entfällt (3 Fahrten)",
-   "text": "S-Bahnhof Frohnau · Linien S1 · Betroffen: 13:28 Uhr Richtung Wannsee, 13:58 Uhr Richtung Wannsee, 14:48 Uhr Richtung Wannsee",
+   "titel": "S1: Halt entfällt (2 Fahrten)",
+   "text": "S-Bahnhof Frohnau · Linien S1 · Betroffen: 13:58 Uhr Richtung Wannsee, 14:48 Uhr Richtung Wannsee",
    "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
    "datum": "2027-01-02T11:30:43Z",
    "kategorie": "verkehr",
@@ -92,7 +92,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-02T12:15:33Z",
+   "abgerufen": "2027-01-02T12:30:45Z",
    "orte": [
     "frohnau"
    ],
@@ -102,8 +102,8 @@
    "id": "sbahn_hermsdorf:293504aaa5db",
    "quelle": "sbahn_hermsdorf",
    "quelle_name": "Störungen S-Bahn und Bus ab S Hermsdorf (VBB/BVG)",
-   "titel": "1: Zusatzfahrt (2 Fahrten)",
-   "text": "S-Bahnhof Hermsdorf · Linien 1 · Betroffen: 13:30 Uhr Richtung Wannsee, 14:50 Uhr Richtung Wannsee",
+   "titel": "1: Zusatzfahrt – 14:50 Uhr Richtung Wannsee",
+   "text": "S-Bahnhof Hermsdorf · Linien 1",
    "url": "https://sbahn.berlin/en/plan-a-journey/rail-stations/hermsdorf/",
    "datum": "2027-01-02T11:30:43Z",
    "kategorie": "verkehr",
@@ -111,36 +111,18 @@
    "lat": 52.618169,
    "lng": 13.306804,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-02T12:15:33Z",
+   "abgerufen": "2027-01-02T12:30:45Z",
    "orte": [
     "hermsdorf"
    ],
    "fahrt_bis": "2027-01-02T13:50:00Z"
   },
   {
-   "id": "sbahn:426dfc8eff63",
-   "quelle": "sbahn",
-   "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
-   "titel": "S1: Fahrt fällt aus zwischen S Hohen Neuendorf und S Oranienburg Bhf. Bitte benutzen Sie e…",
-   "text": "S-Bahnhof Frohnau · Linien S1 · S1: Fahrt fällt aus zwischen S Hohen Neuendorf und S Oranienburg Bhf. Bitte benutzen Sie eine andere Verbindung.",
-   "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
-   "datum": "2027-01-02T11:15:58Z",
-   "kategorie": "verkehr",
-   "ort": "Frohnau",
-   "lat": null,
-   "lng": null,
-   "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-02T12:15:33Z",
-   "orte": [
-    "frohnau"
-   ]
-  },
-  {
    "id": "sbahn_hermsdorf:5bdb0ddecfda",
    "quelle": "sbahn_hermsdorf",
    "quelle_name": "Störungen S-Bahn und Bus ab S Hermsdorf (VBB/BVG)",
-   "titel": "4 Abfahrten fallen aus (S1)",
-   "text": "S-Bahnhof Hermsdorf · 13:30 Uhr Richtung Wannsee, 13:45 Uhr Richtung Frohnau, 14:00 Uhr Richtung Wannsee, 14:50 Uhr Richtung Wannsee · Stand der Echtzeitdaten des VBB",
+   "titel": "3 Abfahrten fallen aus (S1)",
+   "text": "S-Bahnhof Hermsdorf · 13:45 Uhr Richtung Frohnau, 14:00 Uhr Richtung Wannsee, 14:50 Uhr Richtung Wannsee · Stand der Echtzeitdaten des VBB",
    "url": "https://sbahn.berlin/en/plan-a-journey/rail-stations/hermsdorf/",
    "datum": "2027-01-02T11:01:03Z",
    "kategorie": "verkehr",
@@ -148,7 +130,7 @@
    "lat": 52.618169,
    "lng": 13.306804,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-02T12:15:33Z",
+   "abgerufen": "2027-01-02T12:30:45Z",
    "orte": [
     "hermsdorf"
    ],
@@ -158,8 +140,8 @@
    "id": "sbahn_hermsdorf:9ca4403116d7",
    "quelle": "sbahn_hermsdorf",
    "quelle_name": "Störungen S-Bahn und Bus ab S Hermsdorf (VBB/BVG)",
-   "titel": "S1: Halt entfällt (4 Fahrten)",
-   "text": "S-Bahnhof Hermsdorf · Linien S1 · Betroffen: 13:30 Uhr Richtung Wannsee, 13:45 Uhr Richtung Frohnau, 14:00 Uhr Richtung Wannsee, 14:50 Uhr Richtung Wannsee",
+   "titel": "S1: Halt entfällt (3 Fahrten)",
+   "text": "S-Bahnhof Hermsdorf · Linien S1 · Betroffen: 13:45 Uhr Richtung Frohnau, 14:00 Uhr Richtung Wannsee, 14:50 Uhr Richtung Wannsee",
    "url": "https://sbahn.berlin/en/plan-a-journey/rail-stations/hermsdorf/",
    "datum": "2027-01-02T09:00:51Z",
    "kategorie": "verkehr",
@@ -167,7 +149,7 @@
    "lat": 52.618169,
    "lng": 13.306804,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-02T12:15:33Z",
+   "abgerufen": "2027-01-02T12:30:45Z",
    "orte": [
     "hermsdorf"
    ],
@@ -729,7 +711,7 @@
    "lat": 52.630663,
    "lng": 13.282571,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-02T06:30:44Z",
+   "abgerufen": "2027-01-02T12:30:45Z",
    "orte": [
     "frohnau"
    ],
@@ -2089,7 +2071,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-02T12:15:33Z",
+   "abgerufen": "2027-01-02T12:30:45Z",
    "orte": [
     "hermsdorf"
    ]
@@ -2269,7 +2251,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-02T12:15:33Z",
+   "abgerufen": "2027-01-02T12:30:45Z",
    "orte": [
     "hermsdorf"
    ],
@@ -2347,7 +2329,7 @@
    "lat": 52.63544,
    "lng": 13.295141,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-02T12:15:33Z",
+   "abgerufen": "2027-01-02T12:30:45Z",
    "orte": [
     "frohnau"
    ],
@@ -6462,7 +6444,7 @@
    "lat": 52.633984,
    "lng": 13.291996,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-02T12:15:33Z",
+   "abgerufen": "2027-01-02T12:30:45Z",
    "orte": [
     "frohnau"
    ],
@@ -6757,7 +6739,7 @@
    "lat": 52.625545,
    "lng": 13.326691,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-02T12:15:33Z",
+   "abgerufen": "2027-01-02T12:30:45Z",
    "orte": [
     "glienicke",
     "hermsdorf"
@@ -8468,7 +8450,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-02T12:15:33Z",
+   "abgerufen": "2027-01-02T12:30:45Z",
    "orte": [
     "frohnau",
     "hermsdorf"
