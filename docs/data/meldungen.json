@@ -1,5 +1,5 @@
 {
- "generiert": "2027-01-02T12:00:53Z",
+ "generiert": "2027-01-02T12:15:33Z",
  "anzahl": 435,
  "meldungen": [
   {
@@ -9,13 +9,13 @@
    "titel": "Sperrung – Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "text": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig gesperrt, Wasserrohrbruch",
    "url": "https://viz.berlin.de/traffic-in-berlin/construction-sites-and-roadblocks/",
-   "datum": "2027-01-02T12:00:53Z",
+   "datum": "2027-01-02T12:15:33Z",
    "kategorie": "verkehr",
    "ort": "Berlin, Frohnauer Straße zwischen Kammgasse und Falkentaler Steig",
    "lat": 52.62724,
    "lng": 13.2891,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-02T12:00:53Z",
+   "abgerufen": "2027-01-02T12:15:33Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -35,7 +35,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-02T12:00:53Z",
+   "abgerufen": "2027-01-02T12:15:33Z",
    "orte": [
     "frohnau",
     "hermsdorf"
@@ -54,7 +54,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-02T12:00:53Z",
+   "abgerufen": "2027-01-02T12:15:33Z",
    "orte": [
     "frohnau"
    ],
@@ -73,7 +73,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-02T12:00:53Z",
+   "abgerufen": "2027-01-02T12:15:33Z",
    "orte": [
     "frohnau"
    ],
@@ -92,7 +92,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-02T12:00:53Z",
+   "abgerufen": "2027-01-02T12:15:33Z",
    "orte": [
     "frohnau"
    ],
@@ -111,7 +111,7 @@
    "lat": 52.618169,
    "lng": 13.306804,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-02T12:00:53Z",
+   "abgerufen": "2027-01-02T12:15:33Z",
    "orte": [
     "hermsdorf"
    ],
@@ -122,7 +122,7 @@
    "quelle": "sbahn",
    "quelle_name": "Störungen S-Bahn und Bus ab S Frohnau (VBB/BVG)",
    "titel": "S1: Fahrt fällt aus zwischen S Hohen Neuendorf und S Oranienburg Bhf. Bitte benutzen Sie e…",
-   "text": "S-Bahnhof Frohnau, S-Bahnhof Hermsdorf · Linien S1 · S1: Fahrt fällt aus zwischen S Hohen Neuendorf und S Oranienburg Bhf. Bitte benutzen Sie eine andere Verbindung.",
+   "text": "S-Bahnhof Frohnau · Linien S1 · S1: Fahrt fällt aus zwischen S Hohen Neuendorf und S Oranienburg Bhf. Bitte benutzen Sie eine andere Verbindung.",
    "url": "https://www.bvg.de/de/verbindungen/stationsuebersicht/s-frohnau",
    "datum": "2027-01-02T11:15:58Z",
    "kategorie": "verkehr",
@@ -130,10 +130,9 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-02T12:00:53Z",
+   "abgerufen": "2027-01-02T12:15:33Z",
    "orte": [
-    "frohnau",
-    "hermsdorf"
+    "frohnau"
    ]
   },
   {
@@ -149,7 +148,7 @@
    "lat": 52.618169,
    "lng": 13.306804,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-02T12:00:53Z",
+   "abgerufen": "2027-01-02T12:15:33Z",
    "orte": [
     "hermsdorf"
    ],
@@ -168,7 +167,7 @@
    "lat": 52.618169,
    "lng": 13.306804,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-02T12:00:53Z",
+   "abgerufen": "2027-01-02T12:15:33Z",
    "orte": [
     "hermsdorf"
    ],
@@ -2090,7 +2089,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-02T12:00:53Z",
+   "abgerufen": "2027-01-02T12:15:33Z",
    "orte": [
     "hermsdorf"
    ]
@@ -2270,7 +2269,7 @@
    "lat": null,
    "lng": null,
    "genauigkeit": "ortsteil",
-   "abgerufen": "2027-01-02T12:00:53Z",
+   "abgerufen": "2027-01-02T12:15:33Z",
    "orte": [
     "hermsdorf"
    ],
@@ -2348,7 +2347,7 @@
    "lat": 52.63544,
    "lng": 13.295141,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-02T12:00:53Z",
+   "abgerufen": "2027-01-02T12:15:33Z",
    "orte": [
     "frohnau"
    ],
@@ -2429,7 +2428,11 @@
     "hermsdorf",
     "glienicke"
    ],
-   "laeuft_bis": "2027-04-30"
+   "laeuft_bis": "2027-04-30",
+   "termine": [
+    "2026-12-14",
+    "2027-04-30"
+   ]
   },
   {
    "id": "feuerwehr_glienicke:9ea1ed520a6a",
@@ -6459,7 +6462,7 @@
    "lat": 52.633984,
    "lng": 13.291996,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-02T12:00:53Z",
+   "abgerufen": "2027-01-02T12:15:33Z",
    "orte": [
     "frohnau"
    ],
@@ -6754,7 +6757,7 @@
    "lat": 52.625545,
    "lng": 13.326691,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-02T12:00:53Z",
+   "abgerufen": "2027-01-02T12:15:33Z",
    "orte": [
     "glienicke",
     "hermsdorf"
@@ -8465,7 +8468,7 @@
    "lat": 52.62651323653229,
    "lng": 13.290688991546633,
    "genauigkeit": "adresse",
-   "abgerufen": "2027-01-02T12:00:53Z",
+   "abgerufen": "2027-01-02T12:15:33Z",
    "orte": [
     "frohnau",
     "hermsdorf"
